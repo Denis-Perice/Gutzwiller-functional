@@ -1,0 +1,241 @@
+\section{Energy minimizer uniqueness}
+
+
+    We know that
+    \begin{itemize}
+        \item $h(\alpha)$ has a non-degenerate ground state by the Krein-Rutman theorem,
+        \item a minimizer $\varphi \in \mcD_{mf}$ of $E_{mf}$ is the ground state of $h_{\alpha_\varphi}$,
+        \item we have
+            \begin{align}
+                E_{mf}^0 
+                    \coloneq \inf_{\varphi \in \mcD_{mf}} E_{mf}(\varphi) 
+                    = \inf_{\alpha \in \mbR_+} \underbrace{\inf_{\varphi \in \mcD_{mf}} \alpha^2 + \bk{\varphi}{h(\alpha) \varphi}}_{\eqcolon e_0(\alpha)}. \label{eq:alpha reduction}
+            \end{align}
+    \end{itemize}
+    We notice that this minimization problem can be reduced to non-negative $\varphi$. 
+    
+    \begin{proposition}
+        If $J > 0$, then 
+        \begin{align*}
+            E_{mf}(\varphi) \ge E_{mf}(\abs{\varphi})
+        \end{align*}
+        with
+        \begin{align*}
+            \abs{\varphi} = \sum_{n\in \mbN} \abs{\lambda_n}\ket{n}
+        \end{align*}
+        Moreover we have equality if and only if
+        \begin{align*}
+            \exists \theta \in \sbra{0, 2\pi} \| \ \forall n \in \mbN,\ \overline{\lambda_n} \lambda_{n+1} =  e^{i\theta}\abs{\lambda_n \lambda_{n+1}}
+        \end{align*}
+    \end{proposition}
+    \begin{proof}
+        Decomposing
+        \begin{align}\label{eq:alpha decomposition}
+            \varphi \eqcolon \sum_{n\in\N} \lambda_n \ket{n} 
+        \end{align}
+        since
+        \begin{align*}
+            \alpha_\varphi 
+                = \sum_{n, m\in\N} \overline{\lambda_n} \lambda_m \bra{n} a \ket{m} 
+                =  \sum_{n \in \N, m\in\N^*} \overline{\lambda_n} \lambda_m \bra{n} \sqrt{m}\ket{m-1}
+                = \sum_{n\in\N} \sqrt{n+1} \ \overline{\lambda_n} \lambda_{n+1}
+        \end{align*}
+        we have
+        \begin{align*}
+            E_{mf}(\varphi) 
+             = - \abs{\sum_{n\in\N} \sqrt{n+1} \ \overline{\lambda_n} \lambda_{n+1}}^2 + \sum_{n\in\N^*} f(n) \abs{\lambda_n}^2.
+        \end{align*}
+    \end{proof}
+    Let $\varphi(\alpha) \in \mcD_{mf}$ be the ground state of $h(\alpha)$. We study
+    \begin{align*}
+        e_0(\alpha)
+            = \alpha^2 +  \braket{\varphi(\alpha), h(\alpha)\varphi(\alpha)}
+            = \alpha^2  + \braket{\varphi(\alpha), f(\mcN)\varphi(\alpha)} - \alpha \braket{\varphi(\alpha), V \varphi(\alpha)}.
+    \end{align*}
+    Another fact:
+    \begin{proposition}
+        $e_0$ is even.
+    \end{proposition}
+    \begin{proof}
+        \begin{align*}
+                    h_{-\alpha} (-1)^{\mcN} \varphi(\alpha) 
+                = (-1)^{\mcN}h(\alpha) \varphi(\alpha)
+                = e_0(\alpha)  (-1)^{\mcN} \varphi(\alpha)
+        \end{align*}
+        Hence $e_0(-\alpha) \le e_0(\alpha)$, replacing $\alpha$ by $-\alpha$ we obtain $e_0(\alpha) \le e_0(-\alpha)$ therefore $e_0(-\alpha) = e_0(\alpha)$ and
+        \begin{align*}
+            \varphi_{-\alpha} = (-1)^{\mcN} \varphi(\alpha).
+        \end{align*}
+        
+    \end{proof}
+    
+    Our goal is to prove that there is a unique minimizer $\varphi_0 \ge 0$ in \eqref{eq:alpha reduction}, i.e. minimizing 
+    \begin{align*}
+        \inf_{\varphi \in \mcD_{mf}} E_{mf}(\varphi) 
+    \end{align*}
+    or equivalently a unique minimizer $\alpha_0$ of $e_0$.
+
+\subsection{Concavity ? of the order parameter}
+
+
+    
+    By the Hellmann-Feynman formula,
+    \begin{align*}
+        e_0'(\alpha) 
+            = 2\alpha + \bk{\varphi(\alpha)}{\frac{d h(\alpha)}{d \alpha} \varphi(\alpha)}
+            = 2\alpha -\bk{\varphi(\alpha)}{V \varphi(\alpha)}
+    \end{align*}
+    Remark that 
+    \begin{align*}
+        \braket{\varphi(\alpha), h(\alpha)\varphi(\alpha)}
+            = \inf_{\varphi \in \mcD_{mf}} \bk{\varphi}{\prth{- \alpha (a^* + a) + f(\mcN)} \varphi}
+            =   \inf_{\varphi \in \mcD_{mf}} \prth{-2 \alpha \Re(\alpha_\varphi) + \bk{\varphi}{f(\mcN) \varphi}}
+    \end{align*}
+    which is concave as the infimum of affine functions in $\alpha$. Let us define for $\alpha > 0$,
+    \begin{align*}
+        g(\alpha) 
+            \coloneq 1 - \frac{e_0'(\alpha)}{2 \alpha}
+            = \bk{\varphi(\alpha)}{\frac{a^* + a}{2 \alpha} \varphi(\alpha)}
+            = \dfrac{\braket{a}(\alpha)}{\alpha}
+    \end{align*}
+    it can be prolonged at $\alpha = 0$ and we have $g(0) > 1$ in the superfluid phase and $g(0) < 1$ in the Mott phase with $g(0) = 1$ at the boundary (by perturbation theory at $\alpha = 0)$. We are interested in the solutions of $g(\alpha) = 1$ (fixed points of the order parameter expectation) for $\alpha > 0$ and the uniqueness problem reduces to proving that $g$ is decreasing.
+
+    Indeed if it is so, at the a fixed point $\alpha_f$, one has
+    \begin{align*}
+        0 > \alpha_f^2 g(\alpha_f)' 
+            = \alpha_f \braket{a}'(\alpha_f) - \braket{a}(\alpha_f)
+            = \alpha_f \braket{a}'(\alpha_f) - \alpha_f
+    \end{align*}
+    i.e.
+    \begin{align*}
+        \braket{a}'(\alpha_f) <  1
+    \end{align*}
+    which implies uniqueness of fixed point.
+    
+    Can we conclude that $g$ is decreasing or that $\alpha \mapsto \bk{\varphi(\alpha)}{\frac{a^* + a}{2} \varphi(\alpha)}$ has unique fixed point?
+    
+    %%%%%%%%%%%%%%%%%%
+    
+
+\subsection{First approach: zero temperature resolvent computation}
+
+    
+     By the Krein-Rutman Theorem we know that $h(\alpha)$ has a unique ground state denoted $\varphi(\alpha)$ with ground state energy
+    \begin{align*}
+         \braket{\varphi(\alpha), h(\alpha) \varphi(\alpha)}
+    \end{align*}
+    Forgetting the $\alpha$ dependence, we denote $P \coloneq \ket{\varphi} \bra{\varphi}, Q \coloneq 1 - P$ and $\braket{\bullet} \coloneq \braket{\varphi, \bullet \varphi}$. Our goal is to prove that $\braket{V}$ is concave.
+    
+    With a direct computation we prove that
+    \begin{proposition}
+        \begin{align*}
+            &\braket{V}' = 2\braket{VRV} \ge 0 \\
+            &\braket{V}'' = 2(\braket{VRVRV} - \braket{V}\braket{VR^2V})
+        \end{align*}
+    \end{proposition}
+    \begin{proof}
+        We first compute
+        \begin{align*}
+            \big(h(\alpha) - \braket{\varphi(\alpha), h(\alpha) \varphi(\alpha)}\big)\varphi(\alpha) = 0
+        \end{align*}
+        Differentiating:
+        \begin{align*}
+            \big(-V + \braket{V}_\alpha\big)\varphi(\alpha)
+            + \big(h(\alpha) - \braket{\varphi(\alpha), h(\alpha) \varphi(\alpha)}\big)\frac{d\varphi(\alpha)}{d\alpha} = 0
+        \end{align*}
+         With Hellmann-Feynman formula
+        \begin{align*}
+        \frac{d}{d\alpha}\braket{\varphi(\alpha), h(\alpha) \varphi(\alpha)} = \Big\langle \varphi(\alpha),\ \frac{dh(\alpha)}{d\alpha}\ \varphi(\alpha) \Big\rangle
+        = -\braket{\varphi(\alpha), V \varphi(\alpha)}
+        \eqcolon -\braket{V}_\alpha
+        \end{align*}
+        So 
+        \begin{align*}
+        \frac{d\varphi(\alpha)}{d\alpha}
+        = R(\alpha)\big(V - \braket{V}_\alpha\big)\varphi(\alpha)
+        = R(\alpha) V \varphi(\alpha)
+        \end{align*}
+        So
+        \begin{align*}
+        \braket{V}' = 2 \braket{\varphi,\ VRV\varphi} = \braket{VRV} \ \ge 0
+        \end{align*}
+        Then
+        \begin{align*}
+        Q' = -P' = -RVP - PVR
+        \end{align*}
+        and
+        \begin{align*}
+        R' &= -(RVP + PVR)R + R(RVP + PVR) + R\big(\braket{V} - V\big)R\\
+           &= -PVR^{2} - R^{2}VP + R\big(\braket{V} - V\big)R
+        \end{align*}
+              
+        \begin{align*}
+        \frac{\braket{V}''}{2}
+        &= 2\braket{VRVRV} - \braket{VPVR^{2}V} - \braket{VR^{2}VPV}
+           + \braket{V}\braket{VR^{2}V} - \braket{VRVRV}\\
+        &= \braket{VRVRV} - \braket{V}\braket{VR^{2}V}
+        \end{align*}
+    \end{proof}
+    
+    so our concavity goal is equivalent to the correlation inequality
+    \begin{align*}
+        \braket{VRVRV} \le \braket{V}\braket{VR^2V}
+    \end{align*}
+
+\subsection{Second approach: Positive temperature Gibbs states}
+
+
+    Define for the inverse temperature $\beta > 0$,
+    \begin{align*}
+        \braket{V}(\alpha) &:= \frac{\Tr{e^{-\beta h(\alpha)}V}}{\Tr{e^{-\beta h(\alpha)}}}, \qquad z(\alpha) := \Tr{e^{-\beta h(\alpha)}},
+    \end{align*}
+    We notice that $\braket{V} = \frac{1}{\beta}\ln(z)'$.
+
+
+    
+    With a direct computation
+    \begin{proposition}
+        \begin{align*}
+            \braket{V}'
+                &= -\beta\braket{V}^2 + \frac{\beta}{z}\intr_0^1 \Tr{e^{-s\beta h} V e^{-(1-s)\beta h} V} ds \\
+            \frac{\braket{V}''}{\beta^2}
+                &= 2\braket{V}^3 - \frac{3\braket{V}}{z}\intr_0^1 ds \Tr{e^{-s\beta h} V e^{-(1-s)\beta h} V} + \frac{2}{z}\intr_0^1 ds \intr_0^s dt \Tr{e^{-t\beta h} V e^{-(s-t)\beta h} V e^{-(1-s)\beta h} V} \\
+                &= \intr_{0 \le s \le t \le 1} \prth{2 \braket{V}^3 - 3 \braket{V} \braket{V V_t} + \braket{V V_s V_t}}dsdt +  s \leftrightarrow t
+        \end{align*}
+    \end{proposition}
+    \begin{proof}
+        \begin{align*}
+            &\braket{V}'
+                = \frac{\Tr{\sbra{\prth{e^{-\beta h}}' V}}}{z} - \braket{V}\frac{z'}{z} \\
+            &z'
+                = \beta \intr_0^1 \Tr{e^{-\beta h}V} ds \quad\text{so}\quad \frac{z'}{z} = \ln(z)' = \beta\braket{V}
+        \end{align*}
+        
+        
+        With Duhamel formula
+        \begin{align*}
+            \prth{e^{-\beta h}}' = \beta \intr_0^1 e^{-s\beta h} V e^{-(1-s)\beta h} ds
+        \end{align*}
+        so
+        \begin{align*}
+        \Tr{\sbra{\prth{e^{-\beta h}}' V}} = \beta \intr_0^1 \Tr{e^{-s\beta h} V e^{-(1-s)\beta h} V} ds
+        \end{align*}
+        Then
+        \begin{align*}
+            \braket{V}' = -\beta\braket{V}^2 + \frac{\beta}{z}\intr_0^1 \Tr{e^{-s\beta h} V e^{-(1-s)\beta h} V} ds
+        \end{align*}
+        and
+        \begin{align*}
+            \braket{V}'' &= -2\beta\braket{V}\braket{V}' - \frac{\beta^2\braket{V}}{z}\intr_0^1 \Tr{e^{-s\beta h} V e^{-(1-s)\beta h} V} ds \\
+            &+ \frac{\beta}{z}\intr_0^1 \Tr{s\beta \intr_0^1 e^{-st\beta h} V e^{-s(1-t)\beta h} dt\, V e^{-(1-s)\beta h} V} ds \\
+            &+ \frac{\beta}{z}\intr_0^1 \Tr{e^{-s\beta h} V (1-s)\beta \intr_0^1 e^{-(1-s)t\beta h} V e^{-(1-s)(1-t)\beta h} dt\, V} ds \\
+            &= -2\beta\braket{V}\braket{V}' - \frac{\beta^2\braket{V}}{z}\intr_0^1 \Tr{e^{-s\beta h} V e^{-(1-s)\beta h} V} ds \\
+            &+ \frac{2\beta^2}{z}\intr_0^1 ds \intr_0^s dt \Tr{e^{-t\beta h} V e^{-(s-t)\beta h} V e^{-(1-s)\beta h} V}
+        \end{align*}
+        so
+        \begin{align*}
+            \frac{\braket{V}''}{\beta^2} &= 2\braket{V}^3 - \frac{3\braket{V}}{z}\intr_0^1 ds \Tr{e^{-s\beta h} V e^{-(1-s)\beta h} V} \\
+            &+ \frac{2}{z}\intr_0^1 ds \intr_0^s dt \Tr{e^{-t\beta h} V e^{-(s-t)\beta h} V e^{-(1-s)\beta h} V}
+        \end{align*}
+    \end{proof}
+    Now we need to prove that $\braket{V}'' \le 0$.

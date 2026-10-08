@@ -1,0 +1,195 @@
+\usepackage{braket}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage[normalem]{ulem}
+\usepackage{mathrsfs} % \mathscr
+\usepackage{mathabx}
+\usepackage{stmaryrd} % \llbracket
+\usepackage{dsfont} % \mathds{1}
+
+\allowdisplaybreaks
+
+% Soeren's commands
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{assumption}[theorem]{Assumption}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{lem}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\newtheorem{claim}[theorem]{Claim}
+
+\newcommand{\thmit}[1]{\begin{enumerate}[label={(\alph*)}, ref={\thetheorem\alph*}]{#1}\end{enumerate}}
+\newcommand{\lemit}[1]{\begin{enumerate}[label={(\alph*)}, ref={\thelem\alph*}]{#1}\end{enumerate}}
+\newcommand{\propit}[1]{\begin{enumerate}[label={(\alph*)}, ref={\theproposition\alph*}]{#1}\end{enumerate}}
+\newcommand{\remit}[1]{\begin{enumerate}[label={(\alph*)}, ref={\theremark\alph*}]{#1}\end{enumerate}}
+\newcommand{\corit}[1]{\begin{enumerate}[label={(\alph*)}, ref={\thecor\alph*}]{#1}\end{enumerate}}
+\newcommand{\defit}[1]{\begin{enumerate}[label={(\alph*)}, ref={\thedefinition\alph*}]{#1}\end{enumerate}}
+
+
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\fH}{\mathfrak{H}}
+\newcommand{\Fock}{\mathcal{F}}
+\newcommand{\Number}{\mathcal{N}}
+\newcommand{\vac}{|\Omega\rangle}
+\newcommand{\id}{\mathbbm{1}}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cB}{\mathcal{B}}
+
+\newcommand{\Hilbert}{\mathcal{H}}
+
+\renewcommand{\Re}{\mathrm{Re}}
+\renewcommand{\Im}{\mathrm{Im}}
+
+
+\newcommand{\hc}{\mathrm{h.c.}}
+\newcommand{\sym}{\mathrm{sym}}
+% \newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\mf}{\mathrm{mf}}
+
+\newcommand{\scp}[2]{\langle #1, #2 \rangle}
+\newcommand{\bigscp}[2]{\big\langle #1, #2 \big\rangle}
+\newcommand{\Bigscp}[2]{\Big\langle #1, #2 \Big\rangle}
+\newcommand{\SCP}[2]{\left\langle #1, #2 \right\rangle}
+\newcommand{\nn}[2]{\langle #1, #2 \rangle}
+
+\newcommand{\ketbra}[1]{| #1 \rangle \langle #1 |}
+
+
+\renewcommand{\d}{\mathop{}\!\mathrm{d}}
+\newcommand{\dx}{\d x}
+\newcommand{\dy}{\d y}
+\newcommand{\dz}{\d z}
+\newcommand{\dt}{\d t}
+\newcommand{\ds}{\d s}
+
+\newcommand{\dGamma}{\mathop{}\!\mathrm{d} \Gamma}
+
+\newcommand{\ad}{a^*}
+\newcommand{\alphabar}{\overline{\alpha}}
+\newcommand{\Htilde}{\widetilde{H}}
+\newcommand{\Htildetilde}{\widetilde{H}'}
+\newcommand{\Psitilde}{\widetilde{\Psi}}
+\newcommand{\Psitildetilde}{\widetilde{\Psi}'}
+\newcommand{\Etilde}{\widetilde{E}}
+
+\newcommand{\FockH}{\mathbb{H}}
+
+\newcommand{\msout}[1]{\text{\sout{\ensuremath{#1}}}}
+\newcommand{\x}[1]{{\color{blue}#1}}
+\newcommand{\y}[1]{{\color{red}#1}}
+
+% Denis' commands
+\newcommand{\todo}[1]{{\color{Red}\textbf{TODO:} #1}}
+\newcommand{\question}[1]{{\color{blue}\textbf{Question:} #1?}}
+\newcommand{\comment}[1]{{\color{OliveGreen}\textbf{comment:} #1}}
+\newcommand{\mcA}{\mathcal{A}}
+\newcommand{\mcB}{\mathcal{B}}
+\newcommand{\mcC}{\mathcal{C}}
+\newcommand{\mcD}{\mathcal{D}}
+\newcommand{\mcE}{\mathcal{E}}
+\newcommand{\mcF}{\mathcal{F}}
+\newcommand{\mcG}{\mathcal{G}}
+\newcommand{\mcH}{\mathcal{H}}
+\newcommand{\mcI}{\mathcal{I}}
+\newcommand{\mcJ}{\mathcal{J}}
+\newcommand{\mcK}{\mathcal{K}}
+\newcommand{\mcL}{\mathcal{L}}
+\newcommand{\mcM}{\mathcal{M}}
+\newcommand{\mcN}{\mathcal{N}}
+\newcommand{\mcO}{\mathcal{O}}
+\newcommand{\mcP}{\mathcal{P}}
+\newcommand{\mcQ}{\mathcal{Q}}
+\newcommand{\mcR}{\mathcal{R}}
+\newcommand{\mcS}{\mathcal{S}}
+\newcommand{\mcT}{\mathcal{T}}
+\newcommand{\mcU}{\mathcal{U}}
+\newcommand{\mcV}{\mathcal{V}}
+\newcommand{\mcW}{\mathcal{W}}
+\newcommand{\mcX}{\mathcal{X}}
+\newcommand{\mcY}{\mathcal{Y}}
+\newcommand{\mcZ}{\mathcal{Z}}
+\newcommand{\mbA}{\mathbb{A}}
+\newcommand{\mbB}{\mathbb{B}}
+\newcommand{\mbC}{\mathbb{C}}
+\newcommand{\mbD}{\mathbb{D}}
+\newcommand{\mbE}{\mathbb{E}}
+\newcommand{\mbF}{\mathbb{F}}
+\newcommand{\mbG}{\mathbb{G}}
+\newcommand{\mbH}{\mathbb{H}}
+\newcommand{\mbI}{\mathbb{I}}
+\newcommand{\mbJ}{\mathbb{J}}
+\newcommand{\mbK}{\mathbb{K}}
+\newcommand{\mbL}{\mathbb{L}}
+\newcommand{\mbM}{\mathbb{M}}
+\newcommand{\mbN}{\mathbb{N}}
+\newcommand{\mbO}{\mathbb{O}}
+\newcommand{\mbP}{\mathbb{P}}
+\newcommand{\mbQ}{\mathbb{Q}}
+\newcommand{\mbR}{\mathbb{R}}
+\newcommand{\mbS}{\mathbb{S}}
+\newcommand{\mbT}{\mathbb{T}}
+\newcommand{\mbU}{\mathbb{U}}
+\newcommand{\mbV}{\mathbb{V}}
+\newcommand{\mbW}{\mathbb{W}}
+\newcommand{\mbX}{\mathbb{X}}
+\newcommand{\mbY}{\mathbb{Y}}
+\newcommand{\mbZ}{\mathbb{Z}}
+\newcommand\norm[1]{\left\lVert#1\right\rVert}
+\newcommand\abs[1]{\left|#1\right|}
+\newcommand\prth[1]{\left(#1\right)}
+\newcommand\sbra[1]{\left[#1\right]}
+\newcommand\matrx[1]{\begin{matrix}#1\end{matrix}}
+\newcommand\intint[1]{\left\llbracket #1\right\rrbracket}
+\newcommand{\intr}{\int\limits}
+\newcommand{\iintr}{\iint\limits}
+\newcommand\sett[1]{\left\{#1\right\}}
+\DeclareMathOperator{\limitoperator}{\to}
+\newcommand{\cvgto}{\limitoperator\displaylimits}
+\DeclareMathOperator{\wslim}{\stackrel{\ast}{\rightharpoonup}}
+\DeclareMathOperator{\wlim}{\rightharpoonup}
+\DeclareMathOperator{\eqvl}{\sim}
+\DeclareMathOperator{\argmin}{\text{argmin}}
+\DeclareMathOperator{\ran}{\text{ran}}
+\newcommand\syst[1]{\begin{cases}#1\end{cases}}
+\newcommand{\floor}[1]{\left\lfloor #1 \right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1 \right\rceil}
+\newcommand{\round}[1]{\ensuremath{\left\lfloor#1\right\rceil}}
+\newcommand{\bk}[2]{\left< #1, #2 \right>}
+\renewcommand{\bra}[1]{\left< #1 \right|}
+\renewcommand{\ket}[1]{\left| #1 \right>}
+\newcommand{\Tr}[1]{\text{Tr}\prth{#1}}
+\newcommand\PTr[2]{\mathrm{Tr}_{#1}\prth{#2}}
+\DeclareMathOperator*{\otimespmOperator}{\hspace{0.25cm}\bigotimes\nolimits_\pm}
+\newcommand{\otimespm}{\hspace{-0.25cm}\otimespmOperator}
+\DeclareMathOperator*{\otimesmOperator}{\hspace{0.25cm}\bigotimes\nolimits_-}
+\newcommand{\otimesm}{\hspace{-0.25cm}\otimesmOperator}
+\DeclareMathOperator*{\otimespOperator}{\hspace{0.25cm}\bigotimes\nolimits_+}
+\newcommand{\otimesp}{\hspace{-0.25cm}\otimespOperator}
+\DeclareMathOperator*{\eq}{=}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand\quotient[2]{{^{#1}}/{_{#2}}}
+
+
+
+% local variables
+\DeclareMathOperator{\gOne}{\gamma_d^{(1)}}
+\DeclareMathOperator{\gTwo}{\gamma_d^{(2)}}
+

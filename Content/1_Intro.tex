@@ -1,0 +1,38 @@
+\section{Introduction}
+
+    One of the big aspirations of mathematical physics is to advance our rigorous understanding of phase transitions. Within this research area, much recent attention has been paid to the phenomenon of Bose--Einstein--Condensation (BEC), a phase of matter of cold Bose gases that was predicted in 1924 by Bose \cite{Bose_original} and Einstein \cite{Einstein_original_1,Einstein_original_2}. Since then, BEC has been studied extensively by theoretical physicists, and at least since the 1980s also by mathematical physicists with more rigorous methods. After the first experimental realizations in the labs of Cornell/Wieman \cite{anderson1995} and Ketterle \cite{davis1995} in 1995, the study of BEC has received a new wave of attention throughout experimental, theoretical, and mathematical physics. As a recent highlight in mathematical physics, let us mention the rigorous derivation of the Lee--Huang--Yang formula by Fournais and Solovej \cite{Fournais_Solovej_1,Fournais_Solovej_2}. The motivation of our work comes from different perspectives.
+
+\subsection{Model}
+
+    We define the standard annihilation and creation operators $a, a^*$ acting on $\ell^2(\mbC)$ satisfying the CCR by
+    \begin{align*}
+        &a \ket{0} = 0, \quad \forall n \in \mbN^*,\ a \ket{n} \coloneq \sqrt{n}\,\ket{n-1}, \\
+        &\forall n \in \mbN,\ a^* \ket{n} \coloneq \sqrt{n+1}\,\ket{n+1}.
+    \end{align*}
+    The particle number operator is
+    \begin{align*}
+        \mathcal{N} \coloneq a^* a,
+    \end{align*}
+    we introduce the mean field hamiltonian for $\alpha \ge 0$:
+    \begin{align}
+        h(\alpha) \coloneq -\mu \mathcal{N} + U\mathcal{N}^2 - \alpha V
+    \end{align}
+    with $\mu \in \mbR, U > 0$ and $V \coloneq a + a^*$ the perturbation operator. And we denote the integer function $f(n) =  -\mu n + U n^2$.
+    
+    The corresponding non-linear (mean-field) energy functional is
+    \begin{equation*}
+        E_{mf}(\varphi)
+            \coloneq \alpha_\varphi^2 + \bk{\varphi}{h({\alpha_{\varphi})} \varphi} 
+            = - \alpha_\varphi^2 + \bk{\varphi}{f(\mcN)\varphi},
+    \end{equation*}
+    with the order parameter
+    \begin{align}
+        \alpha_\varphi \coloneqq \scp{\varphi}{a \varphi}
+    \end{align}
+    and the quadratic form domain
+    \begin{align*}
+       \varphi \in \mcD_{mf} \coloneq \sett{\varphi \in \ell^2(\mbC) \ |\ \norm{\varphi}_{\ell^2} = 1,\ \mcN \varphi \in \ell^2(\mbC)}.
+    \end{align*}
+    Our goal is to prove that there exists a unique minimizer $\varphi \in \mcD_{mf}$ modulo $U(1)$ symmetry. 
+    
+    

@@ -1,0 +1,644 @@
+\section{AI questions}
+
+\subsection{Correlation inequality}
+
+We define the standard annihilation and creation operators $a, a^*$ acting on $\ell^2(\mbC)$ satisfying the CCR by
+\begin{align*}
+    &a \ket{0} = 0, \quad \forall n \in \mbN^*,\ a \ket{n} \coloneq \sqrt{n}\,\ket{n-1}, \\
+    &\forall n \in \mbN,\ a^* \ket{n} \coloneq \sqrt{n+1}\,\ket{n+1}.
+\end{align*}
+The particle number operator is
+\begin{align*}
+    \mathcal{N} \coloneq a^* a,
+\end{align*}
+we introduce the mean field hamiltonian for $\alpha \ge 0$:
+\begin{align}
+    h(\alpha) \coloneq -\mu \mathcal{N} + U\mathcal{N}^2 - \alpha V
+\end{align}
+with $\mu \in \mbR, U > 0$ and $V \coloneq a + a^*$ the perturbation operator. By the Krein-Rutman Theorem we know that $h(\alpha)$ has a unique ground state denoted $\varphi(\alpha)$ with ground state energy
+\begin{align*}
+    e_0(\alpha) \coloneq \braket{\varphi(\alpha), h(\alpha) \varphi(\alpha)}
+\end{align*}
+Forgetting the $\alpha$ dependence, we denote $P \coloneq \ket{\varphi} \bra{\varphi}, Q \coloneq 1 - P$ and $\braket{\bullet} \coloneq \braket{\varphi, \bullet \varphi}$. Our goal is to prove that $\braket{V}$ is concave.
+
+With a direct computation we prove that
+\begin{proposition}
+    \begin{align*}
+        &\braket{V}' = 2\braket{VRV} \ge 0 \\
+        &\braket{V}'' = 2(\braket{VRVRV} - \braket{V}\braket{VR^2V})
+    \end{align*}
+\end{proposition}
+\begin{proof}
+    We first compute
+    \begin{align*}
+    \big(h(\alpha) - e_0(\alpha)\big)\varphi(\alpha) = 0
+    \ \Longrightarrow\
+    \big(-V + \braket{V}_\alpha\big)\varphi(\alpha)
+    + \big(h(\alpha) - e_0(\alpha)\big)\frac{d\varphi(\alpha)}{d\alpha} = 0
+    \end{align*}
+     With Hellmann-Feynman formula
+    \begin{align*}
+    e_0'(\alpha) = \Big\langle \varphi(\alpha),\ \frac{dh(\alpha)}{d\alpha}\ \varphi(\alpha) \Big\rangle
+    = -\braket{\varphi(\alpha), V \varphi(\alpha)}
+    \eqcolon -\braket{V}_\alpha
+    \end{align*}
+    So 
+    \begin{align*}
+    \frac{d\varphi(\alpha)}{d\alpha}
+    = R(\alpha)\big(V - \braket{V}_\alpha\big)\varphi(\alpha)
+    = R(\alpha) V \varphi(\alpha)
+    \end{align*}
+    So
+    \begin{align*}
+    \braket{V}' = 2 \braket{\varphi,\ VRV\varphi} = \braket{VRV} \ \ge 0
+    \end{align*}
+    Then
+    \begin{align*}
+    Q' = -P' = -RVP - PVR
+    \end{align*}
+    and
+    \begin{align*}
+    R' &= -(RVP + PVR)R + R(RVP + PVR) + R\big(\braket{V} - V\big)R\\
+       &= -PVR^{2} - R^{2}VP + R\big(\braket{V} - V\big)R
+    \end{align*}
+          
+    \begin{align*}
+    \frac{\braket{V}''}{2}
+    &= 2\braket{VRVRV} - \braket{VPVR^{2}V} - \braket{VR^{2}VPV}
+       + \braket{V}\braket{VR^{2}V} - \braket{VRVRV}\\
+    &= \braket{VRVRV} - \braket{V}\braket{VR^{2}V}
+    \end{align*}
+\end{proof}
+
+so our concavity goal is equivalent to the correlation inequality
+\begin{align*}
+    \braket{VRVRV} \le \braket{V}\braket{VR^2V}
+\end{align*}
+Can you prove this?
+{\color{red} We have 
+\begin{align*}
+     \braket{VRVRV} &= {\rm Tr}(P_\alpha VRVRV)
+     \\ & ={\rm Tr}(P_\alpha VP_\alpha V R^2 V)+{\rm Tr}(P_\alpha VQ_\alpha V R^2 V)+ {\rm Tr}(P_\alpha V[R,V]RV) 
+     \\ & = \braket{V}\braket{VR^{2}V} +{\rm Tr}(P_\alpha VQ_\alpha V R^2 V)+ {\rm Tr}(P_\alpha V[R,V]RV) .
+\end{align*}
+
+Alternatively, it is enough to prove that 
+\begin{align}
+    {\rm Tr}(P_\alpha VQ_\alpha V R^2 V)+ {\rm Tr}(P_\alpha V[R,V]RV)  \leq 0.
+\end{align}
+}
+\paragraph{Chatgpt answer}
+{\color{blue}
+\subsection*{The one-site Bose--Hubbard Hamiltonian and the Griffiths inequality}
+
+We now specialize to the one-site Bose--Hubbard Hamiltonian
+\begin{equation}
+    h_\alpha
+    =
+    \frac{U}{2}\mathcal{N}(\mathcal{N}-1)
+    -\mu\mathcal{N}
+    -\alpha(a+a^*),
+    \qquad U>0,\quad \alpha>0.
+\end{equation}
+We write
+\[
+    V\coloneq a+a^*
+\]
+and denote by \(e_\alpha\) and \(\varphi_\alpha\) the ground-state
+energy and the normalized ground state:
+\[
+    h_\alpha\varphi_\alpha=e_\alpha\varphi_\alpha,
+    \qquad
+    \|\varphi_\alpha\|=1.
+\]
+Since \(\alpha>0\), the ground state is unique and can be chosen strictly
+positive in the occupation-number basis. In particular,
+\[
+    \langle a\rangle_\alpha
+    =
+    \langle a^*\rangle_\alpha
+    >0.
+\]
+
+We use the notation
+\[
+    P_\alpha
+    =
+    \ket{\varphi_\alpha}\bra{\varphi_\alpha},
+    \qquad
+    Q_\alpha=1-P_\alpha,
+\]
+and
+\[
+    R_\alpha
+    =
+    Q_\alpha
+    (h_\alpha-e_\alpha)^{-1}
+    Q_\alpha.
+\]
+Moreover,
+\[
+    \langle A\rangle_\alpha
+    \coloneq
+    \langle\varphi_\alpha,A\varphi_\alpha\rangle.
+\]
+
+Set
+\[
+    m(\alpha)
+    \coloneq
+    \langle V\rangle_\alpha
+    =
+    2\langle a\rangle_\alpha.
+\]
+
+\subsubsection*{Derivative formulas}
+
+We choose the phase of \(\varphi_\alpha\) such that
+\[
+    \langle\varphi_\alpha,\partial_\alpha\varphi_\alpha\rangle=0.
+\]
+Differentiating
+\[
+    h_\alpha\varphi_\alpha=e_\alpha\varphi_\alpha
+\]
+and using
+\[
+    \partial_\alpha h_\alpha=-V,
+    \qquad
+    e_\alpha'=-\langle V\rangle_\alpha,
+\]
+we obtain
+\[
+    (h_\alpha-e_\alpha)\partial_\alpha\varphi_\alpha
+    =
+    \bigl(V-\langle V\rangle_\alpha\bigr)\varphi_\alpha
+    =
+    Q_\alpha V\varphi_\alpha.
+\]
+Therefore,
+\begin{equation}
+    \partial_\alpha\varphi_\alpha
+    =
+    R_\alpha V\varphi_\alpha.
+\end{equation}
+It follows that
+\begin{equation}
+    m'(\alpha)
+    =
+    2\langle VR_\alpha V\rangle_\alpha
+    \geq 0.
+\end{equation}
+
+Differentiating once more gives
+\begin{equation}
+    m''(\alpha)
+    =
+    6\left(
+        \langle VR_\alpha VR_\alpha V\rangle_\alpha
+        -
+        \langle V\rangle_\alpha
+        \langle VR_\alpha^2V\rangle_\alpha
+    \right).
+\end{equation}
+Consequently,
+\begin{equation}
+    m''(\alpha)\leq 0
+\end{equation}
+is equivalent to the correlation inequality
+\begin{equation}
+    \langle VR_\alpha VR_\alpha V\rangle_\alpha
+    \leq
+    \langle V\rangle_\alpha
+    \langle VR_\alpha^2V\rangle_\alpha.
+    \label{eq:desired-correlation-inequality}
+\end{equation}
+
+\subsubsection*{A consequence of the second Griffiths inequality}
+
+Define the imaginary-time evolution
+\[
+    a_t
+    =
+    e^{-t(h_\alpha-e_\alpha)}
+    a
+    e^{t(h_\alpha-e_\alpha)},
+    \qquad t\geq 0.
+\]
+On the doubled Hilbert space, introduce
+\[
+    \mathcal{A}_{-}
+    =
+    -i\bigl(a\otimes\mathbbm{1}-\mathbbm{1}\otimes a\bigr).
+\]
+The second Griffiths inequality for the Bose--Hubbard Hamiltonian implies
+that
+\begin{equation}
+    \left\langle
+        \mathcal{A}_{-}(0)\mathcal{A}_{-}(t)
+    \right\rangle_{\alpha,\mathrm{ext}}
+    \geq 0,
+    \qquad t\geq0,
+    \label{eq:griffiths-doubled}
+\end{equation}
+where the ground state of the doubled Hamiltonian is
+\(\varphi_\alpha\otimes\varphi_\alpha\); see
+\cite{MiyaoGriffiths}.
+
+Expanding the left-hand side of
+\eqref{eq:griffiths-doubled}, we obtain
+\begin{align*}
+    &
+    \left\langle
+        \mathcal{A}_{-}(0)\mathcal{A}_{-}(t)
+    \right\rangle_{\alpha,\mathrm{ext}}
+    \\
+    &\qquad
+    =
+    -2\left(
+        \langle a(0)a_trangle_\alpha
+        -
+        \langle a\rangle_\alpha^2
+    \right).
+\end{align*}
+Thus,
+\begin{equation}
+    \langle a(0)a_trangle_\alpha
+    -
+    \langle a\rangle_\alpha^2
+    \leq0.
+    \label{eq:aa-negative-correlation}
+\end{equation}
+
+Since
+\[
+    R_\alpha
+    =
+    \int_0^\infty
+    e^{-t(h_\alpha-e_\alpha)}Q_\alpha\,dt,
+\]
+we have
+\begin{align}
+    \langle aR_\alpha a\rangle_\alpha
+    &=
+    \int_0^\infty
+    \left(
+        \langle
+            a e^{-t(h_\alpha-e_\alpha)}a
+        \rangle_\alpha
+        -
+        \langle a\rangle_\alpha^2
+    \right)\,dt
+    \notag\\
+    &=
+    \int_0^\infty
+    \left(
+        \langle a(0)a_trangle_\alpha
+        -
+        \langle a\rangle_\alpha^2
+    \right)\,dt
+    \leq0.
+    \label{eq:aRa-negative}
+\end{align}
+
+\subsubsection*{Monotonicity of the mean-field response}
+
+Introduce a complex source \(z\in\mathbb{C}\):
+\begin{equation}
+    h(z)
+    =
+    \frac{U}{2}\mathcal{N}(\mathcal{N}-1)
+    -\mu\mathcal{N}
+    -za^*
+    -\overline{z}a.
+\end{equation}
+Gauge covariance implies that its ground-state energy depends only on
+\(\lvert z\rvert^2\). Thus, for a suitable function \(\mathcal{E}\),
+\[
+    e(z)=\mathcal{E}(\lvert z\rvert^2).
+\]
+Taking \(z=\alpha>0\) and using the Feynman--Hellmann formula gives
+\[
+    \langle a\rangle_\alpha
+    =
+    -\alpha\mathcal{E}'(\alpha^2).
+\]
+A second differentiation with respect to \(\overline z\) yields
+\begin{equation}
+    \alpha^2\mathcal{E}''(\alpha^2)
+    =
+    -2\langle aR_\alpha a\rangle_\alpha.
+\end{equation}
+It follows that
+\begin{align}
+    \frac{d}{d\alpha}
+    \left(
+        \frac{\langle a\rangle_\alpha}{\alpha}
+    \right)
+    &=
+    -2\alpha\mathcal{E}''(\alpha^2)
+    \notag\\
+    &=
+    \frac{4}{\alpha}
+    \langle aR_\alpha a\rangle_\alpha
+    \leq0.
+    \label{eq:ratio-monotonicity}
+\end{align}
+Equivalently,
+\begin{equation}
+    \boxed{
+    \frac{d}{d\alpha}
+    \left(
+        \frac{\langle V\rangle_\alpha}{\alpha}
+    \right)
+    =
+    \frac{8}{\alpha}
+    \langle aR_\alpha a\rangle_\alpha
+    \leq0.
+    }
+\end{equation}
+
+Thus the second Griffiths inequality proves that
+\[
+    \alpha
+    \longmapsto
+    \frac{\langle V\rangle_\alpha}{\alpha}
+\]
+is nonincreasing.
+
+In particular, if the mean-field equation has the form
+\[
+    \alpha=c\langle a\rangle_\alpha,
+    \qquad c>0,
+\]
+then it is equivalent, for \(\alpha>0\), to
+\[
+    \frac{\langle a\rangle_\alpha}{\alpha}
+    =
+    \frac1c.
+\]
+The monotonicity in \eqref{eq:ratio-monotonicity} therefore gives
+uniqueness of a positive solution, provided the monotonicity is strict.
+
+\subsubsection*{Why this does not yet prove concavity}
+
+The monotonicity
+\[
+    \frac{d}{d\alpha}
+    \left(
+        \frac{\langle V\rangle_\alpha}{\alpha}
+    \right)
+    \leq0
+\]
+does not, by itself, imply
+\[
+    \langle V\rangle_\alpha''\leq0.
+\]
+Indeed, global concavity is equivalent to
+\eqref{eq:desired-correlation-inequality}, which is a centered
+third-order correlation inequality.
+
+To see this explicitly, let
+\[
+    K_\alpha=h_\alpha-e_\alpha.
+\]
+Using
+\[
+    R_\alpha
+    =
+    \int_0^\infty e^{-tK_\alpha}Q_\alpha\,dt,
+\]
+one obtains
+\begin{align}
+    &
+    \langle VR_\alpha VR_\alpha V\rangle_\alpha
+    -
+    \langle V\rangle_\alpha
+    \langle VR_\alpha^2V\rangle_\alpha
+    \notag\\
+    &=
+    \int_0^\infty\int_0^\infty
+    \mathcal{U}_3(s,t)\,ds\,dt,
+\end{align}
+where
+\begin{align}
+    \mathcal{U}_3(s,t)
+    ={}&
+    \langle
+        V e^{-sK_\alpha}V e^{-tK_\alpha}V
+    \rangle_\alpha
+    \notag\\
+    &-
+    \langle V\rangle_\alpha
+    \langle
+        V e^{-sK_\alpha}V
+    \rangle_\alpha
+    \notag\\
+    &-
+    \langle V\rangle_\alpha
+    \langle
+        V e^{-tK_\alpha}V
+    \rangle_\alpha
+    \notag\\
+    &-
+    \langle V\rangle_\alpha
+    \langle
+        V e^{-(s+t)K_\alpha}V
+    \rangle_\alpha
+    +
+    2\langle V\rangle_\alpha^3.
+\end{align}
+Therefore, a sufficient condition for concavity is the
+GHS-type inequality
+\begin{equation}
+    \mathcal{U}_3(s,t)\leq0
+    \qquad
+    \text{for every }s,t\geq0.
+    \label{eq:GHS-condition}
+\end{equation}
+
+The first and second Griffiths inequalities prove positivity or negativity
+of certain one- and two-point correlations, such as
+\eqref{eq:aa-negative-correlation}, but they do not directly imply the
+fully centered third-order inequality
+\eqref{eq:GHS-condition}. Thus, for the exact one-site Bose--Hubbard
+Hamiltonian, the Griffiths argument rigorously proves
+\[
+    \frac{d}{d\alpha}
+    \left(
+        \frac{\langle V\rangle_\alpha}{\alpha}
+    \right)
+    \leq0,
+\]
+whereas a proof of the stronger global concavity statement
+\[
+    \langle V\rangle_\alpha''\leq0
+\]
+requires an additional GHS-type correlation inequality.
+
+
+}
+
+\subsection{Correlation identity with Gibbs states}
+
+    You are a math researcher. The following is a research problem. Don't search the internet for an answer. You need to come up with a rigorous, complete and creative mathematical proof solving the following problem, it is not easy.
+    
+    We define the standard annihilation and creation operators $a, a^*$ acting on $\ell^2(\mbC)$ satisfying the CCR by
+    \begin{align*}
+        &a \ket{0} = 0, \quad \forall n \in \mbN^*,\ a \ket{n} \coloneq \sqrt{n}\,\ket{n-1}, \\
+        &\forall n \in \mbN,\ a^* \ket{n} \coloneq \sqrt{n+1}\,\ket{n+1}.
+    \end{align*}
+    The particle number operator is
+    \begin{align*}
+        \mathcal{N} \coloneq a^* a,
+    \end{align*}
+    we introduce the mean field hamiltonian for $\alpha \ge 0$:
+    \begin{align}
+        h(\alpha) \coloneq -\mu \mathcal{N} + U \mathcal{N}^2 - \alpha V
+    \end{align}
+    with $U > 0$ and $V \coloneq a + a^*$ the perturbation operator.
+    Define for the inverse temperature $\beta > 0$,
+    \begin{align*}
+        \braket{V}(\alpha) &:= \frac{\Tr{e^{-\beta h(\alpha)}V}}{\Tr{e^{-\beta h(\alpha)}}}, \qquad z(\alpha) := \Tr{e^{-\beta h(\alpha)}},
+    \end{align*}
+    We notice that $\braket{V} = \frac{1}{\beta}\ln(z)'$.
+    
+    With a direct computation
+    \begin{proposition}
+        \begin{align*}
+            \braket{V}'
+                &= -\beta\braket{V}^2 + \frac{\beta}{z}\intr_0^1 \Tr{e^{-s\beta h} V e^{-(1-s)\beta h} V} ds \\
+            \frac{\braket{V}''}{\beta^2}
+                &= 2\braket{V}^3 - \frac{3\braket{V}}{z}\intr_0^1 ds \Tr{e^{-s\beta h} V e^{-(1-s)\beta h} V} + \frac{2}{z}\intr_0^1 ds \intr_0^s dt \Tr{e^{-t\beta h} V e^{-(s-t)\beta h} V e^{-(1-s)\beta h} V} \\
+                &= \intr_{0 \le s \le t \le 1} \prth{2 \braket{V}^3 - 3 \braket{V} \braket{V V_t} + \braket{V V_s V_t}}dsdt +  s \leftrightarrow t
+        \end{align*}
+    \end{proposition}
+    \begin{proof}
+        \begin{align*}
+            &\braket{V}'
+                = \frac{\Tr{\sbra{\prth{e^{-\beta h}}' V}}}{z} - \braket{V}\frac{z'}{z} \\
+            &z'
+                = \beta \intr_0^1 \Tr{e^{-\beta h}V} ds \quad\text{so}\quad \frac{z'}{z} = \ln(z)' = \beta\braket{V}
+        \end{align*}
+        
+        
+        With Duhamel formula
+        \begin{align*}
+            \prth{e^{-\beta h}}' = \beta \intr_0^1 e^{-s\beta h} V e^{-(1-s)\beta h} ds
+        \end{align*}
+        so
+        \begin{align*}
+        \Tr{\sbra{\prth{e^{-\beta h}}' V}} = \beta \intr_0^1 \Tr{e^{-s\beta h} V e^{-(1-s)\beta h} V} ds
+        \end{align*}
+        Then
+        \begin{align*}
+            \braket{V}' = -\beta\braket{V}^2 + \frac{\beta}{z}\intr_0^1 \Tr{e^{-s\beta h} V e^{-(1-s)\beta h} V} ds
+        \end{align*}
+        and
+        \begin{align*}
+            \braket{V}'' &= -2\beta\braket{V}\braket{V}' - \frac{\beta^2\braket{V}}{z}\intr_0^1 \Tr{e^{-s\beta h} V e^{-(1-s)\beta h} V} ds \\
+            &+ \frac{\beta}{z}\intr_0^1 \Tr{s\beta \intr_0^1 e^{-st\beta h} V e^{-s(1-t)\beta h} dt\, V e^{-(1-s)\beta h} V} ds \\
+            &+ \frac{\beta}{z}\intr_0^1 \Tr{e^{-s\beta h} V (1-s)\beta \intr_0^1 e^{-(1-s)t\beta h} V e^{-(1-s)(1-t)\beta h} dt\, V} ds \\
+            &= -2\beta\braket{V}\braket{V}' - \frac{\beta^2\braket{V}}{z}\intr_0^1 \Tr{e^{-s\beta h} V e^{-(1-s)\beta h} V} ds \\
+            &+ \frac{2\beta^2}{z}\intr_0^1 ds \intr_0^s dt \Tr{e^{-t\beta h} V e^{-(s-t)\beta h} V e^{-(1-s)\beta h} V}
+        \end{align*}
+        so
+        \begin{align*}
+            \frac{\braket{V}''}{\beta^2} &= 2\braket{V}^3 - \frac{3\braket{V}}{z}\intr_0^1 ds \Tr{e^{-s\beta h} V e^{-(1-s)\beta h} V} \\
+            &+ \frac{2}{z}\intr_0^1 ds \intr_0^s dt \Tr{e^{-t\beta h} V e^{-(s-t)\beta h} V e^{-(1-s)\beta h} V}
+        \end{align*}
+    \end{proof}
+    Prove that $\braket{V}'' \le 0$. We are sure that this holds under the above assumptions as we tested this with numerics. Remember don't research internet, it won't help, this is a hard research problem so an answer does not exists yet. We want a complete and correct mathematical proof that $\braket{V}'' \le 0$.
+
+
+    \newpage 
+    
+ %Consider the  Griffiths inequality, with $e_j \in \{+,-\}$ and $\epsilon_j \in \{0,1\} $ and $0\leq s_1\leq s_2 \cdots \leq \beta$ and $a(s_i):= e^{-s_i h } a e^{s_i h}$ and also $a⁺\equiv a^*$ and $a^-\equiv a$ the creation annihilation operator 
+\begin{align*}
+    i^{ \sum_j e_j \epsilon_j}  \langle \langle  \prod_j  \left (  a^{s_j }(s_j) \otimes 1 + (-1)^{\epsilon_j} 1 \otimes a^{e_j}(s_j)\right) \rangle \rangle_\beta >0
+\end{align*}
+where double bracket is the related to the extension of Hilbert space to tensor product of two Hilbert space. 
+
+\subsection{Griffiths inequalities}
+
+    You are a math researcher. The following is a research problem. Don't search the internet for an answer. You need to come up with a rigorous, complete and creative mathematical proof solving the following problem, it is not easy.
+    
+    We define the standard annihilation and creation operators $a, a^*$ acting on $\ell^2(\mbC)$ satisfying the CCR by
+    \begin{align*}
+        &a \ket{0} = 0, \quad \forall n \in \mbN^*,\ a \ket{n} \coloneq \sqrt{n}\,\ket{n-1}, \\
+        &\forall n \in \mbN,\ a^* \ket{n} \coloneq \sqrt{n+1}\,\ket{n+1}.
+    \end{align*}
+    The particle number operator is
+    \begin{align*}
+        \mathcal{N} \coloneq a^* a,
+    \end{align*}
+    we introduce the mean field hamiltonian for $\alpha \ge 0$:
+    \begin{align}
+        h(\alpha) \coloneq -\mu \mathcal{N} + U \mathcal{N}^2 - \alpha V
+    \end{align}
+    with $U > 0$ and $V \coloneq a + a^*$ the perturbation operator.
+    Define for the inverse temperature $\beta > 0$,
+    \begin{align*}
+        &\braket{A}(\alpha) 
+            \coloneq \frac{\Tr{e^{-\beta h(\alpha)}A}}{\Tr{e^{-\beta h(\alpha)}}} \\
+        &A(s) 
+            \coloneq e^{-s\beta h(\alpha)} A e^{s\beta h(\alpha)}
+    \end{align*}
+    Proove that $\forall\ 0 \le s \le t$,
+    \begin{align*}
+        2 \braket{V}^3 - 3 \braket{V}\braket{V V(t)} + \braket{V V(s) V(t)} \le 0
+    \end{align*}
+    You should use the followings $2^{\text{nd}}$ Griffiths inequalities. Two points inequalities:
+    \begin{align}
+        &\braket{a_s a_t} \le \braket{a}^2 \tag{2p.1} \\
+        &\braket{a^*_s a_t} \ge \braket{a}^2 \tag{2p.2} \\
+        &\braket{a_s a^*(t)} \ge \braket{a}^2 \tag{2p.3}
+    \end{align}
+    Two points inequalities:
+    \begin{align}
+        i^{\#_1 + \#_2}\braket{a_1 a_2 a_3} + \braket{a_1 a_2}\braket{a_3}
+        - \braket{a_1 a_3}\braket{a_2} - \braket{a_2 a_3}\braket{a_1} &\geq 0 \tag{3p.1}\\
+        i^{\#_1 + \#_3}\braket{a_1 a_2 a_3} + \braket{a_1 a_3}\braket{a_2}
+        - \braket{a_1 a_2}\braket{a_3} - \braket{a_2 a_3}\braket{a_1} &\geq 0 \tag{3p.2}\\
+        i^{\#_2 + \#_3}\braket{a_1 a_2 a_3} + \braket{a_2 a_3}\braket{a_1}
+        - \braket{a_1 a_3}\braket{a_2} - \braket{a_1 a_2}\braket{a_3} &\geq 0 \tag{3p.3}
+    \end{align}
+
+\begin{align}
+    &\braket{a_s a_t a_u} + \braket{a_s a_t}\braket{a_u} - \braket{a_s a_u}\braket{a_t} - \braket{a_t a_u}\braket{a_s} \le 0 \tag{3p.1} \\
+    &\braket{a_s a_t a_u} + \braket{a_s a_u}\braket{a_t} - \braket{a_s a_t}\braket{a_u} - \braket{a_t a_u}\braket{a_s} \le 0 \tag{3p.2} \\
+    &\braket{a_s a_t a_u} + \braket{a_t a_u}\braket{a_s} - \braket{a_s a_u}\braket{a_t} - \braket{a_s a_t}\braket{a_u} \le 0 \tag{3p.3} \\
+    &\braket{a_s a_t a^*_u} + \braket{a_s a_t}\braket{a^*_u} - \braket{a_s a^*_u}\braket{a_t} - \braket{a_t a^*_u}\braket{a_s} \le 0 \tag{3p.4} \\
+    &\braket{a_s a_t a^*_u} + \braket{a_s a^*_u}\braket{a_t} - \braket{a_s a_t}\braket{a^*_u} - \braket{a_t a^*_u}\braket{a_s} \ge 0 \tag{3p.5} \\
+    &\braket{a_s a_t a^*_u} + \braket{a_t a^*_u}\braket{a_s} - \braket{a_s a^*_u}\braket{a_t} - \braket{a_s a_t}\braket{a^*_u} \ge 0 \tag{3p.6} \\
+    &\braket{a_s a^*_t a_u} + \braket{a_s a^*_t}\braket{a_u} - \braket{a_s a_u}\braket{a^*_t} - \braket{a^*_t a_u}\braket{a_s} \ge 0 \tag{3p.7} \\
+    &\braket{a_s a^*_t a_u} + \braket{a_s a_u}\braket{a^*_t} - \braket{a_s a^*_t}\braket{a_u} - \braket{a^*_t a_u}\braket{a_s} \le 0 \tag{3p.8} \\
+    &\braket{a_s a^*_t a_u} + \braket{a^*_t a_u}\braket{a_s} - \braket{a_s a_u}\braket{a^*_t} - \braket{a_s a^*_t}\braket{a_u} \ge 0 \tag{3p.9} \\
+    &\braket{a_s a^*_t a^*_u} + \braket{a_s a^*_t}\braket{a^*_u} - \braket{a_s a^*_u}\braket{a^*_t} - \braket{a^*_t a^*_u}\braket{a_s} \ge 0 \tag{3p.10} \\
+    &\braket{a_s a^*_t a^*_u} + \braket{a_s a^*_u}\braket{a^*_t} - \braket{a_s a^*_t}\braket{a^*_u} - \braket{a^*_t a^*_u}\braket{a_s} \ge 0 \tag{3p.11} \\
+    &\braket{a_s a^*_t a^*_u} + \braket{a^*_t a^*_u}\braket{a_s} - \braket{a_s a^*_u}\braket{a^*_t} - \braket{a_s a^*_t}\braket{a^*_u} \le 0 \tag{3p.12} \\
+    &\braket{a^*_s a_t a_u} + \braket{a^*_s a_t}\braket{a_u} - \braket{a^*_s a_u}\braket{a_t} - \braket{a_t a_u}\braket{a^*_s} \ge 0 \tag{3p.13} \\
+    &\braket{a^*_s a_t a_u} + \braket{a^*_s a_u}\braket{a_t} - \braket{a^*_s a_t}\braket{a_u} - \braket{a_t a_u}\braket{a^*_s} \ge 0 \tag{3p.14} \\
+    &\braket{a^*_s a_t a_u} + \braket{a_t a_u}\braket{a^*_s} - \braket{a^*_s a_u}\braket{a_t} - \braket{a^*_s a_t}\braket{a_u} \le 0 \tag{3p.15} \\
+    &\braket{a^*_s a_t a^*_u} + \braket{a^*_s a_t}\braket{a^*_u} - \braket{a^*_s a^*_u}\braket{a_t} - \braket{a_t a^*_u}\braket{a^*_s} \ge 0 \tag{3p.16} \\
+    &\braket{a^*_s a_t a^*_u} + \braket{a^*_s a^*_u}\braket{a_t} - \braket{a^*_s a_t}\braket{a^*_u} - \braket{a_t a^*_u}\braket{a^*_s} \le 0 \tag{3p.17} \\
+    &\braket{a^*_s a_t a^*_u} + \braket{a_t a^*_u}\braket{a^*_s} - \braket{a^*_s a^*_u}\braket{a_t} - \braket{a^*_s a_t}\braket{a^*_u} \ge 0 \tag{3p.18} \\
+    &\braket{a^*_s a^*_t a_u} + \braket{a^*_s a^*_t}\braket{a_u} - \braket{a^*_s a_u}\braket{a^*_t} - \braket{a^*_t a_u}\braket{a^*_s} \le 0 \tag{3p.19} \\
+    &\braket{a^*_s a^*_t a_u} + \braket{a^*_s a_u}\braket{a^*_t} - \braket{a^*_s a^*_t}\braket{a_u} - \braket{a^*_t a_u}\braket{a^*_s} \ge 0 \tag{3p.20} \\
+    &\braket{a^*_s a^*_t a_u} + \braket{a^*_t a_u}\braket{a^*_s} - \braket{a^*_s a_u}\braket{a^*_t} - \braket{a^*_s a^*_t}\braket{a_u} \ge 0 \tag{3p.21} \\
+    &\braket{a^*_s a^*_t a^*_u} + \braket{a^*_s a^*_t}\braket{a^*_u} - \braket{a^*_s a^*_u}\braket{a^*_t} - \braket{a^*_t a^*_u}\braket{a^*_s} \le 0 \tag{3p.22} \\
+    &\braket{a^*_s a^*_t a^*_u} + \braket{a^*_s a^*_u}\braket{a^*_t} - \braket{a^*_s a^*_t}\braket{a^*_u} - \braket{a^*_t a^*_u}\braket{a^*_s} \le 0 \tag{3p.23} \\
+    &\braket{a^*_s a^*_t a^*_u} + \braket{a^*_t a^*_u}\braket{a^*_s} - \braket{a^*_s a^*_u}\braket{a^*_t} - \braket{a^*_s a^*_t}\braket{a^*_u} \le 0 \tag{3p.24}
+\end{align}
+
+    The first Griffiths inequality insure that all of the expectation above are $\ge 0$.
+
+    Because of the commutativity of the Gibbs state with $e^{-s_ih}$ and  $e^{s_ih}$, we get $\langle a(s_i)\rangle =\langle a\rangle $ and we can also use that $\langle a(s_1) a(s_2)\rangle = \langle a^* (s_1) a^*(s_2)\rangle $. Also, we have $\langle a^*a(s_1) \rangle = \overline{\langle a^*a(s_1) \rangle}$
+
+    We are sure that this holds under the above assumptions as we tested this with numerics. Remember don't research internet, it won't help, this is a hard research problem so an answer does not exists yet. We want a complete and correct mathematical proof of     \begin{align*}
+        2 \braket{V}^3 - 3 \braket{V}\braket{V V(t)} + \braket{V V(s) V(t)} \le 0
+    \end{align*}
+    Please be very honest about whether you have a proof or not.    
+
+
+

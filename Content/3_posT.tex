@@ -1,0 +1,853 @@
+\section{Uniqueness at finite temperature using Griffiths inequalities}
+\subsection{Linearization of the nonlinear problem}
+Define the nonlinear mean-field free energy
+\begin{align*}
+   & \mathcal{E}_{\rm mf}(\rho):= {\rm Tr}(h^{mf}(\alpha_\rho) \rho) -\frac{1}{\beta } \mathcal{S} (\rho)={\rm Tr}(f(\mathcal N ) \rho) -J\vert \alpha_\rho\vert^2-\frac{1}{\beta } \mathcal{S} (\rho) ,
+  \\ &  h^{mf} (\alpha):= f(\mathcal N ) -J (\alpha a^t +\bar \alpha a-|\alpha|^2)
+   \\ & \alpha_\rho:= {\rm Tr}(\rho a )
+\end{align*}
+where $\mathcal S(\rho):= -\log {\rm Tr}(\rho \log \rho ) $ denotes  the entropy of the mean field system.  Then, the goal is to prove that the Mean-field free energy has a unique minimizer $\rho_*$ such that 
+\begin{align}
+    \inf_{\rho \in \mathcal D _{mf}} \mathcal{E}_{\rm mf}(\rho)= \mathcal{E}_{\rm mf}(\rho_*),
+\end{align}
+where $  D _{mf}:=\{\rho\geq 0, \ \ {\rm Tr}(\rho)=1, \ \ {\rm Tr}(\rho \mathcal N^ 2 ) <\infty\}.$
+The strategy is similar to the zero-temperature case. We first linearize the nonlinear problem by introducing a fixed parameter \(\alpha\), for which uniqueness of the corresponding Gibbs state is known and is related to the partition function (Gibbs variational principle). We then use this linear problem to reduce the nonlinear minimization problem to finding a unique minimizer of the effective free-energy function \(\Phi_\beta(\rho, \alpha)\). Once uniqueness of the minimizer of \(\Phi_\beta\) is established, it yields uniqueness of the minimizer of the original nonlinear free-energy functional, up to the natural \(U(1)\) gauge symmetry when the minimizing order parameter is nonzero.
+Indeed, we have the following lemma. 
+\begin{proposition}[Linearization at finite temperature] Let $J\geq 0$.  Define
+ \begin{align*}
+     \Phi_\beta(\rho, \alpha):= {\rm Tr}(h^{mf}(\alpha) \rho) -\frac{1}{\beta } \mathcal{S} (\rho)
+ \end{align*}
+    Then, we have 
+    \begin{align*}
+         \inf_{\rho \in \mathcal D _{mf}} \mathcal{E}_{\rm mf}(\rho)=  \inf_{\rho \in \mathcal D _{mf}} \inf _{\alpha \geq 0}  \Phi_\beta(\rho, \alpha). 
+    \end{align*}
+\end{proposition}
+
+
+
+\begin{proof}
+Let $\rho\in\mathcal D_{\rm mf}$ and recall that $\alpha_\rho:={\rm Tr}(\rho a)$.
+We have
+\begin{align*}
+    \Phi_\beta(\rho,\alpha)
+    &=
+    {\rm Tr}\big(f(\mathcal N)\rho\big)
+    -J\Big(
+        \alpha\overline{\alpha_\rho}
+        +\bar\alpha\alpha_\rho
+        -|\alpha|^2
+      \Big)
+    -\frac{1}{\beta}\mathcal S(\rho).
+\end{align*}
+Using the identity
+\begin{align*}
+    |\alpha-\alpha_\rho|^2
+    =
+    |\alpha|^2+|\alpha_\rho|^2
+    -\alpha\overline{\alpha_\rho}
+    -\bar\alpha\alpha_\rho,
+\end{align*}
+we find
+\begin{align}
+    \Phi_\beta(\rho,\alpha)
+    =
+    \mathcal E_{\rm mf}(\rho)
+    +J|\alpha-\alpha_\rho|^2.
+    \label{eq:linearization-mf}
+\end{align}
+Since $J\geq0$, it follows that
+\begin{align*}
+    \Phi_\beta(\rho,\alpha)
+    \geq
+    \mathcal E_{\rm mf}(\rho),
+\end{align*}
+with equality if and only if $\alpha=\alpha_\rho$. So, for every fixed $\rho$,
+\begin{align*}
+    \inf_{\alpha\in\mathbb C}
+    \Phi_\beta(\rho,\alpha)
+    =
+    \mathcal E_{\rm mf}(\rho).
+\end{align*}
+Taking the infimum over $\rho\in\mathcal D_{\rm mf}$ yields
+\begin{align*}
+    \inf_{\rho\in\mathcal D_{\rm mf}}
+    \mathcal E_{\rm mf}(\rho)
+    &=
+    \inf_{\rho\in\mathcal D_{\rm mf}}
+    \inf_{\alpha\in\mathbb C}
+    \Phi_\beta(\rho,\alpha).
+\end{align*}
+It remains to justify that one can restrict 
+to $\alpha\geq0$ using gauge symmetry. Let
+\[
+    U_\theta=e^{i\theta\mathcal N}.
+\]
+Since $f(\mathcal N)$ commutes with $U_\theta$ and the entropy is
+unitarily invariant, we have
+\begin{align*}
+    \mathcal E_{\rm mf}
+    \big(U_\theta\rho U_\theta^*\big)
+    =
+    \mathcal E_{\rm mf}(\rho) \qquad \text{and } \qquad \alpha_{U_\theta\rho U_\theta^*}
+    =
+    e^{i\theta}\alpha_\rho.
+\end{align*}
+Hence,  we  replace $\rho$
+by a gauge-equivalent state for which
+\[
+    \alpha_\rho=|\alpha_\rho|\geq0,
+\]
+without changing its nonlinear mean-field free energy. 
+Therefore,
+\begin{align*}
+    \inf_{\rho\in\mathcal D_{\rm mf}}
+    \mathcal E_{\rm mf}(\rho)
+    =
+    \inf_{\rho\in\mathcal D_{\rm mf}}
+    \inf_{\alpha\geq0}
+    \Phi_\beta(\rho,\alpha).
+\end{align*}
+\end{proof}
+
+\begin{proposition}[Reduction to a scalar variational problem]
+Let $J\geq 0$ and assume that, for every $r\geq0$,
+\[
+{\rm Tr}\left(e^{-\beta h^{mf}(r)}\right)<\infty,
+\]
+where
+\[
+h^{mf}(r)
+=
+f(\mathcal N)-JrV+Jr^2,
+\qquad
+V=a+a^*.
+\]
+Then
+\begin{align*}
+\inf_{\rho\in\mathcal D_{\rm mf}}\mathcal E_{\rm mf}(\rho)
+=
+\inf_{r\geq0}
+\left\{
+Jr^2
+-\frac{1}{\beta}
+\log
+{\rm Tr}\left(
+e^{-\beta(f(\mathcal N)-JrV)}
+\right)
+\right\}.
+\end{align*}
+Moreover, for every fixed $r\geq0$, the minimization over
+$\rho\in\mathcal D_{\rm mf}$ is attained at
+\begin{align*}
+\rho_r
+=
+\frac{
+e^{-\beta h^{mf}(r)}
+}{
+{\rm Tr}\left(e^{-\beta h^{mf}(r)}\right)
+}
+=
+\frac{
+e^{-\beta(f(\mathcal N)-JrV)}
+}{
+{\rm Tr}\left(
+e^{-\beta(f(\mathcal N)-JrV)}
+\right)
+}.
+\end{align*}
+\end{proposition}
+
+\begin{proof}
+By the previous proposition,
+\begin{align*}
+\inf_{\rho\in\mathcal D_{\rm mf}}
+\mathcal E_{\rm mf}(\rho)
+=
+\inf_{\rho\in\mathcal D_{\rm mf}}
+\inf_{r\geq0}
+\Phi_\beta(\rho,r).
+\end{align*}
+Since $\rho$ and $r$ vary independently, we may exchange the two
+infima and obtain
+\begin{align*}
+\inf_{\rho\in\mathcal D_{\rm mf}}
+\mathcal E_{\rm mf}(\rho)
+=
+\inf_{r\geq0}
+\inf_{\rho\in\mathcal D_{\rm mf}}
+\Phi_\beta(\rho,r).
+\end{align*}
+
+We now fix $r\geq0$. By definition,
+\begin{align*}
+\Phi_\beta(\rho,r)
+=
+{\rm Tr}\left(h^{mf}(r)\rho\right)
+-\frac{1}{\beta}\mathcal S(\rho).
+\end{align*}
+For fixed $r$, this is the usual Gibbs variational problem for the
+self-adjoint operator $h^{mf}(r)$. Hence
+\begin{align*}
+\inf_{\rho\in\mathcal D_{\rm mf}}
+\Phi_\beta(\rho,r)
+=
+-\frac{1}{\beta}
+\log
+{\rm Tr}\left(e^{-\beta h^{mf}(r)}\right),
+\end{align*}
+and the minimizer is the Gibbs state
+\begin{align*}
+\rho_r
+=
+\frac{
+e^{-\beta h^{mf}(r)}
+}{
+{\rm Tr}\left(e^{-\beta h^{mf}(r)}\right)
+}.
+\end{align*}
+Since $Jr^2$ is a scalar multiple of the identity, we have
+\begin{align*}
+e^{-\beta h^{mf}(r)}
+=
+e^{-\beta\left(f(\mathcal N)-JrV+Jr^2\right)}
+=
+e^{-\beta Jr^2}
+e^{-\beta\left(f(\mathcal N)-JrV\right)}.
+\end{align*}
+Therefore
+\begin{align*}
+{\rm Tr}\left(e^{-\beta h^{mf}(r)}\right)
+=
+e^{-\beta Jr^2}
+{\rm Tr}\left(
+e^{-\beta(f(\mathcal N)-JrV)}
+\right).
+\end{align*}
+It follows that
+\begin{align*}
+-\frac{1}{\beta}
+\log
+{\rm Tr}\left(e^{-\beta h^{mf}(r)}\right)
+&=
+-\frac{1}{\beta}
+\log\left[
+e^{-\beta Jr^2}
+{\rm Tr}\left(
+e^{-\beta(f(\mathcal N)-JrV)}
+\right)
+\right]
+\\
+&=
+Jr^2
+-\frac{1}{\beta}
+\log
+{\rm Tr}\left(
+e^{-\beta(f(\mathcal N)-JrV)}
+\right).
+\end{align*}
+Hence
+\begin{align*}
+\inf_{\rho\in\mathcal D_{\rm mf}}
+\mathcal E_{\rm mf}(\rho)
+=
+\inf_{r\geq0}
+\left\{
+Jr^2
+-\frac{1}{\beta}
+\log
+{\rm Tr}\left(
+e^{-\beta(f(\mathcal N)-JrV)}
+\right)
+\right\}.
+\end{align*}
+Finally, the scalar factor $e^{-\beta Jr^2}$ cancels in the normalized
+Gibbs state, so
+\begin{align*}
+\rho_r
+=
+\frac{
+e^{-\beta h^{mf}(r)}
+}{
+{\rm Tr}\left(e^{-\beta h^{mf}(r)}\right)
+}
+=
+\frac{
+e^{-\beta(f(\mathcal N)-JrV)}
+}{
+{\rm Tr}\left(
+e^{-\beta(f(\mathcal N)-JrV)}
+\right)
+}.
+\end{align*}
+\end{proof}
+
+\begin{proposition}[Uniqueness and the linearized variational problem]
+Assume that $J>0$ and let
+\[
+\mathcal D_{\rm mf}^{+}
+:=
+\left\{
+\rho\in\mathcal D_{\rm mf}:
+\alpha_\rho:={\rm Tr}(\rho a)\geq 0
+\right\}.
+\]
+Define
+\[
+g_\beta(r)
+:=
+Jr^2
+-\frac{1}{\beta}
+\log
+{\rm Tr}\left(
+e^{-\beta(f(\mathcal N)-JrV)}
+\right),
+\qquad r\geq0.
+\]
+Then $r_*\geq0$ is a minimizer of $g_\beta$ if and only if
+$\rho_{r_*}$ is a minimizer of $\mathcal E_{\rm mf}$ in
+$\mathcal D_{\rm mf}^{+}$. In this case,
+\[
+{\rm Tr}(\rho_{r_*}a)=r_*.
+\]
+So, we have 
+\[
+g_\beta
+\quad\text{has a unique minimizer }r_*\geq0
+\qquad \text{if and only if} \qquad
+\mathcal E_{\rm mf}
+\quad\text{has a unique minimizer in }\mathcal D_{\rm mf}^{+},
+\]
+and this minimizer is $\rho_{r_*}$. Moreover, on the full set $\mathcal D_{\rm mf}$, all minimizers are
+given by the gauge orbit
+\[
+\left\{
+U_\theta\rho_{r_*}U_\theta^*:
+\theta\in[0,2\pi)
+\right\},
+\qquad
+U_\theta=e^{i\theta\mathcal N}.
+\]
+In particular, if $r_*=0$, then $\mathcal E_{\rm mf}$ has a unique
+minimizer on $\mathcal D_{\rm mf}$, whereas if $r_*>0$, the minimizer
+is unique only up to gauge transformations.
+\end{proposition}
+
+\begin{proof}
+    For every fixed $r\geq0$, the Gibbs variational principle gives
+\[
+\inf_{\rho\in\mathcal D_{\rm mf}}
+\Phi_\beta(\rho,r)
+=
+g_\beta(r),
+\]
+and the minimizer is unique and equal to $\rho_r$.  Let first $r_*$ be a minimizer of $g_\beta$. Then
+\[
+\Phi_\beta(\rho_{r_*},r_*)
+=
+g_\beta(r_*)
+=
+\inf_{r\geq0}g_\beta(r)
+=
+\inf_{\rho\in\mathcal D_{\rm mf}}
+\mathcal E_{\rm mf}(\rho).
+\]
+On the other hand, by the linearization identity,
+\[
+\Phi_\beta(\rho,r)
+=
+\mathcal E_{\rm mf}(\rho)
++
+J|r-\alpha_\rho|^2
+\]
+whenever $\alpha_\rho\geq0$. Hence
+\[
+\Phi_\beta(\rho_{r_*},r_*)
+=
+\mathcal E_{\rm mf}(\rho_{r_*})
++
+J
+\left|
+r_*-{\rm Tr}(\rho_{r_*}a)
+\right|^2.
+\]
+Since
+\[
+\mathcal E_{\rm mf}(\rho_{r_*})
+\geq
+\inf_{\rho\in\mathcal D_{\rm mf}}
+\mathcal E_{\rm mf}(\rho)
+=
+\Phi_\beta(\rho_{r_*},r_*),
+\]
+and the second term on the right-hand side is nonnegative, both
+inequalities must be equalities. Therefore
+\[
+\mathcal E_{\rm mf}(\rho_{r_*})
+=
+\inf_{\rho\in\mathcal D_{\rm mf}}
+\mathcal E_{\rm mf}(\rho)
+\]
+and, since $J>0$,
+\[
+{\rm Tr}(\rho_{r_*}a)=r_*.
+\]
+Thus $\rho_{r_*}\in\mathcal D_{\rm mf}^{+}$ and it is a minimizer of
+$\mathcal E_{\rm mf}$. Conversely, let $\rho_*\in\mathcal D_{\rm mf}^{+}$ be a minimizer of
+$\mathcal E_{\rm mf}$ and set
+\[
+r_*:=\alpha_{\rho_*}
+=
+{\rm Tr}(\rho_*a)\geq0.
+\]
+By the linearization identity,
+\[
+\Phi_\beta(\rho_*,r_*)
+=
+\mathcal E_{\rm mf}(\rho_*).
+\]
+Hence
+\[
+\Phi_\beta(\rho_*,r_*)
+=
+\inf_{\rho\in\mathcal D_{\rm mf}}
+\mathcal E_{\rm mf}(\rho)
+=
+\inf_{r\geq0}\inf_{\rho\in\mathcal D_{\rm mf}}
+\Phi_\beta(\rho,r).
+\]
+Therefore the pair $(\rho_*,r_*)$ is a minimizer of the joint
+variational problem. In particular,
+\[
+g_\beta(r_*)
+=
+\inf_{\rho\in\mathcal D_{\rm mf}}
+\Phi_\beta(\rho,r_*)
+=
+\inf_{r\geq0}g_\beta(r),
+\]
+so $r_*$ minimizes $g_\beta$. Moreover, for this fixed $r_*$, the minimizer of
+\[
+\rho\longmapsto\Phi_\beta(\rho,r_*)
+\]
+is unique by the Gibbs variational principle. Hence
+\[
+\rho_*=\rho_{r_*}.
+\]
+We have therefore established a one-to-one correspondence
+\[
+r_*\in {\rm Argmin}_{r\geq0}g_\beta(r)
+\qquad\longleftrightarrow\qquad
+\rho_{r_*}\in
+{\rm Argmin}_{\rho\in\mathcal D_{\rm mf}^{+}}
+\mathcal E_{\rm mf}(\rho).
+\]
+This immediately proves the equivalence between uniqueness of the
+minimizer of $g_\beta$ and uniqueness of the minimizer of
+$\mathcal E_{\rm mf}$ in $\mathcal D_{\rm mf}^{+}$. It remains to describe the minimizers on the full set
+$\mathcal D_{\rm mf}$. Let $\rho$ be any minimizer and write
+\[
+\alpha_\rho
+=
+r_*e^{i\theta}.
+\]
+By the gauge invariance proved previously,
+\[
+U_{-\theta}\rho U_{-\theta}^*
+\]
+is again a minimizer and its order parameter is $r_*\geq0$. By the
+uniqueness in $\mathcal D_{\rm mf}^{+}$, it follows that
+\[
+U_{-\theta}\rho U_{-\theta}^*
+=
+\rho_{r_*}.
+\]
+Therefore
+\[
+\rho
+=
+U_\theta\rho_{r_*}U_\theta^*.
+\]
+Conversely, gauge invariance shows that every state of this form is a
+minimizer. If $r_*=0$, then
+\[
+\rho_{r_*}
+=
+\rho_0
+=
+\frac{e^{-\beta f(\mathcal N)}}
+{{\rm Tr}(e^{-\beta f(\mathcal N)})},
+\]
+which commutes with every $U_\theta$. Hence the gauge orbit reduces to
+a single state and the minimizer is unique. If $r_*>0$, then
+\[
+{\rm Tr}
+\left(
+U_\theta\rho_{r_*}U_\theta^*a
+\right)
+=
+e^{i\theta}r_*,
+\]
+so different phases give distinct states. Thus the minimizer is unique
+only up to gauge transformations.
+\end{proof}
+
+Denote by 
+\begin{proposition}
+   For $r>0$,  we have 
+    \begin{align*}
+        g_\beta(r)=\frac{4\beta}{r} \left( \int_{0}^{1} C_a (t) dt -r^2\right)
+    \end{align*}
+\end{proposition}
+
+\subsection{Unique minimizer for the linearized problem}
+Here in this section, the choice of $f(\mathcal N )$ does matter. Indeed, it is important to have the quadratic term $\frac{U}{2} \mathcal N ^2$, with $U>0$.
+\subsubsection{Finite-dimensional cutoff and strict decrease}
+Denote by 
+\begin{proposition}
+   For $r>0$,  we have 
+    \begin{align*}
+        g_\beta(r)=\frac{4\beta}{r} \left( \int_{0}^{1} C_a (t) dt -r^2\right)
+    \end{align*}
+\end{proposition}
+\subsubsection{Infinite-dimensional extension and removal of the cutoff}
+
+\subsubsection{Zero temperature case}
+
+
+
+
+
+
+
+\newpage 
+\subsection*{First approach}
+
+\subsubsection*{Decreasing function}
+\paragraph{Using two-points Griffiths inequalities}
+    
+Set
+\[
+C(s):=\braket{VV(s)},
+\qquad
+T(s,t):=\braket{VV(s)V(t)},
+\qquad
+\Delta:=\{(s,t):0\le s\le t\le1\}, \qquad m(\alpha ):= \langle V \rangle (\alpha).
+\]
+\begin{proposition}
+    We have the following 
+   \begin{align*}
+       & C(r)=C(1-r),
+       \\ & 2\int_\Delta C(s)d s\,d t
+=
+2\int_0^1(1-s)C(s)d s
+=
+\int_0^1C(r)d r,
+\\ & 2 \int_\Delta C(t)d s\,d t
+=
+2\int_0^1t\,C(t)d t
+=
+\int_0^1C(r)d r,
+\\ & 2\int_\Delta C(t-s) ds\,d t
+=
+2\int_0^1(1-r)C(r)d r
+=
+\int_0^1C(r)d r.
+   \end{align*}
+  The above formulas implies that the second derivative of $m ^{\prime \prime } (\alpha)$ can be written as 
+\begin{equation}
+\frac{m ^{\prime \prime } (\alpha)}{\beta^2}
+=
+2\int_\Delta
+\Bigl[
+T(s,t)
+-m\bigl(C(s)+C(t)+C(t-s)\bigr)
++2m^3
+\Bigr]
+d s\,d t
+\end{equation}
+\end{proposition}
+
+
+
+
+
+
+
+
+
+
+
+\paragraph{Gauge Symmetry} Let
+\begin{align}
+  & f(\mathcal N):=\frac{U}{2} \mathcal N(\mathcal N-1) + (J-\mu)\mathcal N,
+\\ & h(\zeta ):=f(\mathcal N)-\zeta a^*-\bar\zeta\,a,
+\\ & Z(\zeta)
+=
+\operatorname{Tr}\!\left(
+e^{-\beta h( {\zeta})}
+\right)
+\end{align}
+
+Introduce the gauge unitary
+\[
+U_\theta:=e^{i\theta\mathcal N},
+\qquad \theta\in\mathbb R.
+\]
+For the annihilation and creation operators, the commutation relations
+give
+\[
+U_\theta a U_\theta^*=e^{-i\theta}a,
+\qquad
+U_\theta a^*U_\theta^*=e^{i\theta}a^*.
+\]
+Therefore,
+\[
+\begin{aligned}
+U_\theta h(\zeta)  U_\theta^*
+&=
+f(\mathcal N)-\zeta e^{i\theta}a^*
+-\overline{\zeta}e^{-i\theta}a
+\\
+&=
+f(\mathcal N)-(e^{i\theta}\zeta)a^*
+-\overline{e^{i\theta}\zeta}\,a
+\\
+&=
+h( {e^{i\theta}\zeta}).
+\end{aligned}
+\]
+We get 
+\[
+e^{-\beta h({e^{i\theta}\zeta})}
+=
+U_\theta e^{-\beta h(\zeta )}U_\theta^*.
+\]
+Taking the trace and using its unitary invariance, we obtain for all $\theta\in\mathbb R,\ \zeta\in\mathbb C$
+\[
+Z(e^{i\theta}\zeta)
+=
+\operatorname{Tr}\!\left(
+e^{-\beta h( {e^{i\theta}\zeta}) }
+\right)
+=
+\operatorname{Tr}\!\left(
+U_\theta e^{-\beta h(\zeta )}U_\theta^*
+\right)
+=
+\operatorname{Tr}\!\left(
+e^{-\beta h(\zeta )}
+\right)
+=
+Z(\zeta).
+\]
+Now gauge rotations
+\(e^{i\theta\mathcal N}\) imply for some positive function \(F\)
+\[
+{\rm Tr} \left(e^{-\beta H_\zeta}\right)
+=
+F(|\zeta|^2)
+\]
+ Along the real axis $\zeta=\alpha>0$,
+\[
+Z(\alpha)=F(\alpha^2)=F(q),
+\]
+ with $q:=\alpha^2$. 
+  Set 
+ \begin{align}
+    & G(q):=\log F(q), 
+    \\ & r:=\braket a=\braket{a^*}=\frac m2,
+    \\ & \mathcal A:=\int_0^1\braket{a\,a(s)} d s,
+    \\ & \mathcal B:=2\int_\Delta\braket{a\,a(s)a(t)}d s\,d t.
+ \end{align}
+\begin{proposition}
+    We have 
+    \begin{align}\label{derivatives}
+        m(\alpha)=\frac{2\alpha}{\beta}G'(q),
+      \qquad  r
+=
+\frac{\alpha}{\beta}\frac{F'(q)}{F(q)},
+\qquad
+\mathcal A
+=
+\frac{\alpha^2}{\beta^2}\frac{F''(q)}{F(q)},
+\qquad
+\mathcal B 
+=
+\frac{\alpha^3}{\beta^3}\frac{F'''(q)}{F(q)}.
+    \end{align}
+\end{proposition}
+
+
+
+
+
+\begin{proposition}[Nonincreasing function]
+    For all  $\alpha \in (0,\infty )$, we have 
+    \begin{align}
+       \left( \frac{m(\alpha)}{\alpha} \right)^\prime \equiv  \frac{d}{d\alpha }\left( \frac{m(\alpha)}{\alpha} \right) \leq 0. 
+    \end{align}
+\end{proposition}
+
+\begin{remark}
+   \begin{enumerate}
+       \item The  gauge invariance implies that the partition function is even and then $m(\alpha)=\frac{1}{\beta} \frac{Z^\prime(\alpha )}{Z(\alpha)}$ is odd and thus $m(0)=0$.
+\item The above Lemma implies that the function $\frac{m(\alpha)}{\alpha}$ is nonincreasing which is still not enough to prove uniqueness of the self-consistent equation. We need to prove that it is strictly decreasing with 
+\[ \lim_{\alpha \to 0}  \frac{m(\alpha)}{\alpha}=m^\prime (0)>1.\]
+   \end{enumerate}
+   
+\end{remark}
+\begin{proof}
+    The idea is to use only  the two-points Griffiths inequalities. Using the two-point Griffiths inequality,
+\[
+\braket{a\,a(s)}\le r^2,
+\qquad 0\le s\le1.
+\]
+After integration, this yields to 
+\[
+\mathcal A\le r^2.
+\]
+By \eqref{derivatives},
+\[
+\mathcal A-r^2
+=
+\frac{\alpha^2}{\beta^2}
+\left(
+\frac{F''}{F}
+-\frac{(F')^2}{F^2}
+\right)
+=
+\frac{\alpha^2}{\beta^2}G''(q) \qquad  \Rightarrow G''(q)\le0.
+\]
+Differentiating $m(\alpha)$,
+\[
+m'(\alpha)
+=
+\frac2\beta G'(q)
++
+\frac{4\alpha^2}{\beta}G''(q),
+\]
+and hence
+\begin{equation}
+m'(\alpha)-\frac{m(\alpha)}{\alpha}
+=
+\frac{4\alpha^2}{\beta}G''(q)
+=
+4\beta(\mathcal A-r^2)
+\le0.
+\end{equation}
+Equivalently,
+\begin{equation}
+\left(\frac{m(\alpha)}{\alpha}\right)'
+=
+\frac{\alpha m'(\alpha)-m(\alpha)}{\alpha^2}
+\le0.
+\end{equation}
+Thus the quotient \(\braket V(\alpha)/\alpha\) is nonincreasing on
+\((0,\infty)\) purely from the two-point Griffiths bound.
+\end{proof}
+\subsubsection*{Convexity for small range of $\alpha$}
+\paragraph{Using  three-points Griffiths inequalities}
+Using the annihilation three-points Griffiths inequalities, we could upgrade the nonincreasing to strictly decreasing for small range of $\alpha$ which include the Mott insulator phase.
+Take the first stated three-point inequality in the all-annihilation, after replacing $s=0$, $t \leftrightarrow s$ and $u \leftrightarrow t$, we get 
+\begin{equation}
+\braket{a\,a(s)a(t)}
++
+r\braket{a\,a(s)}
+-
+r\braket{a\,a(t)}
+-
+r\braket{a(s)a(t)}
+\le0.
+\end{equation}
+Now, we use 
+\[ \braket{a(s)a(t)}
+=
+\braket{a\,a(t-s)}, \qquad C(r)=C(1-r),\]
+to get after integration  the Griffiths inequalty
+\[\mathcal B +r \mathcal A -r \mathcal A -r \mathcal A\le 0 \qquad \Rightarrow \mathcal B -r \mathcal A \le 0.\]
+
+Using \eqref{derivatives}, this becomes
+\[
+\frac{F'''}F-\frac{F'F''}{F^2}\le0.
+\]
+Since
+\[
+\frac{F'''}F-\frac{F'F''}{F^2}
+=
+G'''+2G'G'',
+\]
+we obtain
+\begin{equation}\label{prime}
+G'''+2G'G''\le0.
+\end{equation}
+
+Now differentiate
+ $m(\alpha )$ twice:
+\begin{equation}
+m''(\alpha)
+=
+\frac{4\alpha}{\beta}
+\left(
+3G''(q)+2qG'''(q)
+\right).
+\end{equation}
+From \eqref{prime},
+\[
+G'''\le-2G'G'',
+\]
+therefore
+\[
+m''(\alpha)
+\le
+\frac{4\alpha}{\beta}
+\left(
+3G''-4qG'G''
+\right)
+=
+\frac{4\alpha}{\beta}
+\left(
+3-4qG'(q)
+\right)G''(q).
+\]
+We know \[
+4qG'(q)=2\beta\alpha m(\alpha),
+\]
+and hence
+\begin{equation}
+m''(\alpha)
+\le
+\frac{4\alpha}{\beta}
+\bigl(3-2\beta\alpha m(\alpha)\bigr)
+G''(\alpha^2).
+\tag{13}
+\end{equation}
+Equivalently, we have 
+\begin{equation}
+m''(\alpha)
+\le
+\left(
+\frac3\alpha-2\beta m(\alpha)
+\right)
+\left(
+m'(\alpha)-\frac{m(\alpha)}{\alpha}
+\right).
+\tag{14}
+\end{equation}
+The second factor is nonpositive. Hence the Griffiths inequalities imply
+the following sufficient condition:
+\begin{equation}
+\beta\alpha m(\alpha)\le\frac32
+\qquad\Longrightarrow\qquad
+m''(\alpha)\le0.
+\tag{15}
+\end{equation}
+
+
+
+In particular, this holds in a neighborhood of \(\alpha=0\), because
+\(m(0)=0\). The above  estimate  does not determine the sign of \(m''\) when
+\[
+\beta\alpha m(\alpha)>\frac32.
+\]
+
+\subsection*{Second approach}
