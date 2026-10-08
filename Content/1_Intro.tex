@@ -2,37 +2,60 @@
 
     One of the big aspirations of mathematical physics is to advance our rigorous understanding of phase transitions. Within this research area, much recent attention has been paid to the phenomenon of Bose--Einstein--Condensation (BEC), a phase of matter of cold Bose gases that was predicted in 1924 by Bose \cite{Bose_original} and Einstein \cite{Einstein_original_1,Einstein_original_2}. Since then, BEC has been studied extensively by theoretical physicists, and at least since the 1980s also by mathematical physicists with more rigorous methods. After the first experimental realizations in the labs of Cornell/Wieman \cite{anderson1995} and Ketterle \cite{davis1995} in 1995, the study of BEC has received a new wave of attention throughout experimental, theoretical, and mathematical physics. As a recent highlight in mathematical physics, let us mention the rigorous derivation of the Lee--Huang--Yang formula by Fournais and Solovej \cite{Fournais_Solovej_1,Fournais_Solovej_2}. The motivation of our work comes from different perspectives.
 
-\subsection{Model}
+\subsection{Model}\label{sec:model}
 
-    We define the standard annihilation and creation operators $a, a^*$ acting on $\ell^2(\mbC)$ satisfying the CCR by
+    We work on the one-site bosonic Fock space $\mcH \coloneq \ell^2(\mbN;\mbC)$, where $\mbN=\{0,1,\ldots\}$, with number basis $(\ket{n})_{n\in\mbN}$ and scalar product linear in its second argument. The standard annihilation and creation operators satisfy
     \begin{align*}
         &a \ket{0} = 0, \quad \forall n \in \mbN^*,\ a \ket{n} \coloneq \sqrt{n}\,\ket{n-1}, \\
         &\forall n \in \mbN,\ a^* \ket{n} \coloneq \sqrt{n+1}\,\ket{n+1}.
     \end{align*}
-    The particle number operator is
+    They obey $[a,a^*]=1$ on finite linear combinations of number vectors. The particle number operator is
     \begin{align*}
         \mathcal{N} \coloneq a^* a,
     \end{align*}
-    we introduce the mean field hamiltonian for $\alpha \ge 0$:
-    \begin{align}
-        h(\alpha) \coloneq -\mu \mathcal{N} + U\mathcal{N}^2 - \alpha V
-    \end{align}
-    with $\mu \in \mbR, U > 0$ and $V \coloneq a + a^*$ the perturbation operator. And we denote the integer function $f(n) =  -\mu n + U n^2$.
-    
-    The corresponding non-linear (mean-field) energy functional is
-    \begin{equation*}
-        E_{mf}(\varphi)
-            \coloneq \alpha_\varphi^2 + \bk{\varphi}{h({\alpha_{\varphi})} \varphi} 
-            = - \alpha_\varphi^2 + \bk{\varphi}{f(\mcN)\varphi},
-    \end{equation*}
-    with the order parameter
-    \begin{align}
-        \alpha_\varphi \coloneqq \scp{\varphi}{a \varphi}
-    \end{align}
-    and the quadratic form domain
+    with
     \begin{align*}
-       \varphi \in \mcD_{mf} \coloneq \sett{\varphi \in \ell^2(\mbC) \ |\ \norm{\varphi}_{\ell^2} = 1,\ \mcN \varphi \in \ell^2(\mbC)}.
+        \mcD(\mcN^k) \coloneq \sett{\varphi=\sum_{n\geq0}\varphi_n\ket{n}\in\mcH \ \bigg|\ \sum_{n\geq0}n^{2k}\abs{\varphi_n}^2<\infty},
+        \qquad k=1,2.
     \end{align*}
-    Our goal is to prove that there exists a unique minimizer $\varphi \in \mcD_{mf}$ modulo $U(1)$ symmetry. 
-    
-    
+    Fix $\mu\in\mbR$ and $U>0$, and set $f(n)\coloneq-\mu n+Un^2$ and $V\coloneq a+a^*$. For $\alpha\geq0$, the single-site mean-field Hamiltonian is
+    \begin{align}\label{eq:model-hamiltonian}
+        h(\alpha) \coloneq -\mu\mathcal{N}+U\mathcal{N}^2-\alpha V
+        =f(\mcN)-\alpha V,
+        \qquad \mcD(h(\alpha))=\mcD(\mcN^2).
+    \end{align}
+    Its quadratic form domain is $\mcD(\mcN)$. Expectations of $h(\alpha)$ or $f(\mcN)$ in vectors belonging only to this form domain are understood as quadratic forms.
+
+    The nonlinear mean-field energy functional is
+    \begin{align}\label{eq:model-functional}
+        E_{mf}(\varphi)
+        \coloneq U\norm{\mcN\varphi}^2-\mu\scp{\varphi}{\mcN\varphi}
+        -\abs{\alpha_\varphi}^2,
+        \qquad
+        \alpha_\varphi \coloneq \scp{\varphi}{a\varphi},
+    \end{align}
+    on the normalized form domain
+    \begin{align*}
+        \mcD_{mf} \coloneq \sett{\varphi\in\mcD(\mcN)\ \big|\ \norm{\varphi}_{\ell^2}=1}.
+    \end{align*}
+    The order parameter $\alpha_\varphi$ can be complex. The gauge rotations $e^{i\theta\mcN}$ satisfy
+    \begin{align}\label{eq:model-gauge}
+        \alpha_{e^{i\theta\mcN}\varphi}=e^{i\theta}\alpha_\varphi,
+        \qquad
+        E_{mf}(e^{i\theta\mcN}\varphi)=E_{mf}(\varphi).
+    \end{align}
+    Thus, after a gauge rotation, we may take $\alpha_\varphi\geq0$, in which case
+    \begin{align*}
+        E_{mf}(\varphi)
+        =\alpha_\varphi^2+\bk{\varphi}{h(\alpha_\varphi)\varphi}.
+    \end{align*}
+    Global phase changes also preserve the energy. Uniqueness of the physical minimizer will therefore mean uniqueness up to gauge rotations, with normalized vectors additionally identified up to a global phase.
+
+    We denote the linear ground-state energy and the reduced energy by
+    \begin{align}\label{eq:model-reduced-energy}
+        \lambda(\alpha)\coloneq\inf\sigma(h(\alpha)),
+        \qquad
+        e_0(\alpha)\coloneq\alpha^2+\lambda(\alpha),
+        \qquad \alpha\geq0.
+    \end{align}
+    The reduction to $e_0$ and the uniqueness of its minimizing order parameter are proved in Section~\ref{sec:ground-state}.
