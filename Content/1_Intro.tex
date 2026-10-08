@@ -1,12 +1,14 @@
 \section{Introduction}
 
-    One of the big aspirations of mathematical physics is to advance our rigorous understanding of phase transitions. Within this research area, much recent attention has been paid to the phenomenon of Bose--Einstein--Condensation (BEC), a phase of matter of cold Bose gases that was predicted in 1924 by Bose \cite{Bose_original} and Einstein \cite{Einstein_original_1,Einstein_original_2}. Since then, BEC has been studied extensively by theoretical physicists, and at least since the 1980s also by mathematical physicists with more rigorous methods. After the first experimental realizations in the labs of Cornell/Wieman \cite{anderson1995} and Ketterle \cite{davis1995} in 1995, the study of BEC has received a new wave of attention throughout experimental, theoretical, and mathematical physics. As a recent highlight in mathematical physics, let us mention the rigorous derivation of the Lee--Huang--Yang formula by Fournais and Solovej \cite{Fournais_Solovej_1,Fournais_Solovej_2}. The motivation of our work comes from different perspectives.
+    One of the big aspirations of mathematical physics is to advance our rigorous understanding of phase transitions. Within this research area, much recent attention has been paid to the phenomenon of Bose--Einstein--Condensation (BEC), a phase of matter of cold Bose gases that was predicted in 1924 by Bose \cite{Bose_original} and Einstein \cite{Einstein_original_1,Einstein_original_2}. Since then, BEC has been studied extensively by theoretical physicists, and at least since the 1980s also by mathematical physicists with more rigorous methods. After the first experimental realizations in the labs of Cornell/Wieman \cite{anderson1995} and Ketterle \cite{davis1995} in 1995, the study of BEC has received a new wave of attention throughout experimental, theoretical, and mathematical physics. As a recent highlight in mathematical physics, let us mention the rigorous derivation of the Lee--Huang--Yang formula by Fournais and Solovej \cite{Fournais_Solovej_1,Fournais_Solovej_2}.
+
+    Our motivation comes from the rigorous mean-field limits obtained in \cite{Dynamics_2025,GS_2026}. The first work derives the one-site mean-field dynamics from Bose--Hubbard evolution in high dimension, while the second proves convergence of the ground-state energy per site to the minimum of the corresponding functional as the coordination number tends to infinity. In both limits the hopping is averaged over neighboring sites and the on-site interaction is retained. Understanding the minimizers of this effective model, and in particular their uniqueness and phase structure, is therefore a natural next question.
 
 \subsection{Model}\label{sec:model}
 
-    We work on the one-site bosonic Fock space $\mcH \coloneq \ell^2(\mbN;\mbC)$, where $\mbN=\{0,1,\ldots\}$, with number basis $(\ket{n})_{n\in\mbN}$ and scalar product linear in its second argument. The standard annihilation and creation operators satisfy
+    We work on the one-site bosonic Fock space $\ell^2 \coloneq L^2(\mbN,\mbC)$, where $\mbN\coloneq\{0,1,\ldots\}$, with number basis $(\ket{n})_{n\in\mbN}$ and scalar product linear in its second argument. The standard annihilation and creation operators satisfy
     \begin{align*}
-        &a \ket{0} = 0, \quad \forall n \in \mbN^*,\ a \ket{n} \coloneq \sqrt{n}\,\ket{n-1}, \\
+        &a \ket{0} \coloneq 0, \quad \forall n \in \mbN^*,\ a \ket{n} \coloneq \sqrt{n}\,\ket{n-1}, \\
         &\forall n \in \mbN,\ a^* \ket{n} \coloneq \sqrt{n+1}\,\ket{n+1}.
     \end{align*}
     They obey $[a,a^*]=1$ on finite linear combinations of number vectors. The particle number operator is
@@ -15,21 +17,21 @@
     \end{align*}
     with
     \begin{align*}
-        \mcD(\mcN^k) \coloneq \sett{\varphi=\sum_{n\geq0}\varphi_n\ket{n}\in\mcH \ \bigg|\ \sum_{n\geq0}n^{2k}\abs{\varphi_n}^2<\infty},
+        \mcD(\mcN^k) \coloneq \sett{\varphi=\sum_{n\geq0}\varphi_n\ket{n}\in\ell^2 \ \bigg|\ \sum_{n\geq0}n^{2k}\abs{\varphi_n}^2<\infty},
         \qquad k=1,2.
     \end{align*}
     Fix $\mu\in\mbR$ and $U>0$, and set $f(n)\coloneq-\mu n+Un^2$ and $V\coloneq a+a^*$. For $\alpha\geq0$, the single-site mean-field Hamiltonian is
     \begin{align}\label{eq:model-hamiltonian}
         h(\alpha) \coloneq -\mu\mathcal{N}+U\mathcal{N}^2-\alpha V
         =f(\mcN)-\alpha V,
-        \qquad \mcD(h(\alpha))=\mcD(\mcN^2).
+        \qquad \mcD(h(\alpha))\coloneq\mcD(\mcN^2).
     \end{align}
     Its quadratic form domain is $\mcD(\mcN)$. Expectations of $h(\alpha)$ or $f(\mcN)$ in vectors belonging only to this form domain are understood as quadratic forms.
 
     The nonlinear mean-field energy functional is
     \begin{align}\label{eq:model-functional}
         E_{mf}(\varphi)
-        \coloneq U\norm{\mcN\varphi}^2-\mu\scp{\varphi}{\mcN\varphi}
+        \coloneq \braket{\varphi, f(\mcN) \varphi}
         -\abs{\alpha_\varphi}^2,
         \qquad
         \alpha_\varphi \coloneq \scp{\varphi}{a\varphi},
@@ -38,19 +40,18 @@
     \begin{align*}
         \mcD_{mf} \coloneq \sett{\varphi\in\mcD(\mcN)\ \big|\ \norm{\varphi}_{\ell^2}=1}.
     \end{align*}
-    The order parameter $\alpha_\varphi$ can be complex. The gauge rotations $e^{i\theta\mcN}$ satisfy
+    We denote the density by $\rho_\varphi\coloneq\braket{\varphi,\mcN\varphi}$. The order parameter $\alpha_\varphi$ can be complex. The gauge rotations $e^{i\theta\mcN}$ satisfy
     \begin{align}\label{eq:model-gauge}
         \alpha_{e^{i\theta\mcN}\varphi}=e^{i\theta}\alpha_\varphi,
         \qquad
         E_{mf}(e^{i\theta\mcN}\varphi)=E_{mf}(\varphi).
     \end{align}
-    Thus, after a gauge rotation, we may take $\alpha_\varphi\geq0$, in which case
+    Global phase changes also preserve the energy. Uniqueness of the physical minimizer will therefore mean uniqueness up to gauge rotations. After a gauge rotation, we may take $\alpha_\varphi\geq0$, in which case
     \begin{align*}
         E_{mf}(\varphi)
         =\alpha_\varphi^2+\bk{\varphi}{h(\alpha_\varphi)\varphi}.
     \end{align*}
-    Global phase changes also preserve the energy. Uniqueness of the physical minimizer will therefore mean uniqueness up to gauge rotations, with normalized vectors additionally identified up to a global phase.
-
+    
     We denote the linear ground-state energy and the reduced energy by
     \begin{align}\label{eq:model-reduced-energy}
         \lambda(\alpha)\coloneq\inf\sigma(h(\alpha)),
@@ -59,3 +60,51 @@
         \qquad \alpha\geq0.
     \end{align}
     The reduction to $e_0$ and the uniqueness of its minimizing order parameter are proved in Section~\ref{sec:ground-state}.
+
+\begin{remark}[Overview of the phase transition]\label{rmk:phase transition}
+    Let $\varphi_0$ be the normalized nonnegative minimizer of $E_{mf}$ and $\alpha_0\coloneq\alpha_{\varphi_0}$, whose uniqueness is proved in Theorem~\ref{thm:ground-uniqueness}. We call $\alpha_0=0$ the Mott regime and $\alpha_0>0$ the superfluid regime, following the mean-field description in \cite{PhysRevB.40.546,Dynamics_2025,GS_2026}. In the Mott regime, $\varphi_0=\ket{n_0}$, with $n_0$ the unique minimizing integer of $f$: the occupation at every site is fixed. The number-state degeneracies occur at $\mu=U(2n+1)$, $n\in\mbN$; Lemma~\ref{lem:ground-phase-criterion} shows that these points belong to the superfluid regime.
+
+    The physical role of $\alpha_0$ is visible directly in a lattice product state. On a finite lattice $\Lambda$, set $\Phi_\Lambda\coloneq\varphi_0^{\otimes|\Lambda|}$ and let $a_x$ denote the annihilation operator at site $x$. For distinct sites,
+    \begin{align*}
+        \scp{\Phi_\Lambda}{a_x^*a_y\Phi_\Lambda}
+        =\abs{\alpha_0}^2,\qquad x\neq y.
+    \end{align*}
+    For the normalized constant mode $u(x)\coloneq|\Lambda|^{-1/2}$ and the operators $a^*(u)\coloneq\sum_{x\in\Lambda}u(x)a_x^*$ and $a(u)\coloneq(a^*(u))^*$, this gives
+    \begin{align*}
+        \scp{\Phi_\Lambda}{a^*(u)a(u)\Phi_\Lambda}
+        =\rho_{\varphi_0}+(|\Lambda|-1)\abs{\alpha_0}^2.
+    \end{align*}
+    Thus $\alpha_0>0$ gives a macroscopically occupied constant mode, whereas a number-state product has no such occupation.
+
+    The coherent-state example in \cite{Dynamics_2025} corresponds, in the present normalization, to the singular noninteracting limit $U=0$, $\mu=-1$, outside the assumption $U>0$. There $E_{mf}(\varphi)=\rho_\varphi-\abs{\alpha_\varphi}^2\geq0$, and equality in Cauchy--Schwarz holds precisely for coherent states, up to a global phase:
+    \begin{align*}
+        \varphi_\alpha\coloneq
+        e^{-\abs{\alpha}^2/2}e^{\alpha a^*}\ket{0},
+        \qquad \alpha\in\mbC.
+    \end{align*}
+    Their lattice products are coherent states of the constant mode, with mean particle number $|\Lambda|\abs{\alpha}^2$.
+
+    For $U>0$ and a nondegenerate minimum of $f$, Lemma~\ref{lem:ground-phase-criterion} identifies the Mott region by $m'(0)\leq1$ and the superfluid region by $m'(0)>1$, with boundary $m'(0)=1$. In particular, the vacuum region is $\mu\leq U-1$. The resulting Mott lobes are illustrated schematically in Figure~\ref{fig:phase-diagram}.
+\end{remark}
+
+    To compare with the unscaled conventions of \cite{Dynamics_2025,GS_2026}, choose a hopping coefficient $J>0$ and define
+    \begin{align*}
+        U_{\mathrm{BH}}\coloneq2JU,
+        \qquad
+        \mu_{\mathrm{BH}}\coloneq J(\mu+1-U).
+    \end{align*}
+    Then the same variational problem, before division by $J$, is
+    \begin{align*}
+        J E_{mf}(\varphi)
+        =-J\abs{\alpha_\varphi}^2
+        +(J-\mu_{\mathrm{BH}})\rho_\varphi
+        +\frac{U_{\mathrm{BH}}}{2}
+          \braket{\varphi,\mcN(\mcN-1)\varphi}.
+    \end{align*}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.47\linewidth]{Media/phase_diagram.png}
+    \caption{Schematic Mott-insulator (MI) and superfluid (SF) phase diagram, as in \cite[Figure~1]{GS_2026}, following \cite{PhysRevB.40.546}. The labels $J,U,\mu$ in the image use the unscaled convention: its axes are $J/U_{\mathrm{BH}}=1/(2U)$ and $\mu_{\mathrm{BH}}/U_{\mathrm{BH}}=(\mu+1-U)/(2U)$ in the notation of this paper. Solid curves bound the regions of fixed integer occupation; dashed curves indicate constant mean density. The precise mean-field boundary is given by \eqref{eq:ground-zero-response} with $m'(0)=1$.}
+    \label{fig:phase-diagram}
+\end{figure}
