@@ -45,10 +45,10 @@
         h(\alpha) \coloneq f(\mcN)-\alpha V,
         \qquad \mcD(h(\alpha))\coloneq\mcD(\mcN^2).
     \end{align}
-    Its quadratic form domain is $\mcD(\mcN)$. Expectations of $h(\alpha)$ or $f(\mcN)$ in vectors belonging only to this form domain are understood as quadratic forms. If $\alpha > 0$, we prove below \ref{lem:ground-linear} that there exists a unique normalized ground state $\varphi(\alpha)$ with occupation basis positive coordiantes. Viewing $V$ as a perturbation of the free Hamiltonian $f(\mcN)$, $\alpha$ is the perturbation strength and thus we define the susseptibility
-    \begin{align*}
-        \chi(\alpha) \coloneq \frac{\braket{\varphi(\alpha), a\varphi(\alpha)}}{\alpha}.
-    \end{align*}    
+    Its quadratic form domain is $\mcD(\mcN)$. Expectations of $h(\alpha)$ or $f(\mcN)$ in vectors belonging only to this form domain are understood as quadratic forms. If $\alpha > 0$, we prove below \ref{lem:ground-linear} that there exists a unique normalized ground state $\varphi(\alpha)$ with occupation basis positive coordiantes. Viewing $V$ as a perturbation of the free Hamiltonian $f(\mcN)$, $\alpha$ is the perturbation strength and thus we define induced order parameter and the susseptibility
+    \begin{align}\label{eq:suss}
+        m(\alpha) \coloneq \braket{\varphi(\alpha), a\varphi(\alpha)},\quad \chi(\alpha) \coloneq \frac{m(\alpha)}{\alpha},\quad \alpha > 0.
+    \end{align}    
     Assuming $\alpha_\varphi\geq0$, we have
     \begin{align*}
         E_{mf}(\varphi)
@@ -65,8 +65,6 @@
 
 \subsection{Main results}
 
-    The reduction to $e_0$ and the uniqueness of its minimizing order parameter are proved in Section~\ref{sec:ground-state}.
-
     \begin{theorem}[Uniqueness of the mean-field ground state]\label{thm:ground-uniqueness}
         Let $U>0$ and $\mu\in\mbR$. The functional $E_{mf}$ has exactly one minimizer $\varphi_0\in\mcD_{mf}$ with nonnegative number-basis coefficients. All its normalized complex minimizers are
         \begin{align}\label{eq:ground-minimizer-orbit}
@@ -81,7 +79,7 @@
     \end{theorem}
     \comment{degeneracy at Lobes intersections ?}                                    
 
-    The proof first reduces the nonlinear minmization problem of $E_{mf}$ to the scalar energy $e_0$. A strict two-point correlation inequality, combined with gauge symmetry, shows that the susseptibility is strictly decreasing. Perturbation theory at zero then determines whether $m(\alpha)$ intersects the identity line at a positive order parameter. This yields the phase criterion, uniqueness of the minimizer, and its gauge orbit.
+    \paragraph{Outline of the proof:} We first reduce the nonlinear minimization problem for $E_{mf}$ to the scalar energy $e_0$ in Lemma~\ref{lem:ground-reduction}. After studying the linear ground state in Section~\ref{sec:ground-linear}, perturbation theory at $\alpha=0$ in Section~\ref{sec:ground-zero-response} determines the initial response of the induced order parameter. A strict two-point correlation inequality is established in Proposition~\ref{prop:ground-correlation} of Section~\ref{sec:ground-correlation}. Combined with gauge symmetry in Section~\ref{sec:ground-convexity}, it shows that the susceptibility is strictly decreasing and yields strict convexity of $s\mapsto e_0(\sqrt{s})$. Section~\ref{sec:ground-nonlinear-minimizer} combines this monotonicity with the response at zero to determine whether $m$ intersects the identity line at a positive order parameter, proving the phase criterion and uniqueness of the minimizer up to its gauge orbit.
 
 
 \begin{remark}[Overview of the phase transition]\label{rmk:phase transition}
@@ -107,8 +105,7 @@
     \end{align*}
     Their lattice products are coherent states of the constant mode, with mean particle number $|\Lambda|\abs{\alpha}^2$.
 
-    For $U>0$ and a nondegenerate minimum of $f$, Lemma~\ref{lem:ground-phase-criterion} identifies the Mott region by $m'(0)\leq1$ and the superfluid region by $m'(0)>1$, with boundary $m'(0)=1$. In particular, the vacuum region is $\mu\leq U-1$. The resulting Mott lobes are illustrated schematically in Figure~\ref{fig:phase-diagram}.
-\end{remark}
+    For $U>0$ and a nondegenerate minimum of $f$, Lemma~\ref{lem:ground-phase-criterion} identifies the Mott region by $m'(0)\leq1$ and the superfluid region by $m'(0)>1$, with boundary $m'(0)=1$. In particular, the vacuum region is $\mu\leq U-1$. The resulting Mott lobes are illustrated in Figure~\ref{fig:phase-diagram}.
 
     To compare with the unscaled conventions of \cite{Dynamics_2025,GS_2026}, choose a hopping coefficient $J>0$ and define
     \begin{align*}
@@ -125,11 +122,21 @@
           \braket{\varphi,\mcN(\mcN-1)\varphi}.
     \end{align*}
 
-\begin{figure}[h!]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.3\linewidth]{Media/phase_diagram.png}
-    \caption{Schematic Mott-insulator (MI) and superfluid (SF) phase diagram \cite{PhysRevB.40.546}. The labels $J,U,\mu$ in the image use the unscaled convention: its axes are $J/U_{\mathrm{BH}}=1/(2U)$ and $\mu_{\mathrm{BH}}/U_{\mathrm{BH}}=(\mu+1-U)/(2U)$ in the notation of this paper. Solid curves bound the regions of fixed integer occupation; dashed curves indicate constant mean density. The precise mean-field boundary is given by \eqref{eq:ground-zero-response} with $m'(0)=1$.}
-    \label{fig:phase-diagram}
+    \begin{minipage}[c]{0.53\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{Media/phase_diagram_conventions.pdf}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.43\linewidth}
+        \captionsetup{justification=raggedright,singlelinecheck=false}
+        \caption{Mean-field phase diagram in the variables $1/U$ and $(\mu+1)/U$. The shaded lobes are Mott insulators (MI) with fixed occupation $n=1,2,3$; the unshaded region is superfluid (SF). The solid boundaries are given by $m'(0)=1$ in Lemma~\ref{lem:ground-phase-criterion}. The lower shaded strip is the vacuum region $\mu\leq U-1$. The shifted vertical coordinate preserves the usual lobe geometry in the parameter convention of this paper.}
+        \label{fig:phase-diagram}
+    \end{minipage}
 \end{figure}
+
+\end{remark}
+
+
 
 \comment{include conjecture for sign of $m^{(n)}$}
