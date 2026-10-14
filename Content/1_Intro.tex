@@ -18,17 +18,9 @@
     with
     \begin{align*}
         \mcD(\mcN^k) \coloneq \sett{\varphi=\sum_{n\geq0}\varphi_n\ket{n}\in\ell^2 \ \bigg|\ \sum_{n\geq0}n^{2k}\abs{\varphi_n}^2<\infty},
-        \qquad k=1,2.
+        \qquad k\ge 0.
     \end{align*}
-    Fix $\mu\in\mbR$ and $U>0$, and set $f(n)\coloneq-\mu n+Un^2$ and $V\coloneq a+a^*$. For $\alpha\geq0$, the single-site mean-field Hamiltonian is
-    \begin{align}\label{eq:model-hamiltonian}
-        h(\alpha) \coloneq -\mu\mathcal{N}+U\mathcal{N}^2-\alpha V
-        =f(\mcN)-\alpha V,
-        \qquad \mcD(h(\alpha))\coloneq\mcD(\mcN^2).
-    \end{align}
-    Its quadratic form domain is $\mcD(\mcN)$. Expectations of $h(\alpha)$ or $f(\mcN)$ in vectors belonging only to this form domain are understood as quadratic forms.
-
-    The nonlinear mean-field energy functional is
+    Fix $\mu\in\mbR$ and $U>0$, and set $f(n)\coloneq-\mu n+Un^2$. The nonlinear mean-field energy functional is
     \begin{align}\label{eq:model-functional}
         E_{mf}(\varphi)
         \coloneq \braket{\varphi, f(\mcN) \varphi}
@@ -40,29 +32,60 @@
     \begin{align*}
         \mcD_{mf} \coloneq \sett{\varphi\in\mcD(\mcN)\ \big|\ \norm{\varphi}_{\ell^2}=1}.
     \end{align*}
-    We denote the density by $\rho_\varphi\coloneq\braket{\varphi,\mcN\varphi}$. The order parameter $\alpha_\varphi$ can be complex. The gauge rotations $e^{i\theta\mcN}$ satisfy
+    Notice that the gauge rotations $e^{i\theta\mcN}$ satisfy
     \begin{align}\label{eq:model-gauge}
-        \alpha_{e^{i\theta\mcN}\varphi}=e^{i\theta}\alpha_\varphi,
+        \braket{e^{i\theta\mcN}\varphi, a e^{i\theta\mcN}\varphi} = e^{i\theta}\alpha_\varphi,
         \qquad
         E_{mf}(e^{i\theta\mcN}\varphi)=E_{mf}(\varphi).
     \end{align}
-    Global phase changes also preserve the energy. Uniqueness of the physical minimizer will therefore mean uniqueness up to gauge rotations. After a gauge rotation, we may take $\alpha_\varphi\geq0$, in which case
+    We therefore can restrict the study of $E_{mf}$ to $\alpha_\varphi \ge 0$. Global phase changes also preserve the energy. 
+ 
+    Let $V\coloneq a+a^*$. For $\alpha\geq0$, the linearized mean-field Hamiltonian is
+    \begin{align}\label{eq:model-hamiltonian}
+        h(\alpha) \coloneq f(\mcN)-\alpha V,
+        \qquad \mcD(h(\alpha))\coloneq\mcD(\mcN^2).
+    \end{align}
+    Its quadratic form domain is $\mcD(\mcN)$. Expectations of $h(\alpha)$ or $f(\mcN)$ in vectors belonging only to this form domain are understood as quadratic forms. If $\alpha > 0$, we prove below \ref{lem:ground-linear} that there exists a unique normalized ground state $\varphi(\alpha)$ with occupation basis positive coordiantes. Viewing $V$ as a perturbation of the free Hamiltonian $f(\mcN)$, $\alpha$ is the perturbation strength and thus we define the susseptibility
+    \begin{align*}
+        \chi(\alpha) \coloneq \frac{\braket{\varphi(\alpha), a\varphi(\alpha)}}{\alpha}.
+    \end{align*}    
+    Assuming $\alpha_\varphi\geq0$, we have
     \begin{align*}
         E_{mf}(\varphi)
         =\alpha_\varphi^2+\bk{\varphi}{h(\alpha_\varphi)\varphi}.
     \end{align*}
-    
-    We denote the linear ground-state energy and the reduced energy by
+    We denote the density by $\rho_\varphi\coloneq\braket{\varphi,\mcN\varphi}$ and the linear ground-state energy and the reduced energy
     \begin{align}\label{eq:model-reduced-energy}
         \lambda(\alpha)\coloneq\inf\sigma(h(\alpha)),
         \qquad
         e_0(\alpha)\coloneq\alpha^2+\lambda(\alpha),
         \qquad \alpha\geq0.
     \end{align}
+    \comment{only one of the two notations should be needed}
+
+\subsection{Main results}
+
     The reduction to $e_0$ and the uniqueness of its minimizing order parameter are proved in Section~\ref{sec:ground-state}.
 
+    \begin{theorem}[Uniqueness of the mean-field ground state]\label{thm:ground-uniqueness}
+        Let $U>0$ and $\mu\in\mbR$. The functional $E_{mf}$ has exactly one minimizer $\varphi_0\in\mcD_{mf}$ with nonnegative number-basis coefficients. All its normalized complex minimizers are
+        \begin{align}\label{eq:ground-minimizer-orbit}
+            e^{i\gamma}e^{i\theta\mcN}\varphi_0,
+            \qquad \gamma,\theta\in\mbR.
+        \end{align}
+        Moreover, $s\mapsto e_0(\sqrt{s})$ is strictly convex on $[0,\infty)$, and $\braket{\varphi_0, a \varphi_0} \ge 0$ is the unique minimizer of $e_0$ and
+        \begin{align}\label{eq:ground-self-consistency}
+            E_{mf}(\varphi_0)=\min_{\alpha\geq0}e_0(\alpha).
+        \end{align}
+        If $\alpha_0>0$, every coefficient of $\varphi_0$ is strictly positive. If $\alpha_0=0$, then $\varphi_0=\ket{n_0}$, where $n_0$ is the unique minimizing integer of $f$.
+    \end{theorem}
+    \comment{degeneracy at Lobes intersections ?}                                    
+
+    The proof first reduces the nonlinear minmization problem of $E_{mf}$ to the scalar energy $e_0$. A strict two-point correlation inequality, combined with gauge symmetry, shows that the susseptibility is strictly decreasing. Perturbation theory at zero then determines whether $m(\alpha)$ intersects the identity line at a positive order parameter. This yields the phase criterion, uniqueness of the minimizer, and its gauge orbit.
+
+
 \begin{remark}[Overview of the phase transition]\label{rmk:phase transition}
-    Let $\varphi_0$ be the normalized nonnegative minimizer of $E_{mf}$ and $\alpha_0\coloneq\alpha_{\varphi_0}$, whose uniqueness is proved in Theorem~\ref{thm:ground-uniqueness}. We call $\alpha_0=0$ the Mott regime and $\alpha_0>0$ the superfluid regime, following the mean-field description in \cite{PhysRevB.40.546,Dynamics_2025,GS_2026}. In the Mott regime, $\varphi_0=\ket{n_0}$, with $n_0$ the unique minimizing integer of $f$: the occupation at every site is fixed. The number-state degeneracies occur at $\mu=U(2n+1)$, $n\in\mbN$; Lemma~\ref{lem:ground-phase-criterion} shows that these points belong to the superfluid regime.
+    Let $\varphi_0$ be the normalized nonnegative minimizer of $E_{mf}$ and $\alpha_0\coloneq\alpha_{\varphi_0}$, whose uniqueness is proved in Theorem~\ref{thm:ground-uniqueness}. We call $\alpha_0=0$ the Mott regime and $\alpha_0>0$ the superfluid regime, following the mean-field description in \cite{PhysRevB.40.546,Dynamics_2025,GS_2026}. In the Mott regime, $\varphi_0=\ket{n_0}$, with $n_0$ the unique minimizing integer of $f$: the occupation is fixed. The number-state degeneracies occur at $\mu=U(2n+1)$, $n\in\mbN$; Lemma~\ref{lem:ground-phase-criterion} shows that these points belong to the superfluid regime.
 
     The physical role of $\alpha_0$ is visible directly in a lattice product state. On a finite lattice $\Lambda$, set $\Phi_\Lambda\coloneq\varphi_0^{\otimes|\Lambda|}$ and let $a_x$ denote the annihilation operator at site $x$. For distinct sites,
     \begin{align*}
@@ -102,9 +125,11 @@
           \braket{\varphi,\mcN(\mcN-1)\varphi}.
     \end{align*}
 
-\begin{figure}[htbp]
+\begin{figure}[h!]
     \centering
-    \includegraphics[width=0.47\linewidth]{Media/phase_diagram.png}
-    \caption{Schematic Mott-insulator (MI) and superfluid (SF) phase diagram, as in \cite[Figure~1]{GS_2026}, following \cite{PhysRevB.40.546}. The labels $J,U,\mu$ in the image use the unscaled convention: its axes are $J/U_{\mathrm{BH}}=1/(2U)$ and $\mu_{\mathrm{BH}}/U_{\mathrm{BH}}=(\mu+1-U)/(2U)$ in the notation of this paper. Solid curves bound the regions of fixed integer occupation; dashed curves indicate constant mean density. The precise mean-field boundary is given by \eqref{eq:ground-zero-response} with $m'(0)=1$.}
+    \includegraphics[width=0.3\linewidth]{Media/phase_diagram.png}
+    \caption{Schematic Mott-insulator (MI) and superfluid (SF) phase diagram \cite{PhysRevB.40.546}. The labels $J,U,\mu$ in the image use the unscaled convention: its axes are $J/U_{\mathrm{BH}}=1/(2U)$ and $\mu_{\mathrm{BH}}/U_{\mathrm{BH}}=(\mu+1-U)/(2U)$ in the notation of this paper. Solid curves bound the regions of fixed integer occupation; dashed curves indicate constant mean density. The precise mean-field boundary is given by \eqref{eq:ground-zero-response} with $m'(0)=1$.}
     \label{fig:phase-diagram}
 \end{figure}
+
+\comment{include conjecture for sign of $m^{(n)}$}

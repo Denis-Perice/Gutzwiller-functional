@@ -136,8 +136,7 @@ e^{-\beta(f(\mathcal N)-JrV)}
 \right)
 \right\}.
 \end{align*}
-Moreover, for every fixed $r\geq0$, the minimization over
-$\rho\in\mathcal D_{\rm mf}$ is attained at
+Moreover, for every fixed $r\geq0$, the minimizer is 
 \begin{align*}
 \rho_r
 =
@@ -491,25 +490,373 @@ so different phases give distinct states. Thus the minimizer is unique
 only up to gauge transformations.
 \end{proof}
 
-Denote by 
-\begin{proposition}
-   For $r>0$,  we have 
-    \begin{align*}
-        g_\beta(r)=\frac{4\beta}{r} \left( \int_{0}^{1} C_a (t) dt -r^2\right)
-    \end{align*}
-\end{proposition}
+
 
 \subsection{Unique minimizer for the linearized problem}
-Here in this section, the choice of $f(\mathcal N )$ does matter. Indeed, it is important to have the quadratic term $\frac{U}{2} \mathcal N ^2$, with $U>0$.
-\subsubsection{Finite-dimensional cutoff and strict decrease}
-Denote by 
+Here in this section, the choice of $f(\mathcal N )$ does matter. Indeed, it is important to have the quadratic term $\frac{U}{2} \mathcal N ^2$, with $U>0$. Define the linear Hamiltonian and recall some terms 
+\begin{align}
+h_r&=f(\mathcal N)-JrV,
+&Z\equiv Z_\beta(r)&=\operatorname{Tr}(e^{-\beta h_r}),
+\label{eq:Hz}\\
+\rho_r&=Z_\beta(r)^{-1}e^{-\beta h_r},
+&g_\beta(r)&=Jr^2-\frac1\beta\log Z_\beta(r).
+\label{eq:rhog}
+\end{align} 
+We use
+\begin{equation}
+m_\beta(r)=\operatorname{Tr}(V\rho_r),\qquad
+f_\beta(r)=\frac{m_\beta(r)}r\quad(r>0).
+\label{eq:response}
+\end{equation}
+Let $a(t):=e^{-t\beta h_r}ae^{t\beta h_r}$ and  define the correlation
+\begin{equation}
+C_a(t):=\langle a\,a(t)\rangle=\frac1{Z_\beta(r)}\rm Tr\bigl(e^{-(1-t)\beta h_r}ae^{-t\beta h_r}a\bigr),\qquad 0\leq t\leq1.
+\end{equation}
 \begin{proposition}
    For $r>0$,  we have 
     \begin{align*}
-        g_\beta(r)=\frac{4\beta}{r} \left( \int_{0}^{1} C_a (t) dt -r^2\right)
+        \frac d{dr} f_\beta (r)=\frac{4\beta}{r} \left( \int_{0}^{1} C_a (t) dt -r^2\right)
     \end{align*}
 \end{proposition}
+\begin{proof}
+   For a self-adjoint family $H(x)=H_0-xA$, differentiation of an exponential is not generally the same as multiplication by $\beta A$, because $A$ need not commute with $H(x)$. The correct formula is
+\begin{equation}\frac d{dx}e^{-\beta H(x)}=\beta\int_0^1 e^{-(1-t)\beta H(x)}Ae^{-t\beta H(x)}\,dt.\end{equation}
+The sign is positive because $\partial_x H=-A$. Taking the trace and using cyclicity yields
+\[\frac{dZ}{dx}=\beta {\rm Tr}(e^{-\beta H(x)}A),\qquad \frac d{dx}\left[\frac1\beta\log Z\right]=\langle A\rangle.\]
+For observables $A,B$, introduce the bilinear form
+\begin{equation}\mathcal D(A,B):=\frac1Z\int_0^1{\rm Tr}\bigl(e^{-(1-t)\beta h_\alpha}Ae^{-t\beta h_\alpha}B\bigr)\,dt.\end{equation}
+There is no adjoint implicit in this definition. It is bilinear, not sesquilinear. Differentiating the normalized expectation once more gives
+\begin{equation}\frac{d^2}{dx^2}\left[\frac1\beta\log Z\right]=\beta\bigl(\mathcal D(A,A)-\langle A\rangle^2\bigr).\end{equation}
+The second term is the derivative of the normalizing factor $Z^{-1}$.  Define the self-adjoint observable
+\[Y=i(a^*-a)\]
+and the two-real-parameter Hamiltonian
+\[h(x,y)=f(\mathcal N )-xV-yY=f(\mathcal N )-(x+iy)a^*-(x-iy)a,\qquad (x,y)\in\mathbb R^2.\]
+Let
+\[p(x,y)=\frac1\beta\log{\rm Tr} e^{-\beta h(x,y)},\qquad P(u)=p(u,0)\quad(u\geq0).\]
+For $U_\theta=e^{i\theta \mathcal N}$, evaluation on the number basis gives
+\[U_\theta aU_\theta^*=e^{-i\theta}a,\qquad U_\theta a^*U_\theta^*=e^{i\theta}a^*,\qquad U_\theta f(\mathcal N )U_\theta^*=f(\mathcal{N}).\]
+Thus rotating $x+iy$ only conjugates the Hamiltonian by a unitary. Unitary invariance of the trace shows that
+\begin{equation}p(x,y)=P\left(\sqrt{x^2+y^2}\right).\end{equation}
+Since $P'(\alpha)=m_\beta(\alpha)$, radial differentiation at $(x,y)=(\alpha,0)$, with $\alpha>0$, gives
+\begin{equation}p_{xx}(\alpha,0)=m_\beta'(\alpha),\qquad p_{yy}(\alpha,0)=\frac{m_\beta(\alpha)}\alpha.\end{equation}
+For clarity, if $u=\sqrt{x^2+y^2}$, then
+\[p_y=P'(u)\frac yu,\qquad p_{yy}=P''(u)\frac{y^2}{u^2}+P'(u)\left(\frac1u-\frac{y^2}{u^3}\right).\]
+At $y=0$, this is exactly $P'(\alpha)/\alpha$.
+At $(\alpha,0)$, $\langle Y\rangle=0$,  whereas $\rho^T=\rho$. This gives
+\[m_\beta'(\alpha)=\beta\bigl(\mathcal D(V,V)-m^2\bigr),\qquad \frac{m_\beta(\alpha)}\alpha=\beta\mathcal D(Y,Y).\]
+Expand each bilinear form without changing any operator order:
+\begin{align*}
+\mathcal D(V,V)&=\mathcal D(a,a)+\mathcal D(a,a^*)+\mathcal D(a^*,a)+\mathcal D(a^*,a^*),\\
+\mathcal D(Y,Y)&=-\mathcal D(a^*,a^*)+\mathcal D(a^*,a)+\mathcal D(a,a^*)-\mathcal D(a,a).
+\end{align*}
+The mixed terms cancel on subtraction. Moreover, for each $t$,
+\begin{align*}
+\rm Tr(e^{-(1-t)\beta h_\alpha}a^*e^{-t\beta h_\alpha}a^*)&=\rm Tr(ae^{-t\beta h_\alpha}ae^{-(1-t)\beta h_\alpha})\\
+&=\rm Tr(e^{-(1-t)\beta h_\alpha}ae^{-t\beta h_\alpha}a).
+\end{align*}
+The first equality is transposition; the second is cyclicity. Therefore $\mathcal D(a^*,a^*)=\mathcal D(a,a)$, and
+\[\mathcal D(V,V)-\mathcal D(Y,Y)=4\mathcal D(a,a).\]
+Using $m=2r$, we find
+\begin{equation}m_\beta'(\alpha)-\frac{m_\beta(\alpha)}\alpha=4\beta\bigl(\mathcal D(a,a)-r^2\bigr).\end{equation}
+Finally,
+\[f_\beta'(\alpha)=\frac1\alpha\left[m_\beta'(\alpha)-\frac{m_\beta(\alpha)}\alpha\right],\qquad \mathcal D(a,a)=\int_0^1 C_a(t)\,dt.\]
+\end{proof}
+
+
+
+
+
+
+
+
+
+
+
+\subsubsection{Finite-dimensional cutoff and strict decrease}
+
+
+\paragraph{The exact two-copy change of variables and transformed Hamiltonian}
+
+On $\mathcal \ell^2(\mathbb C )\otimes \ell^2(\mathbb C )$, set
+\[
+a_1:=a\otimes I,\qquad a_2:=I\otimes a,\qquad
+L_r:=h_r\otimes I+I\otimes h_r.
+\]
+Define two new annihilation operators
+\begin{equation}
+b:=\frac{a_1+a_2}{\sqrt2},\qquad
+c:=\frac{a_1-a_2}{\sqrt2},\qquad
+N_b=b^*b,\quad N_c=c^*c,\quad M=N_b+N_c.
+\label{eq:bc}
+\end{equation}
+These relations are imposed on the full bosonic space.  On finite-support
+vectors, the canonical commutation relations imply
+\[
+[b,b^*]=[c,c^*]=I,\qquad [b,c]=[b,c^*]=0,
+\qquad M=\mathcal N_1+\mathcal N_2.
+\]
+The corresponding number basis is
+\begin{equation}
+|p,q\rangle=\frac{(b^*)^p(c^*)^q}{\sqrt{p!q!}}|0,0\rangle,
+\qquad p,q\geq0.
+\label{eq:bcbasis}
+\end{equation}
+It is orthonormal by the commutation relations and complete because
+$a_1^*,a_2^*$ are linear combinations of $b^*,c^*$ in each fixed
+total-number sector.  Thus changing to this basis is unitary.
+\begin{proposition} We have 
+    \begin{equation}C_a(t)-r^2=\frac1{Z^2}\rm Tr\bigl(e^{-(1-t)\beta L}ce^{-t\beta L}c\bigr).\end{equation}
+\end{proposition}
+\begin{proof}
+    We have \[e^{-\beta L}=e^{-\beta h_r}\otimes e^{-\beta h_r},\qquad \rm Tr ( e^{-\beta L})=Z^2.\]
+Write $\langle\cdot\rangle_L$ for this two-copy expectation. The factorization means, for example,
+\[\langle A\otimes B\rangle_L=\langle A\rangle\,\langle B\rangle.\]
+The same-copy correlations equal their original one-copy values:
+\[\langle a_1a_1(t)\rangle_L=C_a(t),\qquad \langle a_2a_2(t)\rangle_L=C_a(t).\]
+The different-copy correlations factor:
+\[\langle a_1a_2(t)\rangle_L=\langle a_2a_1(t)\rangle_L=r^2.\]
+Indeed, a one-point imaginary-time expectation is constant:
+\[Z^{-1}\rm Tr(e^{-(1-t)\beta h_r}ae^{-t\beta h_r})=Z^{-1}\rm Tr(e^{-\beta h_r}a)=r.\]
+Expanding both copies of $c$, and using the four correlations above, we obtain
+\begin{equation}\begin{aligned}\langle c\,c(t)\rangle_L&=\frac12\bigl(C_a(t)+C_a(t)-r^2-r^2\bigr)\\&=C_a(t)-r^2.\end{aligned}\end{equation}
+\end{proof}
+
+
+
+\begin{proposition}
+    We have 
+    \begin{equation}\begin{aligned}
+L_r={}&\frac U4(N_b^2+N_c^2+4N_bN_c)+(J -\mu -\frac U4) M\\
+&+\frac U4\bigl((b^*)^2c^2+(c^*)^2b^2\bigr)-\sqrt2J\alpha(b+b^*).
+\end{aligned}\end{equation}
+\end{proposition}
+
+\begin{proof}
+    Set $S=b^*c+c^*b$. The inverse relations in (3.1) give
+\[N_1=\frac12(M+S),\qquad N_2=\frac12(M-S).\]
+Adding the two squares cancels the cross terms, even before using any commutation relation between $M$ and $S$:
+\[N_1^2+N_2^2=\frac12(M^2+S^2).\]
+To expand $S^2$, write its four terms separately:
+\begin{align*}
+(b^*c)(b^*c)&=(b^*)^2c^2,\\
+(c^*b)(c^*b)&=(c^*)^2b^2,\\
+(b^*c)(c^*b)&=b^*(N_c+1)b=N_bN_c+N_b,\\
+(c^*b)(b^*c)&=c^*(N_b+1)c=N_bN_c+N_c.
+\end{align*}
+We used the fact that different modes commute, together with $cc^*=N_c+1$ and $bb^*=N_b+1$. Therefore
+\[S^2=(b^*)^2c^2+(c^*)^2b^2+2N_bN_c+N_b+N_c.\]
+Since $M^2=N_b^2+N_c^2+2N_bN_c$, this gives
+\[N_1^2+N_2^2=\frac12\bigl(N_b^2+N_c^2+4N_bN_c+N_b+N_c+(b^*)^2c^2+(c^*)^2b^2\bigr).\]
+The sources add to
+\[-\alpha(a_1+a_1^*+a_2+a_2^*)=-\sqrt2\alpha(b+b^*).\]
+\end{proof}
+
+\begin{proposition}
+    Introduce
+\begin{equation}R=e^{i\pi N_c/2}.\end{equation}
+Then, we have 
+\begin{equation}\begin{aligned}
+\tilde L_\alpha:=RL_\alpha R^*={}&\frac U4(N_b^2+N_c^2+4N_bN_c)+\left(J-\mu-\frac U4\right)(N_b+N_c)\\
+&-\frac U4\bigl((b^*)^2c^2+(c^*)^2b^2\bigr)-\sqrt2J\alpha(b+b^*).
+\end{aligned}\end{equation}
+Its diagonal entries are
+\begin{equation}
+d_{p,q}=\frac U4(p^2+q^2+4pq)
+ +\left(J-\mu-\frac U4\right)(p+q).
+\label{eq:diagonal}
+\end{equation}
+The only nonzero off-diagonal entries, together with their transposes,
+are
+\begin{align}
+\langle p+1,q|\widetilde L_r|p,q\rangle
+ &=-\sqrt2 Jr\sqrt{p+1},\label{eq:sourceentry}\\
+\langle p-2,q+2|\widetilde L_r|p,q\rangle
+ &=-\frac U4\sqrt{p(p-1)(q+1)(q+2)},\quad p\geq2.
+\label{eq:pairentry}
+\end{align}
+In particular, all off-diagonal entries are nonpositive for $r\geq0$.
+\end{proposition}
+\begin{proof}
+    In the $b,c$ number basis, $R\ket{p,q}=i^q\ket{p,q}$. In particular,
+\begin{align*}
+RcR^*\ket{p,q}&=(-i)^q\sqrt q\,i^{q-1}\ket{p,q-1}\\
+&=-i\sqrt q\ket{p,q-1}=-ic\ket{p,q}.
+\end{align*}
+Consequently,
+\[RcR^*=-ic,\qquad Rc^*R^*=ic^*,\qquad RbR^*=b.\]
+Both pair-transfer terms change sign:
+\[R(b^*)^2c^2R^*=-(b^*)^2c^2,\qquad R(c^*)^2b^2R^*=-(c^*)^2b^2.\]
+The number terms and the $b$-source do not change.
+    The diagonal entry at $\ket{p,q}$ is
+\begin{equation}d_{p,q}=\frac U4(p^2+q^2+4pq)+\left(J-\mu -\frac U4\right)(p+q).\end{equation}
+Its sign can be either positive or negative, depending on the paramter of the model. The source term produces
+\[\bra{p+1,q}\tilde L\ket{p,q}=-\sqrt2J \alpha\sqrt{p+1},\]
+and the transpose transition has the same coefficient. The term $-\frac U4(c^*)^2b^2$ produces, for $p\geq2$,
+\[\bra{p-2,q+2}\tilde L\ket{p,q}=-\frac U4\sqrt{p(p-1)(q+1)(q+2)}.\]
+Its adjoint gives the reversed transition. These are all the off-diagonal entries. Each is nonpositive for $U>0$ and $\alpha\geq0$.
+This is an entrywise statement in the particular basis $|p,q\rangle $. It is not the assertion that $-\tilde L$ is positive as a self-adjoint operator.
+\end{proof}
+
+\paragraph{Finite-dimensional projection and Dyson expansion for the associated  matrices}
+
+Let
+\[
+\mathcal H_K=\operatorname{span}\{|p,q\rangle:p+q\leq K\},
+\qquad P_K\text{ the orthogonal projection onto }\mathcal H_K.
+\]
+The projected two-copies Hamiltonian, acting on $\mathcal H_K$, is
+\[
+\widetilde L_{r,K}=P_K\widetilde L_rP_K=D_K-T_K,
+\]
+where $D_K$ is diagonal and $T_K$ is minus the off-diagonal part.
+Thus $(T_K)_{v,w}\geq0$ and $(T_K)_{v,v}=0$.
+Define 
+\begin{align}
+E^K_\tau:=e^{-\tau\widetilde L_{r,K}}. 
+\end{align}
+
+\begin{proposition}[Finite matrix positivity and a retained path]
+\label{prop:finitepositivity}
+For $\tau\geq0$, every entry of $E^K_\tau$ is nonnegative and
+\begin{equation}
+(E^K_\tau)_{v,v}\geq e^{-\tau d_v}>0.
+\label{eq:zeropath}
+\end{equation}
+Set
+\begin{equation}
+d_* =\max\left\{0,\ J-\mu,\ \frac U2+2(J-\mu)\right\}.
+\label{eq:dstar}
+\end{equation}
+For $K\geq2$ and $\tau>0$,
+\begin{equation}
+(E^K_\tau)_{(0,2),(0,0)}
+\geq\frac{\sqrt2 U(Jr)^2}{6}\tau^3e^{-\tau d_*}.
+\label{eq:finitepath}
+\end{equation}
+The right-hand side is strictly positive when $r>0$ and is independent
+of $K$.
+\end{proposition}
+
+\begin{proof}
+Differentiate $e^{-(\tau-s)D_K}E^K_s$ with respect to $s$.  The two
+terms containing $D_K$ cancel and the result is
+$e^{-(\tau-s)D_K}T_KE^K_s$.  Integration gives
+\[
+E^K_\tau=e^{-\tau D_K}
+ +\int_0^\tau e^{-(\tau-s)D_K}T_KE^K_s\,ds.
+\]
+Iteration yields
+\begin{align}
+E^K_\tau=e^{-\tau D_K}
++\sum_{j\geq1}\int_{0<t_1<\cdots<t_j<\tau}
+&e^{-(\tau-t_j)D_K}T_K e^{-(t_j-t_{j-1})D_K}
+\cdots T_K e^{-t_1D_K}\,dt_1\cdots dt_j.
+\label{eq:dyson}
+\end{align}
+For $j=1$ the integrand is
+$e^{-(\tau-t_1)D_K}T_Ke^{-t_1D_K}$.
+The last factor $e^{-t_1D_K}$ is the free evolution from time zero to
+the earliest insertion time. The $j$th term has norm at most
+\[
+e^{\tau\|D_K\|}\|T_K\|^j\frac{\tau^j}{j!}.
+\]
+Indeed, the lengths of the $j+1$ exponential intervals add to $\tau$,
+and the ordered time simplex has volume $\tau^j/j!$.
+The resulting series converges absolutely in norm.  To also verify its
+equality to the exponential, the remainder after $j$ substitutions is
+bounded by
+\[
+e^{\tau(\|D_K\|+\|T_K\|)}
+\frac{(\tau\|T_K\|)^{j+1}}{(j+1)!},
+\]
+which tends to zero. Each diagonal exponential has strictly positive diagonal entries and
+zero off-diagonal entries.  Every entry of $T_K$ is nonnegative.
+Matrix multiplication, summation, and integration preserve entrywise
+nonnegativity.  This proves positivity and the zero-insertion bound
+\eqref{eq:zeropath}.  These are entrywise statements, not inequalities
+in the order of self-adjoint quadratic forms. To prove \eqref{eq:finitepath}, retain just the path
+\[
+(0,0)\longrightarrow(1,0)\longrightarrow(2,0)
+\longrightarrow(0,2).
+\]
+Its three $T_K$ coefficients are
+\[
+\sqrt2 Jr,\qquad 2Jr,\qquad U/2.
+\]
+Their product is $\sqrt2 U(Jr)^2$.  The corresponding diagonal energies
+are
+\[
+0,\qquad J-\mu,\qquad U/2+2(J-\mu),\qquad U/2+2(J-\mu),
+\]
+all at most $d_*$.  Insertions of the basis identity into
+\eqref{eq:dyson} show that a path $(v_0,\ldots,v_j)$ contributes
+\begin{equation}
+\left(\prod_{k=1}^j(T_K)_{v_k,v_{k-1}}\right)
+\int_{0<t_1<\cdots<t_j<\tau}
+\exp\left(-\sum_{k=0}^j(t_{k+1}-t_k)d_{v_k}\right)
+\,dt_1\cdots dt_j,
+\label{eq:pathformula}
+\end{equation}
+where $t_0=0$, $t_{j+1}=\tau$.  For the selected path the exponential
+is at least $e^{-\tau d_*}$; the time simplex has volume $\tau^3/6$.
+All other paths have nonnegative contributions.  This proves the bound.
+\end{proof}
+\begin{proposition}[A finite trace with a strictly positive summand]
+\label{prop:finitetrace}
+Let $c_K=P_KcP_K$ and $K\geq2$.  For $\tau>0$, $\sigma\geq0$, and
+$r>0$,
+\begin{equation}
+\operatorname{Tr}_{\mathcal H_K}(E^K_\tau c_KE^K_\sigma c_K)
+\geq\frac{U(Jr)^2}{3}\tau^3e^{-(\tau+\sigma)d_*}>0.
+\label{eq:finitetrace}
+\end{equation}
+\end{proposition}
 \subsubsection{Infinite-dimensional extension and removal of the cutoff}
+\begin{proposition}[Entrywise convergence]
+\label{prop:recovery}
+Fix $r\geq0$.  For every $\tau>0$,
+\begin{equation}
+e^{-\tau\widetilde L_{r,K}}P_K
+\longrightarrow e^{-\tau\widetilde L_r}
+\quad\text{strongly as }K\to\infty.
+\label{eq:semigroupconv}
+\end{equation}
+Consequently, if $E_\tau=e^{-\tau\widetilde L_r}$, every entry of
+$E_\tau$ in the $b,c$ basis is nonnegative, and
+\begin{align}
+(E_\tau)_{v,v}&\geq e^{-\tau d_v},\label{eq:fulldiagonal}\\
+(E_\tau)_{(0,2),(0,0)}
+&\geq\frac{\sqrt2 U(Jr)^2}{6}\tau^3e^{-\tau d_*}.
+\label{eq:fullpath}
+\end{align}
+\end{proposition}
+\begin{proof}
+    
+\end{proof}
+
+\begin{proposition}[Trace bounds and recovery of the correlation]
+\label{prop:tracebounds}
+For $\tau,\sigma\geq0$ with $\tau+\sigma>0$, the  trace quantity
+\[
+\mathcal T_r(\tau,\sigma)=\operatorname{Tr}(E_\tau cE_\sigma c)
+\]
+is well-defined.  It is the convergent sum of its nonnegative matrix-entry
+contributions.  In particular, for $\tau>0$, $\sigma\geq0$,
+\begin{equation}
+\mathcal T_r(\tau,\sigma)
+\geq\sqrt2(E_\tau)_{(0,2),(0,0)}
+               (E_\sigma)_{(0,1),(0,1)}
+\geq\frac{U(Jr)^2}{3}\tau^3e^{-(\tau+\sigma)d_*}.
+\label{eq:tracebound}
+\end{equation}
+Also $\mathcal T_r(\tau,\sigma)=\mathcal T_r(\sigma,\tau)$.
+\end{proposition}
+\begin{proof}
+    
+\end{proof}
+
+
+
 
 \subsubsection{Zero temperature case}
 

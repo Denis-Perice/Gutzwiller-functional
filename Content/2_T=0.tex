@@ -1,21 +1,5 @@
 \section{Ground state results}\label{sec:ground-state}
 
-\begin{theorem}[Uniqueness of the mean-field ground state]\label{thm:ground-uniqueness}
-    Let $U>0$ and $\mu\in\mbR$. The functional $E_{mf}$ has exactly one minimizer $\varphi_0\in\mcD_{mf}$ with nonnegative number-basis coefficients. All its normalized complex minimizers are
-    \begin{align}\label{eq:ground-minimizer-orbit}
-        e^{i\gamma}e^{i\theta\mcN}\varphi_0,
-        \qquad \gamma,\theta\in\mbR.
-    \end{align}
-    Moreover, $s\mapsto e_0(\sqrt{s})$ is strictly convex on $[0,\infty)$, and $e_0$ has a unique minimizer $\alpha_0\geq0$, satisfying
-    \begin{align}\label{eq:ground-self-consistency}
-        \alpha_{\varphi_0}=\alpha_0,
-        \qquad
-        E_{mf}(\varphi_0)=\min_{\alpha\geq0}e_0(\alpha).
-    \end{align}
-    If $\alpha_0>0$, every coefficient of $\varphi_0$ is strictly positive. If $\alpha_0=0$, then $\varphi_0=\ket{n_0}$, where $n_0$ is the unique minimizing integer of $f$.
-\end{theorem}
-
-    The proof first reduces the nonlinear problem to the scalar energy $e_0$. A strict two-point correlation inequality, combined with gauge symmetry, shows that $m(\alpha)/\alpha$ is strictly decreasing. Perturbation theory at zero then determines whether $m(\alpha)$ intersects the identity line at a positive order parameter. This yields the phase criterion, uniqueness of the minimizer, and its gauge orbit.
 
 \subsection{The linear ground state and the variational reduction}
 
@@ -190,6 +174,37 @@
     \end{align*}
     Consequently, the function $F(s)\coloneq e_0(\sqrt{s})$, $s\geq0$, satisfies $F''(s)>0$ for $s>0$ and is strictly convex on $[0,\infty)$.
 \end{lem}
+
+\begin{remark}[Susceptibility interpretation]
+The strict inequality has an interpretation in terms of the static response to a complex source. With $U$ and $\mu$ fixed, consider
+\begin{equation*}
+    \widetilde h(x,y)=f(N)-(x+iy)a^*-(x-iy)a,
+    \qquad (x,y)\in\mathbb R^2\,,
+\end{equation*}
+and write $\widetilde\lambda(x,y)=\inf\sigma(\widetilde h(x,y))$. The longitudinal and transverse susceptibilities, normalized as the responses of the real and imaginary parts of the ground-state expectation of $a$ to $x$ and $y$, respectively, are
+\begin{align*}
+    \chi_{\parallel}(\alpha)
+    &:=-\frac12\partial_x^2\widetilde\lambda(\alpha,0)
+      =m'(\alpha)\,,\\
+    \chi_{\perp}(\alpha)
+    &:=-\frac12\partial_y^2\widetilde\lambda(\alpha,0)
+      =\frac{m(\alpha)}{\alpha}\,,
+    \qquad \alpha>0\,.
+\end{align*}
+These identities follow from the Hellmann--Feynman formula and gauge covariance, as shown in the proof. The preceding lemma therefore gives
+\begin{equation*}
+    \frac{d}{d\alpha}\frac{m(\alpha)}{\alpha}
+    =\frac{\chi_{\parallel}(\alpha)-\chi_{\perp}(\alpha)}{\alpha}<0\,.
+\end{equation*}
+Thus, at every positive source strength, the order parameter responds more strongly to a transverse source perturbation than to a longitudinal perturbation of the same magnitude. The transverse direction is the phase direction in the complex order-parameter plane.
+
+This inequality holds along the entire curve of ground states with prescribed source. Consequently, the self-consistency equation $m(\alpha)=\alpha$ has at most one positive solution. At any such solution $\alpha_0$, it also yields
+\begin{equation*}
+    e_0''(\alpha_0)
+    =2\bigl(1-\chi_{\parallel}(\alpha_0)\bigr)>0\,,
+\end{equation*}
+which expresses strict stability against variations of the order-parameter amplitude.
+\end{remark}
 
 \begin{proof}
     We compare the response to a real source with the response to a change of its phase. For $\alpha>0$, differentiation of the simple ground eigenvalue gives
