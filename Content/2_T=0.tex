@@ -179,7 +179,34 @@
         \ket{n,\ell}_{b,c}
         \coloneq\frac{(b^*)^n(c^*)^\ell}{\sqrt{n!\,\ell!}}\Omega.
     \end{align*}
-    All coefficientwise positivity statements below refer to this basis. Put $N_b\coloneq b^*b$, $N_c\coloneq c^*c$, and $S\coloneq N_b+N_c$. Direct expansion gives
+    All coefficientwise positivity statements below refer to this basis. Put $N_b\coloneq b^*b$, $N_c\coloneq c^*c$, and $S\coloneq N_b+N_c$. To compute the rotated Hamiltonian, set $\mcN_1\coloneq\mcN\otimes1$ and $\mcN_2\coloneq1\otimes\mcN$. The inverse transformation gives
+    \begin{align*}
+        &a_1=\frac{b+ic}{\sqrt2},\qquad a_2=\frac{b-ic}{\sqrt2},\\
+        &\mcN_1=\frac12\bigl(S+i(b^*c-c^*b)\bigr),\qquad
+        \mcN_2=\frac12\bigl(S-i(b^*c-c^*b)\bigr).
+    \end{align*}
+    The following computations hold first on finite linear combinations of two-mode number vectors. Since $[b,b^*]=[c,c^*]=1$ and operators belonging to different modes commute,
+    \begin{align*}
+        &(b^*c)(c^*b)=N_b(N_c+1),\\
+        &(c^*b)(b^*c)=N_c(N_b+1).
+    \end{align*}
+    Expanding the square therefore yields
+    \begin{align*}
+        (b^*c-c^*b)^2
+        &=(b^*)^2c^2+(c^*)^2b^2
+          -N_b(N_c+1)-N_c(N_b+1)\\
+        &=(b^*)^2c^2+(c^*)^2b^2-2N_bN_c-N_b-N_c.
+    \end{align*}
+    Adding the squares of $\mcN_1$ and $\mcN_2$ cancels the mixed terms involving $S$, so
+    \begin{align*}
+        \mcN_1^2+\mcN_2^2
+        &=\frac12\bigl(S^2-(b^*c-c^*b)^2\bigr)\\
+        &=\frac12\bigl(N_b^2+N_c^2+4N_bN_c+N_b+N_c\\
+        &\hspace{3em}-(b^*)^2c^2-(c^*)^2b^2\bigr).
+    \end{align*}
+    Finally, $\mcN_1+\mcN_2=S$ and
+    $a_1+a_1^*+a_2+a_2^*=\sqrt2(b+b^*)$. Substituting these identities into
+    $\mathbb H=U(\mcN_1^2+\mcN_2^2)-\mu(\mcN_1+\mcN_2)-\alpha(a_1+a_1^*+a_2+a_2^*)$ gives
     \begin{align}\label{eq:ground-rotated-hamiltonian}
         \mathbb H={}&
         \frac U2\bigl(N_b^2+N_c^2+4N_bN_c+N_b+N_c\bigr)-\mu S\notag\\
@@ -188,7 +215,7 @@
     \end{align}
     In particular, all off-diagonal matrix elements are nonpositive.
 
-    We justify the resulting positivity statements at the level of quadratic forms. With $\mcN_1\coloneq\mcN\otimes1$ and $\mcN_2\coloneq1\otimes\mcN$, one has $S=\mcN_1+\mcN_2$ and
+    We justify the resulting positivity statements at the level of quadratic forms. Since $S=\mcN_1+\mcN_2$, one has
     \begin{align*}
         \frac12S^2\leq\mcN_1^2+\mcN_2^2\leq S^2.
     \end{align*}
@@ -197,7 +224,7 @@
         \norm{\mathbb K^{1/2}\abs{u}}^2\leq\norm{\mathbb K^{1/2}u}^2,
         \qquad u\in\mcD(S),
     \end{align}
-    where the squared norms are the quadratic form of $\mathbb K$. The same inequality holds on the full domain by truncation in total particle number: all terms in \eqref{eq:ground-rotated-hamiltonian} are continuous in the graph norm of $S$. In particular, the pair-transfer form obeys
+    where the squared norms are the quadratic form of $\mathbb K$. The same inequality holds on the full domain by truncation in total particle number: all terms in \eqref{eq:ground-rotated-hamiltonian}, viewed as quadratic forms, are continuous in the graph norm of $S$. In particular, the pair-transfer form obeys
     \begin{align*}
         \abs{\scp{b^2u}{c^2u}}\leq\norm{Su}^2.
     \end{align*}
@@ -207,13 +234,19 @@
         \norm{u}^2+\tau\norm{\mathbb K^{1/2}u}^2-2\Re\scp{v}{u},
         \qquad u\in\mcD(S).
     \end{align*}
-    Taking absolute values cannot increase this expression, so the resolvent preserves positivity. The strong limit
+    Taking absolute values cannot increase this expression, so the resolvent preserves positivity. For each fixed $t\geq0$, the spectral theorem gives
     \begin{align*}
         e^{-t\mathbb K}
         =\operatorname*{s-lim}_{j\to\infty}
-        \left(1+\frac{t}{j}\mathbb K\right)^{-j}
+        \left(1+\frac{t}{j}\mathbb K\right)^{-j}.
     \end{align*}
-    shows that the semigroup preserves positivity as well.
+    Here $\operatorname{s-lim}$ denotes convergence in the strong operator topology: for every $v\in\ell^2\otimes\ell^2$,
+    \begin{align*}
+        \norm{\left(1+\frac{t}{j}\mathbb K\right)^{-j}v
+        -e^{-t\mathbb K}v}
+        \cvgto_{j\to\infty}0.
+    \end{align*}
+    Indeed, $(1+tr/j)^{-j}\cvgto_{j\to\infty}e^{-tr}$ for every $r\geq0$, and these scalar functions are bounded by one. Since $\mathbb K\geq0$, dominated convergence in its spectral representation proves the asserted norm convergence for each fixed vector. Each resolvent power preserves coefficientwise positivity, and the cone of nonnegative vectors is norm closed. Thus the semigroup preserves positivity as well.
 
     Both $c\Phi$ and $c^*\Phi$ are square integrable and nonnegative. Using the tensor product factorization of the semigroup and $e^{-t(h-\lambda)}\varphi=\varphi$, expansion of the two copies gives
     \begin{align}\label{eq:ground-doubled-correlation}
