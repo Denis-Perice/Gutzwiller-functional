@@ -6,7 +6,7 @@
 
 \subsection{Model}\label{sec:model}
 
-    We work on the one-site bosonic Fock space $\ell^2 \coloneq L^2(\mbN,\mbC)$, where $\mbN\coloneq\{0,1,\ldots\}$, with number basis $(\ket{n})_{n\in\mbN}$ and scalar product linear in its second argument. The standard annihilation and creation operators satisfy
+    We work on the one-site bosonic Fock space $\ell^2 \coloneq L^2(\mbN,\mbC)$, where $\mbN\coloneq\{0,1,\ldots\}$, with number basis $(\ket{n} \coloneq (\delta_{nm})_{m\in\mbN})_{n\in\mbN}$ and scalar product linear in its second argument. The standard annihilation and creation operators satisfy
     \begin{align*}
         &a \ket{0} \coloneq 0, \quad \forall n \in \mbN^*,\ a \ket{n} \coloneq \sqrt{n}\,\ket{n-1}, \\
         &\forall n \in \mbN,\ a^* \ket{n} \coloneq \sqrt{n+1}\,\ket{n+1}.
@@ -105,14 +105,17 @@
     \end{align*}
     Their lattice products are coherent states of the constant mode, with mean particle number $|\Lambda|\abs{\alpha}^2$.
 
-    For $U>0$ and a nondegenerate minimum of $f$, Lemma~\ref{lem:ground-phase-criterion} identifies the Mott region by $m'(0)\leq1$ and the superfluid region by $m'(0)>1$, with boundary $m'(0)=1$. In particular, the vacuum region is $\mu\leq U-1$. The resulting Mott lobes are illustrated schematically in Figure~\ref{fig:phase-diagram}.
+    For $U>0$ and a nondegenerate minimum of $f$, Lemma~\ref{lem:ground-phase-criterion} identifies the Mott region by $m'(0)\leq1$ and the superfluid region by $m'(0)>1$, with boundary $m'(0)=1$. In particular, the vacuum region is $\mu\leq U-1$. The resulting Mott lobes are illustrated in Figure~\ref{fig:phase-diagram}.
 
 
     \begin{figure}[H]
         \centering
         \includegraphics[width=\linewidth]{Media/phase_diagram.png}
         \captionsetup{justification=raggedright,singlelinecheck=false}
-        \caption{Mean-field phase diagram: Mott insulators (MI) with fixed occupation $n=1,2,3$; superfluid (SF). The solid boundaries are given by $m'(0)=1$ in Lemma~\ref{lem:ground-phase-criterion}. The lower shaded strip is the vacuum region $\mu\leq U-1$.
+        \caption{Mean-field phase diagram: Mott insulators (MI) with fixed occupation $n=1,2,3$; superfluid (SF). The solid boundaries are given by $m'(0)=1$ in Lemma~\ref{lem:ground-phase-criterion}.
+        The colour map encodes the minimizing order parameter $\alpha_0$: white corresponds to $\alpha_0=0$, and increasing values pass through blue and red to dark tones, as indicated by the colour bar.
+        The dashed curves are level sets of the density $\rho_0\coloneq\rho_{\varphi_0}=\braket{\varphi_0,\mcN\varphi_0}$ in the superfluid region; the values $0.25,0.5,\ldots,3.25$ are labelled on the right axis.
+        The lower white strip is the vacuum region $\mu\leq U-1$.
         To compare with the unscaled conventions of \cite{Dynamics_2025,GS_2026}, choose a hopping coefficient $J>0$ and define
         \begin{align*}
             U_{\mathrm{BH}}\coloneq2JU,
