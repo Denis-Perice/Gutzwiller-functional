@@ -15,7 +15,7 @@
         \alpha^2+\scp{\varphi}{h(\alpha)\varphi}
         =E_{mf}(\varphi)+\abs{\alpha-\alpha_\varphi}^2.
     \end{align}
-    The right-hand side is bounded below by $\inf_{\varphi\in\mcD_{mf}}E_{mf}(\varphi)$. Conversely, any $\varphi$ can be gauge rotated so that its order parameter is nonnegative, after which taking $\alpha\coloneq\alpha_\varphi$ makes the square vanish. Taking both infima and using the variational principle for $h(\alpha)$, whose spectral properties are established independently in Lemma~\ref{lem:ground-linear}, yields
+    The right-hand side is bounded below by $\inf_{\varphi\in\mcD_{mf}}E_{mf}(\varphi)$. Conversely, any $\varphi$ can be gauge rotated so that its order parameter is nonnegative, after which taking $\alpha\coloneq\alpha_\varphi$ makes the square vanish. Taking both infima and using the variational principle for $h(\alpha)$, whose spectral properties are established independently in Lemma~\ref{prop:ground-linear}, yields
     \begin{align*}
         \inf_{\varphi\in\mcD_{mf}}E_{mf}(\varphi)
         =\inf_{\alpha\geq0}\left(\alpha^2+
@@ -47,12 +47,12 @@
 
 \subsection{The linear ground state}\label{sec:ground-linear}
 
-\begin{lem}\label{lem:ground-linear}
+\begin{proposition}\label{prop:ground-linear}
     For every $\alpha\geq0$, the operator $h(\alpha)$ is self-adjoint on $\mcD(\mcN^2)$, bounded below, and has compact resolvent, with quadratic form domain $\mcD(\mcN)$. For $\alpha>0$, its ground eigenvalue $\lambda(\alpha)$ is simple and has a unique normalized eigenvector $\varphi(\alpha)$ with strictly positive number-basis coefficients. The function $\lambda$ is continuous on $[0,\infty)$ and real analytic on $(0,\infty)$. For $\alpha>0$, the induced order parameter $m(\alpha)$ is strictly positive and
     \begin{align}\label{eq:ground-hellmann-feynman}
         \lambda'(\alpha)=-2m(\alpha).
     \end{align}
-\end{lem}
+\end{proposition}
 
 \begin{proof}
     The operators $\mcN$ and $V$ have relative bound zero with respect to $\mcN^2$. For $V$, this follows from
@@ -174,7 +174,7 @@ This lemma will also be used in the positive temperature arguments in section \r
 
 
 \begin{proof}
-    By Lemma~\ref{lem:ground-linear}, the ground eigenvalue is simple and isolated, so $R_\alpha$ is well-defined and bounded. Fix $\alpha>0$ and write $h\coloneq h(\alpha)$, $\lambda\coloneq\lambda(\alpha)$, $\varphi\coloneq\varphi(\alpha)$, and $m\coloneq m(\alpha)$. On $\ell^2\otimes\ell^2$, introduce
+    By Lemma~\ref{prop:ground-linear}, the ground eigenvalue is simple and isolated, so $R_\alpha$ is well-defined and bounded. Fix $\alpha>0$ and write $h\coloneq h(\alpha)$, $\lambda\coloneq\lambda(\alpha)$, $\varphi\coloneq\varphi(\alpha)$, and $m\coloneq m(\alpha)$. On $\ell^2\otimes\ell^2$, introduce
     \begin{align*}
         &a_1\coloneq a\otimes1,\qquad a_2\coloneq1\otimes a,\\
         &\mathbb H\coloneq h\otimes1+1\otimes h,\qquad
@@ -470,7 +470,7 @@ This lemma will also be used in the positive temperature arguments in section \r
 
     By Lemma~\ref{lem:ground-reduction}, every normalized ground state $\psi$ of $h(\alpha_0)$ is a nonlinear minimizer and satisfies the self-consistency relation $\alpha_\psi=\alpha_0$.
 
-    When $\alpha_0>0$, Lemma~\ref{lem:ground-linear} gives a unique normalized positive ground state $\varphi_0\coloneq\varphi(\alpha_0)$. When $\alpha_0=0$, Lemma~\ref{lem:ground-phase-criterion} excludes degeneracy of $h(0)$. Its unique normalized nonnegative ground state is therefore $\varphi_0\coloneq\ket{n_0}$, with $n_0$ the unique minimizing integer of $f$.
+    When $\alpha_0>0$, Lemma~\ref{prop:ground-linear} gives a unique normalized positive ground state $\varphi_0\coloneq\varphi(\alpha_0)$. When $\alpha_0=0$, Lemma~\ref{lem:ground-phase-criterion} excludes degeneracy of $h(0)$. Its unique normalized nonnegative ground state is therefore $\varphi_0\coloneq\ket{n_0}$, with $n_0$ the unique minimizing integer of $f$.
 
     Finally, let $\varphi$ be any complex nonlinear minimizer. Choose a gauge rotation so that $\psi\coloneq e^{-i\theta\mcN}\varphi$ has $\alpha_\psi\geq0$. Lemma~\ref{lem:ground-reduction} implies that $\alpha_\psi$ minimizes $e_0$ and that $\psi$ is a ground state of $h(\alpha_\psi)$. By uniqueness of the minimizing order parameter, $\alpha_\psi=\alpha_0$, and the ground eigenvalue of $h(\alpha_0)$ is simple in both cases considered above. Hence $\psi=e^{i\gamma}\varphi_0$, proving \eqref{eq:ground-minimizer-orbit}. Conversely, every vector in that orbit is a minimizer by gauge and global-phase invariance. Since $\varphi_0$ is positive when $\alpha_0>0$ and a number vector when $\alpha_0=0$, it is the only normalized nonnegative vector in the orbit.
 \end{proof}

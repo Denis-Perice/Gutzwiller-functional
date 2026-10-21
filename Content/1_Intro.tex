@@ -6,50 +6,70 @@
 
 \subsection{Model}\label{sec:model}
 
+\paragraph{Mean field energy and order parameter.}
+    
     We work on the one-site bosonic Fock space $\ell^2 \coloneq L^2(\mbN,\mbC)$, where $\mbN\coloneq\{0,1,\ldots\}$, with number basis $(\ket{n} \coloneq (\delta_{nm})_{m\in\mbN})_{n\in\mbN}$ and scalar product linear in its second argument. The standard annihilation and creation operators satisfy
     \begin{align*}
         &a \ket{0} \coloneq 0, \quad \forall n \in \mbN^*,\ a \ket{n} \coloneq \sqrt{n}\,\ket{n-1}, \\
         &\forall n \in \mbN,\ a^* \ket{n} \coloneq \sqrt{n+1}\,\ket{n+1}.
     \end{align*}
-    They obey $[a,a^*]=1$ on finite linear combinations of number vectors. The particle number operator is
+    They obey $[a,a^*]=1$. The particle number operator is
     \begin{align*}
         \mathcal{N} \coloneq a^* a,
     \end{align*}
     with
     \begin{align*}
-        \mcD(\mcN^k) \coloneq \sett{\varphi=\sum_{n\geq0}\varphi_n\ket{n}\in\ell^2 \ \bigg|\ \sum_{n\geq0}n^{2k}\abs{\varphi_n}^2<\infty},
+        \mcD(\mcN^k) \coloneq \sett{\varphi \coloneq \sum_{n\in\mbN}\varphi_n\ket{n}\in\ell^2 : \sum_{n\in\mbN}n^{2k}\abs{\varphi_n}^2<\infty},
         \qquad k\ge 0.
     \end{align*}
-    Fix $\mu\in\mbR$ and $U>0$, and set $f(n)\coloneq-\mu n+Un^2$. The nonlinear mean-field energy functional is
+    For $\mu\in\mbR$ and $U>0$, set $f(n)\coloneq-\mu n+Un^2$. With the order parameter $ \alpha_\varphi \coloneq \scp{\varphi}{a\varphi} \in \mbC$, the nonlinear mean-field energy functional is
     \begin{align}\label{eq:model-functional}
         E_{mf}(\varphi)
         \coloneq \braket{\varphi, f(\mcN) \varphi}
-        -\abs{\alpha_\varphi}^2,
-        \qquad
-        \alpha_\varphi \coloneq \scp{\varphi}{a\varphi},
+        -\abs{\alpha_\varphi}^2
+        = \bk{\varphi}{\prth{f(\mcN) +  \abs{\alpha_\varphi}^2 - \alpha_\varphi a^* - \overline{\alpha_\varphi}a} \varphi}
     \end{align}
-    on the normalized form domain
+     on the normalized quadratic form domain
     \begin{align*}
-        \mcD_{mf} \coloneq \sett{\varphi\in\mcD(\mcN)\ \big|\ \norm{\varphi}_{\ell^2}=1}.
+        \mcD_{mf} \coloneq \sett{\varphi\in\mcD(\mcN) : \norm{\varphi}_{\ell^2}=1}.
     \end{align*}
-    Notice that the gauge rotations $e^{i\theta\mcN}$ satisfy
-    \begin{align}\label{eq:model-gauge}
-        \braket{e^{i\theta\mcN}\varphi, a e^{i\theta\mcN}\varphi} = e^{i\theta}\alpha_\varphi,
-        \qquad
-        E_{mf}(e^{i\theta\mcN}\varphi)=E_{mf}(\varphi).
-    \end{align}
-    We therefore can restrict the study of $E_{mf}$ to $\alpha_\varphi \ge 0$. Global phase changes also preserve the energy. 
+    The action of the mean-field Hamiltonian
+    \begin{align*}
+        f(\mcN) +  \abs{\alpha_\varphi}^2 - \alpha_\varphi a^* - \overline{\alpha_\varphi}a
+    \end{align*}
+    is non-linear through the order parameter dependance on the state.
+    \begin{proposition}[Gauge rotation]
+        Let $\varphi \in \ell^2,\ \theta \in \mbR$, 
+        \begin{align}\label{eq:model-gauge}
+            \braket{e^{i\theta\mcN}\varphi, a e^{i\theta\mcN}\varphi} = e^{i\theta}\alpha_\varphi,
+            \qquad
+            E_{mf}(e^{i\theta\mcN}\varphi)=E_{mf}(\varphi).
+        \end{align}
+    \end{proposition}
+    \begin{proof}
+        \begin{align*}
+            \braket{e^{i\theta\mcN}\varphi, a e^{i\theta\mcN}\varphi} 
+                = \braket{\varphi, e^{-i\theta\mcN} a e^{i\theta\mcN}\varphi}
+                = \braket{\varphi, e^{-i\theta\mcN} e^{i\theta(\mcN+1)}a \varphi}
+                =  e^{i\theta}\braket{\varphi, a \varphi}.
+        \end{align*}
+    \end{proof}
+    This allows restricting the study of $E_{mf}$ to $\alpha_\varphi \ge 0$. Global phase changes also preserve the energy.
  
+\paragraph{Linearized energy.}
+
     Let $V\coloneq a+a^*$. For $\alpha\geq0$, the linearized mean-field Hamiltonian is
     \begin{align}\label{eq:model-hamiltonian}
         h(\alpha) \coloneq f(\mcN)-\alpha V,
         \qquad \mcD(h(\alpha))\coloneq\mcD(\mcN^2).
     \end{align}
-    Its quadratic form domain is $\mcD(\mcN)$. Expectations of $h(\alpha)$ or $f(\mcN)$ in vectors belonging only to this form domain are understood as quadratic forms. If $\alpha > 0$, we prove below \ref{lem:ground-linear} that there exists a unique normalized ground state $\varphi(\alpha)$ with occupation basis positive coordiantes. Viewing $V$ as a perturbation of the free Hamiltonian $f(\mcN)$, $\alpha$ is the perturbation strength and thus we define induced order parameter and the susseptibility
+    Its quadratic form domain is $\mcD(\mcN)$.
+    
+    If $\alpha > 0$, we prove in Proposition \ref{prop:ground-linear} that there exists a unique normalized ground state $\varphi(\alpha) > 0$ (occupation basis positive coordiantes). Viewing $V$ as a perturbation of the free Hamiltonian $f(\mcN)$, $\alpha$ is the perturbation strength and thus we define the induced order parameter and the susseptibility
     \begin{align}\label{eq:suss}
         m(\alpha) \coloneq \braket{\varphi(\alpha), a\varphi(\alpha)},\quad \chi(\alpha) \coloneq \frac{m(\alpha)}{\alpha},\quad \alpha > 0.
-    \end{align}    
-    Assuming $\alpha_\varphi\geq0$, we have
+    \end{align}
+    Let $\varphi \in D_{mf}$ such that $\alpha_\varphi\geq0$, we have
     \begin{align*}
         E_{mf}(\varphi)
         =\alpha_\varphi^2+\bk{\varphi}{h(\alpha_\varphi)\varphi}.
