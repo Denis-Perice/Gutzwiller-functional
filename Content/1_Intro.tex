@@ -27,7 +27,7 @@
         E_{mf}(\varphi)
         \coloneq \braket{\varphi, f(\mcN) \varphi}
         -\abs{\alpha_\varphi}^2
-        = \bk{\varphi}{\prth{f(\mcN) +  \abs{\alpha_\varphi}^2 - \alpha_\varphi a^* - \overline{\alpha_\varphi}a} \varphi}
+        = \bk{\varphi}{\prth{f(\mcN) - \alpha_\varphi a^* - \overline{\alpha_\varphi}a + \abs{\alpha_\varphi}^2} \varphi}
     \end{align}
      on the normalized quadratic form domain
     \begin{align*}
@@ -35,9 +35,9 @@
     \end{align*}
     The action of the mean-field Hamiltonian
     \begin{align*}
-        f(\mcN) +  \abs{\alpha_\varphi}^2 - \alpha_\varphi a^* - \overline{\alpha_\varphi}a
+        h_{mf} \coloneq f(\mcN) +  \abs{\alpha_\varphi}^2 - \alpha_\varphi a^* - \overline{\alpha_\varphi}a
     \end{align*}
-    is non-linear through the order parameter dependance on the state.
+    is non-linear through the order parameter dependance on the state. Also denote the density by $\rho_\varphi\coloneq\braket{\varphi,\mcN\varphi}$.
     \begin{proposition}[Gauge rotation]
         Let $\varphi \in \ell^2,\ \theta \in \mbR$, 
         \begin{align}\label{eq:model-gauge}
@@ -69,12 +69,12 @@
     \begin{align}\label{eq:suss}
         m(\alpha) \coloneq \braket{\varphi(\alpha), a\varphi(\alpha)},\quad \chi(\alpha) \coloneq \frac{m(\alpha)}{\alpha},\quad \alpha > 0.
     \end{align}
-    Let $\varphi \in D_{mf}$ such that $\alpha_\varphi\geq0$, we have
+    Let $\varphi \in D_{mf}$ such that $\alpha_\varphi\geq0$, \eqref{eq:model-functional} becomes
     \begin{align*}
         E_{mf}(\varphi)
-        =\alpha_\varphi^2+\bk{\varphi}{h(\alpha_\varphi)\varphi}.
+        =\bk{\varphi}{h(\alpha_\varphi)\varphi} + \alpha_\varphi^2.
     \end{align*}
-    We denote the density by $\rho_\varphi\coloneq\braket{\varphi,\mcN\varphi}$ and the linear ground-state energy and the reduced energy
+    We denote and the linear ground-state energy and the reduced energy
     \begin{align}\label{eq:model-reduced-energy}
         \lambda(\alpha)\coloneq\inf\sigma(h(\alpha)),
         \qquad
@@ -132,7 +132,7 @@
         \centering
         \includegraphics[width=\linewidth]{Media/phase_diagram.pdf}
         \captionsetup{justification=raggedright,singlelinecheck=false}
-        \caption{Mean-field phase diagram: Mott insulator (MI), superfluid (SF), and vacuum. Colour shows $\alpha_0$, increasing from white through blue and red to dark. Black boundaries satisfy $m'(0)=1$. Green curves show $\rho_0\coloneq\braket{\varphi_0,\mcN\varphi_0}$ at intervals of $0.1$, labelled every $0.5$ on the right.}
+        \caption{Mean-field phase diagram: Mott insulator (MI), superfluid (SF), and vacuum. Colour shows $\alpha_0$, increasing from white through blue and red to dark. Black boundaries satisfy $m'(0)=1$. Gold curves show $\rho_0\coloneq\braket{\varphi_0,\mcN\varphi_0}$ at intervals of $0.1$, labelled every $0.5$ on the right.}
         \label{fig:phase-diagram}
     \end{figure}
 
@@ -175,22 +175,26 @@ The magnetization per site satisfies
 \end{align*}
 by \cite[Theorem~1]{GriffithsHurstSherman1970}; see also the proof in \cite{LebowitzGHS1974}. These results provide an analogy for the ground-state response of $h(\alpha)$, but their applicability to this bosonic Hamiltonian is not established here.
 
-Figures~\ref{fig:condensate-fraction} and~\ref{fig:response-energy} give numerical illustrations computed in the number basis $\ket{0},\ldots,\ket{20}$.
+Figures~\ref{fig:condensate-fraction} and~\ref{fig:response-energy} provide numerical verification of the conjecture computed in the number basis $\ket{0},\ldots,\ket{20}$.
 
     \begin{figure}[H]
         \centering
-        \includegraphics[width=\linewidth]{Media/condensate_fraction.pdf}
-        \captionsetup{justification=raggedright,singlelinecheck=false}
-        \caption{Condensate fraction $\alpha_0^2/\rho_0$; grey denotes vacuum, where it is undefined. Crosses $1$--$5$ mark $(\mu+1)/U=2$ and $1/U=0.05,0.20,0.35,0.50,0.65$, respectively; their colours match Figure~\ref{fig:response-energy}.}
-        \label{fig:condensate-fraction}
-    \end{figure}
-
-    \begin{figure}[H]
-        \centering
-        \includegraphics[width=\linewidth,height=0.8\textheight,keepaspectratio]{Media/response_energy.pdf}
-        \captionsetup{justification=raggedright,singlelinecheck=false}
-        \caption{Response $m(\alpha)$ (top) and shifted reduced energy $e_0(\alpha)-e_0(0)$ (bottom) for points $1$--$5$ of Figure~\ref{fig:condensate-fraction}. The dashed line is $m=\alpha$; dots mark minimizing fixed points and energy minima, linked by vertical guides.}
-        \label{fig:response-energy}
+        \begin{minipage}[t]{0.49\linewidth}
+            \vspace{0pt}
+            \centering
+            \includegraphics[width=\linewidth]{Media/condensate_fraction.pdf}
+            \captionsetup{justification=raggedright,singlelinecheck=false}
+            \caption{Condensate fraction $\alpha_0^2/\rho_0$; grey denotes vacuum, where it is undefined. Crosses $1$--$5$ mark $(\mu+1)/U=2$ and $1/U=0.05,0.20,0.35,0.50,0.65$, respectively; their colours match Figure~\ref{fig:response-energy}.}
+            \label{fig:condensate-fraction}
+        \end{minipage}\hfill
+        \begin{minipage}[t]{0.49\linewidth}
+            \vspace{0pt}
+            \centering
+            \includegraphics[width=\linewidth,height=0.8\textheight,keepaspectratio]{Media/response_energy.pdf}
+            \captionsetup{justification=raggedright,singlelinecheck=false}
+            \caption{Response $m(\alpha)$ (top) and shifted reduced energy $e_0(\alpha)-e_0(0)$ (bottom) for points $1$--$5$ of Figure~\ref{fig:condensate-fraction}. The dashed line is $m=\alpha$; dots mark minimizing fixed points and energy minima, linked by vertical guides.}
+            \label{fig:response-energy}
+        \end{minipage}
     \end{figure}
 
 \end{remark}
