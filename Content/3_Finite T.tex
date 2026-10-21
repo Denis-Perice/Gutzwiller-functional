@@ -597,12 +597,12 @@ Moreover,
 $\Phi_\beta(\rho_{\beta,\alpha},\alpha)
 =\mathcal E_{\mathrm{mf},\beta}(\rho_{\beta,\alpha})$.
 The Gibbs variational principle and
-\eqref{eq:criterion-variational-equality} now show that each such
+\eqref{eq:mf-scalar-reduction} now show that each such
 state attains the nonlinear minimum. Conversely, suppose $\rho$ minimizes
 $\mathcal E_{\mathrm{mf},\beta}$ and set
 $\alpha=\alpha_\rho$.  The square term in
-\eqref{eq:criterion-square-completion} vanishes, and
-\eqref{eq:criterion-variational-equality} implies that
+\eqref{eq:mf-square-completion} vanishes, and
+\eqref{eq:mf-scalar-reduction} implies that
 $(\rho,\alpha)$ attains the joint variational minimum.
 For this fixed $\alpha$, the Gibbs variational principle has the
 unique minimizing state $\rho_{\beta,\alpha}$; hence
@@ -644,7 +644,7 @@ insertions.  Once \eqref{eq:criterion-target} is proved, the
 hypothesis of Proposition~\ref{prop:criterion-uniqueness} is
 fulfilled, and Corollary~\ref{cor:criterion-gauge-orbit} becomes an
 unconditional uniqueness conclusion.
-\subsection{Duhamel representation of  $F_\beta$ derivatives}
+\subsection{Duhamel representation of  \texorpdfstring{$F_\beta$}{F beta} derivatives}
 
 For $\alpha>0$, define 
 \begin{align*}
@@ -749,7 +749,7 @@ total-number sector. Thus changing to this basis is unitary and allows to get ri
  -\sqrt2 J\alpha(b+b^*).
 \end{align*}
 Then, we have 
-    \begin{equation}C_a(t;\alpha)-m_\beta(\alpha)^2=-\frac1{Z_\beta(\alpha)^2}\rm Tr\bigl(E_{(1-t)\beta }c E_{t\beta }c\bigr).
+    \begin{equation}C_a(t;\alpha)-m_\beta(\alpha)^2=-\frac1{Z_\beta(\alpha)^2}\operatorname{Tr}\bigl(E_{(1-t)\beta }c E_{t\beta }c\bigr).
     \end{equation}
 \end{proposition}
 \begin{proof}
@@ -757,8 +757,8 @@ Then, we have
     \vskip 2mm 
     \noindent \underline{\it Step 1. Eliminating the subtraction in the new basis} 
     \vskip 2mm
-    \noindent   We have $C_a(t;\alpha)-m_\beta(\alpha)^2=Z_\beta(\alpha)^{-2}\rm Tr\bigl(e^{-(1-t)\beta \mathbb H _\alpha}ce^{-t\beta \mathbb H_\alpha}c\bigr)$. Indeed, we have 
-     \[e^{-\beta \mathbb H_\alpha}=e^{-\beta H_\alpha}\otimes e^{-\beta H_\alpha},\qquad \rm Tr ( e^{-\beta \mathbb H_\alpha})=Z_\beta(\alpha)^2.\]
+    \noindent   We have $C_a(t;\alpha)-m_\beta(\alpha)^2=Z_\beta(\alpha)^{-2}\operatorname{Tr}\bigl(e^{-(1-t)\beta \mathbb H _\alpha}ce^{-t\beta \mathbb H_\alpha}c\bigr)$. Indeed, we have 
+     \[e^{-\beta \mathbb H_\alpha}=e^{-\beta H_\alpha}\otimes e^{-\beta H_\alpha},\qquad \operatorname{Tr} ( e^{-\beta \mathbb H_\alpha})=Z_\beta(\alpha)^2.\]
 Write $\langle\cdot\rangle_{\mathbb H_\alpha}$ for this two-copy expectation. The factorization means, for example,
 \[\langle A\otimes B\rangle_{\mathbb H_\alpha}=\langle A\rangle\,\langle B\rangle.\]
 The same-copy correlations equal their original one-copy values:
@@ -846,7 +846,6 @@ The number terms and the $b$-source do not change. Hence
  +\left(J-\mu-\frac U4\right)M\nonumber\\
 &-\frac U4\big((b^*)^2c^2+(c^*)^2b^2\big)
  -\sqrt2 J\alpha(b+b^*).
-\label{eq:transformed}
 \end{align}
 Its diagonal entries  are
 \begin{equation}
@@ -865,10 +864,10 @@ are
 \end{align}
 In particular, all off-diagonal entries are nonpositive for $\alpha\geq0$. Unitary invariance of the trace  gives
 \begin{align*}
-\rm  {Tr}\bigl(e^{-(1-t)\beta \mathbb H _\alpha}ce^{-t\beta \mathbb H_\alpha}c\bigr)
-&=\rm  {Tr}\left[e^{-(1-t)\beta \widetilde {\mathbb H}_\alpha }(RcR^*)e^{-t\beta\widetilde {\mathbb H}_\alpha}(RcR^*)\right]\\
-&=(-i)^2\rm  {Tr}\left[e^{-(1-t)\beta\widetilde {\mathbb H}_\alpha }ce^{-t\beta\widetilde {\mathbb H}_\alpha}c\right]\\
-&=-\rm  {Tr}\left[e^{-(1-t)\beta\widetilde {\mathbb H}_\alpha}ce^{-t\beta\widetilde {\mathbb H}_\alpha}c\right].
+\operatorname{Tr}\bigl(e^{-(1-t)\beta \mathbb H _\alpha}ce^{-t\beta \mathbb H_\alpha}c\bigr)
+&=\operatorname{Tr}\left[e^{-(1-t)\beta \widetilde {\mathbb H}_\alpha }(RcR^*)e^{-t\beta\widetilde {\mathbb H}_\alpha}(RcR^*)\right]\\
+&=(-i)^2\operatorname{Tr}\left[e^{-(1-t)\beta\widetilde {\mathbb H}_\alpha }ce^{-t\beta\widetilde {\mathbb H}_\alpha}c\right]\\
+&=-\operatorname{Tr}\left[e^{-(1-t)\beta\widetilde {\mathbb H}_\alpha}ce^{-t\beta\widetilde {\mathbb H}_\alpha}c\right].
 \end{align*}
 
 
@@ -898,7 +897,7 @@ E_{(1-t)\beta}c E_{t\beta}c
 
 
 
-\subsection{Positivity of the heat kernel $E_\tau$}
+\subsection{Positivity of the heat kernel \texorpdfstring{$E_\tau$}{E tau}}
 In this subsection, we establish the positivity of the heat kernel
 $E_\tau=e^{-\tau\widetilde {\mathbb H}_\alpha}$.
 We first introduce a finite-dimensional cutoff and use the Dyson
@@ -932,7 +931,6 @@ For $\tau\geq0$, for all $v,w \in \mathcal H_K$,
 \begin{align*}
 &(E^K_\tau)_{v,w}\geq 0,\\ &
 (E^K_\tau)_{v,v}\geq e^{-\tau d_v}>0.
-\label{eq:zeropath}
 \end{align*}
 Moreover, for $K\geq2$ and $\tau>0$,
 \begin{equation}
