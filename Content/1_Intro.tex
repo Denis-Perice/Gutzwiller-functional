@@ -113,21 +113,22 @@
     
     In the Mott regime, as stated in Theorem \ref{thm:ground-uniqueness}, the occupation number is fixed and the system is an isolant as bosons are localized on a lattice site.
 
-    The physical role of $\alpha_0$ is visible directly in a lattice product state. On a finite lattice $\Lambda$, set $\Phi_\Lambda\coloneq\varphi_0^{\otimes|\Lambda|}$ and let $a_x$ denote the annihilation operator at site $x$. Then
-    \begin{align*}
-        \scp{\Phi_\Lambda}{a_x^*a_y\Phi_\Lambda}
-        =\abs{\alpha_0}^2,\qquad x, y \in \Lambda : x\neq y.
-    \end{align*}
+    The physical role of $\alpha_0$ is visible directly in a lattice product state. On a finite lattice $\Lambda$, set $\Phi_\Lambda\coloneq\varphi_0^{\otimes|\Lambda|}$ and let $a_x$ denote the annihilation operator at site $x$.
     For the normalized constant mode $u(x)\coloneq|\Lambda|^{-1/2}$ and the operators
     \begin{align*}
         a^*(u)\coloneq\sum_{x\in\Lambda}u(x)a_x^*,\qquad a(u) \coloneq\sum_{x\in\Lambda}\overline{u(x)} a_x,
     \end{align*}
-    this gives
+    the occupation of this mode is
     \begin{align*}
         \scp{\Phi_\Lambda}{a^*(u)a(u)\Phi_\Lambda}
-        =\rho_{\varphi_0}+(|\Lambda|-1)\abs{\alpha_0}^2.
+        &=\sum_{x,y\in\Lambda}u(x)\overline{u(y)}
+            \scp{\Phi_\Lambda}{a_x^*a_y\Phi_\Lambda}
+        =\frac1{|\Lambda|}
+            \left(\sum_{x\in\Lambda}\rho_{\varphi_0}
+            +\sum_{\substack{x,y\in\Lambda\\x\neq y}}\abs{\alpha_0}^2\right)\\
+        &=\rho_{\varphi_0}+(|\Lambda|-1)\abs{\alpha_0}^2.
     \end{align*}
-    Thus $\alpha_0>0$ gives a macroscopically occupied constant mode, whereas a number-state product has no such occupation.
+    Thus $\alpha_0>0$ gives a macroscopically occupied constant mode, whereas a number-state product has no such occupation. \todo{BEC fraction}
 
     The coherent-state example in \cite{Dynamics_2025} corresponds, in the present normalization, to the singular noninteracting limit $U=0$, $\mu=-1$, outside the assumption $U>0$. There $E_{mf}(\varphi)=\rho_\varphi-\abs{\alpha_\varphi}^2\geq0$, and equality in Cauchy--Schwarz holds precisely for coherent states, up to a global phase:
     \begin{align*}
@@ -208,6 +209,4 @@ Figures~\ref{fig:condensate-fraction} and~\ref{fig:response-energy} provide nume
             \label{fig:response-energy}
         \end{minipage}
     \end{figure}
-
-    \todo{explain why $\frac{\alpha_0^2}{\rho}$ is the condensate fraction.}
 \end{remark}
