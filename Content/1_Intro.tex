@@ -130,33 +130,31 @@
 
     \begin{figure}[H]
         \centering
-        \includegraphics[width=\linewidth]{Media/phase_diagram.png}
+        \includegraphics[width=\linewidth]{Media/phase_diagram.pdf}
         \captionsetup{justification=raggedright,singlelinecheck=false}
-        \caption{Mean-field phase diagram: Mott insulators (MI) with fixed occupation $n=1,2,3$; superfluid (SF). The solid boundaries are given by $m'(0)=1$ in Lemma~\ref{lem:ground-phase-criterion}.
-        The colour map encodes the minimizing order parameter $\alpha_0$: white corresponds to $\alpha_0=0$, and increasing values pass through blue and red to dark tones, as indicated by the colour bar.
-        The dashed curves are level sets of the density $\rho_0\coloneq\rho_{\varphi_0}=\braket{\varphi_0,\mcN\varphi_0}$ in the superfluid region; the values $0.25,0.5,\ldots,3.25$ are labelled on the right axis.
-        The lower white strip is the vacuum region $\mu\leq U-1$.
-        To compare with the unscaled conventions of \cite{Dynamics_2025,GS_2026}, choose a hopping coefficient $J>0$ and define
-        \begin{align*}
-            U_{\mathrm{BH}}\coloneq2JU,
-            \qquad
-            \mu_{\mathrm{BH}}\coloneq J(\mu+1-U).
-        \end{align*}
-        Then the same variational problem, before division by $J$, is
-        \begin{align*}
-            J E_{mf}(\varphi)
-            =&-J\abs{\alpha_\varphi}^2
-            +(J-\mu_{\mathrm{BH}})\rho_\varphi
-            +\frac{U_{\mathrm{BH}}}{2}
-            \braket{\varphi,\mcN(\mcN-1)\varphi}.
-        \end{align*}}
+        \caption{Mean-field phase diagram: Mott insulator (MI), superfluid (SF), and vacuum. Colour shows $\alpha_0$, increasing from white through blue and red to dark. Black boundaries satisfy $m'(0)=1$. Green curves show $\rho_0\coloneq\braket{\varphi_0,\mcN\varphi_0}$ at intervals of $0.1$, labelled every $0.5$ on the right.}
         \label{fig:phase-diagram}
     \end{figure}
+
+    To compare with the unscaled conventions of \cite{Dynamics_2025,GS_2026}, choose a hopping coefficient $J>0$ and define
+    \begin{align*}
+        U_{\mathrm{BH}}\coloneq2JU,
+        \qquad
+        \mu_{\mathrm{BH}}\coloneq J(\mu+1-U).
+    \end{align*}
+    Then the same variational problem, before division by $J$, is
+    \begin{align*}
+        J E_{mf}(\varphi)
+        =&-J\abs{\alpha_\varphi}^2
+        +(J-\mu_{\mathrm{BH}})\rho_\varphi
+        +\frac{U_{\mathrm{BH}}}{2}
+        \braket{\varphi,\mcN(\mcN-1)\varphi}.
+    \end{align*}
 
 \end{remark}
 
 
-\paragraph{Open conjecture: concavity of the induced order parameter}
+\begin{remark}[Open conjecture: concavity of the induced order parameter]
 For every fixed $U>0$ and $\mu\in\mbR$, we conjecture that the induced order parameter is concave in the source strength:
 \begin{align*}
     m''(\alpha)\leq0,\qquad \alpha>0.
@@ -176,4 +174,23 @@ The magnetization per site satisfies
     \qquad M''(H)\leq0,\qquad H>0,
 \end{align*}
 by \cite[Theorem~1]{GriffithsHurstSherman1970}; see also the proof in \cite{LebowitzGHS1974}. These results provide an analogy for the ground-state response of $h(\alpha)$, but their applicability to this bosonic Hamiltonian is not established here.
-\comment{numerics for $m''$}
+
+Figures~\ref{fig:condensate-fraction} and~\ref{fig:response-energy} give numerical illustrations computed in the number basis $\ket{0},\ldots,\ket{20}$.
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=\linewidth]{Media/condensate_fraction.pdf}
+        \captionsetup{justification=raggedright,singlelinecheck=false}
+        \caption{Condensate fraction $\alpha_0^2/\rho_0$; grey denotes vacuum, where it is undefined. Crosses $1$--$5$ mark $(\mu+1)/U=2$ and $1/U=0.05,0.20,0.35,0.50,0.65$, respectively; their colours match Figure~\ref{fig:response-energy}.}
+        \label{fig:condensate-fraction}
+    \end{figure}
+
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=\linewidth,height=0.8\textheight,keepaspectratio]{Media/response_energy.pdf}
+        \captionsetup{justification=raggedright,singlelinecheck=false}
+        \caption{Response $m(\alpha)$ (top) and shifted reduced energy $e_0(\alpha)-e_0(0)$ (bottom) for points $1$--$5$ of Figure~\ref{fig:condensate-fraction}. The dashed line is $m=\alpha$; dots mark minimizing fixed points and energy minima, linked by vertical guides.}
+        \label{fig:response-energy}
+    \end{figure}
+
+\end{remark}
