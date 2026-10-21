@@ -95,19 +95,25 @@
             e^{i\gamma}e^{i\theta\mcN}\varphi_0,
             \qquad \gamma,\theta\in\mbR.
         \end{align}
-        Moreover, $s\mapsto e_0(\sqrt{s})$ is strictly convex on $[0,\infty)$, and $\braket{\varphi_0, a \varphi_0} \ge 0$ is the unique minimizer of $e_0$ and
+        Moreover, $s\mapsto e_0(\sqrt{s})$ is strictly convex on $[0,\infty)$, and $\alpha_0 \coloneq \braket{\varphi_0, a \varphi_0} \ge 0$ is the unique minimizer of $e_0$ and satisfies
         \begin{align}\label{eq:ground-self-consistency}
-            E_{mf}(\varphi_0)=\min_{\alpha\geq0}e_0(\alpha).
+            E_{mf}(\varphi_0)= e_0(\alpha_0).
         \end{align}
-        If $\alpha_0>0$, every coefficient of $\varphi_0$ is strictly positive. If $\alpha_0=0$, then $\varphi_0=\ket{n_0}$, where $n_0$ is the unique minimizing integer of $f$.
+        If $\alpha_0>0$, then $\varphi_0 > 0$. If $\alpha_0=0$, then $\varphi_0=\ket{n_0}$, where
+        \begin{align*}
+            n_0\coloneq\max\left\{0,\floor{\frac{\mu}{2U}+\frac12}\right\}
+        \end{align*}
+        is the unique minimizing integer of $f$.
     \end{theorem}
-    \question{degeneracy at lobes intersections}                                    
 
-    \paragraph{Outline of the proof:}We first reduces the nonlinear minimization problem for $E_{mf}$ to the scalar energy $e_0$ in Section~\ref{sec:ground-reduction}. A strict two-point correlation inequality \eqref{eq:ground-correlation} is established in Section~\ref{sec:ground-correlation}. Combined with gauge symmetry in Section~\ref{sec:ground-convexity}, it shows that the susceptibility \eqref{eq:suss} is strictly decreasing, which yields strict convexity through of $s\mapsto e_0(\sqrt{s})$. Perturbation theory at $\alpha = 0$ in Lemma~\ref{lem:ground-phase-criterion}, determines whether $m$ intersects the identity line at a positive order parameter. Section~\ref{sec:ground-nonlinear-minimizer} concludes with the phase criterion and the proof of uniqueness, including the gauge orbit \eqref{eq:ground-minimizer-orbit}.
-
+    \paragraph{Outline of the proof:} \todo{update the following draft:} We first reduces the nonlinear minimization problem for $E_{mf}$ to the scalar energy $e_0$ in Section~\ref{sec:ground-reduction}. A strict two-point correlation inequality is established in Proposition \ref{prop:ground-correlation}. Combined with gauge symmetry in Section~\ref{sec:ground-convexity}, it shows that the susceptibility \eqref{eq:suss} is strictly decreasing, which yields strict convexity through of $s\mapsto e_0(\sqrt{s})$. Perturbation theory at $\alpha = 0$ in Lemma~\ref{lem:ground-phase-criterion}, determines whether $m$ intersects the identity line at a positive order parameter. Section~\ref{sec:ground-nonlinear-minimizer} concludes with the phase criterion and the proof of uniqueness, including the gauge orbit \eqref{eq:ground-minimizer-orbit}.
 
 \begin{remark}[Overview of the phase transition]\label{rmk:phase transition}
-    Let $\varphi_0$ be the normalized nonnegative minimizer of $E_{mf}$ and $\alpha_0\coloneq\alpha_{\varphi_0}$, whose uniqueness is proved in Theorem~\ref{thm:ground-uniqueness}. We call $\alpha_0=0$ the Mott regime and $\alpha_0>0$ the superfluid regime, following the mean-field description in \cite{PhysRevB.40.546,Dynamics_2025,GS_2026}. In the Mott regime, $\varphi_0=\ket{n_0}$, with $n_0$ the unique minimizing integer of $f$: the occupation is fixed. The number-state degeneracies occur at $\mu=U(2n+1)$, $n\in\mbN$; Lemma~\ref{lem:ground-phase-criterion} shows that these points belong to the superfluid regime.
+    Let $\varphi_0$ be the normalized nonnegative minimizer of $E_{mf}$ whose uniqueness is proved in Theorem~\ref{thm:ground-uniqueness}. $\alpha_0=0$ is called the Mott phase and $\alpha_0>0$ the superfluid phase, following the mean-field description in \cite{PhysRevB.40.546,Dynamics_2025,GS_2026}.
+    
+\paragraph{Mott phase}
+    
+    In the Mott regime, as stated in Theorem \ref{thm:ground-uniqueness} the occupation is fixed. The number-state degeneracies occur at $\mu=U(2n+1)$, $n\in\mbN$; Lemma~\ref{lem:ground-phase-criterion} shows that these points belong to the superfluid regime.
 
     The physical role of $\alpha_0$ is visible directly in a lattice product state. On a finite lattice $\Lambda$, set $\Phi_\Lambda\coloneq\varphi_0^{\otimes|\Lambda|}$ and let $a_x$ denote the annihilation operator at site $x$. For distinct sites,
     \begin{align*}
@@ -136,7 +142,7 @@
         \centering
         \includegraphics[width=\linewidth]{Media/phase_diagram.pdf}
         \captionsetup{justification=raggedright,singlelinecheck=false}
-        \caption{Mean-field phase diagram: Mott insulator (MI), superfluid (SF), and vacuum. Colour shows $\alpha_0$, increasing from white through blue and red to dark. Black boundaries satisfy $m'(0)=1$. Gold curves show $\rho_0\coloneq\braket{\varphi_0,\mcN\varphi_0}$ at intervals of $0.1$, labelled every $0.5$ on the right.}
+        \caption{Mean-field phase diagram: Mott insulator (MI), superfluid (SF), and vacuum. Gold curves show $\rho_0\coloneq\braket{\varphi_0,\mcN\varphi_0}$ at intervals of $0.1$, labelled every $0.5$ on the right.}
         \label{fig:phase-diagram}
     \end{figure}
 
