@@ -58,7 +58,7 @@ the minimizer is unique without fixing the gauge.
 
 The preceding results concern finite inverse temperatures
 $\beta>0$. In view of the uniqueness result at $T=0$
-established in the first part of Section~\ref{},
+established in the first part of Section~\ref{sec:ground-state},
 it is natural to investigate whether this result can also
 be recovered by taking the zero-temperature limit
 $\beta\to\infty$ of the finite-temperature analysis. To this end, let $e_0(\alpha)$ denote the lowest eigenvalue
@@ -110,6 +110,7 @@ the coercivity of $g_\infty$, then gives uniqueness
 of the minimizing parameter. The case $\alpha=0$,
 where the unperturbed ground state may be degenerate,
 must be treated separately.
+\comment{This limiting argument remains conditional on the unproved uniform strict bound.}
 \end{remark}
 
 
@@ -133,6 +134,7 @@ H_\alpha:=f(\mathcal N)-J\alpha V,\qquad
 Z_\beta(\alpha)=\operatorname{Tr}(e^{-\beta H_\alpha}),\qquad
 \rho_{\beta,\alpha}=\frac{e^{-\beta H_\alpha}}{Z_\beta(\alpha)}.
 \]
+\comment{For complex $\alpha$, the gauge-orbit formulas require $H_\alpha=f(\mathcal N)-J(\alpha a^*+\bar\alpha a)$.}
 The aim of this section is to reduce the minimization of the
 nonlinear mean-field free energy to a scalar variational problem.
 To this end, we exploit gauge invariance to restrict the
@@ -197,6 +199,7 @@ By gauge invariance, we  therefore restrict
 the analysis to  $\alpha\geq 0$,
 while  $\rho$ still varies over all 
 $\mathcal D_{\rm mf}$.
+\comment{Please justify $Z_\beta(\alpha)<\infty$ and $\rho_{\beta,\alpha}\in\mathcal D_{\rm mf}$ before applying the Gibbs principle.}
 For each fixed $\alpha\geq0$, the Gibbs variational
 principle gives
 \[
@@ -239,6 +242,7 @@ has a unique minimizer in $\mathcal D_{\rm mf}^{+}$,
 \vskip 2mm
 $ \qquad \qquad \qquad \qquad \qquad \qquad \qquad \qquad\qquad \qquad \qquad \qquad \qquad \qquad \text{and this minimizer is}$ $\rho_{\alpha_*}$
 \end{enumerate}
+\comment{This single-orbit conclusion requires uniqueness of the scalar minimizer.}
  Moreover, on the full set $\mathcal D_{\rm mf}$, all minimizers are
 given by the gauge orbit
 \[
@@ -482,6 +486,7 @@ For $\alpha>0$, this implies
        +\frac {3J}U \alpha ^{-2/3}.
  \label{eq:criterion-response-bound}
 \end{equation}
+\comment{The secant estimate gives $3(J/U)^{1/3}$ instead of $3J/U$ here.}
 In particular,
 \begin{equation}
  \lim_{\alpha \to\infty}F_\beta(\alpha )=0,
@@ -800,7 +805,7 @@ hypothesis of Proposition~\ref{prop:criterion-uniqueness} is
 fulfilled, and Corollary~\ref{cor:criterion-gauge-orbit} becomes an
 unconditional uniqueness conclusion.
 
-\subsubsection{Duhamel representation of $F_\beta$ derivatives}
+\subsubsection{Duhamel representation of \texorpdfstring{$F_\beta$}{Fbeta} derivatives}
 
 For $\alpha>0$, define
 \begin{align*}
@@ -990,7 +995,7 @@ E_{(1-t)\beta}c E_{t\beta}c
 
 
 
-\subsubsection{Positivity of the heat kernel $E_\tau$}\label{heatkernelpositive}
+\subsubsection{Positivity of the heat kernel \texorpdfstring{$E_\tau$}{Etau}}\label{heatkernelpositive}
 In this subsection, we establish the positivity of the heat kernel
 $E_\tau=e^{-\tau {\mathbb H}_\alpha}$.
 We first introduce a finite-dimensional cutoff and use the Dyson
@@ -1029,6 +1034,7 @@ E^K_\tau:=e^{-\tau{\mathbb H}_{\alpha,K}}.
 
 \begin{proposition}[Finite matrix positivity through a selected path]
 \label{prop:finitepositivity}
+\comment{Here $v,w$ must be number-basis vectors; strict positivity also requires $\alpha>0$.}
 For $\tau\geq0$, for all $v,w \in \mathcal H_K$,  
 %every entry of $E^K_\tau$ is nonnegative and
 \begin{align*}
@@ -1353,6 +1359,7 @@ q_\lambda(v,u)
 \qquad
 v,u\in\operatorname{Dom}(S),
 \end{align}
+\comment{The last equality requires $u\in\operatorname{Dom}(A_\alpha)$, beyond the form-domain assumption.}
 together with the associated norm
 \[
 \|u\|_{q_\lambda}^2:=q_\lambda(u,u)= \|(A_\alpha+\lambda )^{1/2} u \|^2.
