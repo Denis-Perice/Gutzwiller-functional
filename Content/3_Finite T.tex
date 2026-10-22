@@ -1,106 +1,216 @@
-\section{The nonlinear mean-field free energy and uniqueness}\label{sec:pos T}
-\subsection{Linearization and reduction to a scalar variational problem}
+\section{Finite-temperature results}\label{sec:pos T}
 
-Let $J,U,\beta>0$ and $\mu\in\mathbb R$. On the  one lattice site Hilbert space $\ell^2(\mathbb C )$, let $\mathcal N=a^*a$, $V=a+a^*$, and
+Let $J,U,\beta>0$ and $\mu\in\mathbb R$. On the  one lattice site Hilbert space $\ell^2$, let $\mathcal N=a^*a$, $V=a+a^*$, and
 \[
 f(\mathcal N)=(J-\mu)\mathcal N
  +\frac U2\mathcal N(\mathcal N-1).
 \]
-For
+For a density matrix with finite second number moment, define
 \[
-\mathcal D_{\rm mf}=\{\rho\geq0:\ \operatorname{Tr}\rho=1,\ 
+\mathcal D_{\rm mf}:=\{\rho\geq0:\ \operatorname{Tr}\rho=1,\ 
 \operatorname{Tr}( \mathcal  N^2 \rho)<\infty\},
 \]
-define the nonlinear mean-field free energy by
+ and consider  the nonlinear mean-field free energy 
 \begin{equation}\label{eq:mf-free-energy}
-\mathcal E_{\rm mf}(\rho)
+\mathcal E_{\rm mf,\beta}(\rho)
 =\operatorname{Tr}(f(\mathcal N)\rho)
  -J|\alpha_\rho|^2-\frac 1\beta S(\rho),\qquad
 \alpha_\rho=\operatorname{Tr}(a \rho ),
 \end{equation}
-where $S(\rho)=-\operatorname{Tr}(\rho\log\rho)$.
+where $S(\rho):=-\operatorname{Tr}(\rho\log\rho)$ denotes the entropy. The aim of this section is to study the 
+uniqueness of the minimizer of the nonlinear mean-field free
+energy. On the full state space, the corresponding uniqueness statement
+is understood modulo the $U(1)$ gauge symmetry. We first explain why
+strict decrease of a one-site response ratio implies uniqueness. We then
+prove that decrease using an explicit two-copy correlation identity. To this end, we do two  approximation procedures. A cutoff on the
+transformed Hamiltonian is used to establish positivity of its
+full heat kernel. Once this is done, only the unbounded insertions
+are truncated when recovering the correlation trace.  The main result is the theorem below.
+
+\begin{theorem}[Uniqueness of the mean-field free-energy minimizer]
+\label{thm:mf-uniqueness}
+Let $J,U,\beta>0$ and $\mu\in\mathbb R$.
+Then the mean-field free energy $\mathcal E_{\rm mf,\beta }$
+admits a minimizer in $\mathcal D_{\rm mf}$,
+which is unique up to $U(1)$ gauge transformations. More precisely, there exists a unique minimizer
+$\rho_*$ satisfying
+$\operatorname{Tr}(a\rho_*)\geq0$, and the set of
+all minimizers is given by
+\[
+\left\{
+U_\theta\rho_*U_\theta^*:
+\theta\in[0,2\pi)
+\right\},
+\qquad
+U_\theta=e^{i\theta\mathcal N}.
+\]
+In particular, if $\operatorname{Tr}(a\rho_*)=0$,
+the minimizer is unique without fixing the gauge.
+\end{theorem}
+
+
+
+
+
+
+
+\begin{remark}[The zero-temperature limit ($\beta \to \infty$)]
+
+The preceding results concern finite inverse temperatures
+$\beta>0$. In view of the uniqueness result at $T=0$
+established in the first part of Section~\ref{},
+it is natural to investigate whether this result can also
+be recovered by taking the zero-temperature limit
+$\beta\to\infty$ of the finite-temperature analysis. To this end, let $e_0(\alpha)$ denote the lowest eigenvalue
+of $H_\alpha$, with corresponding normalized ground state
+$\psi_\alpha$. For every fixed $\alpha>0$, the simplicity
+and isolation of the ground state, together with the spectral
+decomposition of $H_\alpha$, imply
+\[
+m_\beta(\alpha)\underset{\beta\to\infty}{\longrightarrow}
+m_\infty(\alpha)
+:=\langle\psi_\alpha,a\psi_\alpha\rangle,
+\qquad F_\beta(\alpha)\underset{\beta\to\infty}{\longrightarrow}
+F_\infty(\alpha)
+:=\frac{m_\infty(\alpha)}{\alpha}.
+\]
+However, the above strict inequality $F_\beta'(\alpha)<0$ does not, by itself, imply strict monotonicity of
+$F_\infty$. To preserve strictness in the limit,
+one possible approach is to strengthen the finite-temperature
+correlation estimate by proving that, for every compact
+interval $I\subset(0,\infty)$, there exist constants
+$c_I>0$ and $\beta_I>0$ such that
+\[
+F_\beta'(\alpha)\leq-c_I,
+\qquad
+\alpha\in I,\quad \beta\geq\beta_I.
+\]
+The main difficulty is to obtain this bound uniformly
+as $\beta\to\infty$. This requires a refined analysis
+of the two-copy correlation, using the spectral gap
+above the ground state and suitable uniform estimates
+on compact intervals of positive $\alpha$. Once such an estimate is established, one can integrate
+it between $0<\alpha_1<\alpha_2$ and then pass to the
+limit $\beta\to\infty$, obtaining
+\[
+F_\infty(\alpha_2)-F_\infty(\alpha_1)
+\leq-c_I(\alpha_2-\alpha_1)<0.
+\]
+Thus $F_\infty$ is strictly decreasing on $(0,\infty)$. Finally, the zero-temperature scalar functional
+\[
+g_\infty(\alpha):=J\alpha^2+e_0(\alpha)
+\]
+satisfies, for $\alpha>0$,
+\[
+g_\infty'(\alpha)
+=2J\alpha\bigl(1-F_\infty(\alpha)\bigr).
+\]
+The strict decrease of $F_\infty$, together with
+the coercivity of $g_\infty$, then gives uniqueness
+of the minimizing parameter. The case $\alpha=0$,
+where the unperturbed ground state may be degenerate,
+must be treated separately.
+\end{remark}
+
+
+
+
+
+
+
+\subsection{The nonlinear mean-field free energy and uniqueness}
+\subsubsection{Linearization and reduction to a scalar variational problem}
 Introduce, for $\alpha\in\mathbb C$, the auxiliary functional
 \[
 \Phi_\beta(\rho,\alpha)
-=\operatorname{Tr}\!\left[
+:=\operatorname{Tr}\!\left[
  (f(\mathcal N)-J(\alpha a^*+\bar\alpha a))\rho\right]
- +J|\alpha|^2-\beta^{-1}S(\rho).
+ +J|\alpha|^2-\frac 1\beta S(\rho).
 \]
-For $\alpha\geq0$, write
+We also introduce the linear Hamiltonian in $\alpha$
 \[
-H_\alpha=f(\mathcal N)-J\alpha V,\qquad
+H_\alpha:=f(\mathcal N)-J\alpha V,\qquad
 Z_\beta(\alpha)=\operatorname{Tr}(e^{-\beta H_\alpha}),\qquad
 \rho_{\beta,\alpha}=\frac{e^{-\beta H_\alpha}}{Z_\beta(\alpha)}.
 \]
-The associated scalar variational functional is
+The aim of this section is to reduce the minimization of the
+nonlinear mean-field free energy to a scalar variational problem.
+To this end, we exploit gauge invariance to restrict the
+minimization to $\alpha\geq0$.
+The resulting scalar functional is
 \begin{equation}
- g_\beta(\alpha)=J\alpha^2-\frac1\beta\log Z_\beta(\alpha),
- \qquad \alpha\geq0.
- \label{eq:criterion-g}
+\label{eq:criterion-g}
+g_\beta(\alpha)
+:=J\alpha^2-\frac1\beta\log Z_\beta(\alpha),
+\qquad \alpha\geq0.
 \end{equation}
-The following proposition reduces the nonlinear problem to a scalar
-Gibbs variational principle.
+We begin by establishing this variational reduction in the
+following proposition.
 
 \begin{proposition}[Linearization and scalar variational reduction]
 \label{prop:mf-scalar-reduction}
 We have
-\begin{equation}\label{eq:mf-scalar-reduction}
-\inf_{\rho\in\mathcal D_{\rm mf}}\mathcal E_{\rm mf}(\rho)
+\begin{equation}
+\label{eq:mf-scalar-reduction}
+\inf_{\rho\in\mathcal D_{\rm mf}}\mathcal E_{\rm mf,\beta}(\rho)
 =\inf_{\alpha\geq0}g_\beta(\alpha).
 \end{equation}
-
 \end{proposition}
 
 \begin{proof}
 First, the moment condition defining $\mathcal D_{\rm mf}$ ensures
 that $\alpha_\rho$ is finite, since
-$|\alpha_\rho|^2\leq\operatorname{Tr}( \mathcal N \rho)$.
+$|\alpha_\rho|^2\leq\operatorname{Tr}(\mathcal N\rho)$.
 It also controls the entropy. Indeed, for every $t>0$, the
 Gibbs variational inequality for $\mathcal N^2$ gives
 \[
 S(\rho)\leq t\operatorname{Tr}(\rho\mathcal N^2)
-  +\log\operatorname{Tr}(e^{-t\mathcal N^2})<\infty.
++\log\operatorname{Tr}(e^{-t\mathcal N^2})<\infty.
 \]
-Thus the quantities in \eqref{eq:mf-free-energy} and
-$\Phi_\beta$ are well defined. Since
-$\operatorname{Tr}((\alpha a^*+\bar\alpha a)\rho)
-=\alpha\overline{\alpha_\rho}+\bar\alpha\alpha_\rho$,
-completion of the square gives, for every $\rho\in\mathcal D_{\rm mf}$ and $\alpha\in\mathbb C$,
-\begin{equation}\label{eq:mf-square-completion}
+Thus, the quantities $\Phi_\beta$ and
+$\Phi_\beta$ are well defined. Since $\operatorname{Tr}((\alpha a^*+\bar\alpha a)\rho)
+=\alpha\overline{\alpha_\rho}+\bar\alpha\alpha_\rho$, 
+completion of the square gives, for every
+$\rho\in\mathcal D_{\rm mf}$ and $\alpha\in\mathbb C$,
+\begin{equation}
+\label{eq:mf-square-completion}
 \Phi_\beta(\rho,\alpha)
 =\mathcal E_{\rm mf}(\rho)+J|\alpha-\alpha_\rho|^2.
 \end{equation}
-Because $J>0$, the minimizing auxiliary field for fixed $\rho$
+Because $J>0$, the minimizing parameter for fixed $\rho$
 is uniquely $\alpha=\alpha_\rho$, and hence
 \[
-\inf_{\rho\in\mathcal D_{\rm mf}}\mathcal E_{\rm mf}(\rho)
-=\inf_{\alpha\in\mathbb C}\inf_{\rho\in\mathcal D_{\rm mf}}
-  \Phi_\beta(\rho,\alpha).
+\inf_{\rho\in\mathcal D_{\rm mf}}\mathcal E_{\rm mf,\beta}(\rho)
+=\inf_{\alpha\in\mathbb C}
+\inf_{\rho\in\mathcal D_{\rm mf}}
+\Phi_\beta(\rho,\alpha).
 \]
-To restrict the field to $\alpha\geq0$, use
-$U_\theta=e^{i\theta\mathcal N}$. The functional obeys
+To restrict the minimization to $\alpha\geq0$,
+consider the gauge transformations
+$U_\theta:=e^{i\theta\mathcal N}$.
+The functional $\Phi_\beta$ satisfies
 \[
 \Phi_\beta(U_\theta\rho U_\theta^*,e^{i\theta}\alpha)
 =\Phi_\beta(\rho,\alpha).
 \]
-Rotating both $\rho$ and $\alpha$ in the joint minimization
-therefore allows $\alpha\geq0$. The state is still varied over
-all of $\mathcal D_{\rm mf}$ at each fixed $\alpha$. For each fixed $\alpha\geq0$, the unique minimizer of
-$\rho\mapsto\Phi_\beta(\rho,\alpha)$ is $\rho_{\beta,\alpha}$.
-More precisely, for fixed $\alpha$, the Gibbs variational principle implies that 
+By gauge invariance, we  therefore restrict
+the analysis to  $\alpha\geq 0$,
+while  $\rho$ still varies over all 
+$\mathcal D_{\rm mf}$.
+For each fixed $\alpha\geq0$, the Gibbs variational
+principle gives
 \[
-\inf_{\rho\in\mathcal D_{\rm mf}}\Phi_\beta(\rho,\alpha)
+\inf_{\rho\in\mathcal D_{\rm mf}}
+\Phi_\beta(\rho,\alpha)
 =g_\beta(\alpha),
 \]
-with the unique minimizer $\rho=\rho_{\beta,\alpha}$. Taking the infimum
-over $\alpha\geq0$ proves \eqref{eq:mf-scalar-reduction}.
+with the unique minimizer $\rho=\rho_{\beta,\alpha}$.
+Taking the infimum over $\alpha\geq0$ yields
+\eqref{eq:mf-scalar-reduction}.
 \end{proof}
 
-\subsection{Correspondence between minimizers and uniqueness criterion}
-% Paste-ready subsection for a mathematical article.
-% Requires amsmath, amssymb, amsthm, and theorem environments
-% lemma, proposition, corollary, remark (or adapt the names below).
-% No custom mathematical macros are used.
+
+\subsubsection{Correspondence between minimizers and uniqueness criterion}
 \paragraph{Correspondence between minimizers}
 Set
 \[
@@ -112,18 +222,24 @@ Set
 \right\}.
 \]
 
+
+
 \begin{proposition}[Uniqueness and the linearized variational problem]
-We have $\alpha_*\geq0$ is a minimizer of $g_\beta$ if and only if
+We have:
+\begin{enumerate}
+    \item $\alpha_*\geq0$ is a minimizer of $g_\beta$  $\qquad \text{if and only if}\qquad $ 
 $\rho_{\alpha_*}$ is a minimizer of $\mathcal E_{\rm mf}$ in
-$\mathcal D_{\rm mf}^{+}$, with ${\rm Tr}(a\rho_{\alpha_*})=\alpha_*$. Moreover,
-\[
-g_\beta
-\quad\text{has a unique minimizer }\alpha_*\geq0
-\qquad \text{if and only if} \qquad
-\mathcal E_{\rm mf}
-\quad\text{has a unique minimizer in }\mathcal D_{\rm mf}^{+},
-\]
-and this minimizer is $\rho_{\alpha_*}$. Moreover, on the full set $\mathcal D_{\rm mf}$, all minimizers are
+$\mathcal D_{\rm mf}^{+}$, with 
+\vskip 2mm $\qquad \qquad \qquad \qquad \qquad \qquad \qquad \qquad\qquad \qquad \qquad\qquad \qquad  {\rm Tr}(a\rho_{\alpha_*})=\alpha_*$.
+\item $g_\beta$
+has a unique minimizer $\alpha_*\geq0$
+$\qquad \text{if and only if} \qquad$ 
+$\mathcal E_{\rm mf}$ 
+has a unique minimizer in $\mathcal D_{\rm mf}^{+}$,
+\vskip 2mm
+$ \qquad \qquad \qquad \qquad \qquad \qquad \qquad \qquad\qquad \qquad \qquad \qquad \qquad \qquad \text{and this minimizer is}$ $\rho_{\alpha_*}$
+\end{enumerate}
+ Moreover, on the full set $\mathcal D_{\rm mf}$, all minimizers are
 given by the gauge orbit
 \[
 \left\{
@@ -137,10 +253,12 @@ In particular, if $\alpha_*=0$, then $\mathcal E_{\rm mf}$ has a unique
 minimizer on $\mathcal D_{\rm mf}$, whereas if $\alpha_*>0$, the minimizer
 is unique only up to gauge transformations.
 \end{proposition}
+
+
 \begin{proof}
 Set
 \[
-e_\beta:=\inf_{\rho\in\mathcal D_{\rm mf}}\mathcal E_{\rm mf}(\rho)
+e_\beta:=\inf_{\rho\in\mathcal D_{\rm mf}}\mathcal E_{\rm mf,\beta}(\rho)
 =\inf_{\alpha\geq0}g_\beta(\alpha).
 \]
 Recall that for fixed $\alpha$, the Gibbs variational principle identifies $\rho_\alpha$
@@ -154,7 +272,7 @@ e_\beta
 \]
 Thus $\rho_{\alpha_*}$ minimizes $\mathcal E_{\rm mf}$ and
 $\alpha_{\rho_{\alpha_*}}=\alpha_*$. Conversely, if $\rho_*\in\mathcal D_{\rm mf}^{+}$ minimizes
-$\mathcal E_{\rm mf}$, set $\alpha_*=\alpha_{\rho_*}\geq0$. Then
+$\mathcal E_{\rm mf}$, set $\alpha_*=\alpha_{\rho_*}\geq0$, we have then
 \[
 e_\beta
 \leq g_\beta(\alpha_*)
@@ -172,85 +290,96 @@ U_\theta\rho_\alpha U_\theta^*,
 \qquad \alpha\in\operatorname{Argmin}_{s\geq0}g_\beta(s).
 \]
 If the scalar minimizer $\alpha_*$ is unique, the full set of minimizers
-is therefore its gauge orbit. For $\alpha_*=0$, $\rho_0$ is a function
+is therefore its gauge orbit. For $\alpha_*=0$, $\rho_{\beta,0}$ is a function
 of $\mathcal N$, so this orbit is a single state. For $\alpha_*>0$,
 the order parameters $e^{i\theta}\alpha_*$ distinguish the phases,
 giving uniqueness only up to gauge transformations.
 \end{proof}
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 \paragraph{Uniqueness criteria}
 The purpose of this paragraph is to reduce uniqueness of the nonlinear
 mean-field free-energy minimizer after linearization to a strict monotonicity property of a
-one-site Gibbs expectation.  Such  monotonicity will be then  proved in the next section.
- Define the Gibbs response and its quotient by
+one-site Gibbs expectation.  Such  monotonicity will be then  proved in the next section. Define the Gibbs response and its quotient by
 \begin{equation}
  m_\beta(\alpha):=\operatorname{Tr}(a\rho_{\beta,\alpha}),\qquad
- F_\beta(\alpha):=\frac{m_\beta(\alpha)}\alpha,\qquad \alpha>0.
+ F_\beta(\alpha):=\frac{m_\beta(\alpha)}{\alpha},\qquad \alpha>0.
  \label{eq:criterion-response}
 \end{equation}
-
+We also define the pressure 
+\begin{equation}
+ p_\beta(\alpha):=\frac1\beta\log Z_\beta(\alpha)
+ \label{eq:criterion-pressure}
+\end{equation}
 
 \begin{proposition}[Pressure identities and the critical-point equation]
 \label{lem:criterion-pressure}
-The pressure
-\begin{equation}
- p_\beta(\alpha)=\frac1\beta\log Z_\beta(\alpha)
- \label{eq:criterion-pressure}
-\end{equation}
-extends to an even, differentiable, convex function of
-$\alpha\in\mathbb R$.   And, for  $\alpha>0$
+The pressure $p_\beta$ extends to an even, differentiable, convex function of
+$\alpha\in\mathbb R$. And, for $\alpha>0$
 \begin{align}
     &p_\beta'(\alpha)=2Jm_\beta(\alpha), \label{pressurederivative}
-    \\ & g_\beta'(\alpha)=2J\alpha\bigl(1-F_\beta(\alpha)\bigr).\label{energyderivative}
+    \\ &g_\beta'(\alpha)=2J\alpha\bigl(1-F_\beta(\alpha)\bigr).\label{energyderivative}
 \end{align}
- Moreover  $m_\beta(\alpha)\geq0$ for $\alpha\geq0$.
+Moreover, we have $m_\beta(\alpha)\geq0$ for $\alpha\geq0$.
 \end{proposition}
-\begin{remark}
-   In particular,  the above proposition implies that  every positive critical point of $g_\beta$ satisfies
-the self-consistency equation
-\begin{equation}
- m_\beta(\alpha)=\alpha
- \quad\Longleftrightarrow\quad F_\beta(\alpha)=1.
- \label{eq:criterion-fixed-point}
-\end{equation}
-\end{remark}
+
+
 \begin{proof}
-Let $W=e^{i\pi\mathcal N}$.  Since
-$WaW^*=-a$ and $Wa^*W^*=-a^*$, we have
-$WH_\alpha W^*=H_{-\alpha}$.  Unitary invariance of the trace gives
+Recall $U_\theta =e^{i\theta \mathcal N}$. Since
+$U_\pi a U_{-\pi}=-a$ and $U_{\pi}a^* U_{-\pi}=-a^*$, we have
+$U_{\pi}H_\alpha U_{-\pi}=H_{-\alpha}$. Unitary invariance of the trace gives
 $Z_\beta(-\alpha)=Z_\beta(\alpha)$, so $p_\beta$ is even. By the Gibbs variational principle, already used to obtain
 \eqref{eq:criterion-g},
 \begin{equation}
- p_\beta(\alpha)=\sup_{\rho \in \mathcal D_{mf}}
+ p_\beta(\alpha)=\sup_{\rho \in \mathcal D_{\rm mf}}
  \left\{-\operatorname{Tr}(f(\mathcal N )\rho)
        +J\alpha\operatorname{Tr}(V\rho)
-       +\frac1\beta\mathcal S(\rho)\right\},
- \qquad \mathcal S(\rho)=-\operatorname{Tr}(\rho\log\rho).
+       +\frac1\beta\mathcal S(\rho)\right\}.
  \label{eq:criterion-gibbs-var}
 \end{equation}
-  For each fixed $\rho$, the expression in
-braces is affine in $\alpha$; hence $p_\beta$ is convex. The perturbation $J\alpha V$ is infinitesimally bounded relative to  $\mathcal N ^2$, and its Gibbs insertions are trace class.
-The Duhamel  formula 
+For each fixed $\rho$, the expression in
+braces is affine in $\alpha$; hence $p_\beta$ is convex. The perturbation $J\alpha V$ is infinitesimally bounded relative to $\mathcal N^2$, and its Gibbs insertions are trace class.
+The Duhamel formula
 \begin{align*}
-\frac d{d\alpha}e^{-\beta H_\alpha}&=\beta J\int_0^1 e^{-(1-t)\beta H_\alpha}Ve^{-t\beta H_\alpha}\,dt
-\\& = J\int_0^\beta e^{-(\beta -t) H_\alpha}Ve^{-t H_\alpha}\,dt,
+\frac d{d\alpha}e^{-\beta H_\alpha}
+&=\beta J\int_0^1 e^{-(1-t)\beta H_\alpha}Ve^{-t\beta H_\alpha}\,dt\\
+&=J\int_0^\beta e^{-(\beta-t) H_\alpha}Ve^{-t H_\alpha}\,dt,
 \end{align*}
-implies
+implies that the derivative of the partition function is 
 \begin{align}
  \frac{d}{d\alpha}Z_\beta(\alpha)
- =J\int_0^\beta
-  \operatorname{Tr}\bigl(e^{-(\beta-s)H_\alpha}V e^{-sH_\alpha}\bigr)\,ds
- =\beta J\operatorname{Tr}\bigl(Ve^{-\beta H_\alpha}\bigr).
+ &=J\int_0^\beta
+  \operatorname{Tr}\bigl(e^{-(\beta-s)H_\alpha}V e^{-sH_\alpha}\bigr)\,ds \notag\\
+ &=\beta J\operatorname{Tr}\bigl(Ve^{-\beta H_\alpha}\bigr).
  \label{eq:criterion-Zprime}
 \end{align}
-The  last equality uses cyclicity of the trace.  This gives
+The last equality uses cyclicity of the trace. This gives
 \begin{equation}
- p_\beta'(\alpha)=J\operatorname{Tr}(V\rho_{\beta,\alpha})=2Jm_\beta(\alpha),
+ p_\beta'(\alpha)
+ =J\operatorname{Tr}(V\rho_{\beta,\alpha})
+ =2Jm_\beta(\alpha),
  \label{eq:criterion-pprimeV}
 \end{equation}
-where we have used again that 
+where we have used 
 \[
-m_\beta (\alpha)=\operatorname{Tr}(a\rho_{\beta,\alpha})= \operatorname{Tr}(a^*\rho_{\beta,\alpha})= \frac 12 \operatorname{Tr}(V\rho_{\beta,\alpha}).
+m_\beta(\alpha)
+=\operatorname{Tr}(a\rho_{\beta,\alpha})
+=\operatorname{Tr}(a^*\rho_{\beta,\alpha})
+=\frac12\operatorname{Tr}(V\rho_{\beta,\alpha}).
 \]
 Differentiating
 \eqref{eq:criterion-g} proves the remaining identities.
@@ -259,48 +388,39 @@ derivative on $[0,\infty)$; hence
 $m_\beta(\alpha)=p_\beta'(\alpha)/(2J)\geq0$.
 \end{proof}
 
-We next prove  an endpoint property that is necessary for the
-uniqueness argument.  Strict decrease of $F_\beta$ by itself would
-only show that the equation $F_\beta(\alpha)=1$ has \emph{at most} one
-positive solution.  To understand the global minimizer, we also need
-coercivity of $g_\beta$ and the large-source behavior of $F_\beta$.
+\begin{remark}
+   In particular,  the above proposition implies that  every positive critical point of $g_\beta$ satisfies
+the self-consistency equation
+\begin{equation}
+ m_\beta(\alpha )=\alpha
+ \quad\Longleftrightarrow\quad F_\beta(\alpha)=1.
+ \label{eq:criterion-fixed-point}
+\end{equation}
+\end{remark}
+We next examine the behavior of $F_\beta$ and $g_\beta$ at the
+endpoints $\alpha\to0$ and $\alpha\to\infty$.
+These properties are essential for the uniqueness argument.
+Indeed, strict monotonicity of $F_\beta$ only ensures that the
+equation $F_\beta(\alpha)=1$ has at most one positive solution.
+To characterize the global minimizer, we also need to establish
+the coercivity of $g_\beta$ and the large-source behavior of $F_\beta$.
 
-\begin{proposition}[Large-source decay and coercivity]
-\label{lem:criterion-large-source}
-For every fixed $\beta>0$ there exist 
-$C_\beta\geq0$ and $C_1>0$ (with $C_1$ independent of $\beta$)
-such that, for every $\alpha\geq0$,
-\begin{equation}
- 0\leq p_\beta(\alpha)\leq C_\beta+C_1\alpha^{4/3},
- \qquad
- g_\beta(\alpha)\geq J\alpha^2-C_\beta-C_1\alpha^{4/3}.
- \label{eq:criterion-pressure-growth}
-\end{equation}
-For $\alpha>0$, this implies
-\begin{equation}
- 0\leq F_\beta(\alpha)
- \leq\frac{C_\beta}{2J\alpha^2}
-       +\frac{2^{4/3}C_1}{2J}\alpha^{-2/3}.
- \label{eq:criterion-response-bound}
-\end{equation}
-In particular,
-\begin{equation}
- \lim_{\alpha\to\infty}F_\beta(\alpha)=0,
- \qquad
- \lim_{\alpha\to\infty}g_\beta(\alpha)=+\infty.
- \label{eq:criterion-endpoint-infty}
-\end{equation}
-%Thus $g_\beta$ attains its minimum on $[0,\infty)$.
+
+
+
+\begin{proposition}[Upper and lower bounds on te Hamiltonian] \label{boundsonhamiltonian}
+The linear Hamiltonian has the bounds 
+    \begin{align}\label{upperpluslowerbounds}
+        \frac U4 \mathcal N^2 -B_\alpha  \leq H_\alpha  \leq \frac {3U}4\mathcal N^2 +B_\alpha,
+    \end{align}
+    where we have introduced 
+    \begin{align}\label{Br}
+        B_\alpha:= 3J  \left( \frac J{2U}\right)^{\frac 13} \alpha^{\frac43}+ \frac {2 \nu^2}U, \qquad \nu:=J-\mu-\frac U2.
+    \end{align}
 \end{proposition}
 
 \begin{proof}
-For simplicity, we set 
-\begin{equation}
- \nu=J-\mu-\frac U2,
- \qquad f(\mathcal N )=\frac U2\mathcal N^2+\nu\mathcal N.
- \label{eq:criterion-nu}
-\end{equation}
-For a normalized $u\in\operatorname{Dom}(\mathcal N)$,  let
+  With the above definition of $\nu$, we have $f(\mathcal N )=\frac U2\mathcal N^2+\nu\mathcal N$. For a normalized $u\in\operatorname{Dom}(\mathcal N)$,  let
 $x=\langle u,\mathcal N^2u\rangle$.  By Cauchy--Schwarz, we have 
 \begin{equation}
  \langle u,\mathcal Nu\rangle\leq x^{1/2},
@@ -310,7 +430,7 @@ $x=\langle u,\mathcal N^2u\rangle$.  By Cauchy--Schwarz, we have
  \leq2x^{1/4}.
  \label{eq:criterion-vector-est}
 \end{equation}
-This gives the following lower bound on $H_\alpha$
+This gives the following lower bound on $H_\alpha $
 \begin{equation}
  \langle u,H_\alpha u\rangle
  \geq\frac U2x-|\nu|x^{1/2}-2J\alpha x^{1/4}.
@@ -327,58 +447,93 @@ $y=(4J\alpha/U)^{1/3}$, yielding
 \begin{equation}
  2J\alpha x^{1/4}
  \leq\frac U8x+
- \frac32\left(\frac4U\right)^{1/3}(J\alpha)^{4/3}.
+ 3J\left(\frac J{2U}\right)^{1/3} \alpha^{4/3}.
  \label{eq:criterion-young-source}
 \end{equation}
 Combining \eqref{eq:criterion-Hlower-scalar}--
 \eqref{eq:criterion-young-source} gives the quadratic-form bound
 \begin{equation}
- H_\alpha\geq \frac U4\mathcal N^2-B_0-C_1\alpha^{4/3},
- \quad B_0=\frac{2\nu^2}{U},\qquad
- C_1=\frac32\left(\frac4U\right)^{1/3}J^{4/3}.
+ H_\alpha \geq \frac U4\mathcal N^2-\frac{2\nu^2}{U}-3J\left(\frac J{2U}\right)^{1/3} \alpha^{4/3}
+.
  \label{eq:criterion-Hlower-operator}
 \end{equation}
-Since $\mathcal N^2$ has eigenvalues $n^2$, $n\in\mathbb N_0$,
-the eigenvalues $e_n(\alpha)$ of
-$H_\alpha$ satisfy
+Similarly, for the upper bound, using \eqref{eq:criterion-young-linear} and \eqref{eq:criterion-young-source}, we get 
+\begin{align*}
+    H_\alpha &\leq \frac U2 \mathcal N ^2 + \frac U8  \mathcal N ^2+\frac{2\nu^2}{U}+ \frac U8  \mathcal N ^2+
+ 3J\left(\frac J{2U}\right)^{1/3} \alpha^{4/3}
+ \\ & \leq  \frac {3U}4\mathcal N^2 +B_\alpha.
+\end{align*}
+\end{proof}
+
+\begin{proposition}[Large-source decay of $F_\beta$ and coercivity of $g_\beta$]
+\label{lem:criterion-large-source}
+For every fixed $\beta>0$, there exist 
+$C_\beta\geq0$  such that, for every $\alpha\geq0$,
 \begin{equation}
- e_n(\alpha)\geq\frac U4n^2-B_0-C_1\alpha^{4/3}.
+ 0\leq p_\beta(\alpha)\leq C_\beta+3J\left(\frac J{2U}\right)^{1/3} \alpha^{4/3},
+ \qquad
+ g_\beta(\alpha)\geq J\alpha^2-C_\beta-3J\left(\frac J{2U}\right)^{1/3} \alpha^{4/3} .
+ \label{eq:criterion-pressure-growth}
+\end{equation}
+For $\alpha>0$, this implies
+\begin{equation}
+ 0\leq F_\beta(\alpha )
+ \leq\frac{C_\beta}{2J\alpha ^2}
+       +\frac {3J}U \alpha ^{-2/3}.
+ \label{eq:criterion-response-bound}
+\end{equation}
+In particular,
+\begin{equation}
+ \lim_{\alpha \to\infty}F_\beta(\alpha )=0,
+ \qquad
+ \lim_{\alpha \to\infty}g_\beta(\alpha )=+\infty.
+ \label{eq:criterion-endpoint-infty}
+\end{equation}
+%Thus $g_\beta$ attains its minimum on $[0,\infty)$.
+\end{proposition}
+
+\begin{proof}
+Using the lower  bound in \eqref{upperpluslowerbounds} and  since $\mathcal N^2$ has eigenvalues $n^2$, $n\in\mathbb N_0$,
+the eigenvalues $e_n(\alpha )$ of
+$H_\alpha $ satisfy
+\begin{equation}
+ e_n(\alpha)\geq\frac U4n^2-\frac{2\nu^2}{U}-3J\left(\frac J{2U}\right)^{1/3} \alpha^{4/3} .
  \label{eq:criterion-eigenbound}
 \end{equation}
 It follows that
 \begin{align}
  Z_\beta(\alpha)
  =\sum_{n\geq0}e^{-\beta e_n(\alpha)}
-\leq e^{\beta(B_0+C_1\alpha^{4/3})}
+\leq e^{\beta\left (\frac{2\nu^2}{U}+3J\left(\frac J{2U}\right)^{1/3} \alpha^{4/3}\right )}
            \sum_{n\geq0}e^{-\beta U n^2/4}.
  \label{eq:criterion-Zupper}
 \end{align}
-Thus
+Thus, the pressure has the upper bound 
 \begin{equation}
- p_\beta(\alpha)\leq C_\beta+C_1\alpha^{4/3},\qquad
- C_\beta=B_0+\frac1\beta
+ p_\beta(\alpha)\leq C_\beta+3J\left(\frac J{2U}\right)^{1/3} \alpha^{4/3},\qquad
+ C_\beta=\frac{2\nu^2}{U}+\frac1\beta
      \log\left(\sum_{n\geq0}e^{-\beta U n^2/4}\right).
  \label{eq:criterion-Cbeta}
 \end{equation}
-Since $p_\beta$ is even and convex, its minimum occurs at $\alpha=0$.
+Since $p_\beta$ is even and convex, its minimum occurs at $\alpha =0$.
 Furthermore, $f(\mathcal N )|0\rangle=0$, so the vacuum contributes $1$ to
 $Z_\beta(0)$ and therefore
-$p_\beta(\alpha)\geq p_\beta(0)\geq0$.
+$p_\beta(\alpha )\geq p_\beta(0)\geq0$.
 The bound for $g_\beta$ in \eqref{eq:criterion-pressure-growth}
-follows from $g_\beta(\alpha)=J\alpha^2-p_\beta(\alpha)$. To control $F_\beta (\alpha)$, convexity gives, for $\alpha>0$,
+follows from $g_\beta(\alpha)=J\alpha ^2-p_\beta(\alpha )$. To control $F_\beta (\alpha )$, convexity gives, for $r>0$,
 \begin{align}
  \alpha\,p_\beta'(\alpha)
  \leq \int_\alpha^{2\alpha}p_\beta'(s)\,ds
     =p_\beta(2\alpha)-p_\beta(\alpha)
  \leq p_\beta(2\alpha)
-    \leq C_\beta+C_1(2\alpha)^{4/3}.
+    \leq C_\beta+3J\left(\frac J{2U}\right)^{1/3}(2\alpha)^{4/3}.
  \label{eq:criterion-secant}
 \end{align}
 Combining this with
 $F_\beta(\alpha)=p_\beta'(\alpha)/(2J\alpha)$ gives
 \eqref{eq:criterion-response-bound}.  Both terms on the
 right-hand side tend to zero as $\alpha\to\infty$.
-Finally, $J\alpha^2-C_1\alpha^{4/3}-C_\beta\to+\infty$.
+Finally, $J\alpha^2-3J\left(\frac J{2U}\right)^{1/3} \alpha^{4/3}-C_\beta\to+\infty$.
 %and continuity of $g_\beta$ gives existence of a global minimizer.
 \end{proof}
 
@@ -386,7 +541,7 @@ For completeness, we make precise what happens as $\alpha\to 0$.  This is not ne
 but it identifies when the unique minimizing radius is zero and when
 it is strictly positive.
 
-\begin{proposition}[The behavior of $F_\beta$ at $\alpha=0$]
+\begin{proposition}[The behavior of $F_\beta$ at $\alpha\to 0$]
 \label{lem:criterion-susceptibility}
 Let
 \begin{equation}
@@ -395,9 +550,9 @@ Let
  \label{eq:criterion-diagonalweights}
 \end{equation}
 Then $m_\beta(0)=0$, the one-sided limit
-$\chi_\beta:=\lim_{\alpha\downarrow0}F_\beta(\alpha)$ exists, and
+$m_\beta'(0)=\lim_{\alpha\downarrow0}F_\beta(\alpha)$ exists, and
 \begin{align}
- \chi_\beta=m_\beta'(0)
+ m_\beta'(0)
  &=\frac{J}{Z_\beta(0)}
    \sum_{n\geq0}(n+1)
    \int_0^\beta e^{-(\beta-s)f(n)-sf(n+1)}\,ds
@@ -409,7 +564,7 @@ $\chi_\beta:=\lim_{\alpha\downarrow0}F_\beta(\alpha)$ exists, and
 \end{align}
 In \eqref{eq:criterion-chi-series}, whenever
 $d_{n+1}=d_n$ the quotient is interpreted as $\beta\pi_n$.
-In particular, $0<\chi_\beta<\infty$ for all parameter values,
+In particular, $0<m_\beta'(0)<\infty$ for all parameter values,
 including at diagonal level crossings.
 \end{proposition}
 
@@ -462,19 +617,20 @@ the strict response inequality to be established in the following
 section by the two-copy method; no use of that result is made in the
 proof below.
 
+
 \begin{proposition}[Uniqueness from strict  monotonicity of $F_\beta$]
 \label{prop:criterion-uniqueness}
 Suppose that
 \begin{equation}
  F_\beta:(0,\infty)\longrightarrow\mathbb R,
- \qquad F_\beta(\alpha)=\frac{m_\beta(\alpha)}\alpha,
+ \qquad F_\beta(\alpha)=\frac{m_\beta(\alpha)}{\alpha},
  \label{eq:criterion-assumed-response}
 \end{equation}
 is strictly decreasing.  Then $g_\beta$ has exactly one global
 minimizer $\alpha_\beta\in[0,\infty)$.  More precisely:
 \begin{enumerate}
- \item If $\chi_\beta\leq1$, then $\alpha_\beta=0$.
- \item If $\chi_\beta>1$, there is exactly one $\alpha_\beta>0$
+ \item If $m_\beta'(0)\leq1$, then $\alpha_\beta=0$.
+ \item If $m_\beta'(0)>1$, there is exactly one $\alpha_\beta>0$
    solving
    \begin{equation}
       m_\beta(\alpha_\beta)=\alpha_\beta
@@ -494,26 +650,27 @@ minimizer is nondegenerate in the radial direction:
 \end{equation}
 \end{proposition}
 
+
 \begin{proof}
-By Lemma~\ref{lem:criterion-large-source}, $g_\beta$ is
-continuous and coercive, hence it possesses at least one global
-minimizer.  Lemma~\ref{lem:criterion-pressure} shows that for every
+By Proposition~\ref{lem:criterion-large-source}, $g_\beta$ is
+continuous and coercive, hence it has at least one global
+minimizer. Proposition~\ref{lem:criterion-pressure} shows that for every
 $\alpha>0$,
 \begin{equation}
  \operatorname{sgn}g_\beta'(\alpha)
  =\operatorname{sgn}(1-F_\beta(\alpha)),
  \label{eq:criterion-sign}
 \end{equation}
-because $2J\alpha>0$. Suppose first that $\chi_\beta\leq1$.
+because $2J\alpha>0$. Suppose first that $m_\beta'(0)\leq1$.
 Since $F_\beta$ is strictly decreasing and
-$\lim_{s\downarrow0}F_\beta(s)=\chi_\beta$, we have
-$F_\beta(\alpha)<\chi_\beta\leq1$ for every $\alpha>0$.
+$\lim_{\alpha\downarrow0}F_\beta(\alpha)=m_\beta'(0)$, we have
+$F_\beta(\alpha)<m_\beta'(0)\leq1$ for every $\alpha>0$.
 Indeed, given $\alpha>0$ choose $s\in(0,\alpha)$; then
-$F_\beta(\alpha)<F_\beta(s)\leq\chi_\beta$.
+$F_\beta(\alpha)<F_\beta(s)\leq m_\beta'(0)$.
 It follows that $g_\beta'(\alpha)>0$ for every $\alpha>0$.
 Thus $g_\beta$ is strictly increasing on $(0,\infty)$, and by
 continuity its unique global minimizer on $[0,\infty)$ is $\alpha_\beta=0$.
-This also covers the borderline case $\chi_\beta=1$. Suppose next that $\chi_\beta>1$.
+This also covers the borderline case $m_\beta'(0)=1$. Suppose next that $m_\beta'(0)>1$.
 By the definition of the right limit there exists $\alpha_0>0$
 such that $F_\beta(\alpha_0)>1$.
 On the other hand,
@@ -549,7 +706,7 @@ point gives
 \begin{corollary}[Classification of the nonlinear Gibbs minimizers]
 \label{cor:criterion-gauge-orbit}
 Assume the strict decrease of $F_\beta$ on $(0,\infty)$, and let
-$\alpha_\beta$ be the unique minimizer of $g_\beta $ provided by
+$\alpha_\beta$ be the unique minimizer of $g_\beta$ provided by
 Proposition~\ref{prop:criterion-uniqueness}.
 Then the minimizing density matrices of
 $\mathcal E_{\mathrm{mf}}$ are precisely
@@ -564,18 +721,14 @@ Equivalently, with $U_\theta=e^{i\theta\mathcal N}$,
  \label{eq:criterion-orbit}
 \end{equation}
 When $\alpha_\beta=0$ this set consists of a single density matrix,
-$\rho_{\beta,0}$.  When $\alpha_\beta>0$ it is one $U(1)$ gauge orbit,
+$\rho_{\beta,0}$. When $\alpha_\beta>0$ it is one $U(1)$ gauge orbit,
 and in particular there is exactly one minimizer after fixing the
 phase of the order parameter to be nonnegative real.
 \end{corollary}
 
-
-
-
-
 \begin{proof}
-Fix any $\alpha\in\mathbb C$ with $|\alpha|=\alpha_\beta$, and write
-$\alpha=\alpha_\beta e^{i\theta}$. Gauge covariance gives
+Fix any $\alpha\in\mathbb C$ with $|\alpha|=\alpha_\beta$.
+Gauge covariance gives
 \begin{equation}
  \rho_{\beta,\alpha_\beta e^{i\theta}}
  =U_\theta\rho_{\beta,\alpha_\beta}U_\theta^*,
@@ -600,7 +753,7 @@ The Gibbs variational principle and
 \eqref{eq:mf-scalar-reduction} now show that each such
 state attains the nonlinear minimum. Conversely, suppose $\rho$ minimizes
 $\mathcal E_{\mathrm{mf},\beta}$ and set
-$\alpha=\alpha_\rho$.  The square term in
+$\alpha=\alpha_\rho$. The square term in
 \eqref{eq:mf-square-completion} vanishes, and
 \eqref{eq:mf-scalar-reduction} implies that
 $(\rho,\alpha)$ attains the joint variational minimum.
@@ -608,7 +761,7 @@ For this fixed $\alpha$, the Gibbs variational principle has the
 unique minimizing state $\rho_{\beta,\alpha}$; hence
 $\rho=\rho_{\beta,\alpha}$.
 Moreover, $|\alpha|$ minimizes $g_\beta$ and therefore
-$|\alpha|=\alpha_\beta$.  This proves
+$|\alpha|=\alpha_\beta$. This proves
 \eqref{eq:criterion-full-minimizers}.
 The gauge representation \eqref{eq:criterion-orbit} follows from
 \eqref{eq:criterion-gauge-covariance}.
@@ -622,6 +775,7 @@ Gibbs state.
 
 
 
+
 \begin{remark}[Role of the next section]
 \label{rem:criterion-next-section}
 Proposition~\ref{prop:criterion-uniqueness} is a conditional
@@ -630,9 +784,10 @@ proved yet.  This will be established in the next section using Griffiths type i
 \end{remark}
 
 
-\section{A strict Gibbs correlation inequality}
+\subsection{A strict Gibbs correlation inequality}
 
-In this paragraph, we  prove the
+I
+In this section, we prove the
 stronger differential inequality
 \begin{equation}
  F_\beta'(\alpha)<0\qquad(\alpha>0)
@@ -640,40 +795,36 @@ stronger differential inequality
 \end{equation}
 from a two-copy Gibbs correlation representation, positivity of the
 full heat kernel, and trace-class control of the unbounded
-insertions.  Once \eqref{eq:criterion-target} is proved, the
+insertions. Once \eqref{eq:criterion-target} is proved, the
 hypothesis of Proposition~\ref{prop:criterion-uniqueness} is
 fulfilled, and Corollary~\ref{cor:criterion-gauge-orbit} becomes an
 unconditional uniqueness conclusion.
-\subsection{Duhamel representation of  \texorpdfstring{$F_\beta$}{F beta} derivatives}
 
-For $\alpha>0$, define 
+\subsubsection{Duhamel representation of $F_\beta$ derivatives}
+
+For $\alpha>0$, define
 \begin{align*}
-    &A(t):=e^{-t\beta H_\alpha} Ae^{t\beta H_\alpha},
-    \\& C_a(t;\alpha):=\frac1{Z_\beta(\alpha)}
+    &A(t):=e^{-t\beta H_\alpha} A e^{t\beta H_\alpha},
+    \\& C_{\beta,\alpha}(t):=\frac1{Z_\beta(\alpha)}
 \operatorname{Tr}\!\left(e^{-(1-t)\beta H_\alpha}a
  e^{-t\beta H_\alpha}a\right)=\operatorname{Tr}\!\left(\rho_{\beta,\alpha}a
- a (t)\right),\qquad 0\leq t\leq1.
+ a(t)\right),\qquad 0\leq t\leq1.
 \end{align*}
 
-
-
-\begin{proposition}[ The derivative identity]
+\begin{proposition}[The derivative identity]
 \label{prop:mf-response-derivative}
-For $\alpha>0$,
+For $\alpha>0$, the differential of $F_\beta$ is
 \begin{equation}\label{eq:mf-response-derivative}
 F_\beta'(\alpha)=\frac{2J\beta}{\alpha}
-\left(\int_0^1 C_a(t;\alpha)\,dt-m_\beta(\alpha)^2\right).
+\left(\int_0^1 C_{\beta, \alpha}(t)\,dt-m_\beta(\alpha)^2\right).
 \end{equation}
 \end{proposition}
 
-
-
-
-
-
-
-\begin{proof} The differential of $F_\beta $ is 
-\[F_\beta'(\alpha)=\frac1\alpha\left[m_\beta'(\alpha)-\frac{m_\beta(\alpha)}\alpha\right]\]
+\begin{proof}
+The differential of $F_\beta$ is
+\[
+F_\beta'(\alpha)=\frac1\alpha\left[m_\beta'(\alpha)-\frac{m_\beta(\alpha)}{\alpha}\right].
+\]
 Let $Y=i(a^*-a)$ and consider the two-real-parameter Hamiltonian
 \[
 h(x,y)=f(\mathcal N)-xV-yY,\qquad
@@ -683,7 +834,7 @@ Gauge invariance implies $p(x,y)=P(\sqrt{x^2+y^2})$.
 At $(x,y)=(J\alpha,0)$, radial differentiation yields
 \[
 \frac J2\bigl(p_{xx}-p_{yy}\bigr)
-=m_\beta'(\alpha)-\frac{m_\beta(\alpha)}\alpha.
+=m_\beta'(\alpha)-\frac{m_\beta(\alpha)}{\alpha}.
 \]
 For the Duhamel bilinear form
 \[
@@ -691,12 +842,12 @@ For the Duhamel bilinear form
 \operatorname{Tr}\!\left(e^{-(1-t)\beta H_\alpha}A
  e^{-t\beta H_\alpha}B\right)dt,
 \]
-we have 
+we have
 \begin{align*}
-\mathcal D(V,V)&=\mathcal D(a,a)+\mathcal D(a,a^*)+\mathcal D(a^*,a)+\mathcal D(a^*,a^*),\\
+\mathcal D(V,V)&=\quad \mathcal D(a^*,a^*)+\mathcal D(a^*,a)+\mathcal D(a,a^*)+\mathcal D(a,a),\\
 \mathcal D(Y,Y)&=-\mathcal D(a^*,a^*)+\mathcal D(a^*,a)+\mathcal D(a,a^*)-\mathcal D(a,a).
 \end{align*}
- So that, the second-derivative formula, $\langle Y\rangle=0$,
+So that, the second-derivative formula, $\langle Y\rangle=0$,
 and $\mathcal D(a^*,a^*)=\mathcal D(a,a)$ give
 \[
 p_{xx}-p_{yy}
@@ -704,150 +855,23 @@ p_{xx}-p_{yy}
              -\langle V\rangle^2\bigr)
 =4\beta\bigl(\mathcal D(a,a)-m_\beta(\alpha)^2\bigr).
 \]
-Since $\mathcal D(a,a)=\int_0^1 C_a(t;\alpha)\,dt$, the conclusion follows.
+Since $\mathcal D(a,a)=\int_0^1C_{\beta, \alpha}(t)\,dt$, the conclusion follows.
 The trace-class justifications for the unbounded insertions are
 given in the cutoff-removal argument below.
 \end{proof}
 
-\subsection{The two-copy Hamiltonian}
 
-On $\mathcal \ell^2(\mathbb C )\otimes \ell^2(\mathbb C )$, define 
-\begin{align*}
-    &a_1:=a\otimes I,  \qquad \mathcal{N}_1 := a_1^* a_1 =\mathcal N \otimes I
-    \\ & a_2:=I\otimes a, \qquad  \mathcal{N}_2:= a_2^* a_2= I \otimes \mathcal N , 
-    \\&  \mathbb H_\alpha:=H_\alpha\otimes I+I\otimes H_\alpha.
-\end{align*}
-Define two new annihilation operators
-\begin{equation}
-b:=\frac{a_1+a_2}{\sqrt2},\qquad
-c:=\frac{a_1-a_2}{\sqrt2},\qquad
-N_b=b^*b,\quad N_c=c^*c,\quad M=N_b+N_c.
-\label{eq:bc}
-\end{equation}
-The canonical commutation relations imply
-\[
-[b,b^*]=[c,c^*]=I,\qquad [b,c]=[b,c^*]=0,
-\qquad M=\mathcal N_1+\mathcal N_2.
-\]
-The corresponding number basis is
-\begin{equation}
-|p,q\rangle=\frac{(b^*)^p(c^*)^q}{\sqrt{p!q!}}|0,0\rangle,
-\qquad p,q\geq0.
-\label{eq:bcbasis}
-\end{equation}
-It is orthonormal by the commutation relations and complete because
-$a_1^*,a_2^*$ are linear combinations of $b^*,c^*$ in each fixed
-total-number sector. Thus changing to this basis is unitary and allows to get rid of the subtraction in \eqref{eq:mf-response-derivative} as shown in the proposition below.
-\begin{proposition} Define the heat kernel with the transformed Hamiltonian $\widetilde {\mathbb H}_\alpha $
-\begin{align*}
-&E_\tau:= e^{-\tau \widetilde {\mathbb H}_\alpha},
-\\ & 
-\widetilde {\mathbb H}_\alpha={}
+
+\subsubsection{Reduction using the two-copy Hamiltonian}
+Recall from Proposition ...,  the two-copy Hamiltonian can be expressed in the new basis  as 
+    \begin{align}\label{newbasisham}
+     {\mathbb H}_\alpha={}
 \frac U4(N_b^2+N_c^2+4N_bN_c)
- +\left(J-\mu-\frac U4\right)M
+ +\left(J-\mu-\frac U4\right)S
 - \frac U4\big((b^*)^2c^2+(c^*)^2b^2\big)
  -\sqrt2 J\alpha(b+b^*).
-\end{align*}
-Then, we have 
-    \begin{equation}C_a(t;\alpha)-m_\beta(\alpha)^2=-\frac1{Z_\beta(\alpha)^2}\operatorname{Tr}\bigl(E_{(1-t)\beta }c E_{t\beta }c\bigr).
-    \end{equation}
-\end{proposition}
-\begin{proof}
-    The proof consists of several steps.
-    \vskip 2mm 
-    \noindent \underline{\it Step 1. Eliminating the subtraction in the new basis} 
-    \vskip 2mm
-    \noindent   We have $C_a(t;\alpha)-m_\beta(\alpha)^2=Z_\beta(\alpha)^{-2}\operatorname{Tr}\bigl(e^{-(1-t)\beta \mathbb H _\alpha}ce^{-t\beta \mathbb H_\alpha}c\bigr)$. Indeed, we have 
-     \[e^{-\beta \mathbb H_\alpha}=e^{-\beta H_\alpha}\otimes e^{-\beta H_\alpha},\qquad \operatorname{Tr} ( e^{-\beta \mathbb H_\alpha})=Z_\beta(\alpha)^2.\]
-Write $\langle\cdot\rangle_{\mathbb H_\alpha}$ for this two-copy expectation. The factorization means, for example,
-\[\langle A\otimes B\rangle_{\mathbb H_\alpha}=\langle A\rangle\,\langle B\rangle.\]
-The same-copy correlations equal their original one-copy values:
-\[\langle a_1a_1(t)\rangle_{\mathbb H_\alpha}=C_a(t;\alpha),\qquad \langle a_2a_2(t)\rangle_{\mathbb H_\alpha}=C_a(t;\alpha).\]
-The different-copy correlations factor:
-\[\langle a_1a_2(t)\rangle_{\mathbb H_\alpha}=\langle a_2a_1(t)\rangle_{\mathbb H_\alpha}=m_\beta(\alpha)^2.\]
-Expanding both copies of $c$, and using the four correlations above, we obtain
-\begin{equation}\begin{aligned}\langle c\,c(t)\rangle_{\mathbb H_\alpha}&=\frac12\bigl(C_a(t;\alpha)+C_a(t;\alpha)-m_\beta(\alpha)^2-m_\beta(\alpha)^2\bigr)\\&=C_a(t;\alpha)-m_\beta(\alpha)^2.\end{aligned}\end{equation}
-    \vskip 2mm 
-    \noindent \underline{\it Step 2. Transformed Hamiltonian } 
-    \vskip 2mm
-     \noindent
-In the $b,c$ number basis, the two-copy Hamiltonian
-\begin{align}
- {\mathbb H}_\alpha={}&
-\frac U4(N_b^2+N_c^2+4N_bN_c)
- +\left(J-\mu-\frac U4\right)M\nonumber\\
-&+\frac U4\big((b^*)^2c^2+(c^*)^2b^2\big)
- -\sqrt2 J\alpha(b+b^*).
-\label{eq:transformed}
 \end{align}
-Indeed, put $S=b^*c+c^*b$.  Then
-\[
-\mathcal N_1=\frac{M+S}{2},\qquad
-\mathcal N_2=\frac{M-S}{2},\qquad
-\mathcal N_1^2+\mathcal N_2^2=\frac{M^2+S^2}{2}.
-\]
-Expanding the four terms in $S^2$ gives
-\begin{align*}
-S^2
-&=(b^*)^2c^2+(c^*)^2b^2
- +(b^*c)(c^*b)+(c^*b)(b^*c)\\
-&=(b^*)^2c^2+(c^*)^2b^2+2N_bN_c+N_b+N_c.
-\end{align*}
-Therefore
-\[
-\mathcal N_1^2+\mathcal N_2^2
-=\frac12\big(N_b^2+N_c^2+4N_bN_c+M
- +(b^*)^2c^2+(c^*)^2b^2\big).
-\]
-Insert this into
-\[
-\mathbb H_\alpha=\frac U2(\mathcal N_1^2+\mathcal N_2^2)
- +(J-\mu-U/2)M-\sqrt2 J\alpha(b+b^*)
-\]
-to get the desired result. 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    
-    \vskip 2mm 
-    \noindent \underline{\it Step 3. Unitary conjugation and recovering the trace formula} 
-    \vskip 2mm
-    \noindent  Introduce the unitary map $R=e^{i\pi N_c/2}.$  In the $b,c$ number basis, $R\ket{p,q}=i^q\ket{p,q}$. In particular,
-%\begin{align*}
-%RcR^*\ket{p,q}&=(-i)^q\sqrt q\,i^{q-1}\ket{p,q-1}\\
-%&=-i\sqrt q\ket{p,q-1}=-ic\ket{p,q}.
-%\end{align*}
-%Consequently,
-\[RcR^*=-ic,\qquad Rc^*R^*=ic^*,\qquad RbR^*=b.\]
-Both pair-transfer terms change sign:
-\[R(b^*)^2c^2R^*=-(b^*)^2c^2,\qquad R(c^*)^2b^2R^*=-(c^*)^2b^2.\]
-The number terms and the $b$-source do not change. Hence
-\begin{align}
-\widetilde {\mathbb H}_\alpha:= R\mathbb H _\alpha R^*={}&
-\frac U4(N_b^2+N_c^2+4N_bN_c)
- +\left(J-\mu-\frac U4\right)M\nonumber\\
-&-\frac U4\big((b^*)^2c^2+(c^*)^2b^2\big)
- -\sqrt2 J\alpha(b+b^*).
-\end{align}
-Its diagonal entries  are
+Its diagonal entries in the basis $ \{|p,q\rangle\}$  are
 \begin{equation}
 d_{p,q}=\frac U4(p^2+q^2+4pq)
  +\left(J-\mu-\frac U4\right)(p+q).
@@ -856,23 +880,91 @@ d_{p,q}=\frac U4(p^2+q^2+4pq)
 The only nonzero off-diagonal entries, together with their transposes,
 are
 \begin{align}
-\left\langle p+1,q|\widetilde {\mathbb H}_\alpha|p,q\right \rangle
+\left\langle p+1,q| {\mathbb H}_\alpha|p,q\right \rangle
  &=-\sqrt2 J\alpha\sqrt{p+1},\label{eq:sourceentry}\\
-\left \langle p-2,q+2|\widetilde {\mathbb H}_\alpha|p,q \right \rangle
+\left \langle p-2,q+2|{\mathbb H}_\alpha|p,q \right \rangle
  &=-\frac U4\sqrt{p(p-1)(q+1)(q+2)},\quad p\geq2.
 \label{eq:pairentry}
 \end{align}
-In particular, all off-diagonal entries are nonpositive for $\alpha\geq0$. Unitary invariance of the trace  gives
+In particular, all off-diagonal entries are nonpositive for $\alpha\geq0$.
+We then define the associated  heat kernel with the transformed Hamiltonian
+\begin{align}
+E_\tau:= e^{-\tau  {\mathbb H}_\alpha}.\label{heat_kernel}
+\end{align}
+
+
+
+
+
+\begin{proposition}[Two-copy representation of the correlation]
+For every $\alpha>0$ and $t\in[0,1]$, we have
+\begin{equation}
+C_{\beta,\alpha}(t)-m_\beta(\alpha)^2
+=
+-\frac{\operatorname{Tr}\bigl(
+E_{(1-t)\beta} \ c \ E_{t\beta} \ c
+\bigr)}{Z_\beta(\alpha)^2}
+.
+\end{equation}
+\end{proposition}
+
+
+\begin{proof}
+Recall that the two-copy Hamiltonian is
+\[
+\mathbb H_\alpha
+=H_\alpha\otimes I+I\otimes H_\alpha,
+\]
+and that the antisymmetric mode is defined by
+\[
+c=-\frac{i}{\sqrt2}(a_1-a_2).
+\]
+Since the two copies are independent, we have
+\[
+e^{-\beta\mathbb H_\alpha}
+=e^{-\beta H_\alpha}\otimes e^{-\beta H_\alpha},
+\qquad
+\operatorname{Tr}(e^{-\beta\mathbb H_\alpha})
+=Z_\beta(\alpha)^2.
+\]
+Write $\langle\cdot\rangle_{\mathbb H_\alpha}
+:=\operatorname{Tr}(e^{-\beta\mathbb H_\alpha}\cdot)/
+\operatorname{Tr}(e^{-\beta\mathbb H_\alpha})$
+for this two-copy expectation. Consequently, correlations involving operators acting
+on the same copy reproduce $C_{\beta,\alpha}(t)$,
+\[
+\langle a_1a_1(t)\rangle_{\mathbb H_\alpha}
+=C_{\beta,\alpha}(t),
+\qquad
+\langle a_2a_2(t)\rangle_{\mathbb H_\alpha}
+=C_{\beta,\alpha}(t).
+\]
+Whereas correlations involving different copies
+factorize into $m_\beta(\alpha)^2$,
+\[
+\langle a_1a_2(t)\rangle_{\mathbb H_\alpha}
+=\langle a_2a_1(t)\rangle_{\mathbb H_\alpha}
+=m_\beta(\alpha)^2.
+\]
+Expanding both copies of $c$, and using the four correlations above, we obtain
+\begin{equation}
+\begin{aligned}
+\langle c\,c(t)\rangle_{\mathbb H_\alpha}
+&=-\frac12\bigl(2C_{\beta,\alpha}(t)
+-2m_\beta(\alpha)^2\bigr)\\
+&=-\left(C_{\beta,\alpha}(t)-m_\beta(\alpha)^2\right).
+\end{aligned}
+\end{equation}
+This gives
 \begin{align*}
-\operatorname{Tr}\bigl(e^{-(1-t)\beta \mathbb H _\alpha}ce^{-t\beta \mathbb H_\alpha}c\bigr)
-&=\operatorname{Tr}\left[e^{-(1-t)\beta \widetilde {\mathbb H}_\alpha }(RcR^*)e^{-t\beta\widetilde {\mathbb H}_\alpha}(RcR^*)\right]\\
-&=(-i)^2\operatorname{Tr}\left[e^{-(1-t)\beta\widetilde {\mathbb H}_\alpha }ce^{-t\beta\widetilde {\mathbb H}_\alpha}c\right]\\
-&=-\operatorname{Tr}\left[e^{-(1-t)\beta\widetilde {\mathbb H}_\alpha}ce^{-t\beta\widetilde {\mathbb H}_\alpha}c\right].
+C_{\beta,\alpha}(t)-m_\beta(\alpha)^2
+=-\langle c\,c(t)\rangle_{\mathbb H_\alpha}
+=-\frac{\operatorname{Tr}\bigl(
+E_{(1-t)\beta}cE_{t\beta}c
+\bigr)}{Z_\beta(\alpha)^2}.
 \end{align*}
-
-
+This proves the claimed identity.
 \end{proof}
-
 
 The preceding proposition yields
 \begin{align*}
@@ -891,51 +983,63 @@ E_{(1-t)\beta}c E_{t\beta}c
 \bigr)>0,
 \qquad t\in(0,1),\quad \alpha>0.
 \]
-This will be established in the following sections. We first prove the positivity of the heat kernel \(E_\tau\) and then use this property to deduce the strict positivity of the correlation term $ \operatorname{Tr}\bigl(
+
+This will be established in the following sections. We first prove the positivity of the heat kernel \(E_\tau\) in Section \ref{heatkernelpositive} and then use this property to deduce the strict positivity of the correlation term $ \operatorname{Tr}\bigl(
 E_{(1-t)\beta}c E_{t\beta}c
-\bigr)$.
+\bigr)$ in Section \ref{correlationpositive}.
 
 
 
-\subsection{Positivity of the heat kernel \texorpdfstring{$E_\tau$}{E tau}}
+\subsubsection{Positivity of the heat kernel $E_\tau$}\label{heatkernelpositive}
 In this subsection, we establish the positivity of the heat kernel
-$E_\tau=e^{-\tau\widetilde {\mathbb H}_\alpha}$.
+$E_\tau=e^{-\tau {\mathbb H}_\alpha}$.
 We first introduce a finite-dimensional cutoff and use the Dyson
 expansion to prove that the truncated heat kernel has nonnegative
 matrix elements. We then remove the cutoff by establishing the
 strong convergence of the truncated heat kernels to $E_\tau$,
 thereby obtaining positivity in the infinite-dimensional setting.
-We also derive a strictly positive lower bound for a particular
-matrix element, which will be crucial for proving the strict
+We also derive a positive lower bound for a particular
+matrix element, which will be crucial for proving the 
 positivity of the correlation term.
 
 \paragraph{Finite-dimensional positivity}
-Let $  P_K$ be   the orthogonal projection onto $\mathcal H_K$
-\[
-\mathcal H_K=\operatorname{span}\{|p,q\rangle:p+q\leq K\},
-\qquad.
-\]
+We introduce the orthogonal projection $P_K$
+\begin{align} \label{projection}
+P_K:=\mathbf{1}_{\{S\leq K\}}
+\end{align}
+ onto the finite-dimensional subspace
+\begin{align}\label{finitedimensionHilbertspace}
+    \mathcal H_K:=P_K (\ell^2 \otimes \ell^2)
+=\operatorname{span}\bigl\{
+|p,q\rangle : p+q\leq K
+\bigr\}.
+\end{align}
 The projected two-copy Hamiltonian, acting on $\mathcal H_K$, is
 \[
-\widetilde {\mathbb H}_{\alpha,K}=P_K\widetilde {\mathbb H}_\alpha P_K=D_K-T_K,
+{\mathbb H}_{\alpha,K}=P_K{\mathbb H}_\alpha P_K=D_K-T_K,
 \]
 where $D_K$ is diagonal and $T_K$ is minus the off-diagonal part.
 Thus $(T_K)_{v,w}\geq0$ and $(T_K)_{v,v}=0$.
-Denote 
-\[E^K_\tau=e^{-\tau\widetilde {\mathbb H}_{\alpha,K}}.\]
+Denote
+\[
+E^K_\tau:=e^{-\tau{\mathbb H}_{\alpha,K}}.
+\]
 
-\begin{proposition}[Finite matrix positivity and a retained path]
+
+
+\begin{proposition}[Finite matrix positivity through a selected path]
 \label{prop:finitepositivity}
 For $\tau\geq0$, for all $v,w \in \mathcal H_K$,  
 %every entry of $E^K_\tau$ is nonnegative and
 \begin{align*}
-&(E^K_\tau)_{v,w}\geq 0,\\ &
-(E^K_\tau)_{v,v}\geq e^{-\tau d_v}>0.
+&(E^K_\tau)_{v,w}=\langle v\vert E^K_\tau \vert w\rangle\geq 0,\\ &
+(E^K_\tau)_{v,v}= \langle v\vert E^K_\tau \vert v\rangle\geq e^{-\tau d_v}>0.
+\label{eq:zeropath}
 \end{align*}
-Moreover, for $K\geq2$ and $\tau>0$,
+Moreover, for $K\geq2$ and $J, U,\tau>0$,
 \begin{equation}
-(E^K_\tau)_{(0,2),(0,0)}
-\geq\frac{\sqrt2 U(J\alpha)^2}{6}\tau^3e^{-\tau d_*},
+(E^K_\tau)_{(0,2),(0,0)}=\langle 0,2\vert E^K_\tau \vert 0,0\rangle 
+\geq\frac{\sqrt2 U(J\alpha)^2}{6}\tau^3e^{-\tau d_*}>0,
 \label{eq:finitepath}
 \end{equation}
 with $d_* =\max\left\{0,\ J-\mu,\ U/2+2(J-\mu)\right\}.$ The right-hand side is strictly positive when $\alpha>0$ and is independent
@@ -967,7 +1071,7 @@ The $j$th term has norm at most
 e^{\tau\|D_K\|}\|T_K\|^j\frac{\tau^j}{j!}.
 \]
 %Indeed, the lengths of the $j+1$ exponential intervals add to $\tau$,
-%and the ordered time simplex has volume $\tau^j/j!$.
+%and the ordered time simplex has volume $\tau^j/j!.
 So, the resulting series converges absolutely in norm.  
 %To also verify its
 %equality to the exponential, 
@@ -987,15 +1091,15 @@ nonnegativity.  This proves positivity and the zero-insertion bound.  These are 
 \]
 Then, using the positivity of the pointwise entries, we get 
 \begin{align}
-E^K_\tau \geq \int_{0<t_1<t_2<t_3<\tau}
-&e^{-(\tau-t_3)D_K}T_K e^{-(t_3-t_{2})D_K} T_k e^{-(t_2-t_{1})D_K}
- T_K e^{-t_1D_K}\,dt_1dt_2 dt_3.
+ (E^K_\tau)_{(0,2),(0,0)} \geq \int_{0<t_1<t_2<t_3<\tau}
+& \left ( e^{-(\tau-t_3)D_K}T_K e^{-(t_3-t_{2})D_K} T_k e^{-(t_2-t_{1})D_K}
+ T_K e^{-t_1D_K} \right )_{(0,2),(0,0)}\,dt_1dt_2 dt_3.
 \end{align}
 Its three $T_K$ coefficients are
 \[
 \sqrt2 J\alpha,\qquad 2J\alpha,\qquad U/2.
 \]
-Their product is $\sqrt2 U(J\alpha)^2$.  The corresponding diagonal energies
+Their product is $\sqrt2 U(J\alpha)^2$.  The corresponding four diagonal energies
 are
 \[
 0,\qquad J-\mu,\qquad U/2+2(J-\mu),\qquad U/2+2(J-\mu),
@@ -1028,7 +1132,7 @@ $\alpha>0$,
 \end{proposition}
 
 \begin{proof}
-In a finite basis the trace is exactly
+In a finite basis,  the trace is exactly
 \[
 \sum_{i,j,k,\ell}(E^K_\tau)_{i,j}(c_K)_{j,k}
                     (E^K_\sigma)_{k,\ell}(c_K)_{\ell,i}.
@@ -1037,7 +1141,7 @@ Every summand is nonnegative. Select special values
 \[
 i=(0,2),\quad j=(0,0),\quad k=\ell=(0,1).
 \]
-The lowering coefficients are $1$ and $\sqrt2$, so this term is
+The coefficients $ (c_K)_{ j,k}$ and $(c_K)_{ \ell , i } $ are respectively $1$ and $\sqrt2$, so this term is
 \[
 \sqrt2(E^K_\tau)_{(0,2),(0,0)}
          (E^K_\sigma)_{(0,1),(0,1)}.
@@ -1070,22 +1174,45 @@ $(E^K_\sigma)_{(0,1),(0,1)}\geq e^{-\sigma(J-\mu)}
 
 
 
-
-
-
 \paragraph{Convergence of the truncated heat kernels and positivity in infinite dimension}
+Before passing to the infinite-dimensional setting, we establish the following bounds for the two-copy Hamiltonian.
+
+\begin{proposition}\label{estimatestwocopies}
+The following bounds hold:
+\begin{align}
+\label{uplobdtwocop}
+\frac{U}{8}S^2-2B_\alpha
+\leq \mathbb H_\alpha
+\leq \frac{3U}{4}S^2+2B_\alpha,
+\end{align}
+where $B_\alpha$ is defined in \eqref{Br}.
+\end{proposition}
 
 
+
+\begin{proof}
+We apply Proposition \ref{boundsonhamiltonian} to each copy to get 
+\begin{equation}
+\frac U4(\mathcal N_1^2+\mathcal N_2^2)-2B_\alpha \le \mathbb H_\alpha \le\frac{3U}{4}(\mathcal N_1^2+\mathcal N_2^2)+2B_\alpha .
+\label{eq:two-pre}
+\end{equation}
+The number operators $\mathcal N _1$ and $\mathcal N_2 $ commute, this gives the following two bounds 
+\begin{align}
+    &2(\mathcal N_1^2+\mathcal N_2^2)-S^2=(\mathcal N_1-\mathcal N_2)^2\ge0,\label{lowebds}
+    \\&S^2-(\mathcal N_1^2+\mathcal N_2^2)=2\mathcal N_1\mathcal N_2\ge0.\label{upperbds}
+\end{align}
+Using the bounds \eqref{lowebds} and \eqref{upperbds} in \eqref{eq:two-pre}, we get \eqref{uplobdtwocop}.
+\end{proof}
 \begin{proposition}[Form approximation and entrywise convergence]
 \label{prop:recovery}
-Fix $\alpha\geq0$.  For every $\tau>0$,
+Fix $\alpha \geq0$. Then for every $\tau>0$,
 \begin{equation}
-e^{-\tau\widetilde {\mathbb H}_{\alpha,K}}P_K
-\longrightarrow e^{-\tau\widetilde {\mathbb H}_{\alpha}}
+E^K_\tau=e^{-\tau {\mathbb H}_{\alpha,K}}P_K
+\longrightarrow E_\tau =e^{-\tau {\mathbb H}_{\alpha }}
 \quad\text{strongly as }K\to\infty.
 \label{eq:semigroupconv}
 \end{equation}
-Therefore, if $E_\tau=e^{-\tau\widetilde {\mathbb H}_{\alpha}}$, every entry of
+  Moreover,  every entry of
 $E_\tau$ in the $b,c$ basis is nonnegative, and
 \begin{align}
 (E_\tau)_{v,v}&\geq e^{-\tau d_v},\label{eq:fulldiagonal}\\
@@ -1094,6 +1221,191 @@ $E_\tau$ in the $b,c$ basis is nonnegative, and
 \label{eq:fullpath}
 \end{align}
 \end{proposition}
+\begin{proof}
+    The proof consists of several steps.
+    
+\vskip 2mm
+\noindent\underline{\textit{Step 1. A scalar shift and equivalence of form norms.}}
+\vskip 2mm
+
+\noindent
+We introduce the shifted two-copy Hamiltonian
+\begin{align}
+    A_\alpha:=\mathbb H_\alpha+C_\alpha I,
+    \qquad
+    C_\alpha:=2B_\alpha+\frac{U}{8}+1.
+\end{align}
+By the  estimates established  in Proposition \ref{estimatestwocopies}, we have
+\begin{align}
+    A_\alpha\geq \frac{U}{16}(S+1)^2+I\geq I.
+\end{align}
+Combining this lower bound with the corresponding upper bound
+on $\mathbb H_\alpha$, we obtain
+\begin{align}
+\label{eq:form_norm_equivalence}
+    \frac{U}{16}\|(S+1)u\|^2
+    \leq \|A_\alpha^{1/2}u\|^2
+    \leq
+    \left(\frac{7U}{8}+4B_\alpha+1\right)
+    \|(S+1)u\|^2.
+\end{align}
+This implies $\operatorname{Dom}(A_\alpha^{1/2})
+    =\operatorname{Dom}(S)$,  where the  domain of the total number operator is
+\begin{align}
+    \operatorname{Dom}(S)
+    =
+    \left\{
+    u=\sum_{p,q\geq0}u_{p,q}|p,q\rangle:
+    \sum_{p,q\geq0}(p+q)^2|u_{p,q}|^2<\infty
+    \right\}.
+\end{align}
+
+
+
+
+
+   
+\vskip 2mm
+\noindent\underline{\textit{Step 2. Compact resolvent and the heat trace.}}
+\vskip 2mm
+\noindent The lower bound in \eqref{eq:form_norm_equivalence}
+implies that the unit ball of
+$\operatorname{Dom}(A_\alpha^{1/2})$, equipped with the
+form norm, satisfies
+\[
+\|(S+1)u\|^2= \sum_{p,q}(p+q+1)^2|u_{p,q}|^2\le\frac{16}{U}.
+\]
+Hence, for every $K$, tails are uniformly small
+\[
+\|(I-P_K)u\|^2
+=\sum_{p+q>K}|u_{p,q}|^2
+\leq\frac{16}{U(K+2)^2}.
+\]
+ Since $P_K$ has finite
+rank, this proves the compactness of the embedding
+$\operatorname{Dom}(A_\alpha^{1/2})
+\hookrightarrow\mathcal \ell^2 \otimes \ell^2$,
+and hence $A_\alpha$ has compact resolvent. Moreover, the min--max principle and
+$A_\alpha\geq\frac{U}{16}(S+1)^2$ give 
+\begin{equation}
+\operatorname{Tr}(e^{-sA_\alpha})
+\leq
+\sum_{k=0}^{\infty}
+(k+1)e^{-s\frac{U}{16}(k+1)^2}
+<\infty,
+\qquad s>0.
+\label{eq:heat-trace}
+\end{equation}
+Here, we used that the eigenvalue $k$ of $S$
+has multiplicity $k+1$.
+
+
+
+  
+\vskip 2mm
+\noindent\underline{\textit{Step 3. Galerkin approximation and convergence of the projected  resolvent.}}
+\vskip 2mm
+\noindent Recall that the projection $P_K$ and the finite-dimensional
+subspace $\mathcal H_K$ are defined in
+\eqref{projection} and \eqref{finitedimensionHilbertspace},
+respectively. We define the Galerkin approximation of $A_\alpha$ by
+\[
+A_{\alpha,K}:=\left.P_KA_\alpha P_K\right|_{\mathcal H_K}.
+\]
+Since $A_\alpha\geq I$, we also have $A_{\alpha,K}\geq I$ on
+$\mathcal H_K$. So, for every $\lambda\geq0$,
+\begin{align}
+\label{eq:resolvent_bounds}
+\|(A_{\alpha,K}+\lambda)^{-1}\|
+\leq\frac{1}{1+\lambda},
+\qquad
+\|(A_\alpha+\lambda)^{-1}\|
+\leq\frac{1}{1+\lambda}.
+\end{align}
+Our goal is to establish the strong convergence of the
+projected  resolvents
+\begin{equation}
+\label{eq:resolvent-limit}
+B_K:=(A_{\alpha,K}+\lambda)^{-1}P_K
+\xrightarrow[K\to\infty]{\mathrm{strongly}}
+B:=(A_\alpha+\lambda)^{-1}.
+\end{equation}
+More precisely, for every fixed
+$g\in\ell^2\otimes\ell^2$, we aim to prove
+\[
+\|B_Kg-Bg\|\longrightarrow0
+\qquad\text{as }K\to\infty.
+\]
+Equivalently, setting $u:=Bg$ and $u_K:=B_Kg$,
+it suffices to show that
+\begin{align}\label{equivconv}
+\|u_K-u\|\longrightarrow0
+\qquad\text{as }K\to\infty.
+\end{align}
+To establish the  convergence in \eqref{equivconv},
+we introduce the quadratic form
+\begin{align}
+\label{eq:q-lambda}
+q_\lambda(v,u)
+:=
+\langle A_\alpha^{1/2}v,A_\alpha^{1/2}u\rangle
++\lambda\langle v,u\rangle= \langle v, (A_\alpha +\lambda) u \rangle ,
+\qquad
+v,u\in\operatorname{Dom}(S),
+\end{align}
+together with the associated norm
+\[
+\|u\|_{q_\lambda}^2:=q_\lambda(u,u)= \|(A_\alpha+\lambda )^{1/2} u \|^2.
+\]
+%Recall that
+%$\operatorname{Dom}(A^{1/2})=\operatorname{Dom}(M)$
+%and that $A\ge I$, so $q_\lambda$ defines an
+%inner product on $\operatorname{Dom}(M)$.
+By the operator equations $(A_\alpha+\lambda)u=g$ and $(A_{\alpha,K}+\lambda)u_K=P_Kg$, we have
+\begin{align}
+q_\lambda(v,u)&=\langle v,g\rangle\qquad(v\in\operatorname{Dom}(S)),\label{eq:var-full}\\
+q_\lambda(v,u_K)&=\langle v,g\rangle\qquad(v\in\mathcal H_K).\label{eq:var-cut}
+\end{align}
+The first identity uses $u\in\operatorname{Dom}(A)$; the second uses that finite-support vectors belong to $\operatorname{Dom}(A)$ and $P_Kv=v$. In particular, subtracting
+\eqref{eq:var-cut} from \eqref{eq:var-full}
+yields the Galerkin orthogonality relation
+\begin{align}
+\label{eq:galerkin-orthogonality}
+q_\lambda(v,u-u_K)=0,
+\qquad v\in\mathcal H_K,
+\end{align}
+which is the key ingredient in proving the
+strong convergence of the projected resolvents.
+Thus $u-u_K$ is orthogonal to the finite cutoff space with respect to $q_\lambda$, not necessarily with respect to the original $\ell^2$ inner product. For any $w\in\mathcal H_K$,
+\[
+u-w=(u-u_K)+(u_K-w),\qquad u_K-w\in\mathcal H_K.
+\]
+The two terms are $q_\lambda$-orthogonal by \eqref{eq:galerkin-orthogonality}. By Pythagoras,
+\[
+\|u-w\|_{q_\lambda}^2=\|u-u_K\|_{q_\lambda}^2+\|u_K-w\|_{q_\lambda}^2
+\ge\|u-u_K\|_{q_\lambda}^2.
+\]
+Choosing $w=P_Ku$ therefore gives
+\begin{equation}
+\|u-u_K\|_{q_\lambda}\le\|u-P_Ku\|_{q_\lambda}.
+\label{eq:best}
+\end{equation}
+This does not assert $u_K=P_Ku$: the former is the $q_\lambda$-orthogonal projection of $u$, whereas $P_Ku$ is the original Hilbert-space orthogonal projection. Since $u=(A_\alpha+\lambda)^{-1}g\in\operatorname{Dom}(S)$, we have
+\[
+\|(S+1)(u-P_Ku)\|^2
+=\sum_{p+q>K}(p+q+1)^2|u_{p,q}|^2
+\longrightarrow0.
+\]
+By the upper bound in \eqref{eq:form_norm_equivalence},
+\[
+\|u-P_Ku\|_{q_\lambda}^2
+\leq\left(\frac{7U}{8}+4B_\alpha+1+\lambda\right)\|(S+1)(u-P_Ku)\|^2
+\longrightarrow0.
+\]
+Hence, \eqref{eq:best} implies
+$\|u-u_K\|_{q_\lambda}\to0$.
+Since $A_\alpha\geq I$, this also yields
+$\|u-u_K\|\to0$. As $g$ is arbitrary, we conclude \eqref{eq:resolvent-limit}.
 
 
 
@@ -1102,21 +1414,339 @@ $E_\tau$ in the $b,c$ basis is nonnegative, and
 
 
 
+\vskip 2mm
+\noindent\underline{\textit{Step 4. Convergence of the heat kernels.}}
+\vskip 2mm
+
+\noindent
+By \eqref{eq:resolvent-limit}, $B_K\to B$ strongly, and their
+spectra lie in $[0,(1+\lambda)^{-1}]$. For $\tau>0$, let
+\[
+F_\tau(y):=
+\begin{cases}
+e^{-\tau(y^{-1}-\lambda)}, & y>0,\\
+0, & y=0.
+\end{cases}
+\]
+Since $F_\tau$ is continuous on $[0,(1+\lambda)^{-1}]$,
+the continuous functional calculus and strong convergence
+of the uniformly bounded operators $B_K$ imply
+\[
+F_\tau(B_K)\xrightarrow[K\to\infty]{\mathrm{strongly}}F_\tau(B).
+\]
+By the spectral theorem,
+\[
+F_\tau(B_K)=e^{-\tau A_{\alpha,K}}P_K,
+\qquad
+F_\tau(B)=e^{-\tau A_\alpha}.
+\]
+Consequently,
+\[
+e^{-\tau A_{\alpha,K}}P_K
+\xrightarrow[K\to\infty]{\mathrm{strongly}}
+e^{-\tau A_\alpha}.
+\]
+Finally, using
+$A_\alpha=\mathbb H_\alpha +C_\alpha $ and
+$A_{\alpha,K}=\mathbb H_{\alpha,K}+C_\alpha$,
+we obtain
+\begin{equation}
+e^{-\tau \mathbb H_{\alpha,K}}P_K
+\xrightarrow[K\to\infty]{\mathrm{strongly}}
+e^{-\tau\mathbb H_\alpha},
+\qquad \tau>0.
+\label{eq:heat-limit}
+\end{equation}
+The convergence also holds at $\tau=0$, since $P_K\to I$ strongly. Thus a fixed matrix entry converges. If each cutoff entry is nonnegative, the limit is nonnegative.
+
+\end{proof}
 
 
 
+\subsubsection{Strict positivity of the Gibbs correlation}\label{correlationpositive}
+
+\paragraph{Finite-rank approximation and convergence of the correlation trace}
+
+We first justify the correlation trace by approximating the
+unbounded operator $c$ with its finite-dimensional truncations,
+while keeping the full heat kernels $E_\tau$ unchanged. For $K\geq 1$,
+let
+\[
+c_K:=P_KcP_K=cP_K,
+\]
+and consider the truncated correlation
+\[
+\operatorname{Tr}(E_\tau c_KE_\sigma c_K).
+\]
+We will show that these traces converge to
+\[
+\operatorname{Tr}(E_\tau cE_\sigma c),
+\]
+where the products involving the unbounded operator $c$
+are understood through their trace-class extensions.
+
+\begin{proposition}[Recovery of the correlation trace]
+\label{prop:tracebounds}
+Let $\alpha>0$ and $\tau,\sigma\geq0$ with
+$\tau+\sigma>0$. Then
+$E_\tau cE_\sigma c$ admits a trace-class
+extension. Moreover,
+\begin{equation}
+\label{eq:trace-recovery}
+\operatorname{Tr}(E_\tau c_KE_\sigma c_K)
+\longrightarrow
+\operatorname{Tr}(E_\tau cE_\sigma c)
+\qquad\text{as }K\to\infty.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We first establish the trace-class estimates.
+Since $c^*c\leq S$ and $cc^*\leq S+1$,
+the form estimate \eqref{eq:form_norm_equivalence}
+and Cauchy--Schwarz yield
+\[
+\|cu\|^2+\|c^*u\|^2
+\leq\frac{8}{\sqrt U}
+\|A_\alpha^{1/2}u\|\|u\|,
+\qquad u\in\operatorname{Dom}(S).
+\]
+Moreover, by the spectral theorem,
+\begin{equation}
+\label{spectralthm}
+\|A_\alpha^{1/2}e^{-sA_\alpha}\|
+\leq (2es)^{-1/2},
+\qquad s>0.
+\end{equation}
+Therefore,  both $ce^{-sA_\alpha} $ and $c^*e^{-sA_\alpha} $ are bounded operators with 
+\begin{equation}
+\label{eq:smoothing}
+\|ce^{-sA_\alpha}\|+\|c^*e^{-sA_\alpha}\|
+\leq 4(2Ues)^{-1/4}.
+\end{equation}
+By \eqref{eq:heat-trace}, $e^{-sA_\alpha/2}$ is
+trace class. The factorization
+\[
+ce^{-sA_\alpha}
+=(ce^{-sA_\alpha/2})e^{-sA_\alpha/2}
+\]
+therefore shows that $ce^{-sA_\alpha}$ and
+$c^*e^{-sA_\alpha}$ are trace class, and hence
+Hilbert--Schmidt. Taking adjoints gives
+the corresponding properties for the insertions
+on the right. Since
+\[
+E_s=e^{sC_\alpha}e^{-sA_\alpha},
+\]
+the same conclusions hold for $E_s$.
+In particular, $E_\tau cE_\sigma c$
+is trace class whenever $\tau,\sigma>0$.
+We now prove convergence of the truncated traces.
+Since $E_sc$ is Hilbert--Schmidt and
+$P_K\to I$ strongly, we have
+\begin{equation}
+\label{eq:HS-right}
+\|E_s(c_K-c)\|_2
+=\|E_sc(I-P_K)\|_2
+\longrightarrow0.
+\end{equation}
+Similarly, using $c_K=cP_K$, we obtain
+\begin{align}
+\|(c_K-c)E_s\|_2^2
+&=\|c(I-P_K)E_s\|_2^2 \notag\\
+&=\sum_{p+q>K}
+q\,\|E_s|p,q\rangle\|^2
+\longrightarrow0,
+\label{eq:HS-left}
+\end{align}
+because
+\[
+\sum_{p,q\geq0}
+q\,\|E_s|p,q\rangle\|^2
+=\|cE_s\|_2^2<\infty.
+\]
+For $\tau,\sigma>0$, the Hilbert--Schmidt
+product inequality gives
+\begin{align*}
+&\left|
+\operatorname{Tr}(E_\tau c_KE_\sigma c_K)
+-\operatorname{Tr}(E_\tau cE_\sigma c)
+\right|\\
+&\quad\leq
+\|E_\tau c_K-E_\tau c\|_2
+\|E_\sigma c_K\|_2\\
+&\qquad+
+\|E_\tau c\|_2
+\|E_\sigma c_K-E_\sigma c\|_2.
+\end{align*}
+The right-hand side tends to zero by
+\eqref{eq:HS-right}, proving
+\eqref{eq:trace-recovery} for positive times. It remains to consider the endpoints. If $\tau>0$ and $\sigma=0$, then
+$E_\tau cE_\sigma c=E_\tau c^2$.
+Using
+\[
+\|(c^*)^2u\|
+\leq\sqrt2\|(S+1)u\|
+\leq C(U)\|A_\alpha^{1/2}u\|,
+\]
+together with \eqref{spectralthm}, we find
+that $(c^*)^2E_{\tau/2}$ is bounded.
+The factorization
+\[
+(c^*)^2E_\tau
+=\bigl((c^*)^2E_{\tau/2}\bigr)E_{\tau/2}
+\]
+then shows that $(c^*)^2E_\tau$
+is trace class. Taking adjoints gives a
+trace-class extension of $E_\tau c^2$. Since $c_K^2=c^2P_K$, we have $E_\tau c_K^2=(E_\tau c^2)P_K$.
+The strong convergence $P_K\to I$ and
+the trace-class property of $E_\tau c^2$
+imply
+\[
+\|E_\tau c_K^2-E_\tau c^2\|_1
+\longrightarrow0,
+\]
+which proves \eqref{eq:trace-recovery}
+at this endpoint. Finally, if $\tau=0$ and $\sigma>0$, we use
+\[
+cE_\sigma c
+=(cE_{\sigma/2})(E_{\sigma/2}c).
+\]
+Both factors are Hilbert--Schmidt, so their
+product is trace class. The corresponding
+factorization with $c_K$, together with
+\eqref{eq:HS-right} and \eqref{eq:HS-left},
+gives
+\[
+\|c_KE_\sigma c_K-cE_\sigma c\|_1
+\longrightarrow0.
+\]
+This completes the proof.
+\end{proof}
 
 
+\paragraph{Positivity of the correlation}
 
+Having justified the passage from the truncated
+correlations to the full correlation, we now
+use the positivity of the heat kernel established
+in Proposition~\ref{prop:recovery} to prove
+strict positivity of the latter.
 
+\begin{proposition}[Strict positivity of the correlation]
+\label{prop:strictcorrelation}
+Let $\alpha>0$ and $\tau,\sigma\geq0$ with
+$\tau+\sigma>0$. Then
+\[
+\operatorname{Tr}(E_\tau cE_\sigma c)>0.
+\]
+More precisely, for $\tau>0$ and $\sigma\geq0$,
+\begin{equation}
+\label{eq:tracebound}
+\begin{aligned}
+\operatorname{Tr}(E_\tau cE_\sigma c)
+&\geq
+\sqrt2\,
+(E_\tau)_{(0,2),(0,0)}
+(E_\sigma)_{(0,1),(0,1)}\\
+&\geq
+\frac{U(J\alpha)^2}{3}\,
+\tau^3e^{-(\tau+\sigma)d_*}>0.
+\end{aligned}
+\end{equation}
+\end{proposition}
 
+\begin{proof}
+For every $K$, the truncated correlation can
+be expanded in the $(b,c)$-number basis as
+\[
+\operatorname{Tr}(E_\tau c_KE_\sigma c_K)
+=
+\sum_{i,j,k,\ell\in\mathcal H_K}
+(E_\tau)_{i,j}\,c_{j,k}\,
+(E_\sigma)_{k,\ell}\,c_{\ell,i}.
+\]
+By Proposition~\ref{prop:recovery}, all matrix
+elements of $E_s$ are nonnegative. Since the
+matrix elements of $c$ are also nonnegative,
+every summand in the above expression is nonnegative. Moreover, the cutoff spaces are increasing, so
+these finite sums are nondecreasing in $K$.
+By Proposition~\ref{prop:tracebounds}, their
+limit is precisely
+\[
+\operatorname{Tr}(E_\tau cE_\sigma c).
+\]
+Thus, the full correlation admits a convergent
+expansion into nonnegative matrix-entry contributions. To obtain strict positivity, we consider the
+indices
+\[
+i=(0,2),\qquad j=(0,0),\qquad
+k=\ell=(0,1).
+\]
+Since
+\[
+c_{(0,0),(0,1)}=1,
+\qquad
+c_{(0,1),(0,2)}=\sqrt2,
+\]
+we obtain
+\[
+\operatorname{Tr}(E_\tau cE_\sigma c)
+\geq
+\sqrt2\,
+(E_\tau)_{(0,2),(0,0)}
+(E_\sigma)_{(0,1),(0,1)}.
+\]
+Applying \eqref{eq:fulldiagonal} and
+\eqref{eq:fullpath} yields
+\eqref{eq:tracebound}. Finally, cyclicity of the finite-rank traces and
+Proposition~\ref{prop:tracebounds} imply
+\[
+\operatorname{Tr}(E_\tau cE_\sigma c)
+=
+\operatorname{Tr}(E_\sigma cE_\tau c).
+\]
+Hence, the same strict positivity holds when
+$\tau=0$ and $\sigma>0$.
+\end{proof}
 
-
-
-
-
-
-
+\paragraph{Proof of Theorem~\ref{thm:mf-uniqueness}}
+Now, we have all the ingredients to prove the main theorem.
+\begin{proof}[Proof of Theorem~\ref{thm:mf-uniqueness}]
+By Proposition~\ref{prop:mf-scalar-reduction}, the minimization
+of $\mathcal E_{\rm mf,\beta}$ reduces to that of the scalar
+functional $g_\beta$. Moreover, Proposition~\ref{lem:criterion-large-source}
+shows that $g_\beta$ is continuous and coercive, and hence
+admits a global minimizer. On the other hand, the derivative identity
+\eqref{eq:mf-response-derivative} and the two-copy
+representation yield, for every $\alpha>0$,
+\[
+F_\beta'(\alpha)
+=
+-\frac{2\beta J}{\alpha Z_\beta(\alpha)^2}
+\int_0^1
+\operatorname{Tr}\bigl(
+E_{(1-t)\beta}cE_{t\beta}c
+\bigr)\,dt<0,
+\]
+where the strict inequality follows from
+Proposition~\ref{prop:strictcorrelation}. Consequently, $F_\beta$ is strictly decreasing on
+$(0,\infty)$. By Proposition~\ref{prop:criterion-uniqueness},
+$g_\beta$ has a unique minimizer $\alpha_\beta\geq0$.
+Finally, the correspondence between minimizers gives
+\[
+\operatorname{Argmin}_{\rho\in\mathcal D_{\rm mf}}
+\mathcal E_{\rm mf,\beta}(\rho)
+=
+\left\{
+U_\theta\rho_{\beta,\alpha_\beta}U_\theta^*:
+\theta\in[0,2\pi)
+\right\}.
+\]
+Thus, the minimizer is unique up to $U(1)$ gauge
+transformations. When $\alpha_\beta=0$, the Gibbs state
+is gauge invariant, and the minimizer is unique.
+\end{proof}
 
 
 
