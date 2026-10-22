@@ -1,5 +1,7 @@
 \section{Introduction}
 
+    \todo{Update intro}
+
     One of the big aspirations of mathematical physics is to advance our rigorous understanding of phase transitions. Within this research area, much recent attention has been paid to the phenomenon of Bose--Einstein--Condensation (BEC), a phase of matter of cold Bose gases that was predicted in 1924 by Bose \cite{Bose_original} and Einstein \cite{Einstein_original_1,Einstein_original_2}. Since then, BEC has been studied extensively by theoretical physicists, and at least since the 1980s also by mathematical physicists with more rigorous methods. After the first experimental realizations in the labs of Cornell/Wieman \cite{anderson1995} and Ketterle \cite{davis1995} in 1995, the study of BEC has received a new wave of attention throughout experimental, theoretical, and mathematical physics. As a recent highlight in mathematical physics, let us mention the rigorous derivation of the Lee--Huang--Yang formula by Fournais and Solovej \cite{Fournais_Solovej_1,Fournais_Solovej_2}.
 
     Our motivation comes from the rigorous mean-field limits obtained in \cite{Dynamics_2025,GS_2026}. The first work derives the one-site mean-field dynamics from Bose--Hubbard evolution in high dimension, while the second proves convergence of the ground-state energy per site to the minimum of the corresponding functional as the coordination number tends to infinity. In both limits the hopping is averaged over neighboring sites and the on-site interaction is retained. Understanding the minimizers of this effective model, and in particular their uniqueness and phase structure, is therefore a natural next question.
@@ -87,7 +89,7 @@
 
     \todo{}
 
-\subsection{Main results}
+\subsection{Zero temperature results}
 
     \begin{theorem}[Uniqueness of the mean-field ground state]\label{thm:ground-uniqueness}
         Let $U>0$ and $\mu\in\mbR$. The functional $E_{mf}$ has exactly one minimizer $\varphi_0\in\mcD_{mf}$ with nonnegative number-basis coefficients. All its normalized complex minimizers are
@@ -143,10 +145,22 @@
 
     \begin{figure}[H]
         \centering
-        \includegraphics[width=\linewidth]{Media/phase_diagram.pdf}
-        \captionsetup{justification=raggedright,singlelinecheck=false}
-        \caption{Mean-field phase diagram: Mott insulator (MI), superfluid (SF), and vacuum. Gold curves show $\rho_0\coloneq\braket{\varphi_0,\mcN\varphi_0}$ at intervals of $0.1$, labelled every $0.5$ on the right.}
-        \label{fig:phase-diagram}
+        \begin{minipage}[t]{0.49\linewidth}
+            \vspace{0pt}
+            \centering
+            \includegraphics[width=\linewidth]{Media/phase_diagram.pdf}
+            \captionsetup{justification=raggedright,singlelinecheck=false}
+            \caption{Mean-field phase diagram: Mott insulator (MI), superfluid (SF), and vacuum. Gold curves show $\rho_0\coloneq\braket{\varphi_0,\mcN\varphi_0}$ at intervals of $0.1$, labelled every $0.5$ on the right.}
+            \label{fig:phase-diagram}
+        \end{minipage}\hfill
+        \begin{minipage}[t]{0.49\linewidth}
+            \vspace{0pt}
+            \centering
+            \includegraphics[width=\linewidth]{Media/condensate_fraction.pdf}
+            \captionsetup{justification=raggedright,singlelinecheck=false}
+            \caption{Condensate fraction $\alpha_0^2/\rho_0$; grey denotes vacuum, where it is undefined.}
+            \label{fig:condensate-fraction}
+        \end{minipage}
     \end{figure}
 
     To compare with the unscaled conventions of \cite{Dynamics_2025,GS_2026}, choose a hopping coefficient $J>0$ and define
@@ -168,37 +182,37 @@
 
 
 \begin{remark}[Open conjecture: concavity of the induced order parameter]
-For every fixed $U>0$ and $\mu\in\mbR$, we conjecture that the induced order parameter is concave in the source strength:
-\begin{align*}
-    m''(\alpha)\leq0,\qquad \alpha>0.
-\end{align*}
-This can be proven on a neighbourhood of $\alpha = 0$ with second order perturbation theory but for $\alpha > 0$ both the authors and LLMs (as of 14/10/2026) where unsuccessfull in solving this question. Lemma~\ref{lem:ground-strict-convexity} establishes the strict decrease of $\chi(\alpha)=m(\alpha)/\alpha$. 
+    For every fixed $U>0$ and $\mu\in\mbR$, we conjecture that the induced order parameter is concave in the source strength:
+    \begin{align*}
+        m''(\alpha)\leq0,\qquad \alpha>0.
+    \end{align*}
+    This can be proven on a neighbourhood of $\alpha = 0$ with second order perturbation theory but for $\alpha > 0$ both the authors and LLMs (as of 14/10/2026) where unsuccessfull in solving this question. Lemma~\ref{lem:ground-strict-convexity} establishes the strict decrease of $\chi(\alpha)=m(\alpha)/\alpha$. 
 
-The conjecture is motivated by the Griffiths--Hurst--Sherman (GHS) inequality for classical Ising ferromagnets with pair interactions. For a finite set $\Lambda$, spins $\sigma_x\in\{-1,1\}$, pair couplings $J_{xy}\geq0$, and a uniform external field $H$, let $\braket{\cdot}_{\beta,H}$ denote the Gibbs expectation at inverse temperature $\beta>0$ for the energy
-\begin{align*}
-    \mathcal H_H(\sigma)\coloneq
-    -\sum_{\{x,y\}\subset\Lambda}J_{xy}\sigma_x\sigma_y
-    -H\sum_{x\in\Lambda}\sigma_x.
-\end{align*}
-The magnetization per site satisfies
-\begin{align*}
-    M(H)\coloneq\frac1{|\Lambda|}
-    \sum_{x\in\Lambda}\braket{\sigma_x}_{\beta,H},
-    \qquad M''(H)\leq0,\qquad H>0,
-\end{align*}
-by \cite[Theorem~1]{GriffithsHurstSherman1970}; see also the proof in \cite{LebowitzGHS1974}. These results provide an analogy for the ground-state response of $h(\alpha)$, but their applicability to this bosonic Hamiltonian is not established here.
+    The conjecture is motivated by the Griffiths--Hurst--Sherman (GHS) inequality for classical Ising ferromagnets with pair interactions. For a finite set $\Lambda$, spins $\sigma_x\in\{-1,1\}$, pair couplings $J_{xy}\geq0$, and a uniform external field $H$, let $\braket{\cdot}_{\beta,H}$ denote the Gibbs expectation at inverse temperature $\beta>0$ for the energy
+    \begin{align*}
+        \mathcal H_H(\sigma)\coloneq
+        -\sum_{\{x,y\}\subset\Lambda}J_{xy}\sigma_x\sigma_y
+        -H\sum_{x\in\Lambda}\sigma_x.
+    \end{align*}
+    The magnetization per site satisfies
+    \begin{align*}
+        M(H)\coloneq\frac1{|\Lambda|}
+        \sum_{x\in\Lambda}\braket{\sigma_x}_{\beta,H},
+        \qquad M''(H)\leq0,\qquad H>0,
+    \end{align*}
+    by \cite[Theorem~1]{GriffithsHurstSherman1970}; see also the proof in \cite{LebowitzGHS1974}. These results provide an analogy for the ground-state response of $h(\alpha)$, but their applicability to this bosonic Hamiltonian is not established here.
 
-Figures~\ref{fig:condensate-fraction} and~\ref{fig:response-energy} provide numerical verification of the conjecture computed in the number basis $\ket{0},\ldots,\ket{20}$.
+    Figures~\ref{fig:condensate-fraction} and~\ref{fig:response-energy} provide numerical verification of the conjecture computed in the number basis $\ket{0},\ldots,\ket{20}$.
 
     \begin{figure}[H]
         \centering
         \begin{minipage}[t]{0.49\linewidth}
             \vspace{0pt}
             \centering
-            \includegraphics[width=\linewidth]{Media/condensate_fraction.pdf}
+            \includegraphics[width=\linewidth]{Media/phase_samples.pdf}
             \captionsetup{justification=raggedright,singlelinecheck=false}
-            \caption{Condensate fraction $\alpha_0^2/\rho_0$; grey denotes vacuum, where it is undefined. Crosses $1$--$5$ mark $(\mu+1)/U=2$ and $1/U=0.05,0.20,0.35,0.50,0.65$, respectively; their colours match Figure~\ref{fig:response-energy}.}
-            \label{fig:condensate-fraction}
+            \caption{Crosses $1$--$5$ mark $(\mu+1)/U=2$ and $1/U=0.05,0.20,0.35,0.50,0.65$, respectively; their colours match Figure~\ref{fig:response-energy}.}
+            \label{fig:phase-samples}
         \end{minipage}\hfill
         \begin{minipage}[t]{0.49\linewidth}
             \vspace{0pt}
@@ -210,3 +224,26 @@ Figures~\ref{fig:condensate-fraction} and~\ref{fig:response-energy} provide nume
         \end{minipage}
     \end{figure}
 \end{remark}
+
+    \todo{Short corrolary about convergence of fixed point method}
+   
+    \begin{figure}[H]
+        \centering
+        \begin{minipage}[t]{0.49\linewidth}
+            \todo{details for \ref{fig:horizontal-observables} and caption: phase transition is second-order, continuity of the order parameter}
+            \vfill
+            \question{Should we prove the order of the phase transition }
+        \end{minipage}\hfill
+        \begin{minipage}[t]{0.49\linewidth}
+            \vspace{0pt}
+            \centering
+            \includegraphics[width=\linewidth]{Media/horizontal_observables.pdf}
+            \captionsetup{justification=raggedright,singlelinecheck=false}
+            \caption{}
+            \label{fig:horizontal-observables}
+        \end{minipage}
+    \end{figure}
+
+\subsection{Postive temperature results}
+
+    \todo{Include main results about section \ref{sec:pos T} here}
