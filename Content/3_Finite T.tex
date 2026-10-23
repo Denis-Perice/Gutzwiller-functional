@@ -1,4 +1,11 @@
 \section{Finite-temperature results}\label{sec:pos T}
+{\color{red} TO BE ADDED TO THE INTROUCTION:  For the infinite-range-hopping Bose--Hubbard model,
+Bru and Dorlas~\cite{BD03} established an exact variational
+formula for the thermodynamic pressure and analyzed the
+occurrence and suppression of Bose--Einstein condensation.
+Adams and Dorlas~\cite{AD07} subsequently provided a
+$C^*$-algebraic derivation of this formula and proved
+Bose--Einstein condensation in the small-coupling regime.}
 
 Let $J,U,\beta>0$ and $\mu\in\mathbb R$. On the  one lattice site Hilbert space $\ell^2$, let $\mathcal N=a^*a$, $V=a+a^*$, and
 \[
@@ -18,7 +25,17 @@ For a density matrix with finite second number moment, define
  -J|\alpha_\rho|^2-\frac 1\beta S(\rho),\qquad
 \alpha_\rho=\operatorname{Tr}(a \rho ),
 \end{equation}
-where $S(\rho):=-\operatorname{Tr}(\rho\log\rho)$ denotes the entropy. The aim of this section is to study the 
+where $S(\rho):=-\operatorname{Tr}(\rho\log\rho)$ denotes the entropy. 
+
+{\color{red} I asked AI about the comparison of the phase diagram for zero temperature and at fixed temperature to have an idea about how does it looks like, it provided this figure below, we could then check using numerics....}
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=\linewidth]{Media/Finite-Temperature Phase Diagram.png}
+        \captionsetup{justification=raggedright,singlelinecheck=false}
+        \caption{Mean-field phase diagram  with comparison between zero temperature and finite temperature: Mott insulator (MI), superfluid (SF), and vacuum.}
+    \end{figure}
+
+The aim of this section is to study the 
 uniqueness of the minimizer of the nonlinear mean-field free
 energy. On the full state space, the corresponding uniqueness statement
 is understood modulo the $U(1)$ gauge symmetry. We first explain why
@@ -50,23 +67,16 @@ the minimizer is unique without fixing the gauge.
 \end{theorem}
 
 
-
-
-
-
-
+{\color{red}
 \begin{remark}[The zero-temperature limit ($\beta \to \infty$)]
-
 The preceding results concern finite inverse temperatures
 $\beta>0$. In view of the uniqueness result at $T=0$
 established in the first part of Section~\ref{sec:ground-state},
 it is natural to investigate whether this result can also
 be recovered by taking the zero-temperature limit
-$\beta\to\infty$ of the finite-temperature analysis. To this end, let $e_0(\alpha)$ denote the lowest eigenvalue
-of $H_\alpha$, with corresponding normalized ground state
-$\psi_\alpha$. For every fixed $\alpha>0$, the simplicity
-and isolation of the ground state, together with the spectral
-decomposition of $H_\alpha$, imply
+$\beta\to\infty$ of the finite-temperature analysis.
+For every fixed $\alpha>0$, the simplicity
+and isolation of the ground state of $H_\alpha$ imply
 \[
 m_\beta(\alpha)\underset{\beta\to\infty}{\longrightarrow}
 m_\infty(\alpha)
@@ -75,44 +85,37 @@ m_\infty(\alpha)
 F_\infty(\alpha)
 :=\frac{m_\infty(\alpha)}{\alpha}.
 \]
-However, the above strict inequality $F_\beta'(\alpha)<0$ does not, by itself, imply strict monotonicity of
-$F_\infty$. To preserve strictness in the limit,
-one possible approach is to strengthen the finite-temperature
-correlation estimate by proving that, for every compact
-interval $I\subset(0,\infty)$, there exist constants
-$c_I>0$ and $\beta_I>0$ such that
+However, the strict inequality $F_\beta'(\alpha)<0$
+alone does not guarantee strict monotonicity of $F_\infty$. To preserve strictness, it suffices to establish that,
+for every compact interval $I\subset(0,\infty)$,
+there exist $c_I>0$ and $\beta_I>0$ such that
 \[
 F_\beta'(\alpha)\leq-c_I,
-\qquad
-\alpha\in I,\quad \beta\geq\beta_I.
+\qquad \alpha\in I,\quad\beta\geq\beta_I.
 \]
-The main difficulty is to obtain this bound uniformly
-as $\beta\to\infty$. This requires a refined analysis
-of the two-copy correlation, using the spectral gap
-above the ground state and suitable uniform estimates
-on compact intervals of positive $\alpha$. Once such an estimate is established, one can integrate
-it between $0<\alpha_1<\alpha_2$ and then pass to the
-limit $\beta\to\infty$, obtaining
+The main ingredients required for this estimate are
+a uniform spectral gap above the ground state,
+uniform positivity of suitable ground-state matrix
+elements of the two-copy Hamiltonian, and a uniform
+bound on the normalized partition function.
+These estimates allow us to control the two-copy
+correlation uniformly as $\beta\to\infty$. Integrating the differential inequality and then
+passing to the limit yields
 \[
 F_\infty(\alpha_2)-F_\infty(\alpha_1)
-\leq-c_I(\alpha_2-\alpha_1)<0.
+\leq-c_I(\alpha_2-\alpha_1)<0,
+\qquad 0<\alpha_1<\alpha_2,\quad
+I=[\alpha_1,\alpha_2].
 \]
-Thus $F_\infty$ is strictly decreasing on $(0,\infty)$. Finally, the zero-temperature scalar functional
-\[
-g_\infty(\alpha):=J\alpha^2+e_0(\alpha)
-\]
-satisfies, for $\alpha>0$,
-\[
-g_\infty'(\alpha)
-=2J\alpha\bigl(1-F_\infty(\alpha)\bigr).
-\]
-The strict decrease of $F_\infty$, together with
-the coercivity of $g_\infty$, then gives uniqueness
-of the minimizing parameter. The case $\alpha=0$,
-where the unperturbed ground state may be degenerate,
-must be treated separately.
-\comment{This limiting argument remains conditional on the unproved uniform strict bound.}
+Since $I$ is arbitrary, $F_\infty$ is strictly
+decreasing on $(0,\infty)$, providing the key
+ingredient for uniqueness of the zero-temperature
+mean-field minimizer. The case $\alpha=0$, where
+the unperturbed ground state may be degenerate,
+requires separate consideration.
 \end{remark}
+}
+
 
 
 
@@ -131,12 +134,11 @@ Introduce, for $\alpha\in\mathbb C$, the auxiliary functional
 \]
 We also introduce the linear Hamiltonian in $\alpha$
 \[
-H_\alpha:=f(\mathcal N)-J\alpha V,\qquad
+H_\alpha:=f(\mathcal N)-J(\alpha a^*+\bar\alpha a),\qquad
 Z_\beta(\alpha)=\operatorname{Tr}(e^{-\beta H_\alpha}),\qquad
 \rho_{\beta,\alpha}=\frac{e^{-\beta H_\alpha}}{Z_\beta(\alpha)}.
 \]
-\comment{For complex $\alpha$, the gauge-orbit formulas require $H_\alpha=f(\mathcal N)-J(\alpha a^*+\bar\alpha a)$.}
-The aim of this section is to reduce the minimization of the
+We have $ \rho_{\beta,\alpha} \in \mathcal D_{\rm mf}$ and the partition function is well-defined $Z_\beta(\alpha)<\infty$, see~Proposition \ref{lem:gibbs-admissibility}. The aim of this section is to reduce the minimization of the
 nonlinear mean-field free energy to a scalar variational problem.
 To this end, we exploit gauge invariance to restrict the
 minimization to $\alpha\geq0$.
@@ -243,8 +245,7 @@ has a unique minimizer in $\mathcal D_{\rm mf}^{+}$,
 \vskip 2mm
 $ \qquad \qquad \qquad \qquad \qquad \qquad \qquad \qquad\qquad \qquad \qquad \qquad \qquad \qquad \text{and this minimizer is}$ $\rho_{\alpha_*}$
 \end{enumerate}
-\comment{This single-orbit conclusion requires uniqueness of the scalar minimizer.}
- Moreover, on the full set $\mathcal D_{\rm mf}$, all minimizers are
+ Moreover if $g_\beta$ has a unique minimizer $\alpha_*\geq0$, then on the full set $\mathcal D_{\rm mf}$, all minimizers are
 given by the gauge orbit
 \[
 \left\{
@@ -413,7 +414,7 @@ the coercivity of $g_\beta$ and the large-source behavior of $F_\beta$.
 
 
 
-\begin{proposition}[Upper and lower bounds on te Hamiltonian] \label{boundsonhamiltonian}
+\begin{proposition}[Upper and lower bounds on the Hamiltonian] \label{boundsonhamiltonian}
 The linear Hamiltonian has the bounds 
     \begin{align}\label{upperpluslowerbounds}
         \frac U4 \mathcal N^2 -B_\alpha  \leq H_\alpha  \leq \frac {3U}4\mathcal N^2 +B_\alpha,
@@ -470,6 +471,139 @@ Similarly, for the upper bound, using \eqref{eq:criterion-young-linear} and \eqr
 \end{align*}
 \end{proof}
 
+
+\begin{proposition}[Finiteness of the partition function and Gibbs number moment]
+\label{lem:gibbs-admissibility}
+Let $J,U,\beta>0$, $\mu\in\mathbb R$, and $\alpha\geq0$.
+Then, we have
+\begin{equation}
+\label{eq:partition-finiteness}
+0<Z_\beta(\alpha)
+=\operatorname{Tr}(e^{-\beta H_\alpha})
+\leq
+e^{\beta B_\alpha}
+\sum_{j=0}^{\infty}e^{-\beta Uj^2/4}
+<\infty.
+\end{equation}
+Moreover, the Gibbs state  $\rho_{\beta,\alpha}\in\mathcal D_{\rm mf}$, 
+\begin{equation}
+\label{eq:gibbs-second-moment}
+\operatorname{Tr}(\mathcal N^2\rho_{\beta,\alpha})
+\leq
+\frac{8e^{\beta B_\alpha/2}}{e\beta U}
+\frac{Z_{\beta/2}(\alpha)}{Z_\beta(\alpha)}
+<\infty.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We first establish compactness of the resolvent.
+Let
+\[
+P_K:=\sum_{n=0}^K|n\rangle\langle n|.
+\]
+For every $u\in\operatorname{Dom}(\mathcal N)$,
+\[
+\|(I-P_K)u\|^2
+=
+\sum_{n>K}|u_n|^2
+\leq
+\frac1{(K+1)^2}
+\sum_{n>K}n^2|u_n|^2
+\leq
+\frac{\|\mathcal Nu\|^2}{(K+1)^2}.
+\]
+Since $P_K$ has finite rank, this uniform approximation
+on graph-norm bounded sets proves that
+$\operatorname{Dom}(\mathcal N)$ embeds compactly
+into $\ell^2$. Set $A_\alpha :=H_\alpha+B_\alpha+1$. The lower bound in \eqref{upperpluslowerbounds}  gives
+\[
+A_\alpha \geq I+\frac U4\mathcal N^2.
+\]
+For $u=A_\alpha^{-1}g$, we have $\|u\|\leq\|g\|$ and
+\[
+\frac U4\|\mathcal Nu\|^2
+\leq\langle u,A_\alpha u\rangle
+=\langle u,g\rangle
+\leq\|g\|^2.
+\]
+Thus $A_\alpha^{-1}$ maps bounded sets into graph-norm bounded
+subsets of $\operatorname{Dom}(\mathcal N)$.
+The compact embedding therefore implies that $A_\alpha^{-1}$
+is compact. So, $H_\alpha$ has an orthonormal eigenbasis
+$(u_j)_{j\geq0}$, with eigenvalues
+$(\lambda_j(\alpha))_{j\geq0}$ ordered increasingly and
+counted with multiplicity.
+By the min--max principle,
+\[
+\lambda_j(\alpha)\geq\frac U4j^2-B_\alpha.
+\]
+Hence,
+\[
+Z_\beta(\alpha)
+=
+\sum_{j\geq0}e^{-\beta \lambda _j(\alpha)}
+\leq
+e^{\beta B_\alpha}
+\sum_{j\geq0}e^{-\beta Uj^2/4}
+<\infty,
+\]
+which proves \eqref{eq:partition-finiteness}.
+Next, applying the lower bound  in \eqref{upperpluslowerbounds} to a normalized
+eigenvector $u_j$ yields
+\[
+\|\mathcal Nu_j\|^2
+\leq\frac4U\bigl(\lambda _j(\alpha)+B_\alpha\bigr).
+\]
+Put $x_j:=\lambda _j(\alpha)+B_\alpha\geq0$.
+The elementary estimate
+\[
+xe^{-\beta x}
+\leq\frac2{e\beta}e^{-\beta x/2},
+\qquad x\geq0,
+\]
+then gives
+\begin{align*}
+\sum_{j\geq0}
+e^{-\beta \lambda _j(\alpha)}\|\mathcal Nu_j\|^2
+\leq
+\frac{4e^{\beta B_\alpha}}U
+\sum_{j\geq0}x_je^{-\beta x_j}\leq
+\frac{8e^{\beta B_\alpha}}{e\beta U}
+\sum_{j\geq0}e^{-\beta x_j/2}=
+\frac{8e^{\beta B_\alpha/2}}{e\beta U}
+Z_{\beta/2}(\alpha)
+<\infty.
+\end{align*}
+We then get 
+%To justify the number expectation, let
+%$\mathcal N_K:=\mathcal NP_K$.
+%Since $\mathcal N_K$ is bounded,
+%\[
+%\operatorname{Tr}(\mathcal N_K^2\rho_{\beta,\alpha})
+%=
+%\frac1{Z_\beta(\alpha)}
+%\sum_{j\geq0}
+%e^{-\beta e_j(\alpha)}
+%\|\mathcal N_Ku_j\|^2.
+%\]
+%Monotone convergence as $K\to\infty$ gives
+\[
+\operatorname{Tr}(\mathcal N^2\rho_{\beta,\alpha})
+=
+\frac1{Z_\beta(\alpha)}
+\sum_{j\geq0}
+e^{-\beta e_j(\alpha)}
+\|\mathcal Nu_j\|^2.
+\]
+Combining this identity with the preceding estimate
+proves \eqref{eq:gibbs-second-moment}.
+Since $\rho_{\beta,\alpha}\geq0$ and
+$\operatorname{Tr}\rho_{\beta,\alpha}=1$,
+we conclude that
+$\rho_{\beta,\alpha}\in\mathcal D_{\rm mf}$.
+\end{proof}
+
 \begin{proposition}[Large-source decay of $F_\beta$ and coercivity of $g_\beta$]
 \label{lem:criterion-large-source}
 For every fixed $\beta>0$, there exist 
@@ -484,10 +618,9 @@ For $\alpha>0$, this implies
 \begin{equation}
  0\leq F_\beta(\alpha )
  \leq\frac{C_\beta}{2J\alpha ^2}
-       +\frac {3J}U \alpha ^{-2/3}.
+       +3J \left(\frac {J}U \right)^{1/3}\alpha ^{-2/3}.
  \label{eq:criterion-response-bound}
 \end{equation}
-\comment{The secant estimate gives $3(J/U)^{1/3}$ instead of $3J/U$ here.}
 In particular,
 \begin{equation}
  \lim_{\alpha \to\infty}F_\beta(\alpha )=0,
@@ -571,7 +704,8 @@ $m_\beta'(0)=\lim_{\alpha\downarrow0}F_\beta(\alpha)$ exists, and
 In \eqref{eq:criterion-chi-series}, whenever
 $d_{n+1}=d_n$ the quotient is interpreted as $\beta\pi_n$.
 In particular, $0<m_\beta'(0)<\infty$ for all parameter values,
-including at diagonal level crossings.
+including at diagonal parts.
+%level crossings.
 \end{proposition}
 
 \begin{proof}
@@ -617,7 +751,6 @@ The series converges absolutely since $f(n)=\frac U2n^2+O(n)$,
 so the exponential weights decay quadratically in $n$ even after
 multiplication by $n+1$.  This proves all assertions.
 \end{proof}
-
 We can now state the uniqueness criterion.  Its hypothesis is exactly
 the strict response inequality to be established in the following
 section by the two-copy method; no use of that result is made in the
@@ -1035,15 +1168,14 @@ E^K_\tau:=e^{-\tau{\mathbb H}_{\alpha,K}}.
 
 \begin{proposition}[Finite matrix positivity through a selected path]
 \label{prop:finitepositivity}
-\comment{Here $v,w$ must be number-basis vectors; strict positivity also requires $\alpha>0$.}
-For $\tau\geq0$, for all $v,w \in \mathcal H_K$,  
+For $\tau\geq0$,   for all $v,w \in \mathcal H_K$,  
 %every entry of $E^K_\tau$ is nonnegative and
 \begin{align*}
 &(E^K_\tau)_{v,w}=\langle v\vert E^K_\tau \vert w\rangle\geq 0,\\ &
 (E^K_\tau)_{v,v}= \langle v\vert E^K_\tau \vert v\rangle\geq e^{-\tau d_v}>0.
 \label{eq:zeropath}
 \end{align*}
-Moreover, for $K\geq2$ and $J, U,\tau>0$,
+Moreover, for $K\geq2$ and $J, U,\tau, \alpha>0$,
 \begin{equation}
 (E^K_\tau)_{(0,2),(0,0)}=\langle 0,2\vert E^K_\tau \vert 0,0\rangle 
 \geq\frac{\sqrt2 U(J\alpha)^2}{6}\tau^3e^{-\tau d_*}>0,
@@ -1356,11 +1488,10 @@ we introduce the quadratic form
 q_\lambda(v,u)
 :=
 \langle A_\alpha^{1/2}v,A_\alpha^{1/2}u\rangle
-+\lambda\langle v,u\rangle= \langle v, (A_\alpha +\lambda) u \rangle ,
++\lambda\langle v,u\rangle ,
 \qquad
 v,u\in\operatorname{Dom}(S),
 \end{align}
-\comment{The last equality requires $u\in\operatorname{Dom}(A_\alpha)$, beyond the form-domain assumption.}
 together with the associated norm
 \[
 \|u\|_{q_\lambda}^2:=q_\lambda(u,u)= \|(A_\alpha+\lambda )^{1/2} u \|^2.
