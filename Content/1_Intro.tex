@@ -28,7 +28,7 @@
     \begin{align*}
         \mcD_{mf} \coloneq \sett{\varphi\in\mcD(\mcN) : \norm{\varphi}_{\ell^2}=1}.
     \end{align*}
-    For $\varphi \in \mcD_{mf}$, the order parameter is $ \alpha_\varphi \coloneq \scp{\varphi}{a\varphi} \in \mbC$. Let $\mu\in\mbR$ and $U>0$, set $V(n)\coloneq-\mu n+Un^2$, the mean-field Hamiltonian on the quadratic form domain $\mcD_{mf}$ is 
+    For $\varphi \in \mcD_{mf}$, the order parameter is $ \alpha_\varphi \coloneq \scp{\varphi}{a\varphi} \in \mbC$. For $\mu\in\mbR$ and $U>0$, set $V(n)\coloneq\frac U2 n(n-1-2\mu)$, $n\in\mbN$. We write $x_+\coloneq\max\{x,0\}$ for the positive part of $x\in\mbR$, and $\ceil{x}$ for its ceiling. The mean-field Hamiltonian on the quadratic form domain $\mcD_{mf}$ is 
     \begin{align*}
         h_{mf}(\varphi) \coloneq V(\mcN) +  \abs{\alpha_\varphi}^2 - \alpha_\varphi a^* - \overline{\alpha_\varphi}a.
     \end{align*}
@@ -65,14 +65,14 @@
  
 \paragraph{Linearized energy.}
 
-    Let $V\coloneq a+a^*$. For $\alpha\geq0$, the linearized mean-field Hamiltonian is
+    Let $\Phi\coloneq a+a^*$. For $\alpha\geq0$, the linearized mean-field Hamiltonian is
     \begin{align}\label{eq:model-hamiltonian}
-        h(\alpha) \coloneq V(\mcN)-\alpha V,
+        h(\alpha) \coloneq V(\mcN)-\alpha \Phi,
         \qquad \mcD(h(\alpha))\coloneq\mcD(\mcN^2).
     \end{align}
     Its quadratic form domain is $\mcD(\mcN)$.
     
-    If $\alpha > 0$, we prove in Proposition \ref{prop:ground-linear} that there exists a unique normalized ground state $\varphi(\alpha) > 0$ (occupation basis positive coordinates). Viewing $V$ as a perturbation of the free Hamiltonian $V(\mcN)$, $\alpha$ is the perturbation strength and thus we define the induced order parameter and the susceptibility
+    If $\alpha > 0$, we prove in Proposition \ref{prop:ground-linear} that there exists a unique normalized ground state $\varphi(\alpha) > 0$ (occupation basis positive coordinates). Viewing $\Phi$ as a perturbation of the free Hamiltonian $V(\mcN)$, $\alpha$ is the perturbation strength and thus we define the induced order parameter and the susceptibility
     \begin{align}\label{eq:suss}
         m(\alpha) \coloneq \braket{\varphi(\alpha), a\varphi(\alpha)},\quad \chi(\alpha) \coloneq \frac{m(\alpha)}{\alpha},\quad \alpha > 0.
     \end{align}
@@ -106,11 +106,11 @@
         \begin{align}\label{eq:ground-self-consistency}
             E_{mf}(\varphi_0)= e_0(\alpha_0).
         \end{align}
-        If $\alpha_0>0$, then $\varphi_0 > 0$. If $\alpha_0=0$, then $\varphi_0=\ket{n_0}$, where
+        If $\alpha_0>0$, then $\varphi_0 > 0$. If $\alpha_0=0$, then $\mu\notin\mbN$ and
         \begin{align*}
-            n_0\coloneq\max\left\{0,\floor{\frac{\mu}{2U}+\frac12}\right\}
+            \varphi_0=\ket{\ceil{\mu}_+},
         \end{align*}
-        is the unique minimizing integer of $f$.
+        where $\ceil{\mu}_+$ is the unique minimizing integer of $V$.
     \end{theorem}
 
     \paragraph{Outline of the proof:} \todo{update the following draft once satisfied with the proof:} We first reduces the nonlinear minimization problem for $E_{mf}$ to the scalar energy $e_0$ in Section~\ref{sec:ground-reduction}. A strict two-point correlation inequality is established in Proposition \ref{prop:ground-correlation}. Combined with gauge symmetry in Section~\ref{sec:ground-convexity}, it shows that the susceptibility \eqref{eq:suss} is strictly decreasing, which yields strict convexity through of $s\mapsto e_0(\sqrt{s})$. Perturbation theory at $\alpha = 0$ in Lemma~\ref{lem:ground-phase-criterion}, determines whether $m$ intersects the identity line at a positive order parameter. Section~\ref{sec:ground-nonlinear-minimizer} concludes with the phase criterion and the proof of uniqueness, including the gauge orbit \eqref{eq:ground-minimizer-orbit}.
@@ -120,16 +120,16 @@
     
     In the Mott regime, as stated in Theorem \ref{thm:ground-uniqueness}, the occupation number is fixed and the system is an isolant as bosons are localized on a lattice site.
 
-    The physical role of $\alpha_0$ is visible directly in a lattice product state. On a finite lattice $\Lambda$, set $\Phi_\Lambda\coloneq\varphi_0^{\otimes|\Lambda|}$ and let $a_x$ denote the annihilation operator at site $x$.
+    The physical role of $\alpha_0$ is visible directly in a lattice product state. On a finite lattice $\Lambda$, set $\Psi_\Lambda\coloneq\varphi_0^{\otimes|\Lambda|}$ and let $a_x$ denote the annihilation operator at site $x$.
     For the normalized constant mode $u(x)\coloneq|\Lambda|^{-1/2}$ and the operators
     \begin{align*}
         a^*(u)\coloneq\sum_{x\in\Lambda}u(x)a_x^*,\qquad a(u) \coloneq\sum_{x\in\Lambda}\overline{u(x)} a_x,
     \end{align*}
     the occupation of this mode is
     \begin{align*}
-        \scp{\Phi_\Lambda}{a^*(u)a(u)\Phi_\Lambda}
+        \scp{\Psi_\Lambda}{a^*(u)a(u)\Psi_\Lambda}
         &=\sum_{x,y\in\Lambda}u(x)\overline{u(y)}
-            \scp{\Phi_\Lambda}{a_x^*a_y\Phi_\Lambda}
+            \scp{\Psi_\Lambda}{a_x^*a_y\Psi_\Lambda}
         =\frac1{|\Lambda|}
             \left(\sum_{x\in\Lambda}\rho_{\varphi_0}
             +\sum_{\substack{x,y\in\Lambda\\x\neq y}}\abs{\alpha_0}^2\right)\\
@@ -137,7 +137,7 @@
     \end{align*}
     Thus $\alpha_0>0$ gives a macroscopically occupied constant mode, whereas a number-state product has no such occupation. \todo{BEC fraction}
 
-    The coherent-state example in \cite{Dynamics_2025} corresponds, in the present normalization, to the singular noninteracting limit $U=0$, $\mu=-1$, outside the assumption $U>0$. There $E_{mf}(\varphi)=\rho_\varphi-\abs{\alpha_\varphi}^2\geq0$, and equality in Cauchy--Schwarz holds precisely for coherent states, up to a global phase:
+    The coherent-state example in \cite{Dynamics_2025} corresponds, in the present normalization, to the singular noninteracting limit $U\downarrow0$ with $U\mu=-1$. The limiting functional is $E_{mf}(\varphi)=\rho_\varphi-\abs{\alpha_\varphi}^2\geq0$, and equality in Cauchy--Schwarz holds precisely for coherent states, up to a global phase:
     \begin{align*}
         \varphi_\alpha\coloneq
         e^{-\abs{\alpha}^2/2}e^{\alpha a^*}\ket{0},
@@ -145,7 +145,8 @@
     \end{align*}
     Their lattice products are coherent states of the constant mode, with mean particle number $|\Lambda|\abs{\alpha}^2$.
 
-    For $U>0$ and a nondegenerate minimum of $f$, Lemma~\ref{lem:ground-phase-criterion} identifies the Mott region by $m'(0)\leq1$ and the superfluid region by $m'(0)>1$, with boundary $m'(0)=1$. In particular, the vacuum region is $\mu\leq U-1$. The resulting Mott lobes are illustrated in Figure~\ref{fig:phase-diagram}.
+    For $U>0$ and a nondegenerate minimum of $V$, Lemma~\ref{lem:ground-phase-criterion} identifies the Mott region by $m'(0)\leq1$ and the superfluid region by $m'(0)>1$, with boundary $m'(0)=1$. In particular, the vacuum region is $\mu\leq-1/U$. The resulting Mott lobes are illustrated in Figure~\ref{fig:phase-diagram}.
+    \todo{Replace the numerical figures by their updated versions in the $(1/U,\mu)$ convention.}
 
 
     \begin{figure}[H]
@@ -170,9 +171,9 @@
 
     To compare with the unscaled conventions of \cite{Dynamics_2025,GS_2026}, choose a hopping coefficient $J>0$ and define
     \begin{align*}
-        U_{\mathrm{BH}}\coloneq2JU,
+        U_{\mathrm{BH}}\coloneq JU,
         \qquad
-        \mu_{\mathrm{BH}}\coloneq J(\mu+1-U).
+        \mu_{\mathrm{BH}}\coloneq J(1+U\mu).
     \end{align*}
     Then the same variational problem, before division by $J$, is
     \begin{align*}
@@ -216,7 +217,7 @@
             \centering
             \includegraphics[width=\linewidth]{Media/phase_samples.pdf}
             \captionsetup{justification=raggedright,singlelinecheck=false}
-            \caption{Crosses $1$--$5$ mark $(\mu+1)/U=2$ and $1/U=0.05,0.20,0.35,0.50,0.65$, respectively; their colours match Figure~\ref{fig:response-energy}.}
+            \caption{Crosses $1$--$6$ mark $\mu=1/2$ and $1/U=0.025,0.10,0.16,0.175,0.25,0.325$, respectively; their colours match Figure~\ref{fig:response-energy}.}
             \label{fig:phase-samples}
         \end{minipage}\hfill
         \begin{minipage}[t]{0.49\linewidth}
@@ -224,7 +225,7 @@
             \centering
             \includegraphics[width=\linewidth,height=0.8\textheight,keepaspectratio]{Media/response_energy.pdf}
             \captionsetup{justification=raggedright,singlelinecheck=false}
-            \caption{Response $m(\alpha)$ (top) and shifted reduced energy $e_0(\alpha)-e_0(0)$ (bottom) for points $1$--$5$ of Figure~\ref{fig:condensate-fraction}. The dashed line is $m=\alpha$; dots mark minimizing fixed points and energy minima, linked by vertical guides.}
+            \caption{Response $m(\alpha)$ (top) and shifted reduced energy $e_0(\alpha)-e_0(0)$ (bottom) for points $1$--$6$ of Figure~\ref{fig:phase-samples}. The dashed line is $m=\alpha$; dots mark minimizing fixed points and energy minima, linked by vertical guides.}
             \label{fig:response-energy}
         \end{minipage}
     \end{figure}
@@ -244,7 +245,7 @@
             \centering
             \includegraphics[width=\linewidth]{Media/horizontal_observables.pdf}
             \captionsetup{justification=raggedright,singlelinecheck=false}
-            \caption{}
+            \caption{Equilibrium order parameter $\alpha_0$, $\sqrt{\alpha_0}$, condensate fraction $\alpha_0^2/\rho_0$, and susceptibility $\chi(\alpha_0)$ at $\mu=1/2$, for $1/U\in[0,3]$. At $\alpha_0=0$, $\chi$ is continued by $m'(0)$. The lower panel shows $e_0(\alpha_0)/U$; the dashed line marks $1/U=1/6$.}
             \label{fig:horizontal-observables}
         \end{minipage}
     \end{figure}
