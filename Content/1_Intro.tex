@@ -6,13 +6,15 @@
 
     In this work, we prove uniqueness of the mean-field ground state, up to its natural phase symmetries, for every repulsive interaction strength and chemical potential. The main ingredient is a strict correlation inequality implying that the susceptibility decreases with the source strength. Combined with perturbation theory around the Mott Phase, in which the model is solvable, this determines the Mott--superfluid phase boundary and establishes convergence of the natural fixed-point iteration. 
 
+    \todo{comment on the relevance: we prove phase transisition and convergence of numerical fixed point method}
+
 \subsection{Model}\label{sec:model}
 
 \paragraph{Mean field energy and order parameter.}
     
     We work on the one-site bosonic Fock space $\ell^2 \coloneq L^2(\mbN,\mbC)$, where $\mbN\coloneq\{0,1,\ldots\}$, with number basis $(\ket{n} \coloneq (\delta_{nm})_{m\in\mbN})_{n\in\mbN}$ and scalar product linear in its second argument. The standard annihilation and creation operators satisfy
     \begin{align*}
-        &a \ket{0} \coloneq 0, \qquad \forall n \in \mbN^*,\ a \ket{n} \coloneq \sqrt{n}\,\ket{n-1}, \\
+        &a \ket{0} \coloneq 0, \qquad \forall n \in \mbN \setminus  \{0\},\ a \ket{n} \coloneq \sqrt{n}\,\ket{n-1}, \\
         &\forall n \in \mbN,\ a^* \ket{n} \coloneq \sqrt{n+1}\,\ket{n+1}.
     \end{align*}
     They obey $[a,a^*]=1$. The particle number operator is
@@ -32,7 +34,7 @@
     \begin{align}\label{eq:convention}
         V(n)\coloneq\frac U2 n(n-1-2\mu),\qquad n\in\mbN.
     \end{align}
-    We write $x_+\coloneq\max\{x,0\}$ for the positive part of $x\in\mbR$, and $\ceil{x}$ for its ceiling. The choice of parameters conventions makes computations convenient as the unique minimizer of \eqref{eq:convention} is $\ceil{\mu}_+$ if $\mu \notin \mbN$.
+    We write $x_+\coloneq\max\{x,0\}$ for the positive part of $x\in\mbR$, and $\ceil{x}$ for its ceiling. The choice of parameters conventions makes computations convenient as the unique minimizer of \eqref{eq:convention} is $\ceil{\mu}_+$ if $\mu \notin \mbN \setminus  \{0\}$. When $\mu \in \mbN \setminus  \{0\}$ both $\ceil{\mu}_+, \ceil{\mu - 1}_+$ minimize $V$.
 
     The mean-field Hamiltonian on the quadratic form domain $\mcD_{mf}$ is 
     \begin{align*}
@@ -78,7 +80,9 @@
     \end{align}
     Its quadratic form domain is $\mcD(\mcN)$.
     
-    If $\alpha > 0$, we prove in Proposition \ref{prop:ground-linear} that there exists a unique normalized ground state $\varphi(\alpha) > 0$ (occupation basis positive coordinates). Viewing $\Phi$ as a perturbation of the free Hamiltonian $V(\mcN)$, $\alpha$ is the perturbation strength and thus we define the induced order parameter and the susceptibility
+    If $\alpha > 0$, we prove in Proposition \ref{prop:ground-linear} that there exists a unique nonnegative normalized ground state $\varphi(\alpha)$. Here $\varphi(\alpha) \ge 0$ means that its occupation basis coordinates are nonnegative. We set $\varphi(0) \coloneq \ket{\ceil{\mu}_+}$.
+    
+    Viewing $\Phi$ as a perturbation of the free Hamiltonian $V(\mcN)$, $\alpha$ is the perturbation strength and thus we define the induced order parameter and the susceptibility
     \begin{align}\label{eq:suss}
         m(\alpha) \coloneq \braket{\varphi(\alpha), a\varphi(\alpha)},\qquad \chi(\alpha) \coloneq \frac{m(\alpha)}{\alpha},\qquad \alpha > 0.
     \end{align}
@@ -101,29 +105,46 @@
 
 \subsection{Zero temperature results}
 
-    \begin{theorem}[Uniqueness of the mean-field ground state]\label{thm:ground-uniqueness}
-        Let $U>0$ and $\mu\in\mbR$. $E_{mf}$ has a unique nonnegative minimizer $\varphi_0\in\mcD_{mf}$ and all of its normalized complex minimizers are
-        \begin{align}\label{eq:ground-minimizer-orbit}
-            e^{i\gamma}e^{i\theta\mcN}\varphi_0,
-            \qquad \gamma,\theta\in\mbR.
-        \end{align}
-        Moreover, $s\mapsto \mcE(\sqrt{s})$ is strictly convex on $[0,\infty)$, and $\alpha_0 \coloneq \braket{\varphi_0, a \varphi_0} \ge 0$ is the unique minimizer of $\mcE$ and satisfies
-        \begin{align}\label{eq:ground-self-consistency}
-            E_{mf}(\varphi_0)= \mcE(\alpha_0).
-        \end{align}
-        If $\alpha_0>0$, then $\varphi_0 > 0$. If $\alpha_0=0$, then $\mu\notin\mbN$ and $\varphi_0=\ket{\ceil{\mu}_+}$.       
+    \begin{theorem}[Uniqueness of the mean-field ground state and phase transition]\label{thm:ground-uniqueness}
+        Let $U>0$ and $\mu\in\mbR$. Then
+        \begin{itemize}
+            \item \textbf{Uniqueness:} $E_{mf}$ has a unique nonnegative minimizer $\varphi_0\in\mcD_{mf}$ and all of its normalized complex minimizers are
+            \begin{align}\label{eq:ground-minimizer-orbit}
+                e^{i\gamma}e^{i\theta\mcN}\varphi_0,
+                \qquad \gamma,\theta\in\mbR.
+            \end{align}
+            \item \textbf{Phase transition:} let $\mcL_n(x) \coloneq \frac{x(1-x)}{n+x},\ x\in\sbra{0, 1},\ n\in\mbN \setminus \sett{0}$, if
+            \begin{align*}
+                \prth{\mu \ge 0 \text{ and }\frac{1}{U} \le \mcL_{\ceil{\mu}}(\mu - \floor{\mu})} \text{ or } \mu < -\frac{1}{U}
+            \end{align*}
+            then  $\alpha_0=0$, $\mu\notin\mbN$ and $\varphi_0=\ket{\ceil{\mu}_+}$. Otherwise $\varphi_0 > 0$, in particular $\alpha_0>0$.
+            \item \textbf{Linearization:} $s\mapsto \mcE(\sqrt{s})$ is strictly convex on $[0,\infty)$, and $\alpha_0 \coloneq \braket{\varphi_0, a \varphi_0} \ge 0$ is the unique minimizer of $\mcE$ and satisfies
+            \begin{align}\label{eq:ground-self-consistency}
+                E_{mf}(\varphi_0)= \mcE(\alpha_0),\qquad \varphi_0 = \varphi(\alpha_0), \qquad m(\alpha_0) = \alpha_0.
+            \end{align}
+        \end{itemize}
     \end{theorem}
+
+    \begin{corollary}[Fixed point]\label{cor:fixedpoint}
+        Let $U>0$ and $\mu\in\mbR$. Let $\alpha > 0$, the successive applications of $m$ converge:
+        \begin{align*}
+            m^{(n)}(\alpha) \cvgto_{n\to\infty} \alpha_0
+        \end{align*}
+        \todo{statement with truncated occupation number}.
+    \end{corollary}
+
+
+
 
     \paragraph{Outline of the proof:} \todo{once Section \ref{sec:ground-state} finished}.
 
-\begin{remark}[Overview of the phase transition]\label{rmk:phase transition}
-    Let $\varphi_0$ be the normalized nonnegative minimizer of $E_{mf}$ whose uniqueness is proved in Theorem~\ref{thm:ground-uniqueness}. $\alpha_0=0$ is called the Mott phase and $\alpha_0>0$ the superfluid phase, following the mean-field description in \cite{PhysRevB.40.546,Dynamics_2025,GS_2026}.
+\paragraph{Overview of the phase transition}
+    Let $\varphi_0$ be the normalized nonnegative minimizer of $E_{mf}$ whose uniqueness is proved in Theorem~\ref{thm:ground-uniqueness}. $\alpha_0=0$ is called the Mott phase and $\alpha_0>0$ the superfluid phase, following the mean-field description in \cite{PhysRevB.40.546,Dynamics_2025,GS_2026}. Let its density be $\rho_0 \coloneq \braket{\varphi_0, \mcN \varphi_0}$.
     
-    The phase transition is better understood on a lattice with lattice product states. Let $\Lambda$ denote a finite lattice, set $\Psi_\Lambda\coloneq\varphi_0^{\otimes|\Lambda|}$ and let $a_x$ denote the annihilation operator at site $x$.
+    The phase transition is better understood on a lattice with lattice product states: let $\Lambda$ denote a finite lattice, set $\Psi_\Lambda\coloneq\varphi_0^{\otimes|\Lambda|}$ and let $a_x$ denote the annihilation operator at site $x$.
 
-    In the Mott regime, the occupation number at every lattice sites is fixed to $\ceil{\mu}_+$ and $\Psi_\Lambda \coloneq \ket{\ceil{\mu}_+}^{\otimes|\Lambda|}$. The system is an isolant as bosons are localized on a lattice site.
+    In the Mott regime, the occupation number at every lattice sites is fixed to $\ceil{\mu}_+$ and $\Psi_\Lambda \coloneq \ket{\ceil{\mu}_+}^{\otimes|\Lambda|}$. The system is an isolant as $\ceil{\mu}_+$ bosons are localized on every lattice site.
 
-    
     For the normalized constant mode $u(x)\coloneq|\Lambda|^{-1/2}$ and the operators
     \begin{align*}
         a^*(u)\coloneq\sum_{x\in\Lambda}u(x)a_x^*,\qquad a(u) \coloneq\sum_{x\in\Lambda}\overline{u(x)} a_x,
@@ -134,11 +155,20 @@
         &=\sum_{x,y\in\Lambda}u(x)\overline{u(y)}
             \scp{\Psi_\Lambda}{a_x^*a_y\Psi_\Lambda}
         =\frac1{|\Lambda|}
-            \left(\sum_{x\in\Lambda}\rho_{\varphi_0}
+            \left(\sum_{x\in\Lambda}\rho_0
             +\sum_{\substack{x,y\in\Lambda\\x\neq y}}\abs{\alpha_0}^2\right)\\
-        &=\rho_{\varphi_0}+(|\Lambda|-1)\abs{\alpha_0}^2.
+        &=\rho_0+(|\Lambda|-1)\abs{\alpha_0}^2.
     \end{align*}
-    Thus $\alpha_0>0$ gives a macroscopically occupied constant mode, whereas a number-state product has no such occupation. \todo{BEC fraction}
+    Thus $\alpha_0>0$ gives a macroscopically occupied constant mode, whereas a number-state product has no such occupation. As the total number of bosons is
+    \begin{align*}
+        \sum_{x\in\Lambda} \braket{\Psi_\Lambda, \mcN_x \Psi_\Lambda} = \abs{\Lambda} \rho_0,
+    \end{align*}
+    We find that the condensate fraction in the thermodynamics limit is given by
+    \begin{align*}
+        \frac{\scp{\Psi_\Lambda}{a^*(u)a(u)\Psi_\Lambda}}{\abs{\Lambda} \rho_0}
+            = \frac{1}{\abs{\Lambda}} + \prth{1 - \frac{1}{\abs{\Lambda}}} \frac{\abs{\alpha_0}^2}{\rho_0}
+            \cvgto_{\abs{\Lambda}\to\infty}  \frac{\abs{\alpha_0}^2}{\rho_0}.
+    \end{align*}
 
     The coherent-state example in \cite{Dynamics_2025} corresponds, in the present normalization, to the singular noninteracting limit $U\downarrow0$ with $U\mu=-1$. The limiting functional is $E_{mf}(\varphi)=\rho_\varphi-\abs{\alpha_\varphi}^2\geq0$, and equality in Cauchy--Schwarz holds precisely for coherent states, up to a global phase:
     \begin{align*}
@@ -149,9 +179,7 @@
     Their lattice products are coherent states of the constant mode, with mean particle number $|\Lambda|\abs{\alpha}^2$.
 
     For $U>0$ and a non-degenerate minimum of $V$, Lemma~\ref{lem:ground-phase-criterion} identifies the Mott region by $m'(0)\leq1$ and the superfluid region by $m'(0)>1$, with boundary $m'(0)=1$. In particular, the vacuum region is $\mu\leq-1/U$. The resulting Mott lobes are illustrated in Figure~\ref{fig:phase-diagram}.
-    \todo{Replace the numerical figures by their updated versions in the $(1/U,\mu)$ convention.}
-
-
+    
     \begin{figure}[H]
         \centering
         \begin{minipage}[t]{0.49\linewidth}
@@ -187,10 +215,25 @@
         \braket{\varphi,\mcN(\mcN-1)\varphi}.
     \end{align*}
 
-\end{remark}
+    \todo{Explain the numerical method: fixed point with proof (i.e. Corrolary \ref{cor:fixedpoint} with occupation number truncation via $2^{\text{nd}}$ moment bound).}
 
+    \begin{figure}[H]
+        \centering
+        \begin{minipage}[t]{0.49\linewidth}
+            \todo{details for \ref{fig:horizontal-observables} and caption: phase transition is second-order, continuity of the order parameter}
+            \question{Should we prove the order of the phase transition }
+        \end{minipage}\hfill
+        \begin{minipage}[t]{0.49\linewidth}
+            \vspace{0pt}
+            \centering
+            \includegraphics[width=\linewidth]{Media/horizontal_observables.pdf}
+            \captionsetup{justification=raggedright,singlelinecheck=false}
+            \caption{Equilibrium order parameter $\alpha_0$, $\sqrt{\alpha_0}$, condensate fraction $\alpha_0^2/\rho_0$, and susceptibility $\chi(\alpha_0)$ at $\mu=1/2$, for $1/U\in[0,3]$. At $\alpha_0=0$, $\chi$ is continued by $m'(0)$. The lower panel shows $\mcE(\alpha_0)/U$; the dashed line marks $1/U=1/6$.}
+            \label{fig:horizontal-observables}
+        \end{minipage}
+    \end{figure}
 
-\begin{remark}[Open conjecture: concavity of the induced order parameter] \todo{cite \cite{BD03} in relation to the conjecture}
+\paragraph{An open conjecture: concavity of the induced order parameter} \todo{cite \cite{BD03} in relation to the conjecture}
     For every fixed $U>0$ and $\mu\in\mbR$, we conjecture that the induced order parameter is concave in the source strength:
     \begin{align*}
         m''(\alpha)\leq0,\qquad \alpha>0.
@@ -230,26 +273,6 @@
             \captionsetup{justification=raggedright,singlelinecheck=false}
             \caption{Response $m(\alpha)$ (top) and shifted reduced energy $\mcE(\alpha)-\mcE(0)$ (bottom) for points $1$--$6$ of Figure~\ref{fig:phase-samples}. The dashed line is $m=\alpha$; dots mark minimizing fixed points and energy minima, linked by vertical guides.}
             \label{fig:response-energy}
-        \end{minipage}
-    \end{figure}
-\end{remark}
-
-    \todo{Short corrolary about convergence of fixed point method}
-   
-    \begin{figure}[H]
-        \centering
-        \begin{minipage}[t]{0.49\linewidth}
-            \todo{details for \ref{fig:horizontal-observables} and caption: phase transition is second-order, continuity of the order parameter}
-            \vfill
-            \question{Should we prove the order of the phase transition }
-        \end{minipage}\hfill
-        \begin{minipage}[t]{0.49\linewidth}
-            \vspace{0pt}
-            \centering
-            \includegraphics[width=\linewidth]{Media/horizontal_observables.pdf}
-            \captionsetup{justification=raggedright,singlelinecheck=false}
-            \caption{Equilibrium order parameter $\alpha_0$, $\sqrt{\alpha_0}$, condensate fraction $\alpha_0^2/\rho_0$, and susceptibility $\chi(\alpha_0)$ at $\mu=1/2$, for $1/U\in[0,3]$. At $\alpha_0=0$, $\chi$ is continued by $m'(0)$. The lower panel shows $\mcE(\alpha_0)/U$; the dashed line marks $1/U=1/6$.}
-            \label{fig:horizontal-observables}
         \end{minipage}
     \end{figure}
 
