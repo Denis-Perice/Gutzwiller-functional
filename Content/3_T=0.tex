@@ -468,3 +468,137 @@
 
     Finally, let $\varphi$ be any complex nonlinear minimizer. Choose a gauge rotation so that $\psi\coloneq e^{-i\theta\mcN}\varphi$ has $\alpha_\psi\geq0$. Lemma~\ref{lem:ground-reduction} implies that $\alpha_\psi$ minimizes $\mcE$ and that $\psi$ is a ground state of $h(\alpha_\psi)$. By uniqueness of the minimizing order parameter, $\alpha_\psi=\alpha_0$, and the ground eigenvalue of $h(\alpha_0)$ is simple in both cases considered above. Hence $\psi=e^{i\gamma}\varphi_0$, proving \eqref{eq:ground-minimizer-orbit}. Conversely, every vector in that orbit is a minimizer by gauge and global-phase invariance. Since $\varphi_0$ is positive when $\alpha_0>0$ and a number vector when $\alpha_0=0$, it is the only normalized nonnegative vector in the orbit.
 \end{proof}
+
+\subsection{Corollaries}
+
+    \begin{proof} of Proposition \ref{lem:model-coherent-limit}.
+
+        Throughout the proof, $E_{mf}$ is evaluated at $(U,\mu(U))$. For $\varphi\in\mcD_{mf}$, define
+        \begin{align*}
+            D_\varphi\coloneq
+            \rho_\varphi-\abs{\alpha_\varphi}^2
+            =\norm{(a-\alpha_\varphi)\varphi}^2\geq0.
+        \end{align*}
+        Substituting $\mu(U)=-1/U+\rho$ into \eqref{eq:model-functional} gives
+        \begin{align*}
+            E_{mf}(\varphi)
+            =D_\varphi+\frac U2\norm{\mcN\varphi}^2
+             -U\left(\rho+\frac12\right)\rho_\varphi.
+        \end{align*}
+        The series defining $\varphi_{\sqrt{\rho}}$ shows that it is normalized, belongs to $\mcD(\mcN)$, and satisfies
+        \begin{align*}
+            &a\varphi_{\sqrt{\rho}}
+              =\sqrt{\rho}\,\varphi_{\sqrt{\rho}},\\
+            &\rho_{\varphi_{\sqrt{\rho}}}
+              =e^{-\rho}\sum_{n\in\mbN}\frac{n\rho^n}{n!}
+              =\rho,\\
+            &\norm{\mcN\varphi_{\sqrt{\rho}}}^2
+              =e^{-\rho}\sum_{n\in\mbN}\frac{n^2\rho^n}{n!}
+              =\rho^2+\rho.
+        \end{align*}
+        Hence $D_{\varphi_{\sqrt{\rho}}}=0$ and
+        $E_{mf}(\varphi_{\sqrt{\rho}})=-U\rho^2/2$.
+        Minimality of $\varphi_{0,U}$ therefore yields
+        \begin{align}\label{eq:model-coherent-comparison}
+            \frac{D_{\varphi_{0,U}}}{U}
+            +\frac12\norm{\mcN\varphi_{0,U}}^2
+            -\left(\rho+\frac12\right)\rho_{\varphi_{0,U}}
+            \leq-\frac{\rho^2}{2}.
+        \end{align}
+
+        We first obtain bounds uniform in $U>0$. Since $D_{\varphi_{0,U}}\geq0$ and
+        $\rho_{\varphi_{0,U}}\leq\norm{\mcN\varphi_{0,U}}$ by Cauchy--Schwarz,
+        \begin{align*}
+            \norm{\mcN\varphi_{0,U}}^2
+            \leq(2\rho+1)\rho_{\varphi_{0,U}}-\rho^2
+            \leq(2\rho+1)\norm{\mcN\varphi_{0,U}}.
+        \end{align*}
+        Moreover, using
+        $\norm{\mcN\varphi_{0,U}}^2\geq\rho_{\varphi_{0,U}}^2$
+        in \eqref{eq:model-coherent-comparison} and completing the square gives
+        \begin{align*}
+            \frac{D_{\varphi_{0,U}}}{U}
+            +\frac12\left(\rho_{\varphi_{0,U}}-\rho-\frac12\right)^2
+            \leq\frac{\rho}{2}+\frac18.
+        \end{align*}
+        Consequently,
+        \begin{equation}\label{eq:model-coherent-bounds}
+            \begin{aligned}
+                &\norm{\mcN\varphi_{0,U}}\leq2\rho+1,\\
+                &0\leq D_{\varphi_{0,U}}
+                  \leq U\left(\frac{\rho}{2}+\frac18\right).
+            \end{aligned}
+        \end{equation}
+        In particular, all constants depend only on the prescribed density $\rho$.
+
+        The first bound implies compactness in $\ell^2$. Indeed, for every $M\in\mbN$,
+        \begin{align*}
+            \sum_{n>M}\abs{\braket{n|\varphi_{0,U}}}^2
+            \leq\frac{\norm{\mcN\varphi_{0,U}}^2}{(M+1)^2}
+            \leq\frac{(2\rho+1)^2}{(M+1)^2}.
+        \end{align*}
+        The projections onto $\operatorname{span}\{\ket{0},\ldots,\ket{M}\}$ are bounded in a finite-dimensional space, while the displayed tail tends to zero uniformly in $U$ as $M\to\infty$. Thus, from any sequence $U_j\downarrow0$, one may extract a subsequence, still denoted by $U_j$, with a strong limit
+        \begin{align*}
+            \psi\coloneq\lim_{j\to\infty}\varphi_{0,U_j}
+            \quad\text{in }\ell^2.
+        \end{align*}
+        This limit is normalized and has nonnegative number-basis coefficients. Fatou's lemma gives
+        \begin{align*}
+            \norm{\mcN\psi}^2
+            \leq\liminf_{j\to\infty}\norm{\mcN\varphi_{0,U_j}}^2
+            \leq(2\rho+1)^2,
+        \end{align*}
+        so $\psi\in\mcD_{mf}$.
+
+        Strong convergence in $\ell^2$ alone does not imply convergence of the density, but the uniform number-moment bound provides the required control:
+        \begin{align*}
+            \norm{a(\varphi_{0,U_j}-\psi)}^2
+            &\leq\norm{\mcN(\varphi_{0,U_j}-\psi)}
+                   \norm{\varphi_{0,U_j}-\psi}\\
+            &\leq2(2\rho+1)\norm{\varphi_{0,U_j}-\psi}
+              \cvgto_{j\to\infty}0.
+        \end{align*}
+        Here we used $\norm{a\eta}^2=\scp{\eta}{\mcN\eta}$ for $\eta\in\mcD(\mcN)$ and Cauchy--Schwarz. It follows that
+        \begin{align*}
+            &\rho_{\varphi_{0,U_j}}=\norm{a\varphi_{0,U_j}}^2
+              \cvgto_{j\to\infty}\norm{a\psi}^2=\rho_\psi,\\
+            &\alpha_{\varphi_{0,U_j}}
+              =\scp{\varphi_{0,U_j}}{a\varphi_{0,U_j}}
+              \cvgto_{j\to\infty}\scp{\psi}{a\psi}=\alpha_\psi.
+        \end{align*}
+        The second bound in \eqref{eq:model-coherent-bounds} therefore implies $D_\psi=0$, or $a\psi=\alpha_\psi\psi$. Nonnegativity of the coefficients gives $\alpha_\psi\geq0$. In the number basis, the eigenvector equation reads
+        \begin{align*}
+            \sqrt{n+1}\,\braket{n+1|\psi}
+            =\alpha_\psi\braket{n|\psi},
+            \qquad n\in\mbN.
+        \end{align*}
+        The recurrence and normalization imply
+        \begin{align*}
+            \psi=e^{-\alpha_\psi^2/2}
+                 \sum_{n\in\mbN}\frac{\alpha_\psi^n}{\sqrt{n!}}\ket{n},
+            \qquad \rho_\psi=\alpha_\psi^2.
+        \end{align*}
+
+        It remains to identify the density of this coherent limit. Lower semicontinuity of $\norm{\mcN\cdot}^2$, convergence of the densities, and \eqref{eq:model-coherent-comparison} give
+        \begin{align*}
+            \frac12(\rho_\psi-\rho)^2-\frac{\rho^2}{2}
+            &=\frac12\norm{\mcN\psi}^2
+              -\left(\rho+\frac12\right)\rho_\psi\\
+            &\leq\liminf_{j\to\infty}
+              \left[
+                \frac12\norm{\mcN\varphi_{0,U_j}}^2
+                -\left(\rho+\frac12\right)\rho_{\varphi_{0,U_j}}
+              \right]
+              \leq-\frac{\rho^2}{2}.
+        \end{align*}
+        Hence $\rho_\psi=\rho$, $\alpha_\psi=\sqrt{\rho}$, and $\psi=\varphi_{\sqrt{\rho}}$. Every sequence $U_j\downarrow0$ has a subsequence with this same limit, so the whole family converges in $\ell^2$. The preceding interpolation estimate also gives convergence of its densities and order parameters. For $\rho>0$, their ratio yields the stated limit of the condensate fraction.
+
+        Finally, if $\rho=0$, the energy is
+        \begin{align*}
+            E_{mf}(\varphi)
+            =D_\varphi+\frac U2
+              \sum_{n\in\mbN}n(n-1)\abs{\braket{n|\varphi}}^2
+            \geq0.
+        \end{align*}
+        The vacuum attains zero. Any normalized nonnegative minimizer must have $D_\varphi=0$, hence is coherent by the same recurrence. Its factorial second moment is $\abs{\alpha_\varphi}^4$, so equality in the displayed bound forces $\alpha_\varphi=0$ and $\varphi=\ket{0}$.
+    \end{proof}

@@ -114,9 +114,9 @@
                 \qquad \gamma,\theta\in\mbR.
             \end{align}
             \item \textbf{Phase transition:} let $\mcL_n(x) \coloneq \frac{x(1-x)}{n+x},\ x\in\sbra{0, 1},\ n\in\mbN \setminus \sett{0}$, if
-            \begin{align*}
-                \prth{\mu \ge 0 \text{ and }\frac{1}{U} \le \mcL_{\ceil{\mu}}(\mu - \floor{\mu})} \text{ or } \mu < -\frac{1}{U}
-            \end{align*}
+            \begin{align}
+                \prth{\mu \ge 0 \text{ and }\frac{1}{U} \le \mcL_{\ceil{\mu}}(\mu - \floor{\mu})} \text{ or } \mu \le -\frac{1}{U} \label{eq:lobes}
+            \end{align}
             then  $\alpha_0=0$, $\mu\notin\mbN$ and $\varphi_0=\ket{\ceil{\mu}_+}$. Otherwise $\varphi_0 > 0$, in particular $\alpha_0>0$.
             \item \textbf{Linearization:} $s\mapsto \mcE(\sqrt{s})$ is strictly convex on $[0,\infty)$, and $\alpha_0 \coloneq \braket{\varphi_0, a \varphi_0} \ge 0$ is the unique minimizer of $\mcE$ and satisfies
             \begin{align}\label{eq:ground-self-consistency}
@@ -163,22 +163,44 @@
     \begin{align*}
         \sum_{x\in\Lambda} \braket{\Psi_\Lambda, \mcN_x \Psi_\Lambda} = \abs{\Lambda} \rho_0,
     \end{align*}
-    We find that the condensate fraction in the thermodynamics limit is given by
+    we find that the condensate fraction in the thermodynamics limit is given by
     \begin{align*}
         \frac{\scp{\Psi_\Lambda}{a^*(u)a(u)\Psi_\Lambda}}{\abs{\Lambda} \rho_0}
             = \frac{1}{\abs{\Lambda}} + \prth{1 - \frac{1}{\abs{\Lambda}}} \frac{\abs{\alpha_0}^2}{\rho_0}
             \cvgto_{\abs{\Lambda}\to\infty}  \frac{\abs{\alpha_0}^2}{\rho_0}.
     \end{align*}
-
-    The coherent-state example in \cite{Dynamics_2025} corresponds, in the present normalization, to the singular noninteracting limit $U\downarrow0$ with $U\mu=-1$. The limiting functional is $E_{mf}(\varphi)=\rho_\varphi-\abs{\alpha_\varphi}^2\geq0$, and equality in Cauchy--Schwarz holds precisely for coherent states, up to a global phase:
-    \begin{align*}
-        \varphi_\alpha\coloneq
-        e^{-\abs{\alpha}^2/2}e^{\alpha a^*}\ket{0},
-        \qquad \alpha\in\mbC.
-    \end{align*}
-    Their lattice products are coherent states of the constant mode, with mean particle number $|\Lambda|\abs{\alpha}^2$.
-
-    For $U>0$ and a non-degenerate minimum of $V$, Lemma~\ref{lem:ground-phase-criterion} identifies the Mott region by $m'(0)\leq1$ and the superfluid region by $m'(0)>1$, with boundary $m'(0)=1$. In particular, the vacuum region is $\mu\leq-1/U$. The resulting Mott lobes are illustrated in Figure~\ref{fig:phase-diagram}.
+    The condensate fraction converges to $1$ in the following setting.    
+    \begin{proposition}[Coherent-state limit]\label{lem:model-coherent-limit}
+        Fix $\rho\geq0$. For each $U>0$, set
+        \begin{align*}
+            \mu(U)\coloneq-\frac1U+\rho,
+            \qquad
+            \varphi_{0,U}\coloneq\varphi_0(U,\mu(U)),
+        \end{align*}
+        where $\varphi_0(U,\mu)$ is the normalized nonnegative minimizer from Theorem~\ref{thm:ground-uniqueness}. Define the coherent state
+        \begin{align*}
+            \varphi_{\sqrt{\rho}}\coloneq
+            e^{-\rho/2}e^{\sqrt{\rho}a^*}\ket{0}
+            =e^{-\rho/2}\sum_{n\in\mbN}
+              \frac{(\sqrt{\rho})^n}{\sqrt{n!}}\ket{n}.
+        \end{align*}
+        Then
+        \begin{align*}
+            &\norm{\varphi_{0,U}-\varphi_{\sqrt{\rho}}}_{\ell^2}
+              \cvgto_{U\downarrow0}0,\\
+            &\rho_{\varphi_{0,U}}\cvgto_{U\downarrow0}\rho,
+              \qquad
+              \alpha_{\varphi_{0,U}}\cvgto_{U\downarrow0}\sqrt{\rho}.
+        \end{align*}
+        If $\rho>0$, the condensate fraction satisfies
+        \begin{align*}
+            \frac{\abs{\alpha_{\varphi_{0,U}}}^2}
+                 {\rho_{\varphi_{0,U}}}
+            \cvgto_{U\downarrow0}1.
+        \end{align*}
+        If $\rho=0$, then $\varphi_{0,U}=\ket{0}$ for every $U>0$.
+        In the phase-diagram coordinates $(x,\mu)$, with $x\coloneq1/U$, the limit follows the line $\mu=-x+\rho$ as $x\to\infty$, at vertical distance $\rho$ above the vacuum boundary. \todo{write the expression for the BEC macroscopic state $\varphi_{\alpha}^{\otimes \abs{\Lambda}}$}.
+    \end{proposition}
     
     \begin{figure}[H]
         \centering
@@ -187,7 +209,7 @@
             \centering
             \includegraphics[width=\linewidth]{Media/phase_diagram.pdf}
             \captionsetup{justification=raggedright,singlelinecheck=false}
-            \caption{Mean-field phase diagram: Mott insulator (MI), superfluid (SF), and vacuum. Gold curves show $\rho_0\coloneq\braket{\varphi_0,\mcN\varphi_0}$ at intervals of $0.1$, labelled every $0.5$ on the right.}
+            \caption{Mean-field phase diagram: Mott insulator (MI), superfluid (SF), and vacuum. Gold curves show $\rho_0\coloneq\braket{\varphi_0,\mcN\varphi_0}$ at intervals of $0.1$. The lobes boundary is given by $\mcL_n$ as in \eqref{eq:lobes}.}
             \label{fig:phase-diagram}
         \end{minipage}\hfill
         \begin{minipage}[t]{0.49\linewidth}
@@ -215,12 +237,13 @@
         \braket{\varphi,\mcN(\mcN-1)\varphi}.
     \end{align*}
 
-    \todo{Explain the numerical method: fixed point with proof (i.e. Corrolary \ref{cor:fixedpoint} with occupation number truncation via $2^{\text{nd}}$ moment bound).}
+    \todo{Explain briefly how the numerical method: fixed point method}
 
     \begin{figure}[H]
         \centering
         \begin{minipage}[t]{0.49\linewidth}
             \todo{details for \ref{fig:horizontal-observables} and caption: phase transition is second-order, continuity of the order parameter}
+            \vfill
             \question{Should we prove the order of the phase transition }
         \end{minipage}\hfill
         \begin{minipage}[t]{0.49\linewidth}
