@@ -1,10 +1,10 @@
 \section{Introduction}
 
-    \todo{Update intro}
+    The Bose--Hubbard model describes the competition between hopping and repulsive on-site interactions in a bosonic lattice system. Its mean-field approximation already exhibits a transition between Mott insulating states, with fixed local occupation, and superfluid states, with a nonzero order parameter \cite{PhysRevB.40.546}.
 
-    One of the big aspirations of mathematical physics is to advance our rigorous understanding of phase transitions. Within this research area, much recent attention has been paid to the phenomenon of Bose--Einstein--Condensation (BEC), a phase of matter of cold Bose gases that was predicted in 1924 by Bose \cite{Bose_original} and Einstein \cite{Einstein_original_1,Einstein_original_2}. Since then, BEC has been studied extensively by theoretical physicists, and at least since the 1980s also by mathematical physicists with more rigorous methods. After the first experimental realizations in the labs of Cornell/Wieman \cite{anderson1995} and Ketterle \cite{davis1995} in 1995, the study of BEC has received a new wave of attention throughout experimental, theoretical, and mathematical physics. As a recent highlight in mathematical physics, let us mention the rigorous derivation of the Lee--Huang--Yang formula by Fournais and Solovej \cite{Fournais_Solovej_1,Fournais_Solovej_2}.
+    Our motivation comes from the rigorous mean-field limits obtained in \cite{Dynamics_2025,GS_2026}. The first work derives the one-site mean-field dynamics from Bose--Hubbard evolution in high dimension, while the second proves convergence of the ground-state energy per site to the minimum of the corresponding functional as the coordination number tends to infinity. In both limits the hopping is averaged over neighboring sites and the on-site interaction is retained. Understanding the minimizers of this effective model, and in particular their uniqueness and phase structure, is therefore a natural next question. Although this approximation reduces the problem to a single site, the resulting variational problem remains nonlinear and acts on an infinite-dimensional space.
 
-    Our motivation comes from the rigorous mean-field limits obtained in \cite{Dynamics_2025,GS_2026}. The first work derives the one-site mean-field dynamics from Bose--Hubbard evolution in high dimension, while the second proves convergence of the ground-state energy per site to the minimum of the corresponding functional as the coordination number tends to infinity. In both limits the hopping is averaged over neighboring sites and the on-site interaction is retained. Understanding the minimizers of this effective model, and in particular their uniqueness and phase structure, is therefore a natural next question.
+    In this work, we prove uniqueness of the mean-field ground state, up to its natural phase symmetries, for every repulsive interaction strength and chemical potential. The main ingredient is a strict correlation inequality implying that the susceptibility decreases with the source strength. Combined with perturbation theory around the Mott Phase, in which the model is solvable, this determines the Mott--superfluid phase boundary and establishes convergence of the natural fixed-point iteration. 
 
 \subsection{Model}\label{sec:model}
 
@@ -12,7 +12,7 @@
     
     We work on the one-site bosonic Fock space $\ell^2 \coloneq L^2(\mbN,\mbC)$, where $\mbN\coloneq\{0,1,\ldots\}$, with number basis $(\ket{n} \coloneq (\delta_{nm})_{m\in\mbN})_{n\in\mbN}$ and scalar product linear in its second argument. The standard annihilation and creation operators satisfy
     \begin{align*}
-        &a \ket{0} \coloneq 0, \quad \forall n \in \mbN^*,\ a \ket{n} \coloneq \sqrt{n}\,\ket{n-1}, \\
+        &a \ket{0} \coloneq 0, \qquad \forall n \in \mbN^*,\ a \ket{n} \coloneq \sqrt{n}\,\ket{n-1}, \\
         &\forall n \in \mbN,\ a^* \ket{n} \coloneq \sqrt{n+1}\,\ket{n+1}.
     \end{align*}
     They obey $[a,a^*]=1$. The particle number operator is
@@ -28,31 +28,37 @@
     \begin{align*}
         \mcD_{mf} \coloneq \sett{\varphi\in\mcD(\mcN) : \norm{\varphi}_{\ell^2}=1}.
     \end{align*}
-    For $\varphi \in \mcD_{mf}$, the order parameter is $ \alpha_\varphi \coloneq \scp{\varphi}{a\varphi} \in \mbC$. For $\mu\in\mbR$ and $U>0$, set $V(n)\coloneq\frac U2 n(n-1-2\mu)$, $n\in\mbN$. We write $x_+\coloneq\max\{x,0\}$ for the positive part of $x\in\mbR$, and $\ceil{x}$ for its ceiling. The mean-field Hamiltonian on the quadratic form domain $\mcD_{mf}$ is 
+    For $\varphi \in \mcD_{mf}$, the order parameter is $ \alpha_\varphi \coloneq \scp{\varphi}{a\varphi} \in \mbC$. For a chemical potential $\mu\in\mbR$ and the interaction strength $U>0$, set
+    \begin{align}\label{eq:convention}
+        V(n)\coloneq\frac U2 n(n-1-2\mu),\qquad n\in\mbN.
+    \end{align}
+    We write $x_+\coloneq\max\{x,0\}$ for the positive part of $x\in\mbR$, and $\ceil{x}$ for its ceiling. The choice of parameters conventions makes computations convenient as the unique minimizer of \eqref{eq:convention} is $\ceil{\mu}_+$ if $\mu \notin \mbN$.
+
+    The mean-field Hamiltonian on the quadratic form domain $\mcD_{mf}$ is 
     \begin{align*}
         h_{mf}(\varphi) \coloneq V(\mcN) +  \abs{\alpha_\varphi}^2 - \alpha_\varphi a^* - \overline{\alpha_\varphi}a.
     \end{align*}
-    It acts non-linearity on states through the order parameter dependence on the state. We also denote the density by $\rho_\varphi\coloneq\braket{\varphi,\mcN\varphi}$.  \todo{Explain Gutzwiller-Fisher title}
-    
-\todo{here}
-
+    It acts non-linearly on states through the order parameter dependence on the state. The dependence on the state through $\alpha_\varphi$ is analogous to the self-consistent potential in Hartree theory \cite[Section~1]{lewin2015}, where the state dependence appears in the density. In the present setting, the density is the mean occupation number $\rho_\varphi\coloneq\braket{\varphi,\mcN\varphi}$.
+       
     The nonlinear mean-field energy functional is
     \begin{align}\label{eq:model-functional}
         E_{mf}(\varphi)
         \coloneq \braket{\varphi, h_{mf}(\varphi) \varphi}
         = \braket{\varphi, V(\mcN) \varphi}
-        -\abs{\alpha_\varphi}^2
+        -\abs{\alpha_\varphi}^2.
     \end{align}
-     
+    We call this the Gutzwiller--Fisher functional, referring to the Gutzwiller variational description of lattice bosons \cite{Rokhsar_Kotliar_1991} and to the mean-field analysis of the Mott--superfluid transition by Fisher, Weichman, Grinstein, and Fisher \cite{PhysRevB.40.546}. For the Gutzwiller variational states that are lattice-site-factorized, the Bose--Hubbard model reduces to the one-lattice site approximation that we study in this paper.
     
-    \begin{proposition}[Gauge rotation]
+    The symmetries of the model are described in the following lemma.
+
+    \begin{lem}[Gauge rotation]
         Let $\varphi \in \ell^2,\ \theta \in \mbR$, 
         \begin{align}\label{eq:model-gauge}
             \braket{e^{i\theta\mcN}\varphi, a e^{i\theta\mcN}\varphi} = e^{i\theta}\alpha_\varphi,
             \qquad
             E_{mf}(e^{i\theta\mcN}\varphi)=E_{mf}(\varphi).
         \end{align}
-    \end{proposition}
+    \end{lem}
     \begin{proof}
         \begin{align*}
             \braket{e^{i\theta\mcN}\varphi, a e^{i\theta\mcN}\varphi} 
@@ -65,7 +71,7 @@
  
 \paragraph{Linearized energy.}
 
-    Let $\Phi\coloneq a+a^*$. For $\alpha\geq0$, the linearized mean-field Hamiltonian is
+    The self-consistency of the order parameter is solved by introducing the following functional. Let $\Phi\coloneq a+a^*$, for $\alpha\geq0$, the linearized mean-field Hamiltonian is
     \begin{align}\label{eq:model-hamiltonian}
         h(\alpha) \coloneq V(\mcN)-\alpha \Phi,
         \qquad \mcD(h(\alpha))\coloneq\mcD(\mcN^2).
@@ -74,7 +80,7 @@
     
     If $\alpha > 0$, we prove in Proposition \ref{prop:ground-linear} that there exists a unique normalized ground state $\varphi(\alpha) > 0$ (occupation basis positive coordinates). Viewing $\Phi$ as a perturbation of the free Hamiltonian $V(\mcN)$, $\alpha$ is the perturbation strength and thus we define the induced order parameter and the susceptibility
     \begin{align}\label{eq:suss}
-        m(\alpha) \coloneq \braket{\varphi(\alpha), a\varphi(\alpha)},\quad \chi(\alpha) \coloneq \frac{m(\alpha)}{\alpha},\quad \alpha > 0.
+        m(\alpha) \coloneq \braket{\varphi(\alpha), a\varphi(\alpha)},\qquad \chi(\alpha) \coloneq \frac{m(\alpha)}{\alpha},\qquad \alpha > 0.
     \end{align}
     Let $\varphi \in D_{mf}$ such that $\alpha_\varphi\geq0$, \eqref{eq:model-functional} becomes
     \begin{align*}
@@ -85,10 +91,9 @@
     \begin{align}\label{eq:model-reduced-energy}
         \lambda(\alpha)\coloneq\inf\sigma(h(\alpha)),
         \qquad
-        e_0(\alpha)\coloneq\alpha^2+\lambda(\alpha),
+        \mcE(\alpha)\coloneq\alpha^2+\lambda(\alpha),
         \qquad \alpha\geq0.
     \end{align}
-    \comment{only one of the two notations should be needed}
 
 \paragraph{Postive temperature setting}
 
@@ -97,30 +102,28 @@
 \subsection{Zero temperature results}
 
     \begin{theorem}[Uniqueness of the mean-field ground state]\label{thm:ground-uniqueness}
-        Let $U>0$ and $\mu\in\mbR$. The functional $E_{mf}$ has exactly one minimizer $\varphi_0\in\mcD_{mf}$ with nonnegative number-basis coefficients. All its normalized complex minimizers are
+        Let $U>0$ and $\mu\in\mbR$. $E_{mf}$ has a unique nonnegative minimizer $\varphi_0\in\mcD_{mf}$ and all of its normalized complex minimizers are
         \begin{align}\label{eq:ground-minimizer-orbit}
             e^{i\gamma}e^{i\theta\mcN}\varphi_0,
             \qquad \gamma,\theta\in\mbR.
         \end{align}
-        Moreover, $s\mapsto e_0(\sqrt{s})$ is strictly convex on $[0,\infty)$, and $\alpha_0 \coloneq \braket{\varphi_0, a \varphi_0} \ge 0$ is the unique minimizer of $e_0$ and satisfies
+        Moreover, $s\mapsto \mcE(\sqrt{s})$ is strictly convex on $[0,\infty)$, and $\alpha_0 \coloneq \braket{\varphi_0, a \varphi_0} \ge 0$ is the unique minimizer of $\mcE$ and satisfies
         \begin{align}\label{eq:ground-self-consistency}
-            E_{mf}(\varphi_0)= e_0(\alpha_0).
+            E_{mf}(\varphi_0)= \mcE(\alpha_0).
         \end{align}
-        If $\alpha_0>0$, then $\varphi_0 > 0$. If $\alpha_0=0$, then $\mu\notin\mbN$ and
-        \begin{align*}
-            \varphi_0=\ket{\ceil{\mu}_+},
-        \end{align*}
-        where $\ceil{\mu}_+$ is the unique minimizing integer of $V$.
+        If $\alpha_0>0$, then $\varphi_0 > 0$. If $\alpha_0=0$, then $\mu\notin\mbN$ and $\varphi_0=\ket{\ceil{\mu}_+}$.       
     \end{theorem}
 
-    \paragraph{Outline of the proof:} \todo{update the following draft once satisfied with the proof:} We first reduces the nonlinear minimization problem for $E_{mf}$ to the scalar energy $e_0$ in Section~\ref{sec:ground-reduction}. A strict two-point correlation inequality is established in Proposition \ref{prop:ground-correlation}. Combined with gauge symmetry in Section~\ref{sec:ground-convexity}, it shows that the susceptibility \eqref{eq:suss} is strictly decreasing, which yields strict convexity through of $s\mapsto e_0(\sqrt{s})$. Perturbation theory at $\alpha = 0$ in Lemma~\ref{lem:ground-phase-criterion}, determines whether $m$ intersects the identity line at a positive order parameter. Section~\ref{sec:ground-nonlinear-minimizer} concludes with the phase criterion and the proof of uniqueness, including the gauge orbit \eqref{eq:ground-minimizer-orbit}.
+    \paragraph{Outline of the proof:} \todo{once Section \ref{sec:ground-state} finished}.
 
 \begin{remark}[Overview of the phase transition]\label{rmk:phase transition}
     Let $\varphi_0$ be the normalized nonnegative minimizer of $E_{mf}$ whose uniqueness is proved in Theorem~\ref{thm:ground-uniqueness}. $\alpha_0=0$ is called the Mott phase and $\alpha_0>0$ the superfluid phase, following the mean-field description in \cite{PhysRevB.40.546,Dynamics_2025,GS_2026}.
     
-    In the Mott regime, as stated in Theorem \ref{thm:ground-uniqueness}, the occupation number is fixed and the system is an isolant as bosons are localized on a lattice site.
+    The phase transition is better understood on a lattice with lattice product states. Let $\Lambda$ denote a finite lattice, set $\Psi_\Lambda\coloneq\varphi_0^{\otimes|\Lambda|}$ and let $a_x$ denote the annihilation operator at site $x$.
 
-    The physical role of $\alpha_0$ is visible directly in a lattice product state. On a finite lattice $\Lambda$, set $\Psi_\Lambda\coloneq\varphi_0^{\otimes|\Lambda|}$ and let $a_x$ denote the annihilation operator at site $x$.
+    In the Mott regime, the occupation number at every lattice sites is fixed to $\ceil{\mu}_+$ and $\Psi_\Lambda \coloneq \ket{\ceil{\mu}_+}^{\otimes|\Lambda|}$. The system is an isolant as bosons are localized on a lattice site.
+
+    
     For the normalized constant mode $u(x)\coloneq|\Lambda|^{-1/2}$ and the operators
     \begin{align*}
         a^*(u)\coloneq\sum_{x\in\Lambda}u(x)a_x^*,\qquad a(u) \coloneq\sum_{x\in\Lambda}\overline{u(x)} a_x,
@@ -145,7 +148,7 @@
     \end{align*}
     Their lattice products are coherent states of the constant mode, with mean particle number $|\Lambda|\abs{\alpha}^2$.
 
-    For $U>0$ and a nondegenerate minimum of $V$, Lemma~\ref{lem:ground-phase-criterion} identifies the Mott region by $m'(0)\leq1$ and the superfluid region by $m'(0)>1$, with boundary $m'(0)=1$. In particular, the vacuum region is $\mu\leq-1/U$. The resulting Mott lobes are illustrated in Figure~\ref{fig:phase-diagram}.
+    For $U>0$ and a non-degenerate minimum of $V$, Lemma~\ref{lem:ground-phase-criterion} identifies the Mott region by $m'(0)\leq1$ and the superfluid region by $m'(0)>1$, with boundary $m'(0)=1$. In particular, the vacuum region is $\mu\leq-1/U$. The resulting Mott lobes are illustrated in Figure~\ref{fig:phase-diagram}.
     \todo{Replace the numerical figures by their updated versions in the $(1/U,\mu)$ convention.}
 
 
@@ -225,7 +228,7 @@
             \centering
             \includegraphics[width=\linewidth,height=0.8\textheight,keepaspectratio]{Media/response_energy.pdf}
             \captionsetup{justification=raggedright,singlelinecheck=false}
-            \caption{Response $m(\alpha)$ (top) and shifted reduced energy $e_0(\alpha)-e_0(0)$ (bottom) for points $1$--$6$ of Figure~\ref{fig:phase-samples}. The dashed line is $m=\alpha$; dots mark minimizing fixed points and energy minima, linked by vertical guides.}
+            \caption{Response $m(\alpha)$ (top) and shifted reduced energy $\mcE(\alpha)-\mcE(0)$ (bottom) for points $1$--$6$ of Figure~\ref{fig:phase-samples}. The dashed line is $m=\alpha$; dots mark minimizing fixed points and energy minima, linked by vertical guides.}
             \label{fig:response-energy}
         \end{minipage}
     \end{figure}
@@ -245,7 +248,7 @@
             \centering
             \includegraphics[width=\linewidth]{Media/horizontal_observables.pdf}
             \captionsetup{justification=raggedright,singlelinecheck=false}
-            \caption{Equilibrium order parameter $\alpha_0$, $\sqrt{\alpha_0}$, condensate fraction $\alpha_0^2/\rho_0$, and susceptibility $\chi(\alpha_0)$ at $\mu=1/2$, for $1/U\in[0,3]$. At $\alpha_0=0$, $\chi$ is continued by $m'(0)$. The lower panel shows $e_0(\alpha_0)/U$; the dashed line marks $1/U=1/6$.}
+            \caption{Equilibrium order parameter $\alpha_0$, $\sqrt{\alpha_0}$, condensate fraction $\alpha_0^2/\rho_0$, and susceptibility $\chi(\alpha_0)$ at $\mu=1/2$, for $1/U\in[0,3]$. At $\alpha_0=0$, $\chi$ is continued by $m'(0)$. The lower panel shows $\mcE(\alpha_0)/U$; the dashed line marks $1/U=1/6$.}
             \label{fig:horizontal-observables}
         \end{minipage}
     \end{figure}
