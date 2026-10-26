@@ -24,22 +24,27 @@
         \mcD(\mcN^k) \coloneq \sett{\varphi \coloneq \sum_{n\in\mbN}\varphi_n\ket{n}\in\ell^2 : \sum_{n\in\mbN}n^{2k}\abs{\varphi_n}^2<\infty},
         \qquad k\ge 0.
     \end{align*}
-    For $\mu\in\mbR$ and $U>0$, set $f(n)\coloneq-\mu n+Un^2$. With the order parameter $ \alpha_\varphi \coloneq \scp{\varphi}{a\varphi} \in \mbC$, the nonlinear mean-field energy functional is
-    \begin{align}\label{eq:model-functional}
-        E_{mf}(\varphi)
-        \coloneq \braket{\varphi, f(\mcN) \varphi}
-        -\abs{\alpha_\varphi}^2
-        = \bk{\varphi}{\prth{f(\mcN) - \alpha_\varphi a^* - \overline{\alpha_\varphi}a + \abs{\alpha_\varphi}^2} \varphi}
-    \end{align}
-     on the normalized quadratic form domain
+    Denote the normalized mean-field domain
     \begin{align*}
         \mcD_{mf} \coloneq \sett{\varphi\in\mcD(\mcN) : \norm{\varphi}_{\ell^2}=1}.
     \end{align*}
-    The action of the mean-field Hamiltonian
+    For $\varphi \in \mcD_{mf}$, the order parameter is $ \alpha_\varphi \coloneq \scp{\varphi}{a\varphi} \in \mbC$. Let $\mu\in\mbR$ and $U>0$, set $V(n)\coloneq-\mu n+Un^2$, the mean-field Hamiltonian on the quadratic form domain $\mcD_{mf}$ is 
     \begin{align*}
-        h_{mf} \coloneq f(\mcN) +  \abs{\alpha_\varphi}^2 - \alpha_\varphi a^* - \overline{\alpha_\varphi}a
+        h_{mf}(\varphi) \coloneq V(\mcN) +  \abs{\alpha_\varphi}^2 - \alpha_\varphi a^* - \overline{\alpha_\varphi}a.
     \end{align*}
-    is non-linear through the order parameter dependance on the state. Also denote the density by $\rho_\varphi\coloneq\braket{\varphi,\mcN\varphi}$.  \todo{Explain Gutzwiller-Fisher title}
+    It acts non-linearity on states through the order parameter dependence on the state. We also denote the density by $\rho_\varphi\coloneq\braket{\varphi,\mcN\varphi}$.  \todo{Explain Gutzwiller-Fisher title}
+    
+\todo{here}
+
+    The nonlinear mean-field energy functional is
+    \begin{align}\label{eq:model-functional}
+        E_{mf}(\varphi)
+        \coloneq \braket{\varphi, h_{mf}(\varphi) \varphi}
+        = \braket{\varphi, V(\mcN) \varphi}
+        -\abs{\alpha_\varphi}^2
+    \end{align}
+     
+    
     \begin{proposition}[Gauge rotation]
         Let $\varphi \in \ell^2,\ \theta \in \mbR$, 
         \begin{align}\label{eq:model-gauge}
@@ -62,12 +67,12 @@
 
     Let $V\coloneq a+a^*$. For $\alpha\geq0$, the linearized mean-field Hamiltonian is
     \begin{align}\label{eq:model-hamiltonian}
-        h(\alpha) \coloneq f(\mcN)-\alpha V,
+        h(\alpha) \coloneq V(\mcN)-\alpha V,
         \qquad \mcD(h(\alpha))\coloneq\mcD(\mcN^2).
     \end{align}
     Its quadratic form domain is $\mcD(\mcN)$.
     
-    If $\alpha > 0$, we prove in Proposition \ref{prop:ground-linear} that there exists a unique normalized ground state $\varphi(\alpha) > 0$ (occupation basis positive coordiantes). Viewing $V$ as a perturbation of the free Hamiltonian $f(\mcN)$, $\alpha$ is the perturbation strength and thus we define the induced order parameter and the susseptibility
+    If $\alpha > 0$, we prove in Proposition \ref{prop:ground-linear} that there exists a unique normalized ground state $\varphi(\alpha) > 0$ (occupation basis positive coordinates). Viewing $V$ as a perturbation of the free Hamiltonian $V(\mcN)$, $\alpha$ is the perturbation strength and thus we define the induced order parameter and the susceptibility
     \begin{align}\label{eq:suss}
         m(\alpha) \coloneq \braket{\varphi(\alpha), a\varphi(\alpha)},\quad \chi(\alpha) \coloneq \frac{m(\alpha)}{\alpha},\quad \alpha > 0.
     \end{align}
@@ -246,4 +251,10 @@
 
 \subsection{Postive temperature results}
 
-    \todo{Include main results about section \ref{sec:pos T} here}
+    \todo{Include
+        \begin{itemize}
+            \item main results about section \ref{sec:pos T} here
+            \item Positive température numérics. Breakup of the "strict Mott phase" for positive $T$.
+            \item investigate monotonicity in $\beta$ and critical temperature
+        \end{itemize}
+    }
