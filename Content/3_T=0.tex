@@ -1,55 +1,53 @@
-\section{Ground state uniqueness}\label{sec:ground-state}
+\section{Zero temperature arguments}\label{sec:ground-state}
 
-\begin{lem}[Reduction to the scalar energy]\label{lem:ground-reduction}
-    The nonlinear and scalar variational problems have the same finite infimum:
-    \begin{align}\label{eq:ground-reduction}
-        \inf_{\varphi\in\mcD_{mf}}E_{mf}(\varphi)
-        =\inf_{\alpha\geq0}\mcE(\alpha)>-\infty.
-    \end{align}
-    If $\alpha_0$ minimizes $\mcE$, every normalized ground state $\psi$ of $h(\alpha_0)$ minimizes $E_{mf}$ and satisfies $\alpha_\psi=\alpha_0$. Conversely, if $\psi$ minimizes $E_{mf}$ and $\alpha_\psi\geq0$, then $\alpha_\psi$ minimizes $\mcE$ and $\psi$ is a ground state of $h(\alpha_\psi)$.
-\end{lem}
+\subsection{Linearization}
 
-\begin{proof}
-    Completing the square gives, for every $\varphi\in\mcD_{mf}$ and every real $\alpha\geq0$,
-    \begin{align}\label{eq:ground-square}
-        \alpha^2+\scp{\varphi}{h(\alpha)\varphi}
-        =E_{mf}(\varphi)+\abs{\alpha-\alpha_\varphi}^2.
-    \end{align}
-    The right-hand side is bounded below by $\inf_{\varphi\in\mcD_{mf}}E_{mf}(\varphi)$. Conversely, any $\varphi$ can be gauge rotated so that its order parameter is nonnegative, after which taking $\alpha\coloneq\alpha_\varphi$ makes the square vanish. Taking both infima and using the variational principle for $h(\alpha)$, whose spectral properties are established independently in Proposition~\ref{prop:ground-linear}, yields
-    \begin{align*}
-        \inf_{\varphi\in\mcD_{mf}}E_{mf}(\varphi)
-        =\inf_{\alpha\geq0}\left(\alpha^2+
-          \inf_{\varphi\in\mcD_{mf}}\scp{\varphi}{h(\alpha)\varphi}\right)
-        =\inf_{\alpha\geq0}\mcE(\alpha).
-    \end{align*}
-    These infima are finite: $\abs{\alpha_\varphi}^2\leq\rho_\varphi$ and $\norm{\mcN\varphi}^2\geq\rho_\varphi^2$, whence
-    \begin{align*}
-        E_{mf}(\varphi)\geq\frac U2\rho_\varphi(\rho_\varphi-2\mu-1)-\rho_\varphi
-        \geq-\frac U2\left(\mu+\frac12+\frac1U\right)^2.
-    \end{align*}
-    The vacuum trial state gives an upper bound of zero.
+    \begin{lem}[Reduction to the scalar energy]\label{lem:ground-reduction}
+        The nonlinear and scalar variational problems have the same finite infimum:
+        \begin{align}\label{eq:ground-reduction}
+            \inf_{\varphi\in\mcD_{mf}}E_{mf}(\varphi)
+            =\inf_{\alpha\geq0}\mcE(\alpha)>-\infty.
+        \end{align}
+        If $\alpha_0$ minimizes $\mcE$, every normalized ground state $\psi$ of $h(\alpha_0)$ minimizes $E_{mf}$ and satisfies $\alpha_\psi=\alpha_0$. Conversely, if $\psi$ minimizes $E_{mf}$ and $\alpha_\psi\geq0$, then $\alpha_\psi$ minimizes $\mcE$ and $\psi$ is a ground state of $h(\alpha_\psi)$.
+    \end{lem}
 
-    If $\alpha_0$ minimizes $\mcE$ and $\psi$ is a normalized ground state of $h(\alpha_0)$, then
-    \begin{align*}
-        \mcE(\alpha_0)
-        =E_{mf}(\psi)+\abs{\alpha_0-\alpha_\psi}^2
-        \geq \mcE(\alpha_0)+\abs{\alpha_0-\alpha_\psi}^2.
-    \end{align*}
-    Thus $\alpha_\psi=\alpha_0$ and $E_{mf}(\psi)=\mcE(\alpha_0)$. Conversely, let $\psi$ minimize $E_{mf}$ with $\alpha_\psi\geq0$. Taking $\alpha\coloneq\alpha_\psi$ in \eqref{eq:ground-square} gives
-    \begin{align*}
-        \inf_{\alpha\geq0}\mcE(\alpha)
-        \leq \mcE(\alpha_\psi)
-        \leq E_{mf}(\psi)
-        =\inf_{\alpha\geq0}\mcE(\alpha).
-    \end{align*}
-    Equality proves that $\alpha_\psi$ minimizes $\mcE$ and that $\psi$ attains the ground energy of $h(\alpha_\psi)$.
-\end{proof}
+    \begin{proof}
+        Completing the square gives, for every $\varphi\in\mcD_{mf}$ and every real $\alpha\geq0$,
+        \begin{align}\label{eq:ground-square}
+            \alpha^2+\scp{\varphi}{h(\alpha)\varphi}
+            =E_{mf}(\varphi)+\abs{\alpha-\alpha_\varphi}^2.
+        \end{align}
+        The right-hand side is bounded below by $\inf_{\varphi\in\mcD_{mf}}E_{mf}(\varphi)$. Conversely, any $\varphi$ can be gauge rotated so that its order parameter is nonnegative, after which taking $\alpha\coloneq\alpha_\varphi$ makes the square vanish. Taking both infima and using the variational principle for $h(\alpha)$, whose spectral properties are established independently in Proposition~\ref{prop:ground-linear}, yields
+        \begin{align*}
+            \inf_{\varphi\in\mcD_{mf}}E_{mf}(\varphi)
+            =\inf_{\alpha\geq0}\left(\alpha^2+
+            \inf_{\varphi\in\mcD_{mf}}\scp{\varphi}{h(\alpha)\varphi}\right)
+            =\inf_{\alpha\geq0}\mcE(\alpha).
+        \end{align*}
+        These infima are finite: $\abs{\alpha_\varphi}^2\leq\rho_\varphi$ and $\norm{\mcN\varphi}^2\geq\rho_\varphi^2$, whence
+        \begin{align*}
+            E_{mf}(\varphi)\geq\frac U2\rho_\varphi(\rho_\varphi-2\mu-1)-\rho_\varphi
+            \geq-\frac U2\left(\mu+\frac12+\frac1U\right)^2.
+        \end{align*}
+        The vacuum trial state gives an upper bound of zero.
 
+        If $\alpha_0$ minimizes $\mcE$ and $\psi$ is a normalized ground state of $h(\alpha_0)$, then
+        \begin{align*}
+            \mcE(\alpha_0)
+            =E_{mf}(\psi)+\abs{\alpha_0-\alpha_\psi}^2
+            \geq \mcE(\alpha_0)+\abs{\alpha_0-\alpha_\psi}^2.
+        \end{align*}
+        Thus $\alpha_\psi=\alpha_0$ and $E_{mf}(\psi)=\mcE(\alpha_0)$. Conversely, let $\psi$ minimize $E_{mf}$ with $\alpha_\psi\geq0$. Taking $\alpha\coloneq\alpha_\psi$ in \eqref{eq:ground-square} gives
+        \begin{align*}
+            \inf_{\alpha\geq0}\mcE(\alpha)
+            \leq \mcE(\alpha_\psi)
+            \leq E_{mf}(\psi)
+            =\inf_{\alpha\geq0}\mcE(\alpha).
+        \end{align*}
+        Equality proves that $\alpha_\psi$ minimizes $\mcE$ and that $\psi$ attains the ground energy of $h(\alpha_\psi)$.
+    \end{proof}
 
-
-\subsection{The linear ground state}\label{sec:ground-linear}
-
-\begin{proposition}\label{prop:ground-linear}
+\begin{proposition}[The linear ground state]\label{prop:ground-linear}
     For every $\alpha\geq0$, the operator $h(\alpha)$ is self-adjoint on $\mcD(\mcN^2)$, bounded below, and has compact resolvent, with quadratic form domain $\mcD(\mcN)$. For $\alpha>0$, its ground eigenvalue $\lambda(\alpha)$ is simple and has a unique normalized eigenvector $\varphi(\alpha)$ with strictly positive number-basis coefficients. The function $\lambda$ is continuous on $[0,\infty)$ and real analytic on $(0,\infty)$. For $\alpha>0$, the induced order parameter $m(\alpha)$ is strictly positive and
     \begin{align}\label{eq:ground-hellmann-feynman}
         \lambda'(\alpha)=-2m(\alpha).
@@ -81,7 +79,7 @@
     The last equality uses that $\varphi(\alpha)$ has real coefficients; their strict positivity also gives $m(\alpha)>0$.
 \end{proof}
 
-\subsection{Perturbation theory at zero source}\label{sec:ground-zero-response}
+\subsection{Perturbation theory at \texorpdfstring{$\alpha = 0$}{}}\label{sec:ground-zero-response}
 
     The second-order calculation below gives the linear response entering the usual mean-field Mott boundary; see \cite[Appendix~A]{PhysRevB.40.546}. Its global phase interpretation is established in Section~\ref{sec:ground-nonlinear-minimizer}.
 
@@ -233,7 +231,7 @@
     Finally, the Hellmann--Feynman identity gives the expansions of $m$ and $m_{\le K}$ by differentiation. A further differentiation gives $m''(\alpha)=-12b\alpha+\mathcal O(\alpha^3)<0$ for sufficiently small $\alpha>0$. In a sufficiently small parameter neighborhood with a simple atomic ground eigenvalue, its gap stays positive. The common-domain analytic family and its isolated spectral projection then give joint analyticity in $(U,\mu,\alpha)$; see \cite[Chapter~VII, \S\S1--3]{KatoPerturbation}. The Taylor remainders and their derivatives are consequently locally uniform, as asserted.
 \end{proof}
 
-\subsection{A strict ground-state correlation inequality}\label{sec:ground-correlation}
+\subsection{Strict monotonicity of the susceptibility}\label{sec:ground-correlation}
 
     For $\alpha>0$, set
     \begin{align*}
@@ -246,7 +244,7 @@
 
     The non-strict form of the following correlation bound is the one-site ground-state specialization of \cite[Theorem~6.3 and Remark~6.4]{MiyaoGriffiths}. We give a direct proof and establish strictness for $U>0$ and $\alpha>0$.
 
-\begin{proposition}\label{prop:ground-correlation}
+\begin{proposition}[A strict ground-state correlation inequality]\label{prop:ground-correlation}
     For every $\alpha>0$ and every finite $t\geq0$,
     \begin{align}\label{eq:ground-correlation}
         C_\alpha(t)\coloneq
@@ -387,8 +385,6 @@
     \end{align}
     proving \eqref{eq:ground-resolvent-negative}.
 \end{proof}
-
-\subsection{Gauge symmetry and strict convexity}\label{sec:ground-convexity}
 
 \begin{lem}[Strict convexity in the squared order parameter]\label{lem:ground-strict-convexity}
     For every $\alpha>0$,
@@ -688,7 +684,7 @@
         \scp{a_{\le K}^*\varphi_{\le K}}{R_{\alpha,\le K}a_{\le K}\varphi_{\le K}}<0.
     \end{align*}
 
-    The projection $\mathds{1}_{\mcN\leq K}$ commutes with $\mcN$, so the cutoff Hamiltonians obey the same number-gauge covariance. The real- and imaginary-source differentiations in Section~\ref{sec:ground-convexity}, applied to these finite matrices, yield
+    The projection $\mathds{1}_{\mcN\leq K}$ commutes with $\mcN$, so the cutoff Hamiltonians obey the same number-gauge covariance. The real- and imaginary-source differentiations in Section~\ref{sec:ground-correlation}, applied to these finite matrices, yield
     \begin{align*}
         &m_{\le K}'(\alpha)
           =\scp{\Phi_{\le K}\varphi_{\le K}}{R_{\alpha,\le K}\Phi_{\le K}\varphi_{\le K}}

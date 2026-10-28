@@ -131,11 +131,102 @@ The symmetries of the model are described in the following lemma.
         \end{align*}
     \end{corollary}
 
-\paragraph{Outline of the proof.}\todo{once Section \ref{sec:ground-state} finished}.
+\paragraph{Outline of the proof.}\todo{once Section \ref{sec:ground-state} finished}.      
+
+\paragraph{Overview of the phase transition}
+    Let $\varphi_0$ be the normalized nonnegative minimizer of $E_{mf}$ whose uniqueness is proved in Theorem~\ref{thm:ground-uniqueness}. $\alpha_0=0$ is called the Mott phase and $\alpha_0>0$ the superfluid phase, following the mean-field description in \cite{PhysRevB.40.546,Dynamics_2025,GS_2026}. Let its density be $\rho_0 \coloneq \braket{\varphi_0, \mcN \varphi_0}$.
+
+
+    
+    The phase transition is better understood on a lattice with lattice product states: let $\Lambda$ denote a finite lattice, set $\Psi_\Lambda\coloneq\varphi_0^{\otimes|\Lambda|}$ and let $a_x$ denote the annihilation operator at site $x$.
+
+    In the Mott regime, the occupation number at every lattice sites is fixed to $\ceil{\mu}_+$ and $\Psi_\Lambda \coloneq \ket{\ceil{\mu}_+}^{\otimes|\Lambda|}$. The system is an isolant as $\ceil{\mu}_+$ bosons are localized on every lattice site.
+
+    For the normalized constant mode $c(x)\coloneq|\Lambda|^{-1/2}$ and the operators
+    \begin{align*}
+        a^*(c)\coloneq\sum_{x\in\Lambda}c(x)a_x^*,\qquad a(c) \coloneq\sum_{x\in\Lambda}\overline{c(x)} a_x,
+    \end{align*}
+    the occupation of this mode is
+    \begin{align*}
+        \scp{\Psi_\Lambda}{a^*(c)a(c)\Psi_\Lambda}
+        &=\sum_{x,y\in\Lambda}c(x)\overline{c(y)}
+            \scp{\Psi_\Lambda}{a_x^*a_y\Psi_\Lambda}
+        =\frac1{|\Lambda|}
+            \left(\sum_{x\in\Lambda}\rho_0
+            +\sum_{\substack{x,y\in\Lambda\\x\neq y}}\abs{\alpha_0}^2\right)\\
+        &=\rho_0+(|\Lambda|-1)\abs{\alpha_0}^2.
+    \end{align*}
+    Thus $\alpha_0>0$ gives a macroscopically occupied constant mode, whereas a number-state product has no such occupation. As the total number of bosons is
+    \begin{align*}
+        \sum_{x\in\Lambda} \braket{\Psi_\Lambda, \mcN_x \Psi_\Lambda} = \abs{\Lambda} \rho_0.
+    \end{align*}
+    If $ \mu > -\frac{1}{U}$, by Theorem \ref{thm:ground-uniqueness}, $\rho_0 > 0$ and we find that the condensate fraction in the thermodynamics limit is given by
+    \begin{align*}
+        \frac{\scp{\Psi_\Lambda}{a^*(c)a(c)\Psi_\Lambda}}{\abs{\Lambda} \rho_0}
+            = \frac{1}{\abs{\Lambda}} + \prth{1 - \frac{1}{\abs{\Lambda}}} \frac{\abs{\alpha_0}^2}{\rho_0}.
+            \cvgto_{\abs{\Lambda}\to\infty}  \frac{\abs{\alpha_0}^2}{\rho_0}.
+    \end{align*}
+    \begin{figure}[H]
+        \centering
+        \begin{minipage}[t]{0.49\linewidth}
+            \vspace{0pt}
+            \centering
+            \includegraphics[width=\linewidth]{Media/phase_diagram.pdf}
+            \captionsetup{justification=raggedright,singlelinecheck=false}
+            \caption{Mean-field phase diagram: Mott insulator (MI), superfluid (SF), and vacuum. Gold curves show level curves $\rho_0\in \frac{\mbN}{10}$. The lobes boundary is given by $\mcL_n$ as in \eqref{eq:lobes}.}
+            \label{fig:phase-diagram}
+        \end{minipage}\hfill
+        \begin{minipage}[t]{0.49\linewidth}
+            \vspace{0pt}
+            \centering
+            \includegraphics[width=\linewidth]{Media/condensate_fraction.pdf}
+            \captionsetup{justification=raggedright,singlelinecheck=false}
+            \caption{Condensate fraction $\alpha_0^2/\rho_0$; grey denotes vacuum, where it is undefined.}
+            \label{fig:condensate-fraction}
+        \end{minipage}
+    \end{figure}
+    The condensate fraction converges to $1$ in the following setting. For $\alpha\in\mbC$, define the coherent state
+    \begin{align*}
+        &\varphi_{coh}(\alpha)\coloneq e^{-\abs{\alpha}^2/2}
+            e^{\alpha a^*}\ket0.
+    \end{align*}
+    By construction,
+    \begin{align*}
+        a \varphi_{coh}(\alpha) = \alpha \varphi_{coh}(\alpha), \quad \braket{\varphi_{coh}(\alpha), \mcN \varphi_{coh}(\alpha)} = \abs{\alpha}^2.
+    \end{align*}
+    The corresponding macroscopic state is the Bose--Einstein condensate
+    \begin{align*}
+        \varphi_{coh}(\alpha)^{\otimes|\Lambda|}
+            = e^{-|\Lambda|\abs{\alpha}^2/2} e^{\alpha\sqrt{|\Lambda|}\,a^*(c)} \ket{0}^{\otimes\abs{\Lambda}}.
+    \end{align*}
+
+    \begin{proposition}[Coherent-state limit]\label{lem:model-coherent-limit}
+        Fix $\rho>0$, then
+        \begin{align*}
+            \norm{\varphi_0-\varphi_{coh}(\sqrt{\rho})}_{\ell^2} \to 0,\qquad 
+            \rho_0\to \rho,\qquad
+            \alpha_0 \to \sqrt{\rho},\qquad
+            \text{ as } U\downarrow0,\ \mu = -\frac1U+\rho.
+        \end{align*}
+    \end{proposition}
+
+    To compare with the unscaled conventions of \cite{Dynamics_2025,GS_2026}, choose a hopping coefficient $J>0$ and define
+    \begin{align*}
+        U_{\mathrm{BH}}\coloneq JU,
+        \qquad
+        \mu_{\mathrm{BH}}\coloneq J(1+U\mu).
+    \end{align*}
+    Then the same variational problem, before division by $J$, is
+    \begin{align*}
+        J E_{mf}(\varphi)
+        =&-J\abs{\alpha_\varphi}^2
+        +(J-\mu_{\mathrm{BH}})\rho_\varphi
+        +\frac{U_{\mathrm{BH}}}{2}
+        \braket{\varphi,\mcN(\mcN-1)\varphi}.
+    \end{align*}
 
 \paragraph{Convergence of the numerical method.} \comment{maybe not included in this paper. It would be interesting to optimise $j$ and $K$ together and to compare the convergence rate with numerics.}
-    Theorem~\ref{thm:ground-uniqueness} gives the ground state and the lobe boundaries explicitly in the Mott phase. We therefore restrict the numerical approximation to the superfluid phase.
-    To approximate the minimizer numerically an occupation cutoff $K\in\mbN$, $K\geq1$ is needed. Set
+    Theorem~\ref{thm:ground-uniqueness} gives the ground state and the lobe boundaries explicitly in the Mott phase. We therefore restrict the study of the numerical approximation to the superfluid phase. To approximate the minimizer numerically an occupation cutoff $K\in\mbN$, $K\geq1$ is needed. Set
     \begin{align*}
         &\mcH_{\le K}\coloneq\mathds{1}_{\mcN\leq K}\ell^2,
           \qquad a_{\le K}\coloneq
@@ -155,15 +246,15 @@ The symmetries of the model are described in the following lemma.
     The convergence rates below are proved in Section~\ref{sec:ground-fixedpoint}. A computable error bound is given in Proposition~\ref{prop:finite-error}.
 
     \begin{theorem}[Finite-dimensional fixed point in the superfluid phase]\label{thm:finite-fixedpoint}
-        Let $U>0$ and $\mu\in\mbR$ satisfy
+        Let $U>0$ and $\mu\in\mbR$ such that
         \begin{align*}
             -\frac1U<\mu\leq0
             \quad\text{or}\quad
             \left(\mu>0\text{ and }\frac1U>
             \mcL_{\ceil{\mu}}(\mu-\floor{\mu})\right).
         \end{align*}
-        Let $K\in\mbN$ satisfy $K\geq\ceil{\mu}_++1$ and let $\alpha>0$.
-        Then $\varphi_{\le K}(\alpha)$ is unique and strictly positive in the occupation basis, and
+        Let $K\geq\ceil{\mu}_++1$ and $\alpha>0$.
+        Then $\varphi_{\le K}(\alpha)$ is unique, strictly positive and
         \begin{align*}
             m_{\le K}^{(j)}(\alpha)\cvgto_{j\to\infty}
             \alpha_{0,\le K}\coloneq
@@ -183,120 +274,6 @@ The symmetries of the model are described in the following lemma.
               =\mathcal O_{U,\mu}(K^{-1/2}),\qquad K\to\infty.
         \end{align*}
     \end{theorem}
-        
-
-\paragraph{Overview of the phase transition}
-    Let $\varphi_0$ be the normalized nonnegative minimizer of $E_{mf}$ whose uniqueness is proved in Theorem~\ref{thm:ground-uniqueness}. $\alpha_0=0$ is called the Mott phase and $\alpha_0>0$ the superfluid phase, following the mean-field description in \cite{PhysRevB.40.546,Dynamics_2025,GS_2026}. Let its density be $\rho_0 \coloneq \braket{\varphi_0, \mcN \varphi_0}$.
-    
-    The phase transition is better understood on a lattice with lattice product states: let $\Lambda$ denote a finite lattice, set $\Psi_\Lambda\coloneq\varphi_0^{\otimes|\Lambda|}$ and let $a_x$ denote the annihilation operator at site $x$.
-
-    In the Mott regime, the occupation number at every lattice sites is fixed to $\ceil{\mu}_+$ and $\Psi_\Lambda \coloneq \ket{\ceil{\mu}_+}^{\otimes|\Lambda|}$. The system is an isolant as $\ceil{\mu}_+$ bosons are localized on every lattice site.
-
-    For the normalized constant mode $u(x)\coloneq|\Lambda|^{-1/2}$ and the operators
-    \begin{align*}
-        a^*(u)\coloneq\sum_{x\in\Lambda}u(x)a_x^*,\qquad a(u) \coloneq\sum_{x\in\Lambda}\overline{u(x)} a_x,
-    \end{align*}
-    the occupation of this mode is
-    \begin{align*}
-        \scp{\Psi_\Lambda}{a^*(u)a(u)\Psi_\Lambda}
-        &=\sum_{x,y\in\Lambda}u(x)\overline{u(y)}
-            \scp{\Psi_\Lambda}{a_x^*a_y\Psi_\Lambda}
-        =\frac1{|\Lambda|}
-            \left(\sum_{x\in\Lambda}\rho_0
-            +\sum_{\substack{x,y\in\Lambda\\x\neq y}}\abs{\alpha_0}^2\right)\\
-        &=\rho_0+(|\Lambda|-1)\abs{\alpha_0}^2.
-    \end{align*}
-    Thus $\alpha_0>0$ gives a macroscopically occupied constant mode, whereas a number-state product has no such occupation. As the total number of bosons is
-    \begin{align*}
-        \sum_{x\in\Lambda} \braket{\Psi_\Lambda, \mcN_x \Psi_\Lambda} = \abs{\Lambda} \rho_0.
-    \end{align*}
-    If $ \mu > \frac{1}{U}$, by Theorem \ref{thm:ground-uniqueness}, $\rho_0 > 0$ and we find that the condensate fraction in the thermodynamics limit is given by
-    \begin{align*}
-        \frac{\scp{\Psi_\Lambda}{a^*(u)a(u)\Psi_\Lambda}}{\abs{\Lambda} \rho_0}
-            = \frac{1}{\abs{\Lambda}} + \prth{1 - \frac{1}{\abs{\Lambda}}} \frac{\abs{\alpha_0}^2}{\rho_0}.
-            \cvgto_{\abs{\Lambda}\to\infty}  \frac{\abs{\alpha_0}^2}{\rho_0}.
-    \end{align*}
-    The condensate fraction converges to $1$ in the following setting.    
-    \begin{proposition}[Coherent-state limit]\label{lem:model-coherent-limit}
-        Fix $\rho\geq0$. For each $U>0$, set
-        \begin{align*}
-            \mu(U)\coloneq-\frac1U+\rho,
-            \qquad
-            \varphi_{0,U}\coloneq\varphi_0(U,\mu(U)),
-        \end{align*}
-        where $\varphi_0(U,\mu)$ is the normalized nonnegative minimizer from Theorem~\ref{thm:ground-uniqueness}. Define the coherent state
-        \begin{align*}
-            \varphi_{\sqrt{\rho}}\coloneq
-            e^{-\rho/2}e^{\sqrt{\rho}a^*}\ket{0}
-            =e^{-\rho/2}\sum_{n\in\mbN}
-              \frac{(\sqrt{\rho})^n}{\sqrt{n!}}\ket{n}.
-        \end{align*}
-        Then
-        \begin{align*}
-            &\norm{\varphi_{0,U}-\varphi_{\sqrt{\rho}}}_{\ell^2}
-              \cvgto_{U\downarrow0}0,\\
-            &\rho_{\varphi_{0,U}}\cvgto_{U\downarrow0}\rho,
-              \qquad
-              \alpha_{\varphi_{0,U}}\cvgto_{U\downarrow0}\sqrt{\rho}.
-        \end{align*}
-        If $\rho>0$, the condensate fraction satisfies
-        \begin{align*}
-            \frac{\abs{\alpha_{\varphi_{0,U}}}^2}
-                 {\rho_{\varphi_{0,U}}}
-            \cvgto_{U\downarrow0}1.
-        \end{align*}
-        If $\rho=0$, then $\varphi_{0,U}=\ket{0}$ for every $U>0$.
-        In the phase-diagram coordinates $(x,\mu)$, with $x\coloneq1/U$, the limit follows the line $\mu=-x+\rho$ as $x\to\infty$, at vertical distance $\rho$ above the vacuum boundary. \todo{write the expression for the BEC macroscopic state $\varphi_{\alpha}^{\otimes \abs{\Lambda}}$}.
-        \agent{Proposed additional statement: for $\alpha\in\mbC$, define
-        \begin{align*}
-            &\varphi_\alpha\coloneq e^{-\abs{\alpha}^2/2}
-                e^{\alpha a^*}\ket0,
-              \qquad \Omega_\Lambda\coloneq\ket0^{\otimes|\Lambda|}.
-        \end{align*}
-        With the normalized constant mode $u$ defined above,
-        \begin{align*}
-            \varphi_\alpha^{\otimes|\Lambda|}
-            =e^{-|\Lambda|\abs{\alpha}^2/2}
-             e^{\alpha\sqrt{|\Lambda|}\,a^*(u)}\Omega_\Lambda.
-        \end{align*}
-        This is a coherent state of the constant mode with mean particle number $|\Lambda|\abs{\alpha}^2$; every orthogonal mode is in its vacuum.}
-
-    \end{proposition}
-    
-    \begin{figure}[H]
-        \centering
-        \begin{minipage}[t]{0.49\linewidth}
-            \vspace{0pt}
-            \centering
-            \includegraphics[width=\linewidth]{Media/phase_diagram.pdf}
-            \captionsetup{justification=raggedright,singlelinecheck=false}
-            \caption{Mean-field phase diagram: Mott insulator (MI), superfluid (SF), and vacuum. Gold curves show $\rho_0\coloneq\braket{\varphi_0,\mcN\varphi_0}$ at intervals of $0.1$. The lobes boundary is given by $\mcL_n$ as in \eqref{eq:lobes}.}
-            \label{fig:phase-diagram}
-        \end{minipage}\hfill
-        \begin{minipage}[t]{0.49\linewidth}
-            \vspace{0pt}
-            \centering
-            \includegraphics[width=\linewidth]{Media/condensate_fraction.pdf}
-            \captionsetup{justification=raggedright,singlelinecheck=false}
-            \caption{Condensate fraction $\alpha_0^2/\rho_0$; grey denotes vacuum, where it is undefined.}
-            \label{fig:condensate-fraction}
-        \end{minipage}
-    \end{figure}
-
-    To compare with the unscaled conventions of \cite{Dynamics_2025,GS_2026}, choose a hopping coefficient $J>0$ and define
-    \begin{align*}
-        U_{\mathrm{BH}}\coloneq JU,
-        \qquad
-        \mu_{\mathrm{BH}}\coloneq J(1+U\mu).
-    \end{align*}
-    Then the same variational problem, before division by $J$, is
-    \begin{align*}
-        J E_{mf}(\varphi)
-        =&-J\abs{\alpha_\varphi}^2
-        +(J-\mu_{\mathrm{BH}})\rho_\varphi
-        +\frac{U_{\mathrm{BH}}}{2}
-        \braket{\varphi,\mcN(\mcN-1)\varphi}.
-    \end{align*}
 
     \todo{Explain briefly how the numerical method: fixed point method}
     \agent{In the superfluid phase, we restrict the occupation basis to $\ket0,\ldots,\ket K$ with $K\geq\ceil{\mu}_++1$ and start from a positive source. At each step we compute the normalized positive ground vector of the resulting tridiagonal Hamiltonian and replace the source by its expectation of $a_{\le K}$. Theorem~\ref{thm:finite-fixedpoint} gives monotone convergence to the truncated minimizing order parameter. The interval $I_{\le K,j}$ from Proposition~\ref{prop:finite-error} controls the total error relative to $\alpha_0$, accounting for both the unfinished iteration and the occupation cutoff. In practice one stops when a validated enclosure of this interval is sufficiently narrow, and increases $K$ if the cutoff error prevents the desired accuracy.}
