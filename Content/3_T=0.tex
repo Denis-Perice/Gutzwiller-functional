@@ -157,9 +157,9 @@
     \begin{align}\label{eq:finite-fourth-order}
         &b_{\le K}\coloneq\frac{\lambda_{\le K}^{(4)}(0)}{24}>0,\notag\\
         &\lambda_{\le K}(\alpha)=\lambda_{\le K}(0)
-          -\kappa_{\le K}\alpha^2+b_{\le K}\alpha^4
+          -m_{\le K}'(0)\alpha^2+b_{\le K}\alpha^4
           +\mathcal O(\alpha^6),\notag\\
-        &m_{\le K}(\alpha)=\kappa_{\le K}\alpha
+        &m_{\le K}(\alpha)=m_{\le K}'(0)\alpha
           -2b_{\le K}\alpha^3+\mathcal O(\alpha^5).
     \end{align}
     For fixed $K$ in the finite-dimensional case, the coefficients are real analytic in $(U,\mu)$ and the remainders, together with their derivatives, are locally uniform wherever the atomic ground eigenvalue remains simple.
@@ -602,7 +602,7 @@
           \left(\frac{m_{\le K}(\alpha)}{\alpha}\right)<0,\\
         &0<m_{\le K}(\alpha)\leq\sqrt K.
     \end{align*}
-    Moreover, $s\mapsto\mcE_{\le K}(\sqrt s)$ is strictly convex on $[0,\infty)$ and $\mcE_{\le K}$ has a unique minimizer $\alpha_{0,\le K}$. This minimizer is zero if $\kappa_{\le K}\leq1$, and is the unique positive fixed point of $m_{\le K}$ if $\kappa_{\le K}>1$. From every positive initial value, the iteration of $m_{\le K}$ converges monotonically to $\alpha_{0,\le K}$.
+    Moreover, $s\mapsto\mcE_{\le K}(\sqrt s)$ is strictly convex on $[0,\infty)$ and $\mcE_{\le K}$ has a unique minimizer $\alpha_{0,\le K}$. If the ground eigenvalue of $h_{\le K}(0)$ is simple, $m_{\le K}$ extends analytically to zero with $m_{\le K}(0)=0$, and $\alpha_{0,\le K}=0$ if and only if $m_{\le K}'(0)\leq1$. If that eigenvalue is degenerate, then $\alpha_{0,\le K}>0$. Whenever $\alpha_{0,\le K}>0$, it is the unique positive fixed point of $m_{\le K}$. From every positive initial value, the iteration of $m_{\le K}$ converges monotonically to $\alpha_{0,\le K}$.
 \end{lem}
 
 \begin{proof}
@@ -700,11 +700,23 @@
     $0<m_{\le K}(\alpha)\leq\norm{a_{\le K}}=\sqrt K$, so the ratio tends to zero as $\alpha\to\infty$.
 
 
-    The limit $\kappa_{\le K}=\lim_{\alpha\downarrow0}m_{\le K}(\alpha)/\alpha\in(0,\infty]$ exists by monotonicity. Since
+    If the ground eigenvalue of $h_{\le K}(0)$ is simple, Lemma~\ref{lem:ground-fourth-order} gives an analytic extension with $m_{\le K}(0)=0$ and
+    \begin{align*}
+        \frac{m_{\le K}(\alpha)}{\alpha}
+          \cvgto_{\alpha\downarrow0}m_{\le K}'(0).
+    \end{align*}
+    Otherwise, strict convexity of $V$ implies that its minimizing occupations in $\{0,\ldots,K\}$ are an adjacent pair $n,n+1$. On their span, $-\Phi_{\le K}$ has eigenvalues $\pm\sqrt{n+1}$. The first-order splitting, as in Lemma~\ref{lem:ground-zero-response}, therefore gives
+    \begin{align*}
+        &m_{\le K}(\alpha)=\frac{\sqrt{n+1}}2+\mathcal O(\alpha),
+          \qquad \alpha\downarrow0,\\
+        &\frac{m_{\le K}(\alpha)}{\alpha}
+          \cvgto_{\alpha\downarrow0}\infty.
+    \end{align*}
+    Since
     \begin{align*}
         \mcE_{\le K}'(\alpha)=2\bigl(\alpha-m_{\le K}(\alpha)\bigr),
     \end{align*}
-    $\mcE_{\le K}$ is strictly increasing on $(0,\infty)$ if $\kappa_{\le K}\leq1$, and its unique minimum is then at zero. If $\kappa_{\le K}>1$, the ratio crosses one exactly once, so the energy decreases up to that crossing and increases afterwards. This gives its unique positive minimizer $\alpha_{0,\le K}$. Continuity of $\lambda_{\le K}$ at zero and the bound $m_{\le K}\leq\sqrt K$ justify the endpoint assertions. Moreover, the derivative of $s\mapsto\mcE_{\le K}(\sqrt{s})$ is $1-m_{\le K}(\sqrt{s})/\sqrt{s}$ for $s>0$, and is strictly increasing. Continuity at zero extends strict convexity to the closed half-line, as in Lemma~\ref{lem:ground-strict-convexity}.
+    strict decrease of $m_{\le K}(\alpha)/\alpha$ makes $\mcE_{\le K}$ strictly increasing on $(0,\infty)$ in the simple case with $m_{\le K}'(0)\leq1$. Its unique minimum is then at zero. In the simple case with $m_{\le K}'(0)>1$, or in the degenerate case, the ratio crosses one exactly once, so the energy decreases up to that crossing and increases afterwards. This gives its unique positive minimizer $\alpha_{0,\le K}$. Continuity of $\lambda_{\le K}$ at zero and the bound $m_{\le K}\leq\sqrt K$ justify the endpoint assertions. Moreover, the derivative of $s\mapsto\mcE_{\le K}(\sqrt{s})$ is $1-m_{\le K}(\sqrt{s})/\sqrt{s}$ for $s>0$, and is strictly increasing. Continuity at zero extends strict convexity to the closed half-line, as in Lemma~\ref{lem:ground-strict-convexity}.
 
     If $0<\alpha<\alpha_{0,\le K}$, monotonicity of $m_{\le K}$ gives
     $\alpha<m_{\le K}(\alpha)\leq\alpha_{0,\le K}$; if $\alpha>\alpha_{0,\le K}>0$, it gives
@@ -834,65 +846,42 @@ The maximum in \eqref{eq:finite-fixedpoint-error} is determined by the endpoints
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:finite-fixedpoint}]
-    Lemma~\ref{lem:finite-response} proves uniqueness of the positive ground vector, uniqueness of the truncated minimizing source, and monotone convergence of the iteration. Proposition~\ref{prop:finite-error} proves $\alpha_{0,\le K}\cvgto_{K\to\infty}\alpha_0$ and the uniform energy estimate. We obtain the rates from these statements.
+    The parameter condition is the complement of the Mott region in Theorem~\ref{thm:ground-uniqueness}, so $\alpha_0>0$. We first check that the cutoff preserves this phase. If $\mu\notin\mbN$, the condition $K\geq\ceil{\mu}_++1$ retains the atomic ground vector $\ket{\ceil{\mu}_+}$ and every neighboring occupation reached by $\Phi$. The second-order computation in Lemma~\ref{lem:ground-zero-response} therefore gives
+    \begin{align*}
+        m_{\le K}'(0)=m'(0)>1.
+    \end{align*}
+    If $\mu\in\mbN$, the same cutoff retains both minimizing occupations $\mu,\mu+1$, so the ground eigenvalue of $h_{\le K}(0)$ is degenerate. Lemma~\ref{lem:finite-response} gives $\alpha_{0,\le K}>0$ in both cases. It also proves uniqueness of the positive ground vector and of the minimizing source, the fixed-point relation, and monotone convergence of the iteration.
 
-    Suppose first that $\alpha_0=0$. The full minimizing atomic vector is $\ket{\ceil{\mu}_+}$, and it belongs to $\mcH_{\le K}$ whenever $K\geq\ceil{\mu}_+$. The variational principle gives, for every $\alpha\geq0$,
-    \begin{align*}
-        \mcE_{\le K}(\alpha)\geq\mcE(\alpha)\geq\mcE(0)
-        =\mcE_{\le K}(0).
-    \end{align*}
-    Uniqueness of the truncated minimum therefore implies $\alpha_{0,\le K}=0$, including at the phase boundary.
-
-    If $\alpha_0>0$, put $\delta\coloneq1-m'(\alpha_0)>0$. The phase criterion gives $\mcE''(\alpha_0)=2\delta$. Continuity of $\mcE''$ supplies a neighborhood of $\alpha_0$ on which $\mcE''\geq\delta$, so Taylor's formula with integral remainder gives
-    \begin{align*}
-        \mcE(\alpha)-\mcE(\alpha_0)
-          \geq\frac{\delta}{2}\abs{\alpha-\alpha_0}^2
-    \end{align*}
-    in that neighborhood. The qualitative cutoff convergence places $\alpha_{0,\le K}$ there for all sufficiently large $K$. Proposition~\ref{prop:finite-error} then gives
-    \begin{align*}
-        \abs{\alpha_{0,\le K}-\alpha_0}
-          \leq\sqrt{\frac{2\varepsilon_{\le K}}{\delta}}
-          =\mathcal O_{U,\mu}(K^{-1/2}).
-    \end{align*}
-
-    For the iteration, write $\alpha_{\le K}^{(j)}\coloneq m_{\le K}^{(j)}(\alpha)$. If $\kappa_{\le K}<1$, monotonicity of $m_{\le K}(\beta)/\beta$ gives
-    \begin{align*}
-        0<m_{\le K}(\beta)\leq\kappa_{\le K}\beta,
-        \qquad \beta>0,
-    \end{align*}
-    and induction proves the stated bound. If $\kappa_{\le K}>1$, the minimizing source is positive and Lemma~\ref{lem:finite-response} yields
+    At the positive fixed point, that lemma yields
     \begin{align*}
         0\leq m_{\le K}'(\alpha_{0,\le K})
           <\frac{m_{\le K}(\alpha_{0,\le K})}{\alpha_{0,\le K}}
           =1.
     \end{align*}
-    For any $q$ in the stated interval, continuity of $m_{\le K}'$ gives a neighborhood of $\alpha_{0,\le K}$ on which $0\leq m_{\le K}'\leq q$. Convergence of the iterates places all sufficiently late iterates in that neighborhood. The mean-value theorem gives
+    Write $\alpha_{\le K}^{(j)}\coloneq m_{\le K}^{(j)}(\alpha)$. For any $q$ in the stated interval, continuity of $m_{\le K}'$ gives a neighborhood of $\alpha_{0,\le K}$ on which $0\leq m_{\le K}'\leq q$. Convergence places all sufficiently late iterates in that neighborhood. The mean-value theorem gives
     \begin{align*}
         \abs{\alpha_{\le K}^{(j+1)}-\alpha_{0,\le K}}
         \leq q\abs{\alpha_{\le K}^{(j)}-\alpha_{0,\le K}}
     \end{align*}
     for those iterates. Enlarging the multiplicative constant to include the finitely many earlier values proves the geometric estimate for every $j\in\mbN$.
 
-    Finally, assume $\kappa_{\le K}=1$. An atomic degeneracy in $\mcH_{\le K}$ would consist of two adjacent minimizing occupations, say $n,n+1$. The restriction of $-\Phi_{\le K}$ to their span has eigenvalues $\pm\sqrt{n+1}$, so the first-order splitting, as in Lemma~\ref{lem:ground-zero-response}, would give
-    $m_{\le K}(\beta)=\sqrt{n+1}/2+\mathcal O(\beta)$ as $\beta\downarrow0$. This would force $\kappa_{\le K}=\infty$. Thus the atomic ground eigenvalue is simple. Lemma~\ref{lem:ground-fourth-order} applies and gives
+    For the cutoff error, Proposition~\ref{prop:finite-error} gives $\alpha_{0,\le K}\cvgto_{K\to\infty}\alpha_0$ and the uniform energy estimate for all sufficiently large $K$. Put $\delta\coloneq1-m'(\alpha_0)>0$. Lemma~\ref{lem:ground-phase-criterion} gives $\mcE''(\alpha_0)=2\delta$. Continuity of $\mcE''$ supplies a neighborhood of $\alpha_0$ on which $\mcE''\geq\delta$, so Taylor's formula with integral remainder gives
     \begin{align*}
-        m_{\le K}(\beta)
-          =\beta-2b_{\le K}\beta^3+\mathcal O(\beta^5),
-          \qquad b_{\le K}>0.
+        \mcE(\beta)-\mcE(\alpha_0)
+          \geq\frac{\delta}{2}\abs{\beta-\alpha_0}^2
     \end{align*}
-    The positive iterates decrease to zero. Expanding their reciprocal squares yields
+    in that neighborhood. The qualitative cutoff convergence places $\alpha_{0,\le K}$ there for all sufficiently large $K$. The variational principle and Proposition~\ref{prop:finite-error} imply
     \begin{align*}
-        \frac1{(\alpha_{\le K}^{(j+1)})^2}
-          -\frac1{(\alpha_{\le K}^{(j)})^2}
-        =4b_{\le K}+\mathcal O\bigl((\alpha_{\le K}^{(j)})^2\bigr)
-          \cvgto_{j\to\infty}4b_{\le K}.
+        \mcE(\alpha_{0,\le K})-\mcE(\alpha_0)
+          \leq\mcE_{\le K}(\alpha_{0,\le K})-\mcE(\alpha_0)
+          \leq\varepsilon_{\le K}.
     \end{align*}
-    Summing from $0$ to $j-1$ and dividing by $j$, the Ces\`aro limit gives
+    Consequently,
     \begin{align*}
-        \frac1{j(\alpha_{\le K}^{(j)})^2}
-           \cvgto_{j\to\infty}4b_{\le K}.
+        \abs{\alpha_{0,\le K}-\alpha_0}
+          \leq\sqrt{\frac{2\varepsilon_{\le K}}{\delta}}
+          =\mathcal O_{U,\mu}(K^{-1/2}).
     \end{align*}
-    Positivity of the iterates proves the critical asymptotic.
 \end{proof}
 
 

@@ -132,9 +132,9 @@ The symmetries of the model are described in the following lemma.
     \end{corollary}
 
 \paragraph{Outline of the proof.}\todo{once Section \ref{sec:ground-state} finished}.
-    \agent{Lemma~\ref{lem:ground-reduction} first reduces nonlinear minimization to the scalar energy $\mcE$. Proposition~\ref{prop:ground-linear} establishes the linear spectral properties, and Lemma~\ref{lem:ground-zero-response} computes the response at zero source. Proposition~\ref{prop:ground-correlation} provides the strict correlation inequality which, together with gauge symmetry in Section~\ref{sec:ground-convexity}, implies strict decrease of the susceptibility and strict convexity in the squared order parameter. Lemma~\ref{lem:ground-phase-criterion} identifies the minimizing order parameter, and Section~\ref{sec:ground-nonlinear-minimizer} completes the uniqueness proof. Section~\ref{sec:ground-fixedpoint} proves convergence of the full and truncated iterations and the occupation-cutoff error bound. Sections~\ref{sec:ground-coherent-limit} and~\ref{sec:ground-phase-transition-order} prove the coherent-state limit and the order of the phase transition along crossing paths.}
 
-\paragraph{Convergence of the numerical method.}
+\paragraph{Convergence of the numerical method.} \comment{maybe not included in this paper. It would be interesting to optimise $j$ and $K$ together and to compare the convergence rate with numerics.}
+    Theorem~\ref{thm:ground-uniqueness} gives the ground state and the lobe boundaries explicitly in the Mott phase. We therefore restrict the numerical approximation to the superfluid phase.
     To approximate the minimizer numerically an occupation cutoff $K\in\mbN$, $K\geq1$ is needed. Set
     \begin{align*}
         &\mcH_{\le K}\coloneq\mathds{1}_{\mcN\leq K}\ell^2,
@@ -152,55 +152,36 @@ The symmetries of the model are described in the following lemma.
         m_{\le K}(\alpha)\coloneq
         \scp{\varphi_{\le K}(\alpha)}{a_{\le K}\varphi_{\le K}(\alpha)}.
     \end{align*}
-    We also set
-    \begin{align*}
-        \kappa_{\le K}\coloneq
-        \lim_{\alpha\downarrow0}\frac{m_{\le K}(\alpha)}{\alpha}\in(0,\infty].
-    \end{align*}
-    Existence of this limit and the following convergence rates are proved in Section~\ref{sec:ground-fixedpoint}. A computable error bound is given in Proposition~\ref{prop:finite-error}.
+    The convergence rates below are proved in Section~\ref{sec:ground-fixedpoint}. A computable error bound is given in Proposition~\ref{prop:finite-error}.
 
-    \begin{theorem}[Finite-dimensional fixed point]\label{thm:finite-fixedpoint}
-        Let $U>0$, $\mu\in\mbR$, $K\geq1$, and $\alpha>0$. Then $\varphi_{\le K}(\alpha)$ is unique and strictly positive in the occupation basis, and
+    \begin{theorem}[Finite-dimensional fixed point in the superfluid phase]\label{thm:finite-fixedpoint}
+        Let $U>0$ and $\mu\in\mbR$ satisfy
+        \begin{align*}
+            -\frac1U<\mu\leq0
+            \quad\text{or}\quad
+            \left(\mu>0\text{ and }\frac1U>
+            \mcL_{\ceil{\mu}}(\mu-\floor{\mu})\right).
+        \end{align*}
+        Let $K\in\mbN$ satisfy $K\geq\ceil{\mu}_++1$ and let $\alpha>0$.
+        Then $\varphi_{\le K}(\alpha)$ is unique and strictly positive in the occupation basis, and
         \begin{align*}
             m_{\le K}^{(j)}(\alpha)\cvgto_{j\to\infty}
             \alpha_{0,\le K}\coloneq
-            \argmin\displaylimits_{\beta\geq0}\mcE_{\le K}(\beta),
+            \argmin\displaylimits_{\beta\geq0}\mcE_{\le K}(\beta)>0.
         \end{align*}
-        the unique minimizer of $\mcE_{\le K}$. The convergence is monotone. For fixed $U,\mu$, the cutoff error satisfies
+        The minimizer is unique and satisfies $m_{\le K}(\alpha_{0,\le K})=\alpha_{0,\le K}$.
+        The convergence is monotone, and $0\leq m_{\le K}'(\alpha_{0,\le K})<1$.
+        For every $m_{\le K}'(\alpha_{0,\le K})<q<1$, there is
+        $C=C(U,\mu,K,\alpha,q)<\infty$ such that
         \begin{align*}
-            &\alpha_{0,\le K}=0
-              \quad\text{if }\alpha_0=0
-              \text{ and }K\geq\ceil{\mu}_+,\\
-            &\abs{\alpha_{0,\le K}-\alpha_0}
-              =\mathcal O_{U,\mu}(K^{-1/2})
-              \quad\text{if }\alpha_0>0,\qquad K\to\infty.
+            \abs{m_{\le K}^{(j)}(\alpha)-\alpha_{0,\le K}}
+              \leq Cq^j,\qquad j\in\mbN.
         \end{align*}
-        In particular, $\alpha_{0,\le K}\cvgto_{K\to\infty}\alpha_0$ in every phase.
-
-        The iteration rates are as follows.
-        \begin{itemize}
-            \item If $\kappa_{\le K}<1$, then
-            \begin{align*}
-                0<m_{\le K}^{(j)}(\alpha)
-                  \leq\kappa_{\le K}^{\,j}\alpha,
-                  \qquad j\in\mbN.
-            \end{align*}
-            \item If $\kappa_{\le K}>1$, then $\alpha_{0,\le K}>0$ and
-            $0\leq m_{\le K}'(\alpha_{0,\le K})<1$. For every
-            $m_{\le K}'(\alpha_{0,\le K})<q<1$, there is
-            $C=C(U,\mu,K,\alpha,q)<\infty$ such that
-            \begin{align*}
-                \abs{m_{\le K}^{(j)}(\alpha)-\alpha_{0,\le K}}
-                  \leq Cq^j,\qquad j\in\mbN.
-            \end{align*}
-            \item If $\kappa_{\le K}=1$, then the atomic ground eigenvalue is simple and
-            \begin{align*}
-                &b_{\le K}\coloneq\frac{\lambda_{\le K}^{(4)}(0)}{24}>0,\\
-                &\sqrt j\,m_{\le K}^{(j)}(\alpha)
-                  \cvgto_{j\to\infty}\frac1{\sqrt{4b_{\le K}}}.
-            \end{align*}
-        \end{itemize}
-        The iteration estimates concern fixed $U,\mu,K$.
+        For fixed $U,\mu$, the cutoff error satisfies
+        \begin{align*}
+            \abs{\alpha_{0,\le K}-\alpha_0}
+              =\mathcal O_{U,\mu}(K^{-1/2}),\qquad K\to\infty.
+        \end{align*}
     \end{theorem}
         
 
@@ -227,16 +208,14 @@ The symmetries of the model are described in the following lemma.
     \end{align*}
     Thus $\alpha_0>0$ gives a macroscopically occupied constant mode, whereas a number-state product has no such occupation. As the total number of bosons is
     \begin{align*}
-        \sum_{x\in\Lambda} \braket{\Psi_\Lambda, \mcN_x \Psi_\Lambda} = \abs{\Lambda} \rho_0,
+        \sum_{x\in\Lambda} \braket{\Psi_\Lambda, \mcN_x \Psi_\Lambda} = \abs{\Lambda} \rho_0.
     \end{align*}
-    we find that the condensate fraction in the thermodynamics limit is given by
+    If $ \mu > \frac{1}{U}$, by Theorem \ref{thm:ground-uniqueness}, $\rho_0 > 0$ and we find that the condensate fraction in the thermodynamics limit is given by
     \begin{align*}
         \frac{\scp{\Psi_\Lambda}{a^*(u)a(u)\Psi_\Lambda}}{\abs{\Lambda} \rho_0}
-            = \frac{1}{\abs{\Lambda}} + \prth{1 - \frac{1}{\abs{\Lambda}}} \frac{\abs{\alpha_0}^2}{\rho_0}
+            = \frac{1}{\abs{\Lambda}} + \prth{1 - \frac{1}{\abs{\Lambda}}} \frac{\abs{\alpha_0}^2}{\rho_0}.
             \cvgto_{\abs{\Lambda}\to\infty}  \frac{\abs{\alpha_0}^2}{\rho_0}.
     \end{align*}
-
-    \agent{For a formal condensate-fraction statement, assume $\rho_{\varphi_0}>0$ and place the preceding calculation in a proof. The one-particle density matrix has eigenvalue $\rho_{\varphi_0}+(|\Lambda|-1)|\alpha_0|^2$ on the constant mode and eigenvalue $\rho_{\varphi_0}-|\alpha_0|^2$ on its orthogonal complement; this identifies the maximal mode occupation. Call $|\Lambda|\rho_{\varphi_0}$ the mean total particle number, since the state need not have a fixed particle number. The fraction is undefined in the vacuum, so the following sentence about convergence to one concerns $\rho>0$.}
     The condensate fraction converges to $1$ in the following setting.    
     \begin{proposition}[Coherent-state limit]\label{lem:model-coherent-limit}
         Fix $\rho\geq0$. For each $U>0$, set
@@ -320,7 +299,7 @@ The symmetries of the model are described in the following lemma.
     \end{align*}
 
     \todo{Explain briefly how the numerical method: fixed point method}
-    \agent{We restrict the occupation basis to $\ket0,\ldots,\ket K$ and start from a positive source. At each step we compute the normalized positive ground vector of the resulting tridiagonal Hamiltonian and replace the source by its expectation of $a_{\le K}$. Theorem~\ref{thm:finite-fixedpoint} gives monotone convergence to the truncated minimizing order parameter. The interval $I_{\le K,j}$ from Proposition~\ref{prop:finite-error} controls the total error relative to $\alpha_0$, accounting for both the unfinished iteration and the occupation cutoff. In practice one stops when a validated enclosure of this interval is sufficiently narrow, and increases $K$ if the cutoff error prevents the desired accuracy.}
+    \agent{In the superfluid phase, we restrict the occupation basis to $\ket0,\ldots,\ket K$ with $K\geq\ceil{\mu}_++1$ and start from a positive source. At each step we compute the normalized positive ground vector of the resulting tridiagonal Hamiltonian and replace the source by its expectation of $a_{\le K}$. Theorem~\ref{thm:finite-fixedpoint} gives monotone convergence to the truncated minimizing order parameter. The interval $I_{\le K,j}$ from Proposition~\ref{prop:finite-error} controls the total error relative to $\alpha_0$, accounting for both the unfinished iteration and the occupation cutoff. In practice one stops when a validated enclosure of this interval is sufficiently narrow, and increases $K$ if the cutoff error prevents the desired accuracy.}
 
 
     \agent{\begin{lem}[Order of the phase transition]\label{lem:phase-transition-order}
