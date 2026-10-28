@@ -396,3 +396,26 @@
     \end{align*}
     proving the cutoff rate.
 \end{proof}
+
+\begin{lem}[Fourth-order response with an occupation cutoff]\label{lem:finite-fourth-order}
+    Let $U>0$, $\mu\in\mbR$, and $K\in\mbN$ with $K\geq1$. Suppose that $V$ has a unique minimizer on $\{0,\ldots,K\}$. Then $m_{\le K}$ extends analytically to zero with $m_{\le K}(0)=0$, and, as $\alpha\to0$,
+    \begin{align}\label{eq:finite-fourth-order}
+        &b_{\le K}\coloneq\frac{\lambda_{\le K}^{(4)}(0)}{24}>0,\notag\\
+        &\lambda_{\le K}(\alpha)=\lambda_{\le K}(0)
+          -m_{\le K}'(0)\alpha^2+b_{\le K}\alpha^4
+          +\mathcal O(\alpha^6),\notag\\
+        &m_{\le K}(\alpha)=m_{\le K}'(0)\alpha
+          -2b_{\le K}\alpha^3+\mathcal O(\alpha^5).
+    \end{align}
+    For fixed $K$, the coefficients are real analytic in $(U,\mu)$ and the remainders, together with their derivatives, are locally uniform wherever the truncated atomic ground eigenvalue remains simple.
+\end{lem}
+
+\begin{proof}
+    Let $n$ be the unique minimizing occupation in $\{0,\ldots,K\}$. The eigenvalue $V(n)$ of $h_{\le K}(0)$ is simple, so finite-dimensional perturbation theory gives an analytic ground eigenvalue near zero. Number-gauge symmetry makes it even in $\alpha$. The Hellmann--Feynman identity $\lambda_{\le K}'(\alpha)=-2m_{\le K}(\alpha)$ therefore gives the analytic extension of $m_{\le K}$ and the expansions in \eqref{eq:finite-fourth-order}.
+
+    The coefficient comparison in the proof of Lemma~\ref{lem:ground-fourth-order} applies with $h_{\le K}$ and $\Phi_{\le K}$. Define $d_\pm\coloneq V(n\pm1)-V(n)$ only when $n\pm1\in\{0,\ldots,K\}$; these gaps are positive. In \eqref{eq:ground-quartic-coefficient}, retain a term involving $d_+$ or $d_-$ in the product only when the corresponding first neighbor is retained, and retain a negative term only when $n+2$ or $n-2$ is retained. Thus no unavailable gap is evaluated, including when $n=K$.
+
+    If both neighbors on one side are retained, the corresponding grouped contribution is the positive fraction displayed in the proof of Lemma~\ref{lem:ground-fourth-order}. If only the first neighbor is retained, it is $(n+1)^2/d_+^3$ or $n^2/d_-^3$, respectively, and is again positive. Mixed contributions are nonnegative. Since $K\geq1$, at least one neighbor is retained, proving $b_{\le K}>0$.
+
+    For fixed $K$, the matrix entries depend analytically on $(U,\mu,\alpha)$. Near any parameter pair with a simple atomic ground eigenvalue, its spectral gap stays positive, so the ground eigenvalue is jointly analytic. Its Taylor coefficients and the differentiated remainders therefore have the asserted local uniformity.
+\end{proof}

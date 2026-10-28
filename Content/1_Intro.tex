@@ -273,45 +273,35 @@ The symmetries of the model are described in the following lemma.
         In particular, the exponent in an arbitrary path parameter need not be $1/2$.
     \end{lem}
 
-\begin{corollary}[The plotted half-integer slice]\label{cor:half-integer-transition}
-    At $\mu=1/2$, write $x\coloneq1/U$ and $\delta\coloneq x-1/6$. The Mott phase is $0<x\leq1/6$ and the superfluid phase is $x>1/6$. As $\delta\downarrow0$,
-    \begin{align*}
-        &\alpha_0^2=\frac{54}{5}\delta+\mathcal O(\delta^2),\\
-        &\frac{\mcE(\alpha_0)}{U}
-            =-\frac12-\frac{27}{5}\delta^2+\mathcal O(\delta^3).
-    \end{align*}
-    In the Mott phase, $\alpha_0=0$ and $\mcE(\alpha_0)/U=-1/2$. Moreover, $\chi(\alpha_0)=\min\{6x,1\}$ with the continuous extension $\chi(0)\coloneq m'(0)$.
-\end{corollary}}
+    \begin{corollary}[The plotted half-integer slice]\label{cor:half-integer-transition}
+        At $\mu=1/2$, write $x\coloneq1/U$ and $\delta\coloneq x-1/6$. The Mott phase is $0<x\leq1/6$ and the superfluid phase is $x>1/6$. As $\delta\downarrow0$,
+        \begin{align*}
+            &\alpha_0^2=\frac{54}{5}\delta+\mathcal O(\delta^2),\\
+            &\frac{\mcE(\alpha_0)}{U}
+                =-\frac12-\frac{27}{5}\delta^2+\mathcal O(\delta^3).
+        \end{align*}
+        In the Mott phase, $\alpha_0=0$ and $\mcE(\alpha_0)/U=-1/2$. Moreover, $\chi(\alpha_0)=\min\{6x,1\}$ with the continuous extension $\chi(0)\coloneq m'(0)$.
+    \end{corollary}}
+    Corollary~\ref{cor:half-integer-transition} describes the transition shown in Figure~\ref{fig:horizontal-observables}. The order parameter $\alpha_0$ vanishes continuously with exponent $1/2$, whereas $\sqrt{\alpha_0}$ has exponent $1/4$. The scaled minimum energy is continuously differentiable, with a jump in its second derivative. Lemma~\ref{lem:phase-transition-order} gives the corresponding result at every finite-$U$ boundary point and distinguishes transverse from tangential crossings.
+
 
     \begin{figure}[H]
         \centering
-        \begin{minipage}[t]{0.49\linewidth}
-
-            Corollary~\ref{cor:half-integer-transition} describes the transition shown in Figure~\ref{fig:horizontal-observables}. The order parameter $\alpha_0$ vanishes continuously with exponent $1/2$, whereas $\sqrt{\alpha_0}$ has exponent $1/4$. The scaled minimum energy is continuously differentiable, with a jump in its second derivative. Lemma~\ref{lem:phase-transition-order} gives the corresponding result at every finite-$U$ boundary point and distinguishes transverse from tangential crossings.
-
-            \vfill
-
-        \end{minipage}\hfill
-        \begin{minipage}[t]{0.49\linewidth}
-            \vspace{0pt}
-            \centering
-            \includegraphics[width=\linewidth]{Media/horizontal_observables.pdf}
-            \captionsetup{justification=raggedright,singlelinecheck=false}
-            \caption{Equilibrium order parameter $\alpha_0$, $\sqrt{\alpha_0}$, condensate fraction $\alpha_0^2/\rho_0$, and susceptibility $\chi(\alpha_0)$ at $\mu=1/2$, for $1/U\in[0,3]$. At $\alpha_0=0$, $\chi$ is continued by $m'(0)$. The lower panel shows $\mcE(\alpha_0)/U$; the dashed line marks $1/U=1/6$.}
-            \label{fig:horizontal-observables}
-        \end{minipage}
+        \includegraphics[width=\linewidth/2]{Media/horizontal_observables.pdf}
+        \captionsetup{justification=raggedright,singlelinecheck=false}
+        \caption{Some observables on the horizontal line $\mu=1/2$.}
+        \label{fig:horizontal-observables}
     \end{figure}
 
-\paragraph{An open conjecture: concavity of the induced order parameter} \todo{cite \cite{BD03} in relation to the conjecture}
-    \agent{Proposed completion: This is the zero-temperature counterpart of the concavity property considered by Bru and Dorlas \cite[Section~2, p.~180]{BD03}. They assume concavity of the finite-temperature source response to infer uniqueness of its positive self-consistent solution. Here uniqueness at zero temperature follows from the weaker property that $m(\alpha)/\alpha$ is strictly decreasing.}
+\paragraph{An open conjecture: concavity of the induced order parameter}
 
-    For every fixed $U>0$ and $\mu\in\mbR$, we conjecture that the induced order parameter is concave in the source strength:
+    For every fixed $U>0$ and $\mu\in\mbR$, we conjecture that the induced order parameter is concave:
     \begin{align*}
         m''(\alpha)\leq0,\qquad \alpha>0.
     \end{align*}
-    For $\mu\notin\mbN$, Lemma~\ref{lem:ground-fourth-order} proves strict concavity near $\alpha=0$ by a fourth-order energy expansion, but for general $\alpha>0$ both the authors and LLMs (as of 14/10/2026) where unsuccessfull in solving this question. Lemma~\ref{lem:ground-strict-convexity} establishes the strict decrease of $\chi(\alpha)=m(\alpha)/\alpha$. 
-    \agent{Lemma~\ref{lem:ground-fourth-order} now establishes local strict concavity in the nondegenerate case. The degenerate case $\mu\in\mbN$ requires a separate expansion. The dated account of unsuccessful attempts would fit better in research notes; the mathematical statement can simply record that global concavity remains open.}
+    This is the zero-temperature counterpart of the concavity property considered by Bru and Dorlas \cite[Section~2, p.~180]{BD03}. They assume concavity of the finite-temperature source response to infer uniqueness of its positive self-consistent solution.
 
+    For $\mu\notin\mbN$, Lemma~\ref{lem:ground-fourth-order} proves strict concavity near $\alpha=0$ by a fourth-order energy expansion, but for general $\alpha>0$ both the authors and LLMs (as of 14/10/2026) where unsuccessfull in solving this question. Lemma~\ref{lem:ground-strict-convexity} establishes the strict decrease of $\chi(\alpha)=m(\alpha)/\alpha$. 
 
     The conjecture is motivated by the Griffiths--Hurst--Sherman (GHS) inequality for classical Ising ferromagnets with pair interactions. For a finite set $\Lambda$, spins $\sigma_x\in\{-1,1\}$, pair couplings $J_{xy}\geq0$, and a uniform external field $H$, let $\braket{\cdot}_{\beta,H}$ denote the Gibbs expectation at inverse temperature $\beta>0$ for the energy
     \begin{align*}
@@ -327,9 +317,7 @@ The symmetries of the model are described in the following lemma.
     \end{align*}
     by \cite[Theorem~1]{GriffithsHurstSherman1970}; see also the proof in \cite{LebowitzGHS1974}. These results provide an analogy for the ground-state response of $h(\alpha)$, but their applicability to this bosonic Hamiltonian is not established here.
 
-    Figures~\ref{fig:condensate-fraction} and~\ref{fig:response-energy} provide numerical verification of the conjecture computed in the number basis $\ket{0},\ldots,\ket{20}$.
-    \agent{Replace \emph{numerical verification} by \emph{numerical evidence}. The condensate-fraction plot does not directly test $m''\leq0$. The response plot can illustrate the conjecture, provided the occupation cutoff, source sampling, and convergence checks are reported. A single cutoff does not establish the infinite-dimensional claim; use the cutoff certificates to quantify the numerical accuracy.}
-
+    Figures~\ref{fig:condensate-fraction} and~\ref{fig:response-energy} provide numerical evidence of the conjecture computed in the number basis $\ket{0},\ldots,\ket{20}$.
 
     \begin{figure}[H]
         \centering

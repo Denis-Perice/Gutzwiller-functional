@@ -151,20 +151,11 @@
         &m(\alpha)=m'(0)\alpha-2b\alpha^3+\mathcal O(\alpha^5).
     \end{align}
     In particular, $m''(\alpha)<0$ for all sufficiently small $\alpha>0$ in the nondegenerate case.
-    If $V$ has a unique minimizer on $\{0,\ldots,K\}$, the corresponding finite-dimensional expansions, as $\alpha\to0$, are
-    \begin{align}\label{eq:finite-fourth-order}
-        &b_{\le K}\coloneq\frac{\lambda_{\le K}^{(4)}(0)}{24}>0,\notag\\
-        &\lambda_{\le K}(\alpha)=\lambda_{\le K}(0)
-          -m_{\le K}'(0)\alpha^2+b_{\le K}\alpha^4
-          +\mathcal O(\alpha^6),\notag\\
-        &m_{\le K}(\alpha)=m_{\le K}'(0)\alpha
-          -2b_{\le K}\alpha^3+\mathcal O(\alpha^5).
-    \end{align}
-    For fixed $K$ in the finite-dimensional case, the coefficients are real analytic in $(U,\mu)$ and the remainders, together with their derivatives, are locally uniform wherever the atomic ground eigenvalue remains simple.
+    The coefficients are real analytic in $(U,\mu)$ and the remainders, together with their derivatives, are locally uniform wherever the atomic ground eigenvalue remains simple.
 \end{lem}
 
 \begin{proof}
-    First consider the full operator and put $n\coloneq\ceil{\mu}_+$. Its ground eigenvalue $V(n)$ at zero source is isolated and simple. Define the atomic reduced inverse by
+    Put $n\coloneq\ceil{\mu}_+$. Its ground eigenvalue $V(n)$ at zero source is isolated and simple. Define the atomic reduced inverse by
     \begin{align*}
         &Q\coloneq1-\ketbra n,\qquad
         R_0\coloneq Q
@@ -226,9 +217,7 @@
     \end{align*}
     In particular, for the vacuum this is $b=U/(d_+^3(2d_++U))>0$.
 
-    For the finite-dimensional operator, let $n$ be the unique minimizing occupation in $\{0,\ldots,K\}$. The same coefficient comparison applies with $h_{\le K}$ and $\Phi_{\le K}$. In \eqref{eq:ground-quartic-coefficient}, retain a term with $d_+$ or $d_-$ in the product only when the corresponding occupation $n+1$ or $n-1$ is retained; retain a negative term only when $n+2$ or $n-2$ is retained. Define each gap only when its neighboring occupation is present. These gaps are positive by minimality and nondegeneracy. If both neighbors on one side are retained, the corresponding grouped contribution is the positive fraction displayed above. If only the first neighbor is retained, it is $(n+1)^2/d_+^3$ or $n^2/d_-^3$, respectively, and is again positive. Mixed contributions are nonnegative. Since $K\geq1$, at least one neighbor is retained, proving $b_{\le K}>0$, also when $n=K$.
-
-    Finally, the Hellmann--Feynman identity gives the expansions of $m$ and $m_{\le K}$ by differentiation. A further differentiation gives $m''(\alpha)=-12b\alpha+\mathcal O(\alpha^3)<0$ for sufficiently small $\alpha>0$. In a sufficiently small parameter neighborhood with a simple atomic ground eigenvalue, its gap stays positive. The common-domain analytic family and its isolated spectral projection then give joint analyticity in $(U,\mu,\alpha)$; see \cite[Chapter~VII, \S\S1--3]{KatoPerturbation}. The Taylor remainders and their derivatives are consequently locally uniform, as asserted.
+    Finally, the Hellmann--Feynman identity gives the expansion of $m$ by differentiation. A further differentiation gives $m''(\alpha)=-12b\alpha+\mathcal O(\alpha^3)<0$ for sufficiently small $\alpha>0$. In a sufficiently small parameter neighborhood with a simple atomic ground eigenvalue, its gap stays positive. The common-domain analytic family and its isolated spectral projection then give joint analyticity in $(U,\mu,\alpha)$; see \cite[Chapter~VII, \S\S1--3]{KatoPerturbation}. The Taylor remainders and their derivatives are consequently locally uniform, as asserted.
 \end{proof}
 
 \subsection{Strict monotonicity of the susceptibility}\label{sec:ground-correlation}
