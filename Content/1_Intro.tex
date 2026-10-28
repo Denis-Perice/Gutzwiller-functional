@@ -49,30 +49,6 @@
     \end{align}
     We call this the Gutzwiller--Fisher functional \comment{name is open to debate}, referring to the Gutzwiller variational description of lattice bosons \cite{Rokhsar_Kotliar_1991} and to the mean-field analysis of the Mott--superfluid transition by Fisher, Weichman, Grinstein, and Fisher \cite{PhysRevB.40.546}. For the Gutzwiller variational states that are lattice-site-factorized, the Bose--Hubbard model reduces to the one-lattice site approximation that we study in this paper.
 
-\subsection{Zero temperature results}
-
-    \begin{theorem}[Ground state uniqueness and phase transition]\label{thm:ground-uniqueness}
-        Let $U>0$ and $\mu\in\mbR$. Then
-        \begin{itemize}
-            \item \textbf{Uniqueness:} $E_{mf}$ has a unique nonnegative minimizer $\varphi_0\in\mcD_{mf}$ and all of its normalized complex minimizers are
-            \begin{align}\label{eq:ground-minimizer-orbit}
-                e^{i\gamma}e^{i\theta\mcN}\varphi_0,
-                \qquad \gamma,\theta\in\mbR.
-            \end{align}
-            \item \textbf{Phase transition:} let $\mcL_n(x) \coloneq \frac{x(1-x)}{n+x},\ x\in\sbra{0, 1},\ n\in\mbN \setminus \sett{0}$, if
-            \begin{align}
-                \prth{\mu > 0 \text{ and }\frac{1}{U} \le \mcL_{\ceil{\mu}}(\mu - \floor{\mu})} \text{ or } \mu \le -\frac{1}{U}, \label{eq:lobes}
-            \end{align}
-            then  $\alpha_0=0$, $\mu\notin\mbN$ and $\varphi_0=\ket{\ceil{\mu}_+}$. Otherwise $\varphi_0 > 0$, in particular $\alpha_0>0$.
-            \item \textbf{Self-consistency:} $s\mapsto \mcE(\sqrt{s})$ is strictly convex on $[0,\infty)$, and $\alpha_0 \coloneq \braket{\varphi_0, a \varphi_0} \ge 0$ is the unique minimizer of $\mcE$ and satisfies
-            \begin{align}\label{eq:ground-self-consistency}
-                E_{mf}(\varphi_0)= \mcE(\alpha_0),\qquad \varphi_0 = \varphi(\alpha_0), \qquad m(\alpha_0) = \alpha_0.
-            \end{align}
-        \end{itemize}
-    \end{theorem}
-
-    \todo{comment on the fact the ground state uniqueness is needed for proof of the phase transition. As a consequence this is the first rigorous proof of the phase diagram.}
-
 The symmetries of the model are described in the following lemma.
 
     \begin{lem}[Gauge rotation]\label{lem:model-gauge}
@@ -123,6 +99,30 @@ The symmetries of the model are described in the following lemma.
         \qquad \alpha\geq0.
     \end{align}
 
+\subsection{Zero temperature results}
+
+    \begin{theorem}[Ground state uniqueness and phase transition]\label{thm:ground-uniqueness}
+        Let $U>0$ and $\mu\in\mbR$. Then
+        \begin{itemize}
+            \item \textbf{Uniqueness:} $E_{mf}$ has a unique nonnegative minimizer $\varphi_0\in\mcD_{mf}$ and all of its normalized complex minimizers are
+            \begin{align}\label{eq:ground-minimizer-orbit}
+                e^{i\gamma}e^{i\theta\mcN}\varphi_0,
+                \qquad \gamma,\theta\in\mbR.
+            \end{align}
+            \item \textbf{Phase transition:} let $\mcL_n(x) \coloneq \frac{x(1-x)}{n+x},\ x\in\sbra{0, 1},\ n\in\mbN \setminus \sett{0}$, if
+            \begin{align}
+                \prth{\mu > 0 \text{ and }\frac{1}{U} \le \mcL_{\ceil{\mu}}(\mu - \floor{\mu})} \text{ or } \mu \le -\frac{1}{U}, \label{eq:lobes}
+            \end{align}
+            then  $\alpha_0=0$, $\mu\notin\mbN$ and $\varphi_0=\ket{\ceil{\mu}_+}$. Otherwise $\varphi_0 > 0$, in particular $\alpha_0>0$.
+            \item \textbf{Self-consistency:} $s\mapsto \mcE(\sqrt{s})$ is strictly convex on $[0,\infty)$, and $\alpha_0 \coloneq \braket{\varphi_0, a \varphi_0} \ge 0$ is the unique minimizer of $\mcE$ and satisfies
+            \begin{align}\label{eq:ground-self-consistency}
+                E_{mf}(\varphi_0)= \mcE(\alpha_0),\qquad \varphi_0 = \varphi(\alpha_0), \qquad m(\alpha_0) = \alpha_0.
+            \end{align}
+        \end{itemize}
+    \end{theorem}
+
+    Perturbation theory at $\alpha = 0$ identifies the local stability threshold of the Mott state, but does not by itself determine the global minimizer. The uniqueness statement in Theorem~\ref{thm:ground-uniqueness}, excludes additional positive self-consistent solutions and makes the local condition $m'(0)\leq1$ an exact characterization of the Mott phase. This gives a rigorous determination of the entire zero-temperature mean-field phase diagram, including its boundary.     
+
     \begin{corollary}[Fixed point]\label{cor:fixedpoint}
         Let $U>0,\ \mu\in\mbR,\ \alpha > 0$, successive applications of $m$ converge:
         \begin{align*}
@@ -130,7 +130,11 @@ The symmetries of the model are described in the following lemma.
         \end{align*}
     \end{corollary}
 
-    The next statement establish convergence of the numerical method. To approximate the minimizer numerically an occupation cutoff $K\in\mbN$, $K\geq1$ is needed. Set
+\paragraph{Outline of the proof.}\todo{once Section \ref{sec:ground-state} finished}.
+    \agent{Lemma~\ref{lem:ground-reduction} first reduces nonlinear minimization to the scalar energy $\mcE$. Proposition~\ref{prop:ground-linear} establishes the linear spectral properties, and Lemma~\ref{lem:ground-zero-response} computes the response at zero source. Proposition~\ref{prop:ground-correlation} provides the strict correlation inequality which, together with gauge symmetry in Section~\ref{sec:ground-convexity}, implies strict decrease of the susceptibility and strict convexity in the squared order parameter. Lemma~\ref{lem:ground-phase-criterion} identifies the minimizing order parameter, and Section~\ref{sec:ground-nonlinear-minimizer} completes the uniqueness proof. Section~\ref{sec:ground-fixedpoint} proves convergence of the full and truncated iterations and the occupation-cutoff error bound. Sections~\ref{sec:ground-coherent-limit} and~\ref{sec:ground-half-integer-transition} prove the coherent-state limit and the second-order transition at $\mu=1/2$.}
+
+\paragraph{Convergence of the numerical method.}
+    To approximate the minimizer numerically an occupation cutoff $K\in\mbN$, $K\geq1$ is needed. Set
     \begin{align*}
         &\mcH_K\coloneq\mathds{1}_{\mcN\leq K}\ell^2,
           \qquad a_K\coloneq
@@ -150,19 +154,17 @@ The symmetries of the model are described in the following lemma.
     The next theorem establishes uniqueness of this vector, convergence of the finite-dimensional iteration, and an error bound relative to the full problem.
 
     \begin{theorem}[Finite-dimensional fixed point]\label{thm:finite-fixedpoint}
-        Let $U>0$, $\mu\in\mbR$, and $K\geq1$. For every $\alpha>0$, the vector $\varphi_K(\alpha)$ is unique and strictly positive in the occupation basis. The reduced energy $\mcE_K$ has a unique minimizer
+        Let $U>0$, $\mu\in\mbR, K\geq1,\ \alpha>0$. Then $\varphi_K(\alpha)$ is unique and strictly positive in the occupation basis and
         \begin{align*}
-            \alpha_{0,K}\coloneq
+            m_K^{(n)}(\alpha) \cvgto_{n\to\infty} \alpha_{0,K}\coloneq
             \argmin\displaylimits_{\alpha\geq0}\mcE_K(\alpha).
         \end{align*}
-        For every $\alpha_K^{(0)}>0$, the iteration
+        the unique minimizer of $\mcE_K$. The convergence is monotonous. Moreover,
         \begin{align*}
-            \alpha_K^{(j+1)}\coloneq m_K(\alpha_K^{(j)}),
-            \qquad j\in\mbN,
+            \alpha_{0,K} \cvgto_{K\to\infty} \alpha_0.
         \end{align*}
-        converges monotonically to $\alpha_{0,K}$.
-
-        To control the occupation cutoff and the iteration error, set
+    \end{theorem}
+        \todo{Move to section 3: To control the occupation cutoff and the iteration error, set
         \begin{align*}
             A\coloneq\sqrt{1+\left(2\mu+1+\frac2U\right)_+}.
         \end{align*}
@@ -201,16 +203,7 @@ The symmetries of the model are described in the following lemma.
               \max_{\alpha\in I_{K,j}}
               \abs{\alpha-\alpha_K^{(j)}}=0.
         \end{align*}
-    \end{theorem}
-
-    The maximum in \eqref{eq:finite-fixedpoint-error} is determined by the endpoints of $I_{K,j}$, which can be enclosed using the finite-dimensional energy, the interval boundaries $0,A$, and validated one-dimensional root searches. Numerical eigenvalue errors must also be enclosed when evaluating this bound.
-
-
-
-
-    \paragraph{Outline of the proof.}\todo{once Section \ref{sec:ground-state} finished}.
-    \agent{Lemma~\ref{lem:ground-reduction} first reduces nonlinear minimization to the scalar energy $\mcE$. Proposition~\ref{prop:ground-linear} establishes the linear spectral properties, and Lemma~\ref{lem:ground-zero-response} computes the response at zero source. Proposition~\ref{prop:ground-correlation} provides the strict correlation inequality which, together with gauge symmetry in Section~\ref{sec:ground-convexity}, implies strict decrease of the susceptibility and strict convexity in the squared order parameter. Lemma~\ref{lem:ground-phase-criterion} identifies the minimizing order parameter, and Section~\ref{sec:ground-nonlinear-minimizer} completes the uniqueness proof. Section~\ref{sec:ground-fixedpoint} proves convergence of the full and truncated iterations and the occupation-cutoff error bound. Sections~\ref{sec:ground-coherent-limit} and~\ref{sec:ground-half-integer-transition} prove the coherent-state limit and the second-order transition at $\mu=1/2$.}
-
+        The maximum in \eqref{eq:finite-fixedpoint-error} is determined by the endpoints of $I_{K,j}$, which can be enclosed using the finite-dimensional energy, the interval boundaries $0,A$, and validated one-dimensional root searches. Numerical eigenvalue errors must also be enclosed when evaluating this bound.}
 
 \paragraph{Overview of the phase transition}
     Let $\varphi_0$ be the normalized nonnegative minimizer of $E_{mf}$ whose uniqueness is proved in Theorem~\ref{thm:ground-uniqueness}. $\alpha_0=0$ is called the Mott phase and $\alpha_0>0$ the superfluid phase, following the mean-field description in \cite{PhysRevB.40.546,Dynamics_2025,GS_2026}. Let its density be $\rho_0 \coloneq \braket{\varphi_0, \mcN \varphi_0}$.
