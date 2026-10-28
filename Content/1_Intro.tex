@@ -166,6 +166,20 @@ The symmetries of the model are described in the following lemma.
             = \frac{1}{\abs{\Lambda}} + \prth{1 - \frac{1}{\abs{\Lambda}}} \frac{\abs{\alpha_0}^2}{\rho_0}.
             \cvgto_{\abs{\Lambda}\to\infty}  \frac{\abs{\alpha_0}^2}{\rho_0}.
     \end{align*}
+    To compare the following phase diagram with the unscaled conventions of \cite{Dynamics_2025,GS_2026}, choose a hopping coefficient $J>0$ and define
+    \begin{align*}
+        U_{\mathrm{BH}}\coloneq JU,
+        \qquad
+        \mu_{\mathrm{BH}}\coloneq J(1+U\mu).
+    \end{align*}
+    Then the same variational problem, before division by $J$, is
+    \begin{align*}
+        J E_{mf}(\varphi)
+        =&-J\abs{\alpha_\varphi}^2
+        +(J-\mu_{\mathrm{BH}})\rho_\varphi
+        +\frac{U_{\mathrm{BH}}}{2}
+        \braket{\varphi,\mcN(\mcN-1)\varphi}.
+    \end{align*}
     \begin{figure}[H]
         \centering
         \begin{minipage}[t]{0.49\linewidth}
@@ -209,75 +223,6 @@ The symmetries of the model are described in the following lemma.
             \text{ as } U\downarrow0,\ \mu = -\frac1U+\rho.
         \end{align*}
     \end{proposition}
-
-    To compare with the unscaled conventions of \cite{Dynamics_2025,GS_2026}, choose a hopping coefficient $J>0$ and define
-    \begin{align*}
-        U_{\mathrm{BH}}\coloneq JU,
-        \qquad
-        \mu_{\mathrm{BH}}\coloneq J(1+U\mu).
-    \end{align*}
-    Then the same variational problem, before division by $J$, is
-    \begin{align*}
-        J E_{mf}(\varphi)
-        =&-J\abs{\alpha_\varphi}^2
-        +(J-\mu_{\mathrm{BH}})\rho_\varphi
-        +\frac{U_{\mathrm{BH}}}{2}
-        \braket{\varphi,\mcN(\mcN-1)\varphi}.
-    \end{align*}
-
-\paragraph{Convergence of the numerical method.} \comment{maybe not included in this paper. It would be interesting to optimise $j$ and $K$ together and to compare the convergence rate with numerics.}
-    Theorem~\ref{thm:ground-uniqueness} gives the ground state and the lobe boundaries explicitly in the Mott phase. We therefore restrict the study of the numerical approximation to the superfluid phase. To approximate the minimizer numerically an occupation cutoff $K\in\mbN$, $K\geq1$ is needed. Set
-    \begin{align*}
-        &\mcH_{\le K}\coloneq\mathds{1}_{\mcN\leq K}\ell^2,
-          \qquad a_{\le K}\coloneq
-          \left.\mathds{1}_{\mcN\leq K}a\mathds{1}_{\mcN\leq K}\right|_{\mcH_{\le K}},
-          \qquad \Phi_{\le K}\coloneq a_{\le K}+a_{\le K}^*,\\
-        &h_{\le K}(\alpha)\coloneq
-          \left.\mathds{1}_{\mcN\leq K}h(\alpha)\mathds{1}_{\mcN\leq K}\right|_{\mcH_{\le K}},
-          \qquad \alpha\geq0,\\
-        &\lambda_{\le K}(\alpha)\coloneq\min\sigma(h_{\le K}(\alpha)),
-          \qquad \mcE_{\le K}(\alpha)\coloneq\alpha^2+\lambda_{\le K}(\alpha).
-    \end{align*}
-    For $\alpha>0$, let $\varphi_{\le K}(\alpha)$ be a normalized nonnegative ground vector of $h_{\le K}(\alpha)$ and define
-    \begin{align*}
-        m_{\le K}(\alpha)\coloneq
-        \scp{\varphi_{\le K}(\alpha)}{a_{\le K}\varphi_{\le K}(\alpha)}.
-    \end{align*}
-    The convergence rates below are proved in Section~\ref{sec:ground-fixedpoint}. A computable error bound is given in Proposition~\ref{prop:finite-error}.
-
-    \begin{theorem}[Finite-dimensional fixed point in the superfluid phase]\label{thm:finite-fixedpoint}
-        Let $U>0$ and $\mu\in\mbR$ such that
-        \begin{align*}
-            -\frac1U<\mu\leq0
-            \quad\text{or}\quad
-            \left(\mu>0\text{ and }\frac1U>
-            \mcL_{\ceil{\mu}}(\mu-\floor{\mu})\right).
-        \end{align*}
-        Let $K\geq\ceil{\mu}_++1$ and $\alpha>0$.
-        Then $\varphi_{\le K}(\alpha)$ is unique, strictly positive and
-        \begin{align*}
-            m_{\le K}^{(j)}(\alpha)\cvgto_{j\to\infty}
-            \alpha_{0,\le K}\coloneq
-            \argmin\displaylimits_{\beta\geq0}\mcE_{\le K}(\beta)>0.
-        \end{align*}
-        The minimizer is unique and satisfies $m_{\le K}(\alpha_{0,\le K})=\alpha_{0,\le K}$.
-        The convergence is monotone, and $0\leq m_{\le K}'(\alpha_{0,\le K})<1$.
-        For every $m_{\le K}'(\alpha_{0,\le K})<q<1$, there is
-        $C=C(U,\mu,K,\alpha,q)<\infty$ such that
-        \begin{align*}
-            \abs{m_{\le K}^{(j)}(\alpha)-\alpha_{0,\le K}}
-              \leq Cq^j,\qquad j\in\mbN.
-        \end{align*}
-        For fixed $U,\mu$, the cutoff error satisfies
-        \begin{align*}
-            \abs{\alpha_{0,\le K}-\alpha_0}
-              =\mathcal O_{U,\mu}(K^{-1/2}),\qquad K\to\infty.
-        \end{align*}
-    \end{theorem}
-
-    \todo{Explain briefly how the numerical method: fixed point method}
-    \agent{In the superfluid phase, we restrict the occupation basis to $\ket0,\ldots,\ket K$ with $K\geq\ceil{\mu}_++1$ and start from a positive source. At each step we compute the normalized positive ground vector of the resulting tridiagonal Hamiltonian and replace the source by its expectation of $a_{\le K}$. Theorem~\ref{thm:finite-fixedpoint} gives monotone convergence to the truncated minimizing order parameter. The interval $I_{\le K,j}$ from Proposition~\ref{prop:finite-error} controls the total error relative to $\alpha_0$, accounting for both the unfinished iteration and the occupation cutoff. In practice one stops when a validated enclosure of this interval is sufficiently narrow, and increases $K$ if the cutoff error prevents the desired accuracy.}
-
 
     \agent{\begin{lem}[Order of the phase transition]\label{lem:phase-transition-order}
         In this statement, subscripts $(U,\mu)$ display the parameters in $V$, $\lambda$, $m$, and $\mcE$; write $\alpha_0(U,\mu)$ for the minimizing order parameter. Let $(U_c,\mu_c)$ be a point of the Mott--superfluid boundary with $0<U_c<\infty$, including the vacuum boundary. Then $\mu_c\notin\mbN$. In a neighborhood of this point, set
