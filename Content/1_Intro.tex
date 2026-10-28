@@ -66,6 +66,7 @@ The symmetries of the model are described in the following lemma.
                 = \braket{\varphi, e^{-i\theta\mcN} e^{i\theta(\mcN+1)}a \varphi}
                 =  e^{i\theta}\braket{\varphi, a \varphi}.
         \end{align*}
+        Since $e^{i\theta\mcN}$ commutes with $V(\mcN)$ and preserves $\abs{\alpha_\varphi}$, the energy is invariant as well.
     \end{proof}
     This allows restricting the study of $E_{mf}$ to $\alpha_\varphi \ge 0$. Global phase changes also preserve the energy.
  
@@ -131,79 +132,77 @@ The symmetries of the model are described in the following lemma.
     \end{corollary}
 
 \paragraph{Outline of the proof.}\todo{once Section \ref{sec:ground-state} finished}.
-    \agent{Lemma~\ref{lem:ground-reduction} first reduces nonlinear minimization to the scalar energy $\mcE$. Proposition~\ref{prop:ground-linear} establishes the linear spectral properties, and Lemma~\ref{lem:ground-zero-response} computes the response at zero source. Proposition~\ref{prop:ground-correlation} provides the strict correlation inequality which, together with gauge symmetry in Section~\ref{sec:ground-convexity}, implies strict decrease of the susceptibility and strict convexity in the squared order parameter. Lemma~\ref{lem:ground-phase-criterion} identifies the minimizing order parameter, and Section~\ref{sec:ground-nonlinear-minimizer} completes the uniqueness proof. Section~\ref{sec:ground-fixedpoint} proves convergence of the full and truncated iterations and the occupation-cutoff error bound. Sections~\ref{sec:ground-coherent-limit} and~\ref{sec:ground-half-integer-transition} prove the coherent-state limit and the second-order transition at $\mu=1/2$.}
+    \agent{Lemma~\ref{lem:ground-reduction} first reduces nonlinear minimization to the scalar energy $\mcE$. Proposition~\ref{prop:ground-linear} establishes the linear spectral properties, and Lemma~\ref{lem:ground-zero-response} computes the response at zero source. Proposition~\ref{prop:ground-correlation} provides the strict correlation inequality which, together with gauge symmetry in Section~\ref{sec:ground-convexity}, implies strict decrease of the susceptibility and strict convexity in the squared order parameter. Lemma~\ref{lem:ground-phase-criterion} identifies the minimizing order parameter, and Section~\ref{sec:ground-nonlinear-minimizer} completes the uniqueness proof. Section~\ref{sec:ground-fixedpoint} proves convergence of the full and truncated iterations and the occupation-cutoff error bound. Sections~\ref{sec:ground-coherent-limit} and~\ref{sec:ground-phase-transition-order} prove the coherent-state limit and the order of the phase transition along crossing paths.}
 
 \paragraph{Convergence of the numerical method.}
     To approximate the minimizer numerically an occupation cutoff $K\in\mbN$, $K\geq1$ is needed. Set
     \begin{align*}
-        &\mcH_K\coloneq\mathds{1}_{\mcN\leq K}\ell^2,
-          \qquad a_K\coloneq
-          \left.\mathds{1}_{\mcN\leq K}a\mathds{1}_{\mcN\leq K}\right|_{\mcH_K},
-          \qquad \Phi_K\coloneq a_K+a_K^*,\\
-        &h_K(\alpha)\coloneq
-          \left.\mathds{1}_{\mcN\leq K}h(\alpha)\mathds{1}_{\mcN\leq K}\right|_{\mcH_K},
+        &\mcH_{\le K}\coloneq\mathds{1}_{\mcN\leq K}\ell^2,
+          \qquad a_{\le K}\coloneq
+          \left.\mathds{1}_{\mcN\leq K}a\mathds{1}_{\mcN\leq K}\right|_{\mcH_{\le K}},
+          \qquad \Phi_{\le K}\coloneq a_{\le K}+a_{\le K}^*,\\
+        &h_{\le K}(\alpha)\coloneq
+          \left.\mathds{1}_{\mcN\leq K}h(\alpha)\mathds{1}_{\mcN\leq K}\right|_{\mcH_{\le K}},
           \qquad \alpha\geq0,\\
-        &\lambda_K(\alpha)\coloneq\min\sigma(h_K(\alpha)),
-          \qquad \mcE_K(\alpha)\coloneq\alpha^2+\lambda_K(\alpha).
+        &\lambda_{\le K}(\alpha)\coloneq\min\sigma(h_{\le K}(\alpha)),
+          \qquad \mcE_{\le K}(\alpha)\coloneq\alpha^2+\lambda_{\le K}(\alpha).
     \end{align*}
-    For $\alpha>0$, let $\varphi_K(\alpha)$ be a normalized nonnegative ground vector of $h_K(\alpha)$ and define
+    For $\alpha>0$, let $\varphi_{\le K}(\alpha)$ be a normalized nonnegative ground vector of $h_{\le K}(\alpha)$ and define
     \begin{align*}
-        m_K(\alpha)\coloneq
-        \scp{\varphi_K(\alpha)}{a_K\varphi_K(\alpha)}.
+        m_{\le K}(\alpha)\coloneq
+        \scp{\varphi_{\le K}(\alpha)}{a_{\le K}\varphi_{\le K}(\alpha)}.
     \end{align*}
-    The next theorem establishes uniqueness of this vector, convergence of the finite-dimensional iteration, and an error bound relative to the full problem.
+    We also set
+    \begin{align*}
+        \kappa_{\le K}\coloneq
+        \lim_{\alpha\downarrow0}\frac{m_{\le K}(\alpha)}{\alpha}\in(0,\infty].
+    \end{align*}
+    Existence of this limit and the following convergence rates are proved in Section~\ref{sec:ground-fixedpoint}. A computable error bound is given in Proposition~\ref{prop:finite-error}.
 
     \begin{theorem}[Finite-dimensional fixed point]\label{thm:finite-fixedpoint}
-        Let $U>0$, $\mu\in\mbR, K\geq1,\ \alpha>0$. Then $\varphi_K(\alpha)$ is unique and strictly positive in the occupation basis and
+        Let $U>0$, $\mu\in\mbR$, $K\geq1$, and $\alpha>0$. Then $\varphi_{\le K}(\alpha)$ is unique and strictly positive in the occupation basis, and
         \begin{align*}
-            m_K^{(n)}(\alpha) \cvgto_{n\to\infty} \alpha_{0,K}\coloneq
-            \argmin\displaylimits_{\alpha\geq0}\mcE_K(\alpha).
+            m_{\le K}^{(j)}(\alpha)\cvgto_{j\to\infty}
+            \alpha_{0,\le K}\coloneq
+            \argmin\displaylimits_{\beta\geq0}\mcE_{\le K}(\beta),
         \end{align*}
-        the unique minimizer of $\mcE_K$. The convergence is monotonous. Moreover,
+        the unique minimizer of $\mcE_{\le K}$. The convergence is monotone. For fixed $U,\mu$, the cutoff error satisfies
         \begin{align*}
-            \alpha_{0,K} \cvgto_{K\to\infty} \alpha_0.
+            &\alpha_{0,\le K}=0
+              \quad\text{if }\alpha_0=0
+              \text{ and }K\geq\ceil{\mu}_+,\\
+            &\abs{\alpha_{0,\le K}-\alpha_0}
+              =\mathcal O_{U,\mu}(K^{-1/2})
+              \quad\text{if }\alpha_0>0,\qquad K\to\infty.
         \end{align*}
+        In particular, $\alpha_{0,\le K}\cvgto_{K\to\infty}\alpha_0$ in every phase.
+
+        The iteration rates are as follows.
+        \begin{itemize}
+            \item If $\kappa_{\le K}<1$, then
+            \begin{align*}
+                0<m_{\le K}^{(j)}(\alpha)
+                  \leq\kappa_{\le K}^{\,j}\alpha,
+                  \qquad j\in\mbN.
+            \end{align*}
+            \item If $\kappa_{\le K}>1$, then $\alpha_{0,\le K}>0$ and
+            $0\leq m_{\le K}'(\alpha_{0,\le K})<1$. For every
+            $m_{\le K}'(\alpha_{0,\le K})<q<1$, there is
+            $C=C(U,\mu,K,\alpha,q)<\infty$ such that
+            \begin{align*}
+                \abs{m_{\le K}^{(j)}(\alpha)-\alpha_{0,\le K}}
+                  \leq Cq^j,\qquad j\in\mbN.
+            \end{align*}
+            \item If $\kappa_{\le K}=1$, then the atomic ground eigenvalue is simple and
+            \begin{align*}
+                &b_{\le K}\coloneq\frac{\lambda_{\le K}^{(4)}(0)}{24}>0,\\
+                &\sqrt j\,m_{\le K}^{(j)}(\alpha)
+                  \cvgto_{j\to\infty}\frac1{\sqrt{4b_{\le K}}}.
+            \end{align*}
+        \end{itemize}
+        The iteration estimates concern fixed $U,\mu,K$.
     \end{theorem}
-        \todo{Move to section 3: To control the occupation cutoff and the iteration error, set
-        \begin{align*}
-            A\coloneq\sqrt{1+\left(2\mu+1+\frac2U\right)_+}.
-        \end{align*}
-        Suppose that $K+1\geq\mu+1/U$ and
-        \begin{align*}
-            &B_K\coloneq V(K+1)-(K+1)-A^2>0,
-              \qquad
-              \varepsilon_K\coloneq\frac{A^2(K+1)}{B_K}.
-        \end{align*}
-        Then $\alpha_0,\alpha_{0,K}\in[0,A)$ and
-        \begin{align*}
-            &0\leq\mcE_K(\alpha)-\mcE(\alpha)\leq\varepsilon_K,
-              \qquad \alpha\in[0,A],\\
-            &0\leq\mcE_K(\alpha_{0,K})-\mcE(\alpha_0)
-              \leq\varepsilon_K.
-        \end{align*}
-        If $\alpha_K^{(0)}\in(0,A]$, all iterates lie in $(0,A]$. For each $j\in\mbN$, the set
-        \begin{align*}
-            I_{K,j}\coloneq
-            \left\{\alpha\in[0,A]:
-            \mcE_K(\alpha)\leq
-            \mcE_K(\alpha_K^{(j)})+\varepsilon_K\right\}
-        \end{align*}
-        is a nonempty compact interval containing $\alpha_0$ and $\alpha_K^{(j)}$. In particular,
-        \begin{align}\label{eq:finite-fixedpoint-error}
-            \abs{\alpha_K^{(j)}-\alpha_0}
-            \leq\max_{\alpha\in I_{K,j}}
-                 \abs{\alpha-\alpha_K^{(j)}}.
-        \end{align}
-        For fixed $U,\mu$, one has
-        \begin{align*}
-            &\varepsilon_K=\mathcal O_{U,\mu}(K^{-1}),
-              \qquad
-              \alpha_{0,K}\cvgto_{K\to\infty}\alpha_0,\\
-            &\lim_{K\to\infty}\lim_{j\to\infty}
-              \max_{\alpha\in I_{K,j}}
-              \abs{\alpha-\alpha_K^{(j)}}=0.
-        \end{align*}
-        The maximum in \eqref{eq:finite-fixedpoint-error} is determined by the endpoints of $I_{K,j}$, which can be enclosed using the finite-dimensional energy, the interval boundaries $0,A$, and validated one-dimensional root searches. Numerical eigenvalue errors must also be enclosed when evaluating this bound.}
+        
 
 \paragraph{Overview of the phase transition}
     Let $\varphi_0$ be the normalized nonnegative minimizer of $E_{mf}$ whose uniqueness is proved in Theorem~\ref{thm:ground-uniqueness}. $\alpha_0=0$ is called the Mott phase and $\alpha_0>0$ the superfluid phase, following the mean-field description in \cite{PhysRevB.40.546,Dynamics_2025,GS_2026}. Let its density be $\rho_0 \coloneq \braket{\varphi_0, \mcN \varphi_0}$.
@@ -321,25 +320,73 @@ The symmetries of the model are described in the following lemma.
     \end{align*}
 
     \todo{Explain briefly how the numerical method: fixed point method}
-    \agent{We restrict the occupation basis to $\ket0,\ldots,\ket K$ and start from a positive source. At each step we compute the normalized positive ground vector of the resulting tridiagonal Hamiltonian and replace the source by its expectation of $a_K$. Theorem~\ref{thm:finite-fixedpoint} gives monotone convergence to the truncated minimizing order parameter. Its interval $I_{K,j}$ controls the total error relative to $\alpha_0$, accounting for both the unfinished iteration and the occupation cutoff. In practice one stops when a validated enclosure of this interval is sufficiently narrow, and increases $K$ if the cutoff error prevents the desired accuracy.}
+    \agent{We restrict the occupation basis to $\ket0,\ldots,\ket K$ and start from a positive source. At each step we compute the normalized positive ground vector of the resulting tridiagonal Hamiltonian and replace the source by its expectation of $a_{\le K}$. Theorem~\ref{thm:finite-fixedpoint} gives monotone convergence to the truncated minimizing order parameter. The interval $I_{\le K,j}$ from Proposition~\ref{prop:finite-error} controls the total error relative to $\alpha_0$, accounting for both the unfinished iteration and the occupation cutoff. In practice one stops when a validated enclosure of this interval is sufficiently narrow, and increases $K$ if the cutoff error prevents the desired accuracy.}
 
 
-    \agent{\begin{lem}[Second-order transition at $\mu=1/2$]\label{lem:half-integer-transition}
-        Fix $\mu=1/2$ and write $x\coloneq1/U$. The Mott phase is $0<x\leq1/6$ and the superfluid phase is $x>1/6$. With $\delta\coloneq x-1/6$, the minimizing quantities satisfy
+    \agent{\begin{lem}[Order of the phase transition]\label{lem:phase-transition-order}
+        In this statement, subscripts $(U,\mu)$ display the parameters in $V$, $\lambda$, $m$, and $\mcE$; write $\alpha_0(U,\mu)$ for the minimizing order parameter. Let $(U_c,\mu_c)$ be a point of the Mott--superfluid boundary with $0<U_c<\infty$, including the vacuum boundary. Then $\mu_c\notin\mbN$. In a neighborhood of this point, set
         \begin{align*}
-            &\alpha_0^2=\frac{54}{5}\delta+\mathcal O(\delta^2),\\
-            &\frac{\mcE(\alpha_0)}{U}
-              =-\frac12-\frac{27}{5}\delta^2+\mathcal O(\delta^3),
-              \qquad \delta\downarrow0.
+            &r(U,\mu)\coloneq m_{U,\mu}'(0)-1,\qquad
+              b(U,\mu)\coloneq\frac{\partial_\alpha^4\lambda_{U,\mu}(0)}{24}>0.
         \end{align*}
-        In the Mott phase, $\alpha_0=0$ and $\mcE(\alpha_0)/U=-1/2$. Hence the order parameter is continuous at the transition and has critical exponent $1/2$. The minimized energy divided by $U$ is continuously differentiable in $x$, but its second derivative jumps at $x=1/6$. With $\chi(0)\coloneq m'(0)$ in the Mott phase, one also has $\chi(\alpha_0)=\min\{6x,1\}$.
-    \end{lem}}
+        Uniformly in a sufficiently small neighborhood of $(U_c,\mu_c)$,
+        \begin{align}\label{eq:phase-local-normal-form}
+            &\alpha_0(U,\mu)^2
+               =\frac{r(U,\mu)_+}{2b(U,\mu)}
+                 +\mathcal O\bigl(r(U,\mu)_+^2\bigr),\notag\\
+            &\mcE_{U,\mu}(\alpha_0(U,\mu))
+               -V_{U,\mu}(\ceil{\mu}_+)
+               =-\frac{r(U,\mu)_+^2}{4b(U,\mu)}
+                 +\mathcal O\bigl(r(U,\mu)_+^3\bigr).
+        \end{align}
+        Thus these formulas apply along any continuous path through the boundary.
+
+        More precisely, let $t\mapsto(U(t),\mu(t))$ be a $C^2$ path through $(U_c,\mu_c)$ at $t=0$, and put
+        \begin{align*}
+            &c\coloneq\left.\frac{\mathrm d}{\mathrm dt}
+                     r(U(t),\mu(t))\right|_{t=0}>0,\qquad
+              b_c\coloneq b(U_c,\mu_c),\\
+            &e(t)\coloneq
+              \mcE_{U(t),\mu(t)}(\alpha_0(U(t),\mu(t))).
+        \end{align*}
+        The condition $c>0$ describes a transverse crossing from the Mott to the superfluid side; the opposite orientation is obtained by reversing $t$. As $t\to0$,
+        \begin{align}\label{eq:phase-transverse-path}
+            &\alpha_0(U(t),\mu(t))^2
+                 =\frac{c}{2b_c}t_++\mathcal O(t^2),\notag\\
+            &e(t)-V_{U(t),\mu(t)}(\ceil{\mu_c}_+)
+                 =-\frac{c^2}{4b_c}t_+^2+\mathcal O(|t|^3).
+        \end{align}
+        The order parameter has critical exponent $1/2$ along this path. The minimum energy $e$ is $C^1$ near zero, and
+        \begin{align*}
+            \lim_{t\downarrow0}e''(t)-\lim_{t\uparrow0}e''(t)
+                 =-\frac{c^2}{2b_c}.
+        \end{align*}
+        For $e(t)/U(t)$ the jump is $-c^2/(2U_cb_c)$.
+
+        For a tangential crossing, suppose instead that
+        $r(U(t),\mu(t))\sim c t^p$ as $t\downarrow0$ on the superfluid side, with some $c>0$ and $p>0$. Then
+        \begin{align*}
+            \alpha_0(U(t),\mu(t))
+              \sim\sqrt{\frac{c}{2b_c}}\,t^{p/2}.
+        \end{align*}
+        In particular, the exponent in an arbitrary path parameter need not be $1/2$.
+    \end{lem}
+
+\begin{corollary}[The plotted half-integer slice]\label{cor:half-integer-transition}
+    At $\mu=1/2$, write $x\coloneq1/U$ and $\delta\coloneq x-1/6$. The Mott phase is $0<x\leq1/6$ and the superfluid phase is $x>1/6$. As $\delta\downarrow0$,
+    \begin{align*}
+        &\alpha_0^2=\frac{54}{5}\delta+\mathcal O(\delta^2),\\
+        &\frac{\mcE(\alpha_0)}{U}
+            =-\frac12-\frac{27}{5}\delta^2+\mathcal O(\delta^3).
+    \end{align*}
+    In the Mott phase, $\alpha_0=0$ and $\mcE(\alpha_0)/U=-1/2$. Moreover, $\chi(\alpha_0)=\min\{6x,1\}$ with the continuous extension $\chi(0)\coloneq m'(0)$.
+\end{corollary}}
 
     \begin{figure}[H]
         \centering
         \begin{minipage}[t]{0.49\linewidth}
 
-            Lemma~\ref{lem:half-integer-transition} describes the transition shown in Figure~\ref{fig:horizontal-observables}. The order parameter $\alpha_0$ vanishes continuously with exponent $1/2$, whereas $\sqrt{\alpha_0}$ has exponent $1/4$. The scaled minimum energy is continuously differentiable, with a jump in its second derivative. These assertions concern the slice $\mu=1/2$.
+            Corollary~\ref{cor:half-integer-transition} describes the transition shown in Figure~\ref{fig:horizontal-observables}. The order parameter $\alpha_0$ vanishes continuously with exponent $1/2$, whereas $\sqrt{\alpha_0}$ has exponent $1/4$. The scaled minimum energy is continuously differentiable, with a jump in its second derivative. Lemma~\ref{lem:phase-transition-order} gives the corresponding result at every finite-$U$ boundary point and distinguishes transverse from tangential crossings.
 
             \vfill
 
@@ -361,8 +408,8 @@ The symmetries of the model are described in the following lemma.
     \begin{align*}
         m''(\alpha)\leq0,\qquad \alpha>0.
     \end{align*}
-    This can be proven on a neighbourhood of $\alpha = 0$ with second order perturbation theory but for $\alpha > 0$ both the authors and LLMs (as of 14/10/2026) where unsuccessfull in solving this question. Lemma~\ref{lem:ground-strict-convexity} establishes the strict decrease of $\chi(\alpha)=m(\alpha)/\alpha$. 
-    \agent{The second-order energy expansion determines $m'(0)$ but does not determine the sign of $m''$ near zero. In the nondegenerate case this requires the cubic coefficient of $m$, equivalently the fourth-order coefficient of $\lambda$. The degenerate case $\mu\in\mbN$ requires a separate expansion. Supply these calculations or weaken the local concavity claim. The dated account of unsuccessful attempts would fit better in research notes; the mathematical statement can simply record that global concavity remains open.}
+    For $\mu\notin\mbN$, Lemma~\ref{lem:ground-fourth-order} proves strict concavity near $\alpha=0$ by a fourth-order energy expansion, but for general $\alpha>0$ both the authors and LLMs (as of 14/10/2026) where unsuccessfull in solving this question. Lemma~\ref{lem:ground-strict-convexity} establishes the strict decrease of $\chi(\alpha)=m(\alpha)/\alpha$. 
+    \agent{Lemma~\ref{lem:ground-fourth-order} now establishes local strict concavity in the nondegenerate case. The degenerate case $\mu\in\mbN$ requires a separate expansion. The dated account of unsuccessful attempts would fit better in research notes; the mathematical statement can simply record that global concavity remains open.}
 
 
     The conjecture is motivated by the Griffiths--Hurst--Sherman (GHS) inequality for classical Ising ferromagnets with pair interactions. For a finite set $\Lambda$, spins $\sigma_x\in\{-1,1\}$, pair couplings $J_{xy}\geq0$, and a uniform external field $H$, let $\braket{\cdot}_{\beta,H}$ denote the Gibbs expectation at inverse temperature $\beta>0$ for the energy

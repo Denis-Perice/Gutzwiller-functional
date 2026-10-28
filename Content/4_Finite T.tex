@@ -504,11 +504,11 @@ Moreover, the Gibbs state  $\rho_{\beta,\alpha}\in\mathcal D_{\rm mf}$,
 We first establish compactness of the resolvent.
 Let
 \[
-P_K:=\sum_{n=0}^K|n\rangle\langle n|.
+P_{\le K}:=\sum_{n=0}^K|n\rangle\langle n|.
 \]
 For every $u\in\operatorname{Dom}(\mathcal N)$,
 \[
-\|(I-P_K)u\|^2
+\|(I-P_{\le K})u\|^2
 =
 \sum_{n>K}|u_n|^2
 \leq
@@ -517,7 +517,7 @@ For every $u\in\operatorname{Dom}(\mathcal N)$,
 \leq
 \frac{\|\mathcal Nu\|^2}{(K+1)^2}.
 \]
-Since $P_K$ has finite rank, this uniform approximation
+Since $P_{\le K}$ has finite rank, this uniform approximation
 on graph-norm bounded sets proves that
 $\operatorname{Dom}(\mathcal N)$ embeds compactly
 into $\ell^2$. Set $A_\alpha :=H_\alpha+B_\alpha+1$. The lower bound in \eqref{upperpluslowerbounds}  gives
@@ -581,15 +581,15 @@ Z_{\beta/2}(\alpha)
 \end{align*}
 We then get 
 %To justify the number expectation, let
-%$\mathcal N_K:=\mathcal NP_K$.
-%Since $\mathcal N_K$ is bounded,
+%$\mathcal N_{\le K}:=\mathcal NP_{\le K}$.
+%Since $\mathcal N_{\le K}$ is bounded,
 %\[
-%\operatorname{Tr}(\mathcal N_K^2\rho_{\beta,\alpha})
+%\operatorname{Tr}(\mathcal N_{\le K}^2\rho_{\beta,\alpha})
 %=
 %\frac1{Z_\beta(\alpha)}
 %\sum_{j\geq0}
 %e^{-\beta e_j(\alpha)}
-%\|\mathcal N_Ku_j\|^2.
+%\|\mathcal N_{\le K}u_j\|^2.
 %\]
 %Monotone convergence as $K\to\infty$ gives
 \[
@@ -1154,26 +1154,26 @@ matrix element, which will be crucial for proving the
 positivity of the correlation term.
 
 \paragraph{Finite-dimensional positivity}
-We introduce the orthogonal projection $P_K$
+We introduce the orthogonal projection $P_{\le K}$
 \begin{align} \label{projection}
-P_K:=\mathbf{1}_{\{S\leq K\}}
+P_{\le K}:=\mathbf{1}_{\{S\leq K\}}
 \end{align}
  onto the finite-dimensional subspace
 \begin{align}\label{finitedimensionHilbertspace}
-    \mathcal H_K:=P_K (\ell^2 \otimes \ell^2)
+    \mathcal H_{\le K}:=P_{\le K} (\ell^2 \otimes \ell^2)
 =\operatorname{span}\bigl\{
 |p,q\rangle : p+q\leq K
 \bigr\}.
 \end{align}
-The projected two-copy Hamiltonian, acting on $\mathcal H_K$, is
+The projected two-copy Hamiltonian, acting on $\mathcal H_{\le K}$, is
 \[
-{\mathbb H}_{\alpha,K}=P_K{\mathbb H}_\alpha P_K=D_K-T_K,
+{\mathbb H}_{\alpha,\le K}=P_{\le K}{\mathbb H}_\alpha P_{\le K}=D_{\le K}-T_{\le K},
 \]
-where $D_K$ is diagonal and $T_K$ is minus the off-diagonal part.
-Thus $(T_K)_{v,w}\geq0$ and $(T_K)_{v,v}=0$.
+where $D_{\le K}$ is diagonal and $T_{\le K}$ is minus the off-diagonal part.
+Thus $(T_{\le K})_{v,w}\geq0$ and $(T_{\le K})_{v,v}=0$.
 Denote
 \[
-E^K_\tau:=e^{-\tau{\mathbb H}_{\alpha,K}}.
+E^{\le K}_\tau:=e^{-\tau{\mathbb H}_{\alpha,\le K}}.
 \]
 
 
@@ -1182,16 +1182,16 @@ E^K_\tau:=e^{-\tau{\mathbb H}_{\alpha,K}}.
 \label{prop:finitepositivity}
 
 
-For $\tau\geq0$,   for all $v,w \in \mathcal H_K$,  
-%every entry of $E^K_\tau$ is nonnegative and
+For $\tau\geq0$,   for all $v,w \in \mathcal H_{\le K}$,  
+%every entry of $E^{\le K}_\tau$ is nonnegative and
 \begin{align*}
-&(E^K_\tau)_{v,w}=\langle v\vert E^K_\tau \vert w\rangle\geq 0,\\ &
-(E^K_\tau)_{v,v}= \langle v\vert E^K_\tau \vert v\rangle\geq e^{-\tau d_v}>0.
+&(E^{\le K}_\tau)_{v,w}=\langle v\vert E^{\le K}_\tau \vert w\rangle\geq 0,\\ &
+(E^{\le K}_\tau)_{v,v}= \langle v\vert E^{\le K}_\tau \vert v\rangle\geq e^{-\tau d_v}>0.
 \label{eq:zeropath}
 \end{align*}
 Moreover, for $K\geq2$ and $J, U,\tau, \alpha>0$,
 \begin{equation}
-(E^K_\tau)_{(0,2),(0,0)}=\langle 0,2\vert E^K_\tau \vert 0,0\rangle 
+(E^{\le K}_\tau)_{(0,2),(0,0)}=\langle 0,2\vert E^{\le K}_\tau \vert 0,0\rangle 
 \geq\frac{\sqrt2 U(J\alpha)^2}{6}\tau^3e^{-\tau d_*}>0,
 \label{eq:finitepath}
 \end{equation}
@@ -1200,28 +1200,28 @@ of $K$.
 \end{proposition}
 
 \begin{proof}
-Differentiate $e^{-(\tau-s)D_K}E^K_s$ with respect to $s$.  The two
-terms containing $D_K$ cancel and the result is
-$e^{-(\tau-s)D_K}T_KE^K_s$.  Integration gives
+Differentiate $e^{-(\tau-s)D_{\le K}}E^{\le K}_s$ with respect to $s$.  The two
+terms containing $D_{\le K}$ cancel and the result is
+$e^{-(\tau-s)D_{\le K}}T_{\le K}E^{\le K}_s$.  Integration gives
 \[
-E^K_\tau=e^{-\tau D_K}
- +\int_0^\tau e^{-(\tau-s)D_K}T_KE^K_s\,ds.
+E^{\le K}_\tau=e^{-\tau D_{\le K}}
+ +\int_0^\tau e^{-(\tau-s)D_{\le K}}T_{\le K}E^{\le K}_s\,ds.
 \]
 Iteration yields the Dyson expansion in the finite dimension
 \begin{align}
-E^K_\tau=e^{-\tau D_K}
+E^{\le K}_\tau=e^{-\tau D_{\le K}}
 +\sum_{j\geq1}\int_{0<t_1<\cdots<t_j<\tau}
-&e^{-(\tau-t_j)D_K}T_K e^{-(t_j-t_{j-1})D_K}
-\cdots T_K e^{-t_1D_K}\,dt_1\cdots dt_j.
+&e^{-(\tau-t_j)D_{\le K}}T_{\le K} e^{-(t_j-t_{j-1})D_{\le K}}
+\cdots T_{\le K} e^{-t_1D_{\le K}}\,dt_1\cdots dt_j.
 \label{eq:dyson}
 \end{align}
 For $j=1$ the integrand is
-$e^{-(\tau-t_1)D_K}T_Ke^{-t_1D_K}$.
-%The last factor $e^{-t_1D_K}$ is the free evolution from time zero to
+$e^{-(\tau-t_1)D_{\le K}}T_{\le K}e^{-t_1D_{\le K}}$.
+%The last factor $e^{-t_1D_{\le K}}$ is the free evolution from time zero to
 %the earliest insertion time.
 The $j$th term has norm at most
 \[
-e^{\tau\|D_K\|}\|T_K\|^j\frac{\tau^j}{j!}.
+e^{\tau\|D_{\le K}\|}\|T_{\le K}\|^j\frac{\tau^j}{j!}.
 \]
 %Indeed, the lengths of the $j+1$ exponential intervals add to $\tau$,
 %and the ordered time simplex has volume $\tau^j/j!.
@@ -1231,11 +1231,11 @@ So, the resulting series converges absolutely in norm.
 The remainder after $j$ substitutions is
 bounded by
 \[
-e^{\tau(\|D_K\|+\|T_K\|)}
-\frac{(\tau\|T_K\|)^{j+1}}{(j+1)!},
+e^{\tau(\|D_{\le K}\|+\|T_{\le K}\|)}
+\frac{(\tau\|T_{\le K}\|)^{j+1}}{(j+1)!},
 \]
 which tends to zero. Each diagonal exponential has strictly positive diagonal entries and
-zero off-diagonal entries.  Every entry of $T_K$ is nonnegative.
+zero off-diagonal entries.  Every entry of $T_{\le K}$ is nonnegative.
 Matrix multiplication, summation, and integration preserve entrywise
 nonnegativity.  This proves positivity and the zero-insertion bound.  These are entrywise statements. To prove \eqref{eq:finitepath}, select  the path
 \[
@@ -1244,11 +1244,11 @@ nonnegativity.  This proves positivity and the zero-insertion bound.  These are 
 \]
 Then, using the positivity of the pointwise entries, we get 
 \begin{align}
- (E^K_\tau)_{(0,2),(0,0)} \geq \int_{0<t_1<t_2<t_3<\tau}
-& \left ( e^{-(\tau-t_3)D_K}T_K e^{-(t_3-t_{2})D_K} T_k e^{-(t_2-t_{1})D_K}
- T_K e^{-t_1D_K} \right )_{(0,2),(0,0)}\,dt_1dt_2 dt_3.
+ (E^{\le K}_\tau)_{(0,2),(0,0)} \geq \int_{0<t_1<t_2<t_3<\tau}
+& \left ( e^{-(\tau-t_3)D_{\le K}}T_{\le K} e^{-(t_3-t_{2})D_{\le K}} T_{\le K} e^{-(t_2-t_{1})D_{\le K}}
+ T_{\le K} e^{-t_1D_{\le K}} \right )_{(0,2),(0,0)}\,dt_1dt_2 dt_3.
 \end{align}
-Its three $T_K$ coefficients are
+Its three $T_{\le K}$ coefficients are
 \[
 \sqrt2 J\alpha,\qquad 2J\alpha,\qquad U/2.
 \]
@@ -1260,7 +1260,7 @@ are
 all at most $d_*$.  In general, insertions of the basis identity into
 \eqref{eq:dyson} show that a path $(v_0,\ldots,v_j)$ contributes
 \begin{equation}
-\left(\prod_{k=1}^j(T_K)_{v_k,v_{k-1}}\right)
+\left(\prod_{k=1}^j(T_{\le K})_{v_k,v_{k-1}}\right)
 \int_{0<t_1<\cdots<t_j<\tau}
 \exp\left(-\sum_{k=0}^j(t_{k+1}-t_k)d_{v_k}\right)
 \,dt_1\cdots dt_j,
@@ -1275,10 +1275,10 @@ All other paths have nonnegative contributions.  This proves the bound.
 {\color{blue} 
 \begin{proposition}[A finite trace with a strictly positive summand]
 \label{prop:finitetrace}
-Let $c_K=P_KcP_K$ and $K\geq2$.  For $\tau>0$, $\sigma\geq0$, and
+Let $c_{\le K}=P_{\le K}cP_{\le K}$ and $K\geq2$.  For $\tau>0$, $\sigma\geq0$, and
 $\alpha>0$,
 \begin{equation}
-\operatorname{Tr}_{\mathcal H_K}(E^K_\tau c_KE^K_\sigma c_K)
+\operatorname{Tr}_{\mathcal H_{\le K}}(E^{\le K}_\tau c_{\le K}E^{\le K}_\sigma c_{\le K})
 \geq\frac{U(J\alpha)^2}{3}\tau^3e^{-(\tau+\sigma)d_*}>0.
 \label{eq:finitetrace}
 \end{equation}
@@ -1287,20 +1287,20 @@ $\alpha>0$,
 \begin{proof}
 In a finite basis,  the trace is exactly
 \[
-\sum_{i,j,k,\ell}(E^K_\tau)_{i,j}(c_K)_{j,k}
-                    (E^K_\sigma)_{k,\ell}(c_K)_{\ell,i}.
+\sum_{i,j,k,\ell}(E^{\le K}_\tau)_{i,j}(c_{\le K})_{j,k}
+                    (E^{\le K}_\sigma)_{k,\ell}(c_{\le K})_{\ell,i}.
 \]
 Every summand is nonnegative. Select special values
 \[
 i=(0,2),\quad j=(0,0),\quad k=\ell=(0,1).
 \]
-The coefficients $ (c_K)_{ j,k}$ and $(c_K)_{ \ell , i } $ are respectively $1$ and $\sqrt2$, so this term is
+The coefficients $ (c_{\le K})_{ j,k}$ and $(c_{\le K})_{ \ell , i } $ are respectively $1$ and $\sqrt2$, so this term is
 \[
-\sqrt2(E^K_\tau)_{(0,2),(0,0)}
-         (E^K_\sigma)_{(0,1),(0,1)}.
+\sqrt2(E^{\le K}_\tau)_{(0,2),(0,0)}
+         (E^{\le K}_\sigma)_{(0,1),(0,1)}.
 \]
 Apply \eqref{eq:finitepath} and
-$(E^K_\sigma)_{(0,1),(0,1)}\geq e^{-\sigma(J-\mu)}
+$(E^{\le K}_\sigma)_{(0,1),(0,1)}\geq e^{-\sigma(J-\mu)}
 \geq e^{-\sigma d_*}$.
 \end{proof}
 }
@@ -1360,7 +1360,7 @@ Using the bounds \eqref{lowebds} and \eqref{upperbds} in \eqref{eq:two-pre}, we 
 \label{prop:recovery}
 Fix $\alpha \geq0$. Then for every $\tau>0$,
 \begin{equation}
-E^K_\tau=e^{-\tau {\mathbb H}_{\alpha,K}}P_K
+E^{\le K}_\tau=e^{-\tau {\mathbb H}_{\alpha,\le K}}P_{\le K}
 \longrightarrow E_\tau =e^{-\tau {\mathbb H}_{\alpha }}
 \quad\text{strongly as }K\to\infty.
 \label{eq:semigroupconv}
@@ -1430,11 +1430,11 @@ form norm, satisfies
 \]
 Hence, for every $K$, tails are uniformly small
 \[
-\|(I-P_K)u\|^2
+\|(I-P_{\le K})u\|^2
 =\sum_{p+q>K}|u_{p,q}|^2
 \leq\frac{16}{U(K+2)^2}.
 \]
- Since $P_K$ has finite
+ Since $P_{\le K}$ has finite
 rank, this proves the compactness of the embedding
 $\operatorname{Dom}(A_\alpha^{1/2})
 \hookrightarrow\mathcal \ell^2 \otimes \ell^2$,
@@ -1458,18 +1458,18 @@ has multiplicity $k+1$.
 \vskip 2mm
 \noindent\underline{\textit{Step 3. Galerkin approximation and convergence of the projected  resolvent.}}
 \vskip 2mm
-\noindent Recall that the projection $P_K$ and the finite-dimensional
-subspace $\mathcal H_K$ are defined in
+\noindent Recall that the projection $P_{\le K}$ and the finite-dimensional
+subspace $\mathcal H_{\le K}$ are defined in
 \eqref{projection} and \eqref{finitedimensionHilbertspace},
 respectively. We define the Galerkin approximation of $A_\alpha$ by
 \[
-A_{\alpha,K}:=\left.P_KA_\alpha P_K\right|_{\mathcal H_K}.
+A_{\alpha,\le K}:=\left.P_{\le K}A_\alpha P_{\le K}\right|_{\mathcal H_{\le K}}.
 \]
-Since $A_\alpha\geq I$, we also have $A_{\alpha,K}\geq I$ on
-$\mathcal H_K$. So, for every $\lambda\geq0$,
+Since $A_\alpha\geq I$, we also have $A_{\alpha,\le K}\geq I$ on
+$\mathcal H_{\le K}$. So, for every $\lambda\geq0$,
 \begin{align}
 \label{eq:resolvent_bounds}
-\|(A_{\alpha,K}+\lambda)^{-1}\|
+\|(A_{\alpha,\le K}+\lambda)^{-1}\|
 \leq\frac{1}{1+\lambda},
 \qquad
 \|(A_\alpha+\lambda)^{-1}\|
@@ -1479,20 +1479,20 @@ Our goal is to establish the strong convergence of the
 projected  resolvents
 \begin{equation}
 \label{eq:resolvent-limit}
-B_K:=(A_{\alpha,K}+\lambda)^{-1}P_K
+B_{\le K}:=(A_{\alpha,\le K}+\lambda)^{-1}P_{\le K}
 \xrightarrow[K\to\infty]{\mathrm{strongly}}
 B:=(A_\alpha+\lambda)^{-1}.
 \end{equation}
 More precisely, for every fixed
 $g\in\ell^2\otimes\ell^2$, we aim to prove
 \[
-\|B_Kg-Bg\|\longrightarrow0
+\|B_{\le K}g-Bg\|\longrightarrow0
 \qquad\text{as }K\to\infty.
 \]
-Equivalently, setting $u:=Bg$ and $u_K:=B_Kg$,
+Equivalently, setting $u:=Bg$ and $u_{\le K}:=B_{\le K}g$,
 it suffices to show that
 \begin{align}\label{equivconv}
-\|u_K-u\|\longrightarrow0
+\|u_{\le K}-u\|\longrightarrow0
 \qquad\text{as }K\to\infty.
 \end{align}
 To establish the  convergence in \eqref{equivconv},
@@ -1514,51 +1514,51 @@ together with the associated norm
 %$\operatorname{Dom}(A^{1/2})=\operatorname{Dom}(M)$
 %and that $A\ge I$, so $q_\lambda$ defines an
 %inner product on $\operatorname{Dom}(M)$.
-By the operator equations $(A_\alpha+\lambda)u=g$ and $(A_{\alpha,K}+\lambda)u_K=P_Kg$, we have
+By the operator equations $(A_\alpha+\lambda)u=g$ and $(A_{\alpha,\le K}+\lambda)u_{\le K}=P_{\le K}g$, we have
 \begin{align}
 q_\lambda(v,u)&=\langle v,g\rangle\qquad(v\in\operatorname{Dom}(S)),\label{eq:var-full}\\
-q_\lambda(v,u_K)&=\langle v,g\rangle\qquad(v\in\mathcal H_K).\label{eq:var-cut}
+q_\lambda(v,u_{\le K})&=\langle v,g\rangle\qquad(v\in\mathcal H_{\le K}).\label{eq:var-cut}
 \end{align}
-The first identity uses $u\in\operatorname{Dom}(A)$; the second uses that finite-support vectors belong to $\operatorname{Dom}(A)$ and $P_Kv=v$. In particular, subtracting
+The first identity uses $u\in\operatorname{Dom}(A)$; the second uses that finite-support vectors belong to $\operatorname{Dom}(A)$ and $P_{\le K}v=v$. In particular, subtracting
 \eqref{eq:var-cut} from \eqref{eq:var-full}
 yields the Galerkin orthogonality relation
 \begin{align}
 \label{eq:galerkin-orthogonality}
-q_\lambda(v,u-u_K)=0,
-\qquad v\in\mathcal H_K,
+q_\lambda(v,u-u_{\le K})=0,
+\qquad v\in\mathcal H_{\le K},
 \end{align}
 which is the key ingredient in proving the
 strong convergence of the projected resolvents.
-Thus $u-u_K$ is orthogonal to the finite cutoff space with respect to $q_\lambda$, not necessarily with respect to the original $\ell^2$ inner product. For any $w\in\mathcal H_K$,
+Thus $u-u_{\le K}$ is orthogonal to the finite cutoff space with respect to $q_\lambda$, not necessarily with respect to the original $\ell^2$ inner product. For any $w\in\mathcal H_{\le K}$,
 \[
-u-w=(u-u_K)+(u_K-w),\qquad u_K-w\in\mathcal H_K.
+u-w=(u-u_{\le K})+(u_{\le K}-w),\qquad u_{\le K}-w\in\mathcal H_{\le K}.
 \]
 The two terms are $q_\lambda$-orthogonal by \eqref{eq:galerkin-orthogonality}. By Pythagoras,
 \[
-\|u-w\|_{q_\lambda}^2=\|u-u_K\|_{q_\lambda}^2+\|u_K-w\|_{q_\lambda}^2
-\ge\|u-u_K\|_{q_\lambda}^2.
+\|u-w\|_{q_\lambda}^2=\|u-u_{\le K}\|_{q_\lambda}^2+\|u_{\le K}-w\|_{q_\lambda}^2
+\ge\|u-u_{\le K}\|_{q_\lambda}^2.
 \]
-Choosing $w=P_Ku$ therefore gives
+Choosing $w=P_{\le K}u$ therefore gives
 \begin{equation}
-\|u-u_K\|_{q_\lambda}\le\|u-P_Ku\|_{q_\lambda}.
+\|u-u_{\le K}\|_{q_\lambda}\le\|u-P_{\le K}u\|_{q_\lambda}.
 \label{eq:best}
 \end{equation}
-This does not assert $u_K=P_Ku$: the former is the $q_\lambda$-orthogonal projection of $u$, whereas $P_Ku$ is the original Hilbert-space orthogonal projection. Since $u=(A_\alpha+\lambda)^{-1}g\in\operatorname{Dom}(S)$, we have
+This does not assert $u_{\le K}=P_{\le K}u$: the former is the $q_\lambda$-orthogonal projection of $u$, whereas $P_{\le K}u$ is the original Hilbert-space orthogonal projection. Since $u=(A_\alpha+\lambda)^{-1}g\in\operatorname{Dom}(S)$, we have
 \[
-\|(S+1)(u-P_Ku)\|^2
+\|(S+1)(u-P_{\le K}u)\|^2
 =\sum_{p+q>K}(p+q+1)^2|u_{p,q}|^2
 \longrightarrow0.
 \]
 By the upper bound in \eqref{eq:form_norm_equivalence},
 \[
-\|u-P_Ku\|_{q_\lambda}^2
-\leq\left(\frac{7U}{8}+4B_\alpha+1+\lambda\right)\|(S+1)(u-P_Ku)\|^2
+\|u-P_{\le K}u\|_{q_\lambda}^2
+\leq\left(\frac{7U}{8}+4B_\alpha+1+\lambda\right)\|(S+1)(u-P_{\le K}u)\|^2
 \longrightarrow0.
 \]
 Hence, \eqref{eq:best} implies
-$\|u-u_K\|_{q_\lambda}\to0$.
+$\|u-u_{\le K}\|_{q_\lambda}\to0$.
 Since $A_\alpha\geq I$, this also yields
-$\|u-u_K\|\to0$. As $g$ is arbitrary, we conclude \eqref{eq:resolvent-limit}.
+$\|u-u_{\le K}\|\to0$. As $g$ is arbitrary, we conclude \eqref{eq:resolvent-limit}.
 
 
 
@@ -1572,7 +1572,7 @@ $\|u-u_K\|\to0$. As $g$ is arbitrary, we conclude \eqref{eq:resolvent-limit}.
 \vskip 2mm
 
 \noindent
-By \eqref{eq:resolvent-limit}, $B_K\to B$ strongly, and their
+By \eqref{eq:resolvent-limit}, $B_{\le K}\to B$ strongly, and their
 spectra lie in $[0,(1+\lambda)^{-1}]$. For $\tau>0$, let
 \[
 F_\tau(y):=
@@ -1583,34 +1583,34 @@ e^{-\tau(y^{-1}-\lambda)}, & y>0,\\
 \]
 Since $F_\tau$ is continuous on $[0,(1+\lambda)^{-1}]$,
 the continuous functional calculus and strong convergence
-of the uniformly bounded operators $B_K$ imply
+of the uniformly bounded operators $B_{\le K}$ imply
 \[
-F_\tau(B_K)\xrightarrow[K\to\infty]{\mathrm{strongly}}F_\tau(B).
+F_\tau(B_{\le K})\xrightarrow[K\to\infty]{\mathrm{strongly}}F_\tau(B).
 \]
 By the spectral theorem,
 \[
-F_\tau(B_K)=e^{-\tau A_{\alpha,K}}P_K,
+F_\tau(B_{\le K})=e^{-\tau A_{\alpha,\le K}}P_{\le K},
 \qquad
 F_\tau(B)=e^{-\tau A_\alpha}.
 \]
 Consequently,
 \[
-e^{-\tau A_{\alpha,K}}P_K
+e^{-\tau A_{\alpha,\le K}}P_{\le K}
 \xrightarrow[K\to\infty]{\mathrm{strongly}}
 e^{-\tau A_\alpha}.
 \]
 Finally, using
 $A_\alpha=\mathbb H_\alpha +C_\alpha $ and
-$A_{\alpha,K}=\mathbb H_{\alpha,K}+C_\alpha$,
+$A_{\alpha,\le K}=\mathbb H_{\alpha,\le K}+C_\alpha$,
 we obtain
 \begin{equation}
-e^{-\tau \mathbb H_{\alpha,K}}P_K
+e^{-\tau \mathbb H_{\alpha,\le K}}P_{\le K}
 \xrightarrow[K\to\infty]{\mathrm{strongly}}
 e^{-\tau\mathbb H_\alpha},
 \qquad \tau>0.
 \label{eq:heat-limit}
 \end{equation}
-The convergence also holds at $\tau=0$, since $P_K\to I$ strongly. Thus a fixed matrix entry converges. If each cutoff entry is nonnegative, the limit is nonnegative.
+The convergence also holds at $\tau=0$, since $P_{\le K}\to I$ strongly. Thus a fixed matrix entry converges. If each cutoff entry is nonnegative, the limit is nonnegative.
 
 \end{proof}
 
@@ -1625,11 +1625,11 @@ unbounded operator $c$ with its finite-dimensional truncations,
 while keeping the full heat kernels $E_\tau$ unchanged. For $K\geq 1$,
 let
 \[
-c_K:=P_KcP_K=cP_K,
+c_{\le K}:=P_{\le K}cP_{\le K}=cP_{\le K},
 \]
 and consider the truncated correlation
 \[
-\operatorname{Tr}(E_\tau c_KE_\sigma c_K).
+\operatorname{Tr}(E_\tau c_{\le K}E_\sigma c_{\le K}).
 \]
 We will show that these traces converge to
 \[
@@ -1646,7 +1646,7 @@ $E_\tau cE_\sigma c$ admits a trace-class
 extension. Moreover,
 \begin{equation}
 \label{eq:trace-recovery}
-\operatorname{Tr}(E_\tau c_KE_\sigma c_K)
+\operatorname{Tr}(E_\tau c_{\le K}E_\sigma c_{\le K})
 \longrightarrow
 \operatorname{Tr}(E_\tau cE_\sigma c)
 \qquad\text{as }K\to\infty.
@@ -1696,17 +1696,17 @@ In particular, $E_\tau cE_\sigma c$
 is trace class whenever $\tau,\sigma>0$.
 We now prove convergence of the truncated traces.
 Since $E_sc$ is Hilbert--Schmidt and
-$P_K\to I$ strongly, we have
+$P_{\le K}\to I$ strongly, we have
 \begin{equation}
 \label{eq:HS-right}
-\|E_s(c_K-c)\|_2
-=\|E_sc(I-P_K)\|_2
+\|E_s(c_{\le K}-c)\|_2
+=\|E_sc(I-P_{\le K})\|_2
 \longrightarrow0.
 \end{equation}
-Similarly, using $c_K=cP_K$, we obtain
+Similarly, using $c_{\le K}=cP_{\le K}$, we obtain
 \begin{align}
-\|(c_K-c)E_s\|_2^2
-&=\|c(I-P_K)E_s\|_2^2 \notag\\
+\|(c_{\le K}-c)E_s\|_2^2
+&=\|c(I-P_{\le K})E_s\|_2^2 \notag\\
 &=\sum_{p+q>K}
 q\,\|E_s|p,q\rangle\|^2
 \longrightarrow0,
@@ -1722,15 +1722,15 @@ For $\tau,\sigma>0$, the Hilbert--Schmidt
 product inequality gives
 \begin{align*}
 &\left|
-\operatorname{Tr}(E_\tau c_KE_\sigma c_K)
+\operatorname{Tr}(E_\tau c_{\le K}E_\sigma c_{\le K})
 -\operatorname{Tr}(E_\tau cE_\sigma c)
 \right|\\
 &\quad\leq
-\|E_\tau c_K-E_\tau c\|_2
-\|E_\sigma c_K\|_2\\
+\|E_\tau c_{\le K}-E_\tau c\|_2
+\|E_\sigma c_{\le K}\|_2\\
 &\qquad+
 \|E_\tau c\|_2
-\|E_\sigma c_K-E_\sigma c\|_2.
+\|E_\sigma c_{\le K}-E_\sigma c\|_2.
 \end{align*}
 The right-hand side tends to zero by
 \eqref{eq:HS-right}, proving
@@ -1751,12 +1751,12 @@ The factorization
 \]
 then shows that $(c^*)^2E_\tau$
 is trace class. Taking adjoints gives a
-trace-class extension of $E_\tau c^2$. Since $c_K^2=c^2P_K$, we have $E_\tau c_K^2=(E_\tau c^2)P_K$.
-The strong convergence $P_K\to I$ and
+trace-class extension of $E_\tau c^2$. Since $c_{\le K}^2=c^2P_{\le K}$, we have $E_\tau c_{\le K}^2=(E_\tau c^2)P_{\le K}$.
+The strong convergence $P_{\le K}\to I$ and
 the trace-class property of $E_\tau c^2$
 imply
 \[
-\|E_\tau c_K^2-E_\tau c^2\|_1
+\|E_\tau c_{\le K}^2-E_\tau c^2\|_1
 \longrightarrow0,
 \]
 which proves \eqref{eq:trace-recovery}
@@ -1767,11 +1767,11 @@ cE_\sigma c
 \]
 Both factors are Hilbert--Schmidt, so their
 product is trace class. The corresponding
-factorization with $c_K$, together with
+factorization with $c_{\le K}$, together with
 \eqref{eq:HS-right} and \eqref{eq:HS-left},
 gives
 \[
-\|c_KE_\sigma c_K-cE_\sigma c\|_1
+\|c_{\le K}E_\sigma c_{\le K}-cE_\sigma c\|_1
 \longrightarrow0.
 \]
 This completes the proof.
@@ -1813,9 +1813,9 @@ More precisely, for $\tau>0$ and $\sigma\geq0$,
 For every $K$, the truncated correlation can
 be expanded in the $(b,c)$-number basis as
 \[
-\operatorname{Tr}(E_\tau c_KE_\sigma c_K)
+\operatorname{Tr}(E_\tau c_{\le K}E_\sigma c_{\le K})
 =
-\sum_{i,j,k,\ell\in\mathcal H_K}
+\sum_{i,j,k,\ell\in\mathcal H_{\le K}}
 (E_\tau)_{i,j}\,c_{j,k}\,
 (E_\sigma)_{k,\ell}\,c_{\ell,i}.
 \]
