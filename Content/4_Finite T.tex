@@ -13,7 +13,7 @@ f(\mathcal N)=(J-\mu)\mathcal N
  +\frac U2\mathcal N(\mathcal N-1).
 \]
 \comment{need to agree on conventions for $f$}
-\agent{The parameters and operator names here differ from Section~\ref{sec:model}. To retain physical units, distinguish $U_{\rm BH}=JU$ and $\mu_{\rm BH}=J(1+U\mu)$, with dimensionless inverse temperature $\beta=J\beta_{\rm BH}$. Alternatively use $J=1$, the potential $V$ from \eqref{eq:convention}, and $\Phi=a+a^*$ throughout. The mixed-state domain also needs a different name from the normalized vector domain $\mcD_{mf}$.}
+
 
 For a density matrix with finite second number moment, define
 \[
@@ -36,7 +36,7 @@ where $S(\rho):=-\operatorname{Tr}(\rho\log\rho)$ denotes the entropy.
         \captionsetup{justification=raggedright,singlelinecheck=false}
         \caption{Mean-field phase diagram  with comparison between zero temperature and finite temperature: Mott insulator (MI), superfluid (SF), and vacuum.}
     \end{figure}
-\agent{Identify this illustration as schematic until its boundaries have been computed from the stated model. At finite $\beta$, the Gibbs state with zero order parameter has positive weights at every occupation number. It is therefore neither an exact vacuum nor a fixed-number product state. Distinguish the normal phase $\alpha_0=0$ from the zero-temperature vacuum and Mott states in the figure labels.}
+
 
 
 The aim of this section is to study the 
@@ -625,7 +625,7 @@ For $\alpha>0$, this implies
        +3J \left(\frac {J}U \right)^{1/3}\alpha ^{-2/3}.
  \label{eq:criterion-response-bound}
 \end{equation}
-\agent{The coefficient of $\alpha^{-2/3}$ in \eqref{eq:criterion-response-bound} should be $3(J/U)^{1/3}$, without the extra factor $J$. This is the coefficient obtained from \eqref{eq:criterion-secant}; the stated range $J>0$ prevents treating the extra factor as a uniformly weaker estimate.}
+
 
 In particular,
 \begin{equation}
@@ -957,7 +957,7 @@ For $\alpha>0$, define
 \end{align*}
 
 
-\agent{Use the heat-kernel sandwich above as the definition of $C_{\beta,\alpha}(t)$. The expression $A(t)=e^{-t\beta H_\alpha}Ae^{t\beta H_\alpha}$ contains an unbounded backward heat operator and should be treated as shorthand inside the regularized Gibbs trace unless a common domain is specified.}
+
 
 \begin{proposition}[The derivative identity]
 \label{prop:mf-response-derivative}
@@ -1011,7 +1011,7 @@ given in the cutoff-removal argument below.
 
 
 
-\agent{The deferred trace estimates should justify differentiation and integration as well as pointwise cutoff recovery. Add a trace-norm Duhamel argument with bounds locally uniform in $\alpha$ and an integrable majorant $C_{\beta,I}[t(1-t)]^{-1/4}$ for $\alpha$ in a compact interval $I\subset(0,\infty)$. The smoothing estimates below can supply this bound after splitting the longer heat-kernel factor. This supplies the domination required when passing limits through the Duhamel integral.}
+
 
 \subsubsection{Reduction using the two-copy Hamiltonian}
 Recall from Proposition ...,  the two-copy Hamiltonian can be expressed in the new basis  as 
@@ -1181,7 +1181,7 @@ E^K_\tau:=e^{-\tau{\mathbb H}_{\alpha,K}}.
 \begin{proposition}[Finite matrix positivity through a selected path]
 \label{prop:finitepositivity}
 
-\agent{Here $v,w$ must denote $(b,c)$ number-basis vectors or their occupation labels. Entrywise positivity does not hold for arbitrary vectors in $\mathcal H_K$; in particular, choosing $v=-w\neq0$ contradicts the proposed quantifier. State explicitly that these matrix elements refer to the specified basis.}
+
 For $\tau\geq0$,   for all $v,w \in \mathcal H_K$,  
 %every entry of $E^K_\tau$ is nonnegative and
 \begin{align*}

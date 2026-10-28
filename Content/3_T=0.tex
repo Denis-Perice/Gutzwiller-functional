@@ -15,7 +15,7 @@
         \alpha^2+\scp{\varphi}{h(\alpha)\varphi}
         =E_{mf}(\varphi)+\abs{\alpha-\alpha_\varphi}^2.
     \end{align}
-    The right-hand side is bounded below by $\inf_{\varphi\in\mcD_{mf}}E_{mf}(\varphi)$. Conversely, any $\varphi$ can be gauge rotated so that its order parameter is nonnegative, after which taking $\alpha\coloneq\alpha_\varphi$ makes the square vanish. Taking both infima and using the variational principle for $h(\alpha)$, whose spectral properties are established independently in Lemma~\ref{prop:ground-linear}, yields
+    The right-hand side is bounded below by $\inf_{\varphi\in\mcD_{mf}}E_{mf}(\varphi)$. Conversely, any $\varphi$ can be gauge rotated so that its order parameter is nonnegative, after which taking $\alpha\coloneq\alpha_\varphi$ makes the square vanish. Taking both infima and using the variational principle for $h(\alpha)$, whose spectral properties are established independently in Proposition~\ref{prop:ground-linear}, yields
     \begin{align*}
         \inf_{\varphi\in\mcD_{mf}}E_{mf}(\varphi)
         =\inf_{\alpha\geq0}\left(\alpha^2+
@@ -43,6 +43,14 @@
         =\inf_{\alpha\geq0}\mcE(\alpha).
     \end{align*}
     Equality proves that $\alpha_\psi$ minimizes $\mcE$ and that $\psi$ attains the ground energy of $h(\alpha_\psi)$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:model-gauge}]
+    The unitary $e^{i\theta\mcN}$ preserves $\mcD(\mcN)$ and normalization. On finite sums of occupation vectors, and then on $\mcD(\mcN)$ by continuity in its graph norm,
+    \begin{align*}
+        e^{-i\theta\mcN}ae^{i\theta\mcN}=e^{i\theta}a.
+    \end{align*}
+    Taking its expectation in $\varphi$ proves the order-parameter identity in \eqref{eq:model-gauge}. Moreover, $e^{i\theta\mcN}$ commutes with $V(\mcN)$ as a quadratic form, and multiplication of $\alpha_\varphi$ by $e^{i\theta}$ preserves its modulus. Formula~\eqref{eq:model-functional} therefore gives the asserted energy invariance.
 \end{proof}
 
 \subsection{The linear ground state}\label{sec:ground-linear}
@@ -168,7 +176,7 @@
     \end{align}
 \end{proposition}
 \begin{proof}
-    By Lemma~\ref{prop:ground-linear}, the ground eigenvalue is simple and isolated, so $R_\alpha$ is well-defined and bounded. Fix $\alpha>0$ and write $h\coloneq h(\alpha)$, $\lambda\coloneq\lambda(\alpha)$, $\varphi\coloneq\varphi(\alpha)$, and $m\coloneq m(\alpha)$. On $\ell^2\otimes\ell^2$, introduce
+    By Proposition~\ref{prop:ground-linear}, the ground eigenvalue is simple and isolated, so $R_\alpha$ is well-defined and bounded. Fix $\alpha>0$ and write $h\coloneq h(\alpha)$, $\lambda\coloneq\lambda(\alpha)$, $\varphi\coloneq\varphi(\alpha)$, and $m\coloneq m(\alpha)$. On $\ell^2\otimes\ell^2$, introduce
     \begin{align*}
         &a_1\coloneq a\otimes1,\qquad a_2\coloneq1\otimes a,\\
         &\mathbb H\coloneq h\otimes1+1\otimes h,\qquad
@@ -464,15 +472,30 @@
 
     By Lemma~\ref{lem:ground-reduction}, every normalized ground state $\psi$ of $h(\alpha_0)$ is a nonlinear minimizer and satisfies the self-consistency relation $\alpha_\psi=\alpha_0$.
 
-    When $\alpha_0>0$, Lemma~\ref{prop:ground-linear} gives a unique normalized positive ground state $\varphi_0\coloneq\varphi(\alpha_0)$. When $\alpha_0=0$, Lemma~\ref{lem:ground-phase-criterion} excludes degeneracy of $h(0)$. By the minimizing-integer characterization in Lemma~\ref{lem:ground-zero-response}, its unique normalized nonnegative ground state is therefore $\varphi_0\coloneq\ket{\ceil{\mu}_+}$.
+    When $\alpha_0>0$, Proposition~\ref{prop:ground-linear} gives a unique normalized positive ground state $\varphi_0\coloneq\varphi(\alpha_0)$. When $\alpha_0=0$, Lemma~\ref{lem:ground-phase-criterion} excludes degeneracy of $h(0)$. By the minimizing-integer characterization in Lemma~\ref{lem:ground-zero-response}, its unique normalized nonnegative ground state is therefore $\varphi_0\coloneq\ket{\ceil{\mu}_+}$.
+
+    To recover the stated phase boundary, suppose first that $\mu<0$. Formula~\eqref{eq:ground-zero-response} gives
+    \begin{align*}
+        m'(0)\leq1
+        \quad\Longleftrightarrow\quad
+        -\frac1{U\mu}\leq1
+        \quad\Longleftrightarrow\quad
+        \mu\leq-\frac1U.
+    \end{align*}
+    If $\mu>0$ is not an integer, set $x\coloneq\mu-\floor{\mu}\in(0,1)$. Then $\ceil{\mu}-\mu=1-x$, $\mu-\ceil{\mu}+1=x$, and $\mu+1=\ceil{\mu}+x$, so
+    \begin{align*}
+        m'(0)\leq1
+        \quad\Longleftrightarrow\quad
+        \frac1U\leq\frac{x(1-x)}{\ceil{\mu}+x}
+        =\mcL_{\ceil{\mu}}(x).
+    \end{align*}
+    If $\mu\in\mbN$, Lemma~\ref{lem:ground-phase-criterion} gives $\alpha_0>0$. Condition~\eqref{eq:lobes} is then false: for $\mu=0$ both alternatives are excluded, and for $\mu\geq1$ the lobe height at $x=0$ is zero. Thus \eqref{eq:lobes} is precisely the condition $\alpha_0=0$, including the phase boundary.
 
     Finally, let $\varphi$ be any complex nonlinear minimizer. Choose a gauge rotation so that $\psi\coloneq e^{-i\theta\mcN}\varphi$ has $\alpha_\psi\geq0$. Lemma~\ref{lem:ground-reduction} implies that $\alpha_\psi$ minimizes $\mcE$ and that $\psi$ is a ground state of $h(\alpha_\psi)$. By uniqueness of the minimizing order parameter, $\alpha_\psi=\alpha_0$, and the ground eigenvalue of $h(\alpha_0)$ is simple in both cases considered above. Hence $\psi=e^{i\gamma}\varphi_0$, proving \eqref{eq:ground-minimizer-orbit}. Conversely, every vector in that orbit is a minimizer by gauge and global-phase invariance. Since $\varphi_0$ is positive when $\alpha_0>0$ and a number vector when $\alpha_0=0$, it is the only normalized nonnegative vector in the orbit.
 \end{proof}
 
-\subsection{Corollaries}
-\agent{
-\begin{proof}[Proof of Corollary~\ref{cor:fixedpoint}: the full iteration]
-    \bfseries
+\subsection{Fixed-point iterations and occupation cutoff}\label{sec:ground-fixedpoint}
+\begin{proof}[Proof of Corollary~\ref{cor:fixedpoint}]
     Equation~\eqref{eq:ground-radial-response} and positivity of the reduced resolvent give $m'(\alpha)\geq0$ for $\alpha>0$. Let $\alpha^{(0)}\coloneq\alpha>0$ and $\alpha^{(j+1)}\coloneq m(\alpha^{(j)})$. If $\alpha_0>0$, strict decrease of $m(\alpha)/\alpha$ and Lemma~\ref{lem:ground-phase-criterion} give
     \begin{align*}
         &0<\alpha<\alpha_0
@@ -486,12 +509,19 @@
 
     If $\alpha_0=0$, the phase criterion gives $0<m(\alpha)<\alpha$ for every $\alpha>0$. The iterates decrease to a nonnegative limit. A positive limit would be a positive fixed point, which is excluded in this phase; hence the limit is zero. This proves the assertion, including the phase boundary. Starting at a strictly positive source is essential: in the nondegenerate superfluid regime, the extension $m(0)=0$ would make an iteration initialized at zero remain there.
 \end{proof}
-}
 
 
-\agent{
-\begin{proof}[Proof of the proposed occupation-cutoff extension of Corollary~\ref{cor:fixedpoint}]
-    \bfseries
+\begin{lem}[Monotonicity of the truncated response]\label{lem:finite-response}
+    Let $U>0$, $\mu\in\mbR$, and $K\geq1$. For $\alpha>0$, the ground eigenvalue of $h_K(\alpha)$ is simple and has a unique normalized positive eigenvector $\varphi_K(\alpha)$. Its response is real analytic and satisfies
+    \begin{align*}
+        &m_K'(\alpha)\geq0,\qquad
+          \frac{\mathrm d}{\mathrm d\alpha}
+          \left(\frac{m_K(\alpha)}{\alpha}\right)<0,\\
+        &0<m_K(\alpha)\leq\sqrt K.
+    \end{align*}
+\end{lem}
+
+\begin{proof}
     For $\alpha>0$, the matrix $h_K(\alpha)$ is real symmetric and tridiagonal with strictly negative off-diagonal entries. Perron--Frobenius therefore gives a simple ground eigenvalue and a unique normalized positive ground vector. Finite-dimensional perturbation theory makes these locally analytic in $\alpha>0$.
 
     We first establish the correlation inequality for this cutoff. Fix $\alpha>0$ and abbreviate $\varphi_K\coloneq\varphi_K(\alpha)$. Define
@@ -574,7 +604,7 @@
         \scp{a_K^*\varphi_K}{R_{\alpha,K}a_K\varphi_K}<0.
     \end{align*}
 
-    The projection $P_K$ commutes with $\mcN$, so the cutoff Hamiltonians obey the same number-gauge covariance. The real- and imaginary-source differentiations in Section~\ref{sec:ground-convexity}, applied to these finite matrices, yield
+    The projection $\mathds{1}_{\mcN\leq K}$ commutes with $\mcN$, so the cutoff Hamiltonians obey the same number-gauge covariance. The real- and imaginary-source differentiations in Section~\ref{sec:ground-convexity}, applied to these finite matrices, yield
     \begin{align*}
         &m_K'(\alpha)
           =\scp{\Phi_K\varphi_K}{R_{\alpha,K}\Phi_K\varphi_K}
@@ -584,6 +614,11 @@
     \end{align*}
     These differentiations require gauge covariance and the simple ground eigenvalue, both of which have been established for the cutoff. Thus $m_K$ is nondecreasing and $m_K(\alpha)/\alpha$ is strictly decreasing. Also,
     $0<m_K(\alpha)\leq\norm{a_K}=\sqrt K$, so the ratio tends to zero as $\alpha\to\infty$.
+
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite-fixedpoint}]
+    Lemma~\ref{lem:finite-response} gives the uniqueness of $\varphi_K(\alpha)$, the monotonicity of $m_K$, and the strict decrease of $m_K(\alpha)/\alpha$ on $(0,\infty)$. The estimate $m_K(\alpha)\leq\sqrt K$ implies that this ratio tends to zero as $\alpha\to\infty$.
 
     Write $\kappa_K\coloneq\lim_{\alpha\downarrow0}m_K(\alpha)/\alpha\in(0,\infty]$; the limit exists by monotonicity. Since
     \begin{align*}
@@ -614,12 +649,12 @@
         \leq2\alpha\norm{a\eta}\norm{\eta}
         \leq\scp{\eta}{\mcN\eta}+\alpha^2\norm{\eta}^2.
     \end{align*}
-    The increments of $V(n)-n$ equal $U(n-\mu)-1$. Under the stated condition on $K$, this sequence is nondecreasing for $n\geq K+1$. Consequently the restriction of $h(\alpha)$ to $(1-P_K)\ell^2$ is bounded below, as a quadratic form, by $B_K$.
+    The increments of $V(n)-n$ equal $U(n-\mu)-1$. Under the stated condition on $K$, this sequence is nondecreasing for $n\geq K+1$. Consequently the restriction of $h(\alpha)$ to $\mathds{1}_{\mcN>K}\ell^2$ is bounded below, as a quadratic form, by $B_K$.
 
     The only matrix element joining the retained and omitted occupations is
     $-\alpha\sqrt{K+1}$ between $\ket K$ and $\ket{K+1}$.
     Given a normalized $\eta\in\mcD(\mcN)$, put
-    $v\coloneq P_K\eta$ and $w\coloneq(1-P_K)\eta$.
+    $v\coloneq \mathds{1}_{\mcN\leq K}\eta$ and $w\coloneq\mathds{1}_{\mcN>K}\eta$.
     The form decomposition and Young's inequality imply
     \begin{align*}
         \scp{\eta}{h(\alpha)\eta}
@@ -644,14 +679,36 @@
     \end{align*}
     Therefore $\alpha_0\in I_{K,j}$. Strict convexity in the squared source makes this sublevel set an interval; continuity makes it compact. It also contains $\alpha_K^{(j)}$, so its two endpoints give the stated error bound.
 
-    Finally, $B_K=(U/2)K^2+\mathcal O_{U,\mu}(K)$, whence
-    $\varepsilon_K=\mathcal O_{U,\mu}(K^{-1})$.
-    The uniform energy bound and uniqueness of the full minimum imply $\alpha_{0,K}\cvgto_{K\to\infty}\alpha_0$: any subsequential limit in $[0,A]$ must minimize $\mcE$. After the iteration has converged for fixed $K$, every point of its certificate interval has full energy at most $\mcE(\alpha_0)+2\varepsilon_K$. Compactness and uniqueness then force these intervals to shrink to $\{\alpha_0\}$ as $K\to\infty$. This proves the final error assertion. If a computed energy has a uniform certified error $\eta$ on $[0,A]$, the same containment argument applies to its sublevel set with threshold $\varepsilon_K+2\eta$.
+    Finally, $B_K=(U/2)K^2+\mathcal O_{U,\mu}(K)$, so $\varepsilon_K=\mathcal O_{U,\mu}(K^{-1})$ for fixed $U,\mu$. The uniform energy bound gives
+    \begin{align*}
+        \mcE(\alpha_0)\leq\mcE(\alpha_{0,K})
+        \leq\mcE_K(\alpha_{0,K})
+        \leq\mcE(\alpha_0)+\varepsilon_K.
+    \end{align*}
+    Any subsequential limit of $\alpha_{0,K}$ in $[0,A]$ therefore minimizes $\mcE$. Uniqueness of this minimum implies $\alpha_{0,K}\cvgto_{K\to\infty}\alpha_0$.
+
+    For fixed $K$, the iterates move monotonically towards $\alpha_{0,K}$ through a region on which $\mcE_K$ is monotone. Hence $\mcE_K(\alpha_K^{(j)})$ decreases to $\mcE_K(\alpha_{0,K})$. The compact intervals $I_{K,j}$ are consequently decreasing, with intersection
+    \begin{align*}
+        \bigcap_{j\in\mbN}I_{K,j}
+        =\left\{\alpha\in[0,A]:
+        \mcE_K(\alpha)\leq\mcE_K(\alpha_{0,K})+\varepsilon_K\right\}.
+    \end{align*}
+    Compactness and $\alpha_K^{(j)}\cvgto_{j\to\infty}\alpha_{0,K}$ imply that the maximum in \eqref{eq:finite-fixedpoint-error} converges to the corresponding maximum over this intersection, centered at $\alpha_{0,K}$. Every $\alpha$ in the intersection satisfies
+    \begin{align*}
+        \mcE(\alpha)
+        \leq\mcE_K(\alpha)
+        \leq\mcE_K(\alpha_{0,K})+\varepsilon_K
+        \leq\mcE(\alpha_0)+2\varepsilon_K.
+    \end{align*}
+    By compactness of $[0,A]$ and uniqueness of the minimum of $\mcE$, these intersections shrink to $\{\alpha_0\}$ as $K\to\infty$. Together with $\alpha_{0,K}\to\alpha_0$, this proves the stated sequential limit.
+
+    If the computed finite-dimensional energy has a uniform certified error $\eta\geq0$ on $[0,A]$, the same containment argument applies to its sublevel set with threshold $\varepsilon_K+2\eta$. This accounts for eigenvalue errors in an implementation of the certificate.
 \end{proof}
-}
 
 
-    \begin{proof} of Proposition \ref{lem:model-coherent-limit}.
+\subsection{Coherent-state limit}\label{sec:ground-coherent-limit}
+
+    \begin{proof}[Proof of Proposition~\ref{lem:model-coherent-limit}]
 
         Throughout the proof, $E_{mf}$ is evaluated at $(U,\mu(U))$. For $\varphi\in\mcD_{mf}$, define
         \begin{align*}
@@ -782,7 +839,7 @@
         \end{align*}
         The vacuum attains zero. Any normalized nonnegative minimizer must have $D_\varphi=0$, hence is coherent by the same recurrence. Its factorial second moment is $\abs{\alpha_\varphi}^4$, so equality in the displayed bound forces $\alpha_\varphi=0$ and $\varphi=\ket{0}$.
 
-        \agent{For the proposed macroscopic-state identity, the norm-convergent coherent-state expansions and commutation of creation operators at distinct sites give
+        The norm-convergent coherent-state expansions and commutation of creation operators at distinct sites give
         \begin{align*}
             \varphi_\alpha^{\otimes|\Lambda|}
             &=e^{-|\Lambda|\abs{\alpha}^2/2}
@@ -792,24 +849,23 @@
              =e^{-|\Lambda|\abs{\alpha}^2/2}
               e^{\alpha\sqrt{|\Lambda|}\,a^*(u)}\Omega_\Lambda.
         \end{align*}
-        Its occupation of $u$ is $|\Lambda|\abs{\alpha}^2$, and its occupation of every mode orthogonal to $u$ is zero, by the coherent-state annihilation identities. If convergence of $\varphi_{0,U}^{\otimes|\Lambda|}$ is also stated, keep $\Lambda$ fixed: the one-site result alone does not control a simultaneous thermodynamic limit.}
+        For a one-particle vector $v\in\ell^2(\Lambda)$, set $a(v)\coloneq\sum_{x\in\Lambda}\overline{v(x)}a_x$. The identity $a\varphi_\alpha=\alpha\varphi_\alpha$, obtained from the defining series, implies
+        \begin{align*}
+            a(v)\varphi_\alpha^{\otimes|\Lambda|}
+            =\alpha\sum_{x\in\Lambda}\overline{v(x)}
+                \varphi_\alpha^{\otimes|\Lambda|}
+            =\alpha\sqrt{|\Lambda|}\,\scp{v}{u}
+                \varphi_\alpha^{\otimes|\Lambda|}.
+        \end{align*}
+        Taking $v=u$ gives mean occupation $|\Lambda|\abs{\alpha}^2$ of the constant mode. If $v$ is orthogonal to $u$, the state lies in the kernel of $a(v)$, so every orthogonal mode is in its vacuum. Summing the site densities gives the same mean total particle number $|\Lambda|\abs{\alpha}^2$.
 
     \end{proof}
-\agent{
-\begin{lem}[Proposed second-order transition on the plotted slice]\label{lem:agent-half-integer-transition}
-    \bfseries
-    Fix $\mu=1/2$ and write $x\coloneq1/U$. The Mott phase is $0<x\leq1/6$ and the superfluid phase is $x>1/6$. With $\delta\coloneq x-1/6$, the minimizing quantities satisfy
-    \begin{align*}
-        &\alpha_0^2=\frac{54}{5}\delta+\mathcal O(\delta^2),\\
-        &\frac{\mcE(\alpha_0)}{U}
-          =-\frac12-\frac{27}{5}\delta^2+\mathcal O(\delta^3),
-          \qquad \delta\downarrow0.
-    \end{align*}
-    In the Mott phase, $\alpha_0=0$ and $\mcE(\alpha_0)/U=-1/2$. Hence the order parameter is continuous at the transition and has critical exponent $1/2$. The minimized energy divided by $U$ is continuously differentiable in $x$, but its second derivative jumps at $x=1/6$. With $\chi(0)\coloneq m'(0)$ in the Mott phase, one also has $\chi(\alpha_0)=\min\{6x,1\}$.
-\end{lem}
-\begin{proof}
-    \bfseries
+\subsection{The transition at $\mu=1/2$}\label{sec:ground-half-integer-transition}
+
+\begin{proof}[Proof of Lemma~\ref{lem:half-integer-transition}]
     Lemma~\ref{lem:ground-zero-response} gives $m'(0)=6/U=6x$, so Lemma~\ref{lem:ground-phase-criterion} identifies the transition point. In the Mott phase $\chi(0)=6x$, while in the superfluid phase the identity $m(\alpha_0)=\alpha_0$ gives $\chi(\alpha_0)=1$.
+
+    On every compact interval in the superfluid region $x>1/6$, the Hamiltonian depends analytically on $(x,\alpha)$ with common domain $\mcD(\mcN^2)$. Its simple ground eigenvalue is locally analytic, and $\mcE''(\alpha_0)>0$ by Lemma~\ref{lem:ground-phase-criterion}. The implicit function theorem applied to $\mcE'(\alpha_0)=0$ therefore makes the minimizing order parameter and energy locally analytic in $x$. It remains to analyze the transition point.
 
     At $\mu=1/2$, the atomic ground state is $\ket1$, with excitation gaps $U/2$ to $\ket0$ and $\ket2$, and $2U$ to $\ket3$. The second- and fourth-order perturbation coefficients give
     \begin{align*}
@@ -834,4 +890,3 @@
     $s=(54/5)\delta+\mathcal O(\delta^2)$.
     For small positive $\delta$, this solution is positive and hence equals $\alpha_0^2$ by the uniqueness of the positive stationary point. Substitution in $\mcE(\alpha)=\alpha^2+\lambda(\alpha)$ gives the stated energy expansion. The superfluid branch is analytic in $\delta$ after using $s$, so its first derivative matches the constant Mott branch and its second derivative tends to $-54/5$, whereas the Mott-side second derivative is zero.
 \end{proof}
-}

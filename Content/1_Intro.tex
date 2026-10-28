@@ -75,7 +75,7 @@
 
 The symmetries of the model are described in the following lemma.
 
-    \begin{lem}[Gauge rotation]
+    \begin{lem}[Gauge rotation]\label{lem:model-gauge}
         Let $\varphi \in \mcD_{mf},\ \theta \in \mbR$, 
         \begin{align}\label{eq:model-gauge}
             \braket{e^{i\theta\mcN}\varphi, a e^{i\theta\mcN}\varphi} = e^{i\theta}\alpha_\varphi,
@@ -130,29 +130,27 @@ The symmetries of the model are described in the following lemma.
         \end{align*}
     \end{corollary}
 
-    The next statement establish convergence of the numerical method.
-    \begin{theorem}[Finite dimentional fixed point]
-        \agent{Proposed numerical extension of this corollary. Let $K\in\mbN$, $K\geq1$, and define
-        \begin{align*}
-            &P_K\coloneq\sum_{n=0}^K\ketbra{n},
-              \qquad \mcH_K\coloneq P_K\ell^2,
-              \qquad a_K\coloneq\left.P_KaP_K\right|_{\mcH_K},\\
-            &\Phi_K\coloneq a_K+a_K^*,
-              \qquad h_K(\alpha)\coloneq
-              \left.P_Kh(\alpha)P_K\right|_{\mcH_K},\\
-            &\lambda_K(\alpha)\coloneq\min\sigma(h_K(\alpha)),
-              \qquad \mcE_K(\alpha)\coloneq\alpha^2+\lambda_K(\alpha).
-        \end{align*}
-        For $\alpha>0$, define the normalized positive ground vector and its response by
-        \begin{align*}
-            &\varphi_K(\alpha)\coloneq
-              \argmin\displaylimits_{\substack{\varphi\in\mcH_K,\ \varphi\geq0\\
-                                  \norm{\varphi}=1}}
-              \scp{\varphi}{h_K(\alpha)\varphi},\\
-            &m_K(\alpha)\coloneq
-              \scp{\varphi_K(\alpha)}{a_K\varphi_K(\alpha)}.
-        \end{align*}
-        The ground vector in this definition is unique. The reduced energy $\mcE_K$ also has a unique minimizer
+    The next statement establish convergence of the numerical method. To approximate the minimizer numerically an occupation cutoff $K\in\mbN$, $K\geq1$ is needed. Set
+    \begin{align*}
+        &\mcH_K\coloneq\mathds{1}_{\mcN\leq K}\ell^2,
+          \qquad a_K\coloneq
+          \left.\mathds{1}_{\mcN\leq K}a\mathds{1}_{\mcN\leq K}\right|_{\mcH_K},
+          \qquad \Phi_K\coloneq a_K+a_K^*,\\
+        &h_K(\alpha)\coloneq
+          \left.\mathds{1}_{\mcN\leq K}h(\alpha)\mathds{1}_{\mcN\leq K}\right|_{\mcH_K},
+          \qquad \alpha\geq0,\\
+        &\lambda_K(\alpha)\coloneq\min\sigma(h_K(\alpha)),
+          \qquad \mcE_K(\alpha)\coloneq\alpha^2+\lambda_K(\alpha).
+    \end{align*}
+    For $\alpha>0$, let $\varphi_K(\alpha)$ be a normalized nonnegative ground vector of $h_K(\alpha)$ and define
+    \begin{align*}
+        m_K(\alpha)\coloneq
+        \scp{\varphi_K(\alpha)}{a_K\varphi_K(\alpha)}.
+    \end{align*}
+    The next theorem establishes uniqueness of this vector, convergence of the finite-dimensional iteration, and an error bound relative to the full problem.
+
+    \begin{theorem}[Finite-dimensional fixed point]\label{thm:finite-fixedpoint}
+        Let $U>0$, $\mu\in\mbR$, and $K\geq1$. For every $\alpha>0$, the vector $\varphi_K(\alpha)$ is unique and strictly positive in the occupation basis. The reduced energy $\mcE_K$ has a unique minimizer
         \begin{align*}
             \alpha_{0,K}\coloneq
             \argmin\displaylimits_{\alpha\geq0}\mcE_K(\alpha).
@@ -164,15 +162,15 @@ The symmetries of the model are described in the following lemma.
         \end{align*}
         converges monotonically to $\alpha_{0,K}$.
 
-        The following certificate controls both the occupation cutoff and the unfinished iteration. Set
+        To control the occupation cutoff and the iteration error, set
         \begin{align*}
             A\coloneq\sqrt{1+\left(2\mu+1+\frac2U\right)_+}.
         \end{align*}
-        Choose $K$ so that $K+1\geq\mu+1/U$ and
+        Suppose that $K+1\geq\mu+1/U$ and
         \begin{align*}
-            B_K\coloneq V(K+1)-(K+1)-A^2>0,
-            \qquad
-            \varepsilon_K\coloneq\frac{A^2(K+1)}{B_K}.
+            &B_K\coloneq V(K+1)-(K+1)-A^2>0,
+              \qquad
+              \varepsilon_K\coloneq\frac{A^2(K+1)}{B_K}.
         \end{align*}
         Then $\alpha_0,\alpha_{0,K}\in[0,A)$ and
         \begin{align*}
@@ -181,29 +179,37 @@ The symmetries of the model are described in the following lemma.
             &0\leq\mcE_K(\alpha_{0,K})-\mcE(\alpha_0)
               \leq\varepsilon_K.
         \end{align*}
-        Initialize $\alpha_K^{(0)}\in(0,A]$. All iterates lie in this interval. For each $j\in\mbN$, define the nonempty compact interval
+        If $\alpha_K^{(0)}\in(0,A]$, all iterates lie in $(0,A]$. For each $j\in\mbN$, the set
         \begin{align*}
             I_{K,j}\coloneq
             \left\{\alpha\in[0,A]:
             \mcE_K(\alpha)\leq
-            \mcE_K(\alpha_K^{(j)})+\varepsilon_K\right\}.
+            \mcE_K(\alpha_K^{(j)})+\varepsilon_K\right\}
         \end{align*}
-        The exact order parameter satisfies the fully finite-dimensional error bound
-        \begin{align*}
-            \alpha_0\in I_{K,j},
-            \qquad
+        is a nonempty compact interval containing $\alpha_0$ and $\alpha_K^{(j)}$. In particular,
+        \begin{align}\label{eq:finite-fixedpoint-error}
             \abs{\alpha_K^{(j)}-\alpha_0}
             \leq\max_{\alpha\in I_{K,j}}
                  \abs{\alpha-\alpha_K^{(j)}}.
+        \end{align}
+        For fixed $U,\mu$, one has
+        \begin{align*}
+            &\varepsilon_K=\mathcal O_{U,\mu}(K^{-1}),
+              \qquad
+              \alpha_{0,K}\cvgto_{K\to\infty}\alpha_0,\\
+            &\lim_{K\to\infty}\lim_{j\to\infty}
+              \max_{\alpha\in I_{K,j}}
+              \abs{\alpha-\alpha_K^{(j)}}=0.
         \end{align*}
-        The maximum is determined by the two endpoints of $I_{K,j}$. These endpoints can be enclosed using the truncated energy and validated one-dimensional root searches. At fixed $U,\mu$, $\varepsilon_K=\mathcal O_{U,\mu}(K^{-1})$ and $\alpha_{0,K}\cvgto_{K\to\infty}\alpha_0$; the displayed error bound tends to zero by first letting $j\to\infty$ and then $K\to\infty$. Numerical eigenvalue errors must also be enclosed when evaluating the certificate.}
     \end{theorem}
 
+    The maximum in \eqref{eq:finite-fixedpoint-error} is determined by the endpoints of $I_{K,j}$, which can be enclosed using the finite-dimensional energy, the interval boundaries $0,A$, and validated one-dimensional root searches. Numerical eigenvalue errors must also be enclosed when evaluating this bound.
 
 
 
-    \paragraph{Outline of the proof:} \todo{once Section \ref{sec:ground-state} finished}.
-    \agent{Proposed completion: Lemma~\ref{lem:ground-reduction} first reduces nonlinear minimization to the scalar energy $\mcE$. Proposition~\ref{prop:ground-linear} establishes the linear spectral properties, and Lemma~\ref{lem:ground-zero-response} computes the response at zero source. Proposition~\ref{prop:ground-correlation} provides the strict correlation inequality which, together with gauge symmetry in Section~\ref{sec:ground-convexity}, implies strict decrease of the susceptibility and strict convexity in the squared order parameter. Lemma~\ref{lem:ground-phase-criterion} identifies the minimizing order parameter, and Section~\ref{sec:ground-nonlinear-minimizer} completes the uniqueness proof. The corollaries establish the iterative construction, its occupation-cutoff error control, and the coherent-state limit.}
+
+    \paragraph{Outline of the proof.}\todo{once Section \ref{sec:ground-state} finished}.
+    \agent{Lemma~\ref{lem:ground-reduction} first reduces nonlinear minimization to the scalar energy $\mcE$. Proposition~\ref{prop:ground-linear} establishes the linear spectral properties, and Lemma~\ref{lem:ground-zero-response} computes the response at zero source. Proposition~\ref{prop:ground-correlation} provides the strict correlation inequality which, together with gauge symmetry in Section~\ref{sec:ground-convexity}, implies strict decrease of the susceptibility and strict convexity in the squared order parameter. Lemma~\ref{lem:ground-phase-criterion} identifies the minimizing order parameter, and Section~\ref{sec:ground-nonlinear-minimizer} completes the uniqueness proof. Section~\ref{sec:ground-fixedpoint} proves convergence of the full and truncated iterations and the occupation-cutoff error bound. Sections~\ref{sec:ground-coherent-limit} and~\ref{sec:ground-half-integer-transition} prove the coherent-state limit and the second-order transition at $\mu=1/2$.}
 
 
 \paragraph{Overview of the phase transition}
@@ -322,17 +328,28 @@ The symmetries of the model are described in the following lemma.
     \end{align*}
 
     \todo{Explain briefly how the numerical method: fixed point method}
-    \agent{Proposed completion: We restrict the occupation basis to $\ket0,\ldots,\ket K$ and start from a positive source. At each step we compute the normalized positive ground vector of the resulting tridiagonal Hamiltonian and replace the source by its expectation of $a_K$. Corollary~\ref{cor:fixedpoint} gives monotone convergence to the truncated minimizing order parameter. Its interval $I_{K,j}$ controls the total error relative to $\alpha_0$, accounting for both the unfinished iteration and the occupation cutoff. In practice one stops when a validated enclosure of this interval is sufficiently narrow, and increases $K$ if the cutoff error prevents the desired accuracy.}
+    \agent{We restrict the occupation basis to $\ket0,\ldots,\ket K$ and start from a positive source. At each step we compute the normalized positive ground vector of the resulting tridiagonal Hamiltonian and replace the source by its expectation of $a_K$. Theorem~\ref{thm:finite-fixedpoint} gives monotone convergence to the truncated minimizing order parameter. Its interval $I_{K,j}$ controls the total error relative to $\alpha_0$, accounting for both the unfinished iteration and the occupation cutoff. In practice one stops when a validated enclosure of this interval is sufficiently narrow, and increases $K$ if the cutoff error prevents the desired accuracy.}
 
+
+    \agent{\begin{lem}[Second-order transition at $\mu=1/2$]\label{lem:half-integer-transition}
+        Fix $\mu=1/2$ and write $x\coloneq1/U$. The Mott phase is $0<x\leq1/6$ and the superfluid phase is $x>1/6$. With $\delta\coloneq x-1/6$, the minimizing quantities satisfy
+        \begin{align*}
+            &\alpha_0^2=\frac{54}{5}\delta+\mathcal O(\delta^2),\\
+            &\frac{\mcE(\alpha_0)}{U}
+              =-\frac12-\frac{27}{5}\delta^2+\mathcal O(\delta^3),
+              \qquad \delta\downarrow0.
+        \end{align*}
+        In the Mott phase, $\alpha_0=0$ and $\mcE(\alpha_0)/U=-1/2$. Hence the order parameter is continuous at the transition and has critical exponent $1/2$. The minimized energy divided by $U$ is continuously differentiable in $x$, but its second derivative jumps at $x=1/6$. With $\chi(0)\coloneq m'(0)$ in the Mott phase, one also has $\chi(\alpha_0)=\min\{6x,1\}$.
+    \end{lem}}
 
     \begin{figure}[H]
         \centering
         \begin{minipage}[t]{0.49\linewidth}
-            \todo{details for \ref{fig:horizontal-observables} and caption: phase transition is second-order, continuity of the order parameter}
-            \agent{Proposed completion: At $\mu=1/2$, the transition occurs at $1/U=1/6$. Lemma~\ref{lem:agent-half-integer-transition} proves that $\alpha_0$ vanishes continuously with exponent $1/2$, whereas $\sqrt{\alpha_0}$ has exponent $1/4$. The scaled minimum energy is continuously differentiable, with a jump in its second derivative. The susceptibility equals $\min\{6/U,1\}$. These second-order assertions concern the plotted slice; a statement for the entire boundary requires the corresponding general expansion.}
+
+            Lemma~\ref{lem:half-integer-transition} describes the transition shown in Figure~\ref{fig:horizontal-observables}. The order parameter $\alpha_0$ vanishes continuously with exponent $1/2$, whereas $\sqrt{\alpha_0}$ has exponent $1/4$. The scaled minimum energy is continuously differentiable, with a jump in its second derivative. These assertions concern the slice $\mu=1/2$.
 
             \vfill
-            \question{Should we prove the order of the phase transition }
+
         \end{minipage}\hfill
         \begin{minipage}[t]{0.49\linewidth}
             \vspace{0pt}
