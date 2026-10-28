@@ -16,3 +16,6 @@
 # Generated output
 /build/
 /main.pdf
+
+# Local editor settings
+.vscode/

@@ -470,6 +470,186 @@
 \end{proof}
 
 \subsection{Corollaries}
+\agent{
+\begin{proof}[Proof of Corollary~\ref{cor:fixedpoint}: the full iteration]
+    \bfseries
+    Equation~\eqref{eq:ground-radial-response} and positivity of the reduced resolvent give $m'(\alpha)\geq0$ for $\alpha>0$. Let $\alpha^{(0)}\coloneq\alpha>0$ and $\alpha^{(j+1)}\coloneq m(\alpha^{(j)})$. If $\alpha_0>0$, strict decrease of $m(\alpha)/\alpha$ and Lemma~\ref{lem:ground-phase-criterion} give
+    \begin{align*}
+        &0<\alpha<\alpha_0
+          \quad\Longrightarrow\quad
+          \alpha<m(\alpha)\leq\alpha_0,\\
+        &\alpha>\alpha_0
+          \quad\Longrightarrow\quad
+          \alpha_0\leq m(\alpha)<\alpha.
+    \end{align*}
+    Here the comparisons with $\alpha_0=m(\alpha_0)$ also use monotonicity of $m$. Thus the iterates either remain equal to $\alpha_0$ or converge monotonically, staying between their initial value and $\alpha_0$. Their limit is positive, so continuity of $m$ identifies it as a positive fixed point. By uniqueness of that fixed point, it equals $\alpha_0$.
+
+    If $\alpha_0=0$, the phase criterion gives $0<m(\alpha)<\alpha$ for every $\alpha>0$. The iterates decrease to a nonnegative limit. A positive limit would be a positive fixed point, which is excluded in this phase; hence the limit is zero. This proves the assertion, including the phase boundary. Starting at a strictly positive source is essential: in the nondegenerate superfluid regime, the extension $m(0)=0$ would make an iteration initialized at zero remain there.
+\end{proof}
+}
+
+
+\agent{
+\begin{proof}[Proof of the proposed occupation-cutoff extension of Corollary~\ref{cor:fixedpoint}]
+    \bfseries
+    For $\alpha>0$, the matrix $h_K(\alpha)$ is real symmetric and tridiagonal with strictly negative off-diagonal entries. Perron--Frobenius therefore gives a simple ground eigenvalue and a unique normalized positive ground vector. Finite-dimensional perturbation theory makes these locally analytic in $\alpha>0$.
+
+    We first establish the correlation inequality for this cutoff. Fix $\alpha>0$ and abbreviate $\varphi_K\coloneq\varphi_K(\alpha)$. Define
+    \begin{align*}
+        c_n(t)\coloneq\sqrt{n!}\,
+        \left\langle n\left|
+        e^{-t h_K(\alpha)}
+        \sum_{j=0}^K\frac{\ket{j}}{\sqrt{j!}}
+        \right.\right\rangle,
+        \qquad 0\leq n\leq K,\quad t\geq0.
+    \end{align*}
+    These positive coefficients solve
+    \begin{align*}
+        \dot c_n=-V(n)c_n+\alpha(nc_{n-1}+c_{n+1}),
+        \qquad c_n(0)=1,
+    \end{align*}
+    with $c_{-1}(t)\coloneq c_{K+1}(t)\coloneq0$. Set
+    \begin{align*}
+        &g_n(t)\coloneq\frac{c_{n+1}(t)}{c_n(t)}
+          \quad(0\leq n<K),\qquad g_K(t)\coloneq0.
+    \end{align*}
+    Since $V(n+1)-V(n)=U(n-\mu)$, differentiation yields
+    \begin{align*}
+        \dot g_n=-U(n-\mu)g_n+
+        \alpha\left(n+1-\frac{ng_n}{g_{n-1}}
+                          +g_ng_{n+1}-g_n^2\right),
+    \end{align*}
+    where the term containing $g_{n-1}$ is omitted for $n=0$.
+    The order $g_0\geq\cdots\geq g_{K-1}>g_K=0$ is preserved. Indeed, at a possible contact with $1\leq n<K$, put $r\coloneq g_{n-1}=g_n>0$. The other ordered ratios give
+    \begin{align*}
+        \dot g_n-\dot g_{n-1}
+        =-Ur+\alpha\left[
+          (n-1)\left(\frac r{g_{n-2}}-1\right)
+          +r(g_{n+1}-r)\right]<0.
+    \end{align*}
+    The first term in brackets is omitted when $n=1$. Both bracketed terms are nonpositive. Initially all ratios except $g_K$ equal one, so these strict inequalities first put the adjacent differences in the required order and then exclude a first exit from it. All denominators remain positive at finite times.
+
+    Perron--Frobenius convergence identifies the limiting ratios as
+    \begin{align*}
+        &g_n\coloneq\lim_{t\to\infty}g_n(t)
+          =\sqrt{n+1}\frac{\braket{n+1|\varphi_K}}
+                             {\braket{n|\varphi_K}}
+          \quad(0\leq n<K),\qquad g_K\coloneq0,\\
+        &f_0\coloneq0,\qquad
+          f_n\coloneq\frac n{g_{n-1}}\quad(1\leq n\leq K),
+          \qquad p_n\coloneq\abs{\braket{n|\varphi_K}}^2.
+    \end{align*}
+    The limiting $g_n$ are strictly decreasing: equality of two adjacent positive values would contradict the same differential inequality evaluated at a stationary ratio vector. For $K=1$, this follows directly from $g_0>0=g_1$. Hence $f_n$ is strictly increasing, while every $p_n$ is positive.
+
+    Multiplication by the ground vector transforms $-(h_K-\lambda_K)$ into the finite birth--death generator
+    \begin{align*}
+        (Lv)_n\coloneq
+        \alpha g_n(v_{n+1}-v_n)
+        +\alpha f_n(v_{n-1}-v_n).
+    \end{align*}
+    The endpoint terms vanish because $f_0=g_K=0$. The identities
+    $p_n g_n=p_{n+1}f_{n+1}$ show that $p$ is invariant. Its semigroup $T_t\coloneq e^{tL}$ preserves decreasing functions. To see this, for $\dot v=Lv$ define $z_n(t)\coloneq v_{n+1}(t)-v_n(t)$, $0\leq n<K$. Then
+    \begin{align*}
+        \dot z_n=
+        \alpha g_{n+1}z_{n+1}
+        +\alpha f_nz_{n-1}
+        -\alpha(f_{n+1}+g_n)z_n,
+    \end{align*}
+    with absent endpoint terms omitted. This system has nonnegative off-diagonal coefficients, so its exponential has nonnegative entries and preserves nonpositive differences.
+
+    The $p$-means of $f$ and $g$ both equal $m_K(\alpha)$. Ground-state conjugation and invariance of $p$ therefore give
+    \begin{align*}
+        &\scp{a_K^*\varphi_K}
+          {e^{-t(h_K-\lambda_K)}a_K\varphi_K}-m_K(\alpha)^2\\
+        &\qquad=\frac12\sum_{i,j=0}^K p_ip_j
+          (f_i-f_j)\bigl((T_tg)_i-(T_tg)_j\bigr)\leq0.
+    \end{align*}
+    At $t=0$ the inequality is strict, since $f$ and $g$ are strictly oppositely ordered. Continuity preserves strictness on a nonempty interval of times. Define the reduced resolvent by the norm-convergent integral
+    \begin{align*}
+        R_{\alpha,K}\coloneq\int_0^\infty
+        \left(e^{-t(h_K-\lambda_K)}-\ketbra{\varphi_K}\right)\,\mathrm dt.
+    \end{align*}
+    Convergence follows from the positive finite-dimensional spectral gap. Integrating the preceding covariance inequality proves
+    \begin{align*}
+        \scp{a_K^*\varphi_K}{R_{\alpha,K}a_K\varphi_K}<0.
+    \end{align*}
+
+    The projection $P_K$ commutes with $\mcN$, so the cutoff Hamiltonians obey the same number-gauge covariance. The real- and imaginary-source differentiations in Section~\ref{sec:ground-convexity}, applied to these finite matrices, yield
+    \begin{align*}
+        &m_K'(\alpha)
+          =\scp{\Phi_K\varphi_K}{R_{\alpha,K}\Phi_K\varphi_K}
+          \geq0,\\
+        &m_K'(\alpha)-\frac{m_K(\alpha)}{\alpha}
+          =4\scp{a_K^*\varphi_K}{R_{\alpha,K}a_K\varphi_K}<0.
+    \end{align*}
+    These differentiations require gauge covariance and the simple ground eigenvalue, both of which have been established for the cutoff. Thus $m_K$ is nondecreasing and $m_K(\alpha)/\alpha$ is strictly decreasing. Also,
+    $0<m_K(\alpha)\leq\norm{a_K}=\sqrt K$, so the ratio tends to zero as $\alpha\to\infty$.
+
+    Write $\kappa_K\coloneq\lim_{\alpha\downarrow0}m_K(\alpha)/\alpha\in(0,\infty]$; the limit exists by monotonicity. Since
+    \begin{align*}
+        \mcE_K'(\alpha)=2\bigl(\alpha-m_K(\alpha)\bigr),
+    \end{align*}
+    $\mcE_K$ is strictly increasing on $(0,\infty)$ if $\kappa_K\leq1$, and its unique minimum is then at zero. If $\kappa_K>1$, the ratio crosses one exactly once, so the energy decreases up to that crossing and increases afterwards. This gives its unique positive minimizer $\alpha_{0,K}$. Continuity of $\lambda_K$ at zero and the bound $m_K\leq\sqrt K$ justify the endpoint assertions. Moreover, the derivative of $s\mapsto\mcE_K(\sqrt{s})$ is $1-m_K(\sqrt{s})/\sqrt{s}$ for $s>0$, and is strictly increasing. Continuity at zero extends strict convexity to the closed half-line, as in Lemma~\ref{lem:ground-strict-convexity}.
+
+    If $0<\alpha<\alpha_{0,K}$, monotonicity of $m_K$ gives
+    $\alpha<m_K(\alpha)\leq\alpha_{0,K}$; if $\alpha>\alpha_{0,K}>0$, it gives
+    $\alpha_{0,K}\leq m_K(\alpha)<\alpha$.
+    Thus every positive initial value produces a monotone sequence with limit $\alpha_{0,K}$. When $\alpha_{0,K}=0$, the iterates decrease, and a positive limit would contradict the absence of a positive fixed point.
+
+    We now prove the numerical error certificate. The square-completion identity of Lemma~\ref{lem:ground-reduction} also holds on $\mcH_K$. It identifies each minimizing source with the order parameter of a normalized minimizer of $E_{mf}$ restricted to $\mcH_K$. For both the full and the truncated nonlinear problem, the vacuum gives a minimum at most zero, while
+    \begin{align*}
+        E_{mf}(\varphi)\geq
+        \frac U2\,\rho_\varphi
+        \left(\rho_\varphi-2\mu-1-\frac2U\right).
+    \end{align*}
+    We used $\abs{\alpha_\varphi}^2\leq\rho_\varphi$ and
+    $\norm{\mcN\varphi}^2\geq\rho_\varphi^2$.
+    Thus every such minimizer satisfies
+    $\abs{\alpha_\varphi}^2\leq(2\mu+1+2/U)_+$, proving
+    $\alpha_0,\alpha_{0,K}<A$.
+
+    Let $\alpha\in[0,A]$. For any $\eta\in\mcD(\mcN)$,
+    \begin{align*}
+        \abs{\alpha\scp{\eta}{\Phi\eta}}
+        \leq2\alpha\norm{a\eta}\norm{\eta}
+        \leq\scp{\eta}{\mcN\eta}+\alpha^2\norm{\eta}^2.
+    \end{align*}
+    The increments of $V(n)-n$ equal $U(n-\mu)-1$. Under the stated condition on $K$, this sequence is nondecreasing for $n\geq K+1$. Consequently the restriction of $h(\alpha)$ to $(1-P_K)\ell^2$ is bounded below, as a quadratic form, by $B_K$.
+
+    The only matrix element joining the retained and omitted occupations is
+    $-\alpha\sqrt{K+1}$ between $\ket K$ and $\ket{K+1}$.
+    Given a normalized $\eta\in\mcD(\mcN)$, put
+    $v\coloneq P_K\eta$ and $w\coloneq(1-P_K)\eta$.
+    The form decomposition and Young's inequality imply
+    \begin{align*}
+        \scp{\eta}{h(\alpha)\eta}
+        &\geq\lambda_K(\alpha)\norm{v}^2+B_K\norm{w}^2
+                -2A\sqrt{K+1}\norm{v}\norm{w}\\
+        &\geq\bigl(\lambda_K(\alpha)-\varepsilon_K\bigr)\norm{v}^2
+         \geq\lambda_K(\alpha)-\varepsilon_K.
+    \end{align*}
+    The last inequality uses $\norm{v}\leq1$ and
+    $\lambda_K(\alpha)\leq0$, again from the vacuum trial state.
+    Together with the variational upper bound
+    $\lambda(\alpha)\leq\lambda_K(\alpha)$, this proves
+    $0\leq\mcE_K(\alpha)-\mcE(\alpha)\leq\varepsilon_K$
+    uniformly on $[0,A]$. Evaluating this bound at the two minimizing sources proves the asserted bound on the minimum energies.
+
+    Since $A>\alpha_{0,K}$, the preceding phase criterion gives $m_K(A)<A$. Monotonicity of $m_K$ then shows that an iteration initialized in $(0,A]$ remains in this interval. For every iterate,
+    \begin{align*}
+        \mcE_K(\alpha_0)
+        &\leq\mcE(\alpha_0)+\varepsilon_K\\
+        &\leq\mcE(\alpha_K^{(j)})+\varepsilon_K
+         \leq\mcE_K(\alpha_K^{(j)})+\varepsilon_K.
+    \end{align*}
+    Therefore $\alpha_0\in I_{K,j}$. Strict convexity in the squared source makes this sublevel set an interval; continuity makes it compact. It also contains $\alpha_K^{(j)}$, so its two endpoints give the stated error bound.
+
+    Finally, $B_K=(U/2)K^2+\mathcal O_{U,\mu}(K)$, whence
+    $\varepsilon_K=\mathcal O_{U,\mu}(K^{-1})$.
+    The uniform energy bound and uniqueness of the full minimum imply $\alpha_{0,K}\cvgto_{K\to\infty}\alpha_0$: any subsequential limit in $[0,A]$ must minimize $\mcE$. After the iteration has converged for fixed $K$, every point of its certificate interval has full energy at most $\mcE(\alpha_0)+2\varepsilon_K$. Compactness and uniqueness then force these intervals to shrink to $\{\alpha_0\}$ as $K\to\infty$. This proves the final error assertion. If a computed energy has a uniform certified error $\eta$ on $[0,A]$, the same containment argument applies to its sublevel set with threshold $\varepsilon_K+2\eta$.
+\end{proof}
+}
+
 
     \begin{proof} of Proposition \ref{lem:model-coherent-limit}.
 
@@ -601,4 +781,57 @@
             \geq0.
         \end{align*}
         The vacuum attains zero. Any normalized nonnegative minimizer must have $D_\varphi=0$, hence is coherent by the same recurrence. Its factorial second moment is $\abs{\alpha_\varphi}^4$, so equality in the displayed bound forces $\alpha_\varphi=0$ and $\varphi=\ket{0}$.
+
+        \agent{For the proposed macroscopic-state identity, the norm-convergent coherent-state expansions and commutation of creation operators at distinct sites give
+        \begin{align*}
+            \varphi_\alpha^{\otimes|\Lambda|}
+            &=e^{-|\Lambda|\abs{\alpha}^2/2}
+              \prod_{x\in\Lambda}e^{\alpha a_x^*}\Omega_\Lambda\\
+            &=e^{-|\Lambda|\abs{\alpha}^2/2}
+              e^{\alpha\sum_{x\in\Lambda}a_x^*}\Omega_\Lambda
+             =e^{-|\Lambda|\abs{\alpha}^2/2}
+              e^{\alpha\sqrt{|\Lambda|}\,a^*(u)}\Omega_\Lambda.
+        \end{align*}
+        Its occupation of $u$ is $|\Lambda|\abs{\alpha}^2$, and its occupation of every mode orthogonal to $u$ is zero, by the coherent-state annihilation identities. If convergence of $\varphi_{0,U}^{\otimes|\Lambda|}$ is also stated, keep $\Lambda$ fixed: the one-site result alone does not control a simultaneous thermodynamic limit.}
+
     \end{proof}
+\agent{
+\begin{lem}[Proposed second-order transition on the plotted slice]\label{lem:agent-half-integer-transition}
+    \bfseries
+    Fix $\mu=1/2$ and write $x\coloneq1/U$. The Mott phase is $0<x\leq1/6$ and the superfluid phase is $x>1/6$. With $\delta\coloneq x-1/6$, the minimizing quantities satisfy
+    \begin{align*}
+        &\alpha_0^2=\frac{54}{5}\delta+\mathcal O(\delta^2),\\
+        &\frac{\mcE(\alpha_0)}{U}
+          =-\frac12-\frac{27}{5}\delta^2+\mathcal O(\delta^3),
+          \qquad \delta\downarrow0.
+    \end{align*}
+    In the Mott phase, $\alpha_0=0$ and $\mcE(\alpha_0)/U=-1/2$. Hence the order parameter is continuous at the transition and has critical exponent $1/2$. The minimized energy divided by $U$ is continuously differentiable in $x$, but its second derivative jumps at $x=1/6$. With $\chi(0)\coloneq m'(0)$ in the Mott phase, one also has $\chi(\alpha_0)=\min\{6x,1\}$.
+\end{lem}
+\begin{proof}
+    \bfseries
+    Lemma~\ref{lem:ground-zero-response} gives $m'(0)=6/U=6x$, so Lemma~\ref{lem:ground-phase-criterion} identifies the transition point. In the Mott phase $\chi(0)=6x$, while in the superfluid phase the identity $m(\alpha_0)=\alpha_0$ gives $\chi(\alpha_0)=1$.
+
+    At $\mu=1/2$, the atomic ground state is $\ket1$, with excitation gaps $U/2$ to $\ket0$ and $\ket2$, and $2U$ to $\ket3$. The second- and fourth-order perturbation coefficients give
+    \begin{align*}
+        \lambda(\alpha)=-\frac U2-\frac6U\alpha^2
+                        +\frac{60}{U^3}\alpha^4
+                        +\mathcal O(\alpha^6).
+    \end{align*}
+    Indeed, the second-order coefficient is $-(1+2)/(U/2)=-6/U$. At fourth order, the normalization contribution and the only path avoiding the ground state at intermediate steps, $1\to2\to3\to2\to1$, give respectively
+    \begin{align*}
+        \left(\frac1{U/2}+\frac2{U/2}\right)
+        \left(\frac1{(U/2)^2}+\frac2{(U/2)^2}\right)
+        -\frac{2\cdot3}{(U/2)^2(2U)}
+        =\frac{60}{U^3}.
+    \end{align*}
+    Analytic perturbation theory applies at the simple atomic eigenvalue, and number-gauge symmetry makes the energy even in $\alpha$. The scaling $\lambda_U(\alpha)=U\lambda_1(\alpha/U)$, where the subscript indicates the interaction strength at $\mu=1/2$, makes the analytic remainder and its differentiated versions uniform for $U$ in a fixed sufficiently small neighborhood of $6$.
+
+    With $s\coloneq\alpha^2$, division of the positive stationary-point equation by $2\alpha$ gives the analytic equation
+    \begin{align*}
+        0=1-6x+120x^3s+\mathcal O(s^2).
+    \end{align*}
+    Its derivative with respect to $s$ at $(x,s)=(1/6,0)$ equals $5/9$. The implicit function theorem therefore yields
+    $s=(54/5)\delta+\mathcal O(\delta^2)$.
+    For small positive $\delta$, this solution is positive and hence equals $\alpha_0^2$ by the uniqueness of the positive stationary point. Substitution in $\mcE(\alpha)=\alpha^2+\lambda(\alpha)$ gives the stated energy expansion. The superfluid branch is analytic in $\delta$ after using $s$, so its first derivative matches the constant Mott branch and its second derivative tends to $-54/5$, whereas the Mott-side second derivative is zero.
+\end{proof}
+}
