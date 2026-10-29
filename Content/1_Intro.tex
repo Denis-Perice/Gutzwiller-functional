@@ -6,7 +6,7 @@
 
     In this work, we prove uniqueness of the mean-field ground state, up to its natural phase symmetries, for every repulsive interaction strength and chemical potential. The main ingredient is a strict correlation inequality implying that the susceptibility decreases with the source strength. Combined with perturbation theory around the Mott Phase, in which the model is solvable, this determines the Mott--superfluid phase boundary and the phase diagram. Convergence of the fixed-point iteration on the order parameter from every positive initial value follows.
 
-\subsection{Model}\label{sec:model}
+\subsection{Model}
 
 \paragraph{Mean field energy and order parameter.}
     
@@ -52,9 +52,9 @@
 
 The symmetries of the model are described in the following lemma.
 
-    \begin{lem}[Gauge rotation]\label{lem:model-gauge}
+    \begin{lem}[Gauge rotation]
         Let $\varphi \in \mcD,\ \theta \in \mbR$, 
-        \begin{align}\label{eq:model-gauge}
+        \begin{align}
             \braket{e^{i\theta\mcN}\varphi, a e^{i\theta\mcN}\varphi} = e^{i\theta}\alpha_\varphi,
             \qquad
             E_0(e^{i\theta\mcN}\varphi)=E_0(\varphi).
@@ -74,7 +74,7 @@ The symmetries of the model are described in the following lemma.
 \paragraph{Linearized energy.}
 
     The self-consistency of the order parameter is solved by introducing the following functional. Let $\Phi\coloneq a+a^*$, for $\alpha\geq0$, the linearized mean-field Hamiltonian is
-    \begin{align}\label{eq:model-hamiltonian}
+    \begin{align}
         \widetilde{h}(\alpha) \coloneq V(\mcN)-\alpha \Phi,
         \qquad \mcD\prth{\widetilde{h}(\alpha)}\coloneq\mcD(\mcN^2).
     \end{align}
@@ -83,7 +83,7 @@ The symmetries of the model are described in the following lemma.
     If $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu \notin \mbN}$ we prove in Proposition \ref{prop:ground-linear} that there exists a unique nonnegative normalized ground state of $\widetilde{h}(\alpha)$ denoted $\widetilde{\varphi_0}(\alpha)$. Here $\widetilde{\varphi_0}(\alpha) \ge 0$ means that its occupation basis coordinates are nonnegative.    
 
     Viewing $\Phi$ as a perturbation of the free Hamiltonian $V(\mcN)$, $\alpha$ is the perturbation strength and thus we define the induced order parameter and the susceptibility
-    \begin{align}\label{eq:suss}
+    \begin{align}
         &m_0(\alpha) \coloneq \braket{\widetilde{\varphi_0}(\alpha), a\widetilde{\varphi_0}(\alpha)},\qquad \alpha > 0 \text{ or } \prth{\alpha = 0\text{ and }\mu \notin \mbN},\\
         &\chi_0(\alpha) \coloneq \frac{m_0(\alpha)}{\alpha},\qquad \alpha > 0.
     \end{align}
@@ -95,7 +95,7 @@ The symmetries of the model are described in the following lemma.
         =\braket{\varphi, \widetilde{h}(\alpha_\varphi)\varphi} + \alpha_\varphi^2.
     \end{align*}
     We denote the pressure and the reduced energy
-    \begin{align}\label{eq:model-reduced-energy}
+    \begin{align}
         p_0(\alpha)\coloneq -\inf\sigma\prth{\widetilde{h}(\alpha)},
         \qquad
         e_0(\alpha)\coloneq\alpha^2-p_0(\alpha),
@@ -113,7 +113,7 @@ The symmetries of the model are described in the following lemma.
                 \qquad \gamma,\theta\in\mbR.
             \end{align}
             \item \textbf{Self-consistency:} $s\mapsto e_0(\sqrt{s})$ is strictly convex on $[0,\infty)$, and $\alpha_0 \coloneq \braket{\varphi_0, a \varphi_0} \ge 0$ is the unique minimizer of $e_0$ and satisfies
-            \begin{align}\label{eq:ground-self-consistency}
+            \begin{align}
                 E_0(\varphi_0)= e_0(\alpha_0),\qquad \varphi_0 = \widetilde{\varphi_0}(\alpha_0), \qquad m_0(\alpha_0) = \alpha_0.
             \end{align}
             \item \textbf{Phase transition:} let $\mcL_n(x) \coloneq \frac{x(1-x)}{n+x},\ x\in\sbra{0, 1},\ n\in\mbN \setminus \sett{0}$, if
@@ -187,7 +187,6 @@ The symmetries of the model are described in the following lemma.
             \includegraphics[width=\linewidth]{Media/phase_diagram.pdf}
             \captionsetup{justification=raggedright}
             \caption{Mean-field phase diagram: Mott insulator (MI), superfluid (SF), and vacuum. Gold curves show level curves $\rho_0\in \frac{\mbN}{10}$. The lobes boundary is given by $\mcL_n$ as in \eqref{eq:lobes}.}
-            \label{fig:phase-diagram}
         \end{minipage}\hfill
         \begin{minipage}[t]{0.49\linewidth}
             \vspace{0pt}
@@ -223,7 +222,7 @@ The symmetries of the model are described in the following lemma.
         \end{align*}
     \end{proposition}
 
-    \agent{\begin{lem}[Critical exponent]\label{lem:phase-transition-order}
+    \begin{proposition}[Critical exponent]\label{prop:phase-transition-order}
         Let $\alpha_0$ be the order parameter defined in Theorem~\ref{thm:ground-uniqueness}.
         For fixed $\mu\in\mbR\setminus\mbN$, define the horizontal boundary
         from \eqref{eq:lobes} by
@@ -234,21 +233,16 @@ The symmetries of the model are described in the following lemma.
                 \mcL_{\ceil{\mu}}(\mu-\floor{\mu})^{-1},&\mu>0.
             \end{cases}
         \end{align*}
-        With the quartic coefficient from Lemma~\ref{lem:ground-fourth-order},
-        set
-        \begin{align*}
-            &b_c\coloneq-\left.\frac{p_0^{(4)}(0)}{24}\right|_{U=U_c}>0,
-            \qquad C_h\coloneq\sqrt{\frac{U_c}{2b_c}}.
-        \end{align*}
         Then
         \begin{align*}
-            \alpha_0\sim C_h\left(\frac1U-\frac1{U_c}\right)^{1/2},
-            \qquad U\uparrow U_c.
+            \alpha_0\underset{U\uparrow U_c}{\sim}
+            \left(-\frac{12U_c}
+                {\left.p_0^{(4)}(0)\right|_{U=U_c}}\right)^{1/2}
+            \left(\frac1U-\frac1{U_c}\right)^{1/2}.
         \end{align*}
-        The critical exponent remains $1/2$ along every strict crossing,
-        meaning a $C^1$ path transverse to the phase boundary.
-    \end{lem}}
-    Lemma~\ref{lem:phase-transition-order} gives the critical exponent
+        The critical exponent remains $1/2$ along every $C^1$ path transverse to the phase boundary.
+    \end{proposition}
+    Proposition~\ref{prop:phase-transition-order} gives the critical exponent
     of $\alpha_0$ at strict crossings of the phase boundary,
     including the horizontal slice $\mu=1/2$ shown in
     Figure~\ref{fig:horizontal-observables}.

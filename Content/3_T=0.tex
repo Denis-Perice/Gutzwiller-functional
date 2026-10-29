@@ -4,7 +4,7 @@
 
     \begin{lem}[Reduction to the scalar energy]\label{lem:ground-reduction}
         The nonlinear and scalar variational problems have the same finite infimum:
-        \begin{align}\label{eq:ground-reduction}
+        \begin{align}
             \inf_{\varphi\in\mcD}E_0(\varphi)
             =\inf_{\alpha\geq0}e_0(\alpha)>-\infty.
         \end{align}
@@ -63,7 +63,7 @@
     Self-adjointness follows from the Kato--Rellich theorem \cite[Chapter~V, Theorem~4.3]{KatoPerturbation}. The lower-order terms also have infinitesimal form bound with respect to $\mcN^2$, so the form is bounded below, has domain $\mcD(\mcN)$, and its form norm is equivalent to the graph norm of $\mcN$. The compact embedding $\mcD(\mcN)\hookrightarrow\ell^2$ gives compact resolvent and hence a ground eigenvector.
 
     Write $\varphi=\sum_{n\geq0}\varphi_n\ket{n}$, with $\varphi_n\coloneq\scp{\ket{n}}{\varphi}$, and set $\abs{\varphi}\coloneq\sum_{n\geq0}\abs{\varphi_n}\ket{n}$. Replacing $\varphi$ by $\abs{\varphi}$ leaves the diagonal terms unchanged and cannot increase the form of $\widetilde{h}(\alpha)$. Thus a nonnegative ground vector exists. For $\alpha>0$, its coefficients satisfy
-    \begin{align}\label{eq:ground-recurrence}
+    \begin{align}
         \bigl(V(n)+p_0(\alpha)\bigr)\varphi_n
         =\alpha\bigl(\sqrt{n}\,\varphi_{n-1}+\sqrt{n+1}\,\varphi_{n+1}\bigr),
         \qquad n\geq0,
@@ -144,7 +144,7 @@
 
 \begin{lem}[Fourth-order response at zero]\label{lem:ground-fourth-order}
     If $\mu\notin\mbN$, then, as $\alpha\to0$,
-    \begin{align}\label{eq:ground-fourth-order}
+    \begin{align}
         &b\coloneq-\frac{p_0^{(4)}(0)}{24}>0,\notag\\
         &p_0(\alpha)=-V(\ceil{\mu}_+)+m_0'(0)\alpha^2-b\alpha^4
             +\mathcal O(\alpha^6),\notag\\
@@ -254,7 +254,7 @@
         &\Psi\coloneq\varphi\otimes\varphi.
     \end{align*}
     Then $\mathbb K\geq0$ and $\ker\mathbb K$ is spanned by $\Psi$. Rotate the two modes by setting
-    \begin{align}\label{eq:ground-modes}
+    \begin{align}
         b\coloneq\frac{a_1+a_2}{\sqrt2},
         \qquad
         c\coloneq-i\,\frac{a_1-a_2}{\sqrt2}.
@@ -305,7 +305,7 @@
         \frac12S^2\leq\mcN_1^2+\mcN_2^2\leq S^2.
     \end{align*}
     Thus the form domain of $\mathbb K$ is $\mcD(S)$, which is stable under coefficientwise absolute values in the rotated basis. For finite sums, the off-diagonal signs give
-    \begin{align}\label{eq:ground-form-modulus}
+    \begin{align}
         \norm{\mathbb K^{1/2}\abs{u}}^2\leq\norm{\mathbb K^{1/2}u}^2,
         \qquad u\in\mcD(S),
     \end{align}
@@ -334,7 +334,7 @@
     Indeed, $(1+tr/j)^{-j}\cvgto_{j\to\infty}e^{-tr}$ for every $r\geq0$, and these scalar functions are bounded by one. Since $\mathbb K\geq0$, dominated convergence in its spectral representation proves the asserted norm convergence for each fixed vector. Each resolvent power preserves coefficientwise positivity, and the cone of nonnegative vectors is norm closed. Thus the semigroup preserves positivity as well.
 
     Both $c\Psi$ and $c^*\Psi$ are square integrable and nonnegative. Using the tensor product factorization of the semigroup and $e^{-t(\widetilde{h}+p_0)}\varphi=\varphi$, expansion of the two copies gives
-    \begin{align}\label{eq:ground-doubled-correlation}
+    \begin{align}
         m_0^2-C_\alpha(t)
         =\scp{c^*\Psi}{e^{-t\mathbb K}c\Psi}\geq0.
     \end{align}
@@ -368,7 +368,7 @@
         &\leq\norm{a^*\varphi}\,\norm{a\varphi}\,e^{-\Delta t}.
     \end{align*}
     Hence the centered correlation is absolutely integrable. Integrating the semigroup on the orthogonal complement of the ground state gives
-    \begin{align}\label{eq:ground-resolvent-integral}
+    \begin{align}
         \scp{a^*\varphi}{R_\alpha a\varphi}
         =\int_0^\infty\bigl(C_\alpha(t)-m_0^2\bigr)\,\mathrm{d} t<0,
     \end{align}
@@ -469,7 +469,7 @@
     \end{align*}
 
     For $s>0$, \eqref{eq:ground-radial-response} and \eqref{eq:ground-ratio-decrease} imply
-    \begin{align}\label{eq:ground-strict-convexity}
+    \begin{align}
         &F'(s)=1-\frac{m_0(\sqrt{s})}{\sqrt{s}},\notag\\
         &F''(s)=-\frac1{2\sqrt{s}}
         \left.\frac{\mathrm{d}}{\mathrm{d}\alpha}\left(\frac{m_0(\alpha)}{\alpha}\right)
@@ -571,7 +571,7 @@
     Thus the iterates converge monotonically between their positive initial value and $\alpha_0$. Their limit is positive and, by continuity, is a fixed point; uniqueness identifies it with $\alpha_0$. If $\alpha_0=0$, the phase criterion gives $0<m_0(\alpha)<\alpha$ for every $\alpha>0$. The iterates then decrease to zero, since a positive limit would be a positive fixed point.
 \end{proof}
 
-\subsection{Phase diagram properties}\label{sec:phase-diagram-properties}
+\subsection{Phase diagram properties}
 
     \begin{proof}[Proof of Proposition~\ref{lem:model-coherent-limit}]
         Fix $\rho>0$. Throughout, $E_0$ and its normalized nonnegative minimizer
@@ -726,16 +726,15 @@
         \end{align*}
     \end{proof}
 
-\begin{proof}[Proof of Lemma~\ref{lem:phase-transition-order}]
+\begin{proof}[Proof of Proposition~\ref{prop:phase-transition-order}]
     Let $(U_c,\mu_c)$ be any boundary point described in the statement.
     Lemma~\ref{lem:ground-phase-criterion} gives $\mu_c\notin\mbN$ and
     $m_0'(0)=1$ at this point. Set
     \begin{align*}
         &r\coloneq m_0'(0)-1,\qquad b\coloneq-\frac{p_0^{(4)}(0)}{24}>0.
     \end{align*}
-    Lemma~\ref{lem:ground-fourth-order} gives the positivity and continuity
-    of $b$ near this boundary point, with $b\to b_c>0$ as
-    $(U,\mu)\to(U_c,\mu_c)$.
+    Lemma~\ref{lem:ground-fourth-order} gives the continuity of $b$ and
+    its strictly positive value at the boundary.
     For each sufficiently small fixed $\varepsilon>0$,
     Lemma~\ref{lem:ground-strict-convexity} gives
     $m_0(\varepsilon)/\varepsilon<1$ at the boundary.
@@ -745,11 +744,11 @@
     positive fixed point and is strictly decreasing. Consequently
     $0<\alpha_0<\varepsilon$, so $\alpha_0\to0$ at the boundary.
     The locally uniform expansion in Lemma~\ref{lem:ground-fourth-order},
-    evaluated at this fixed point and divided by $\alpha_0$, gives
+    evaluated at this fixed point and divided by $\alpha_0$, gives,
+    as the boundary is approached from the superfluid side,
     \begin{align*}
         &r=2b\alpha_0^2+\mathcal O(\alpha_0^4),\qquad
-        \alpha_0^2\sim\frac{r}{2b_c},
-        \qquad (U,\mu)\to(U_c,\mu_c)\ \text{from the superfluid side}.
+        \alpha_0^2\underset{(U,\mu)\to(U_c,\mu_c)}{\sim}\frac{r}{2b}.
     \end{align*}
 
     At fixed $\mu=\mu_c$, formula~\eqref{eq:ground-zero-response} and the
@@ -758,8 +757,8 @@
         r=\frac{U_c}{U}-1
           =U_c\left(\frac1U-\frac1{U_c}\right).
     \end{align*}
-    Substitution proves the horizontal asymptotic with
-    $C_h=\sqrt{U_c/(2b_c)}$.
+    Substitution, the definition of $b$, and its continuity prove
+    the stated horizontal asymptotic.
 
     Finally, let $t\mapsto(U(t),\mu(t))$ be a $C^1$ path through
     $(U_c,\mu_c)$ at $t=0$, and write $U_c(\mu)$ for the smooth
@@ -776,12 +775,12 @@
     boundary, gives
     \begin{align*}
         r=U_c(\mu(t))\delta(t)
-            \sim U_c\delta'(0)t,\qquad t\downarrow0.
+            \underset{t\downarrow0}{\sim}U_c\delta'(0)t.
     \end{align*}
     The preceding locally uniform asymptotic therefore yields
     \begin{align*}
-        \alpha_0\sim C_h\sqrt{\delta'(0)}\,t^{1/2},
-        \qquad t\downarrow0,
+        \frac{\alpha_0^2}{t}\cvgto_{t\downarrow0}
+        \left.\frac{U_c\delta'(0)}{2b}\right|_{(U,\mu)=(U_c,\mu_c)}>0,
     \end{align*}
     proving the assertion for every strict crossing.
 \end{proof}
