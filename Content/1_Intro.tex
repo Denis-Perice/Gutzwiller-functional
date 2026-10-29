@@ -26,9 +26,9 @@
     \end{align*}
     Denote the normalized quadratic form mean-field domain
     \begin{align*}
-        \mcD_{mf} \coloneq \sett{\varphi\in\mcD(\mcN) : \norm{\varphi}_{\ell^2}=1}.
+        \mcD \coloneq \sett{\varphi\in\mcD(\mcN) : \norm{\varphi}_{\ell^2}=1}.
     \end{align*}
-    For $\varphi \in \mcD_{mf}$, the order parameter is $ \alpha_\varphi \coloneq \scp{\varphi}{a\varphi} \in \mbC$. For a chemical potential $\mu\in\mbR$ and the interaction strength $U>0$, set
+    For $\varphi \in \mcD$, the order parameter is $ \alpha_\varphi \coloneq \scp{\varphi}{a\varphi} \in \mbC$. For a chemical potential $\mu\in\mbR$ and the interaction strength $U>0$, set
     \begin{align}\label{eq:convention}
         V(n)\coloneq\frac U2 n(n-1-2\mu),\qquad n\in\mbN.
     \end{align}
@@ -36,14 +36,14 @@
     
     The mean-field Hamiltonian is 
     \begin{align*}
-        h_{mf}(\varphi) \coloneq V(\mcN) +  \abs{\alpha_\varphi}^2 - \alpha_\varphi a^* - \overline{\alpha_\varphi}a,\qquad \varphi \in \mcD_{mf}.
+        h(\varphi) \coloneq V(\mcN) +  \abs{\alpha_\varphi}^2 - \alpha_\varphi a^* - \overline{\alpha_\varphi}a,\qquad \varphi \in \mcD.
     \end{align*}
     It acts non-linearly on states through the order parameter dependence on the state. The dependence on the state through $\alpha_\varphi$ is analogous to the self-consistent potential in Hartree theory \cite[Section~1]{lewin2015}, where the state dependence appears in the density. In the present setting, the density is the mean occupation number $\rho_\varphi\coloneq\braket{\varphi,\mcN\varphi}$.
        
     The nonlinear mean-field energy functional is
     \begin{align}\label{eq:model-functional}
-        E_{mf}(\varphi)
-        \coloneq \braket{\varphi, h_{mf}(\varphi) \varphi}
+        E_0(\varphi)
+        \coloneq \braket{\varphi, h(\varphi) \varphi}
         = \braket{\varphi, V(\mcN) \varphi}
         -\abs{\alpha_\varphi}^2.
     \end{align}
@@ -52,11 +52,11 @@
 The symmetries of the model are described in the following lemma.
 
     \begin{lem}[Gauge rotation]\label{lem:model-gauge}
-        Let $\varphi \in \mcD_{mf},\ \theta \in \mbR$, 
+        Let $\varphi \in \mcD,\ \theta \in \mbR$, 
         \begin{align}\label{eq:model-gauge}
             \braket{e^{i\theta\mcN}\varphi, a e^{i\theta\mcN}\varphi} = e^{i\theta}\alpha_\varphi,
             \qquad
-            E_{mf}(e^{i\theta\mcN}\varphi)=E_{mf}(\varphi).
+            E_0(e^{i\theta\mcN}\varphi)=E_0(\varphi).
         \end{align}
     \end{lem}
     \begin{proof}
@@ -68,35 +68,36 @@ The symmetries of the model are described in the following lemma.
         \end{align*}
         Since $e^{i\theta\mcN}$ commutes with $V(\mcN)$ and preserves $\abs{\alpha_\varphi}$, the energy is invariant as well.
     \end{proof}
-    This allows restricting the study of $E_{mf}$ to $\alpha_\varphi \ge 0$. Global phase changes also preserve the energy.
+    This allows restricting the study of $E_0$ to $\alpha_\varphi \ge 0$. Global phase changes also preserve the energy.
  
 \paragraph{Linearized energy.}
 
     The self-consistency of the order parameter is solved by introducing the following functional. Let $\Phi\coloneq a+a^*$, for $\alpha\geq0$, the linearized mean-field Hamiltonian is
     \begin{align}\label{eq:model-hamiltonian}
-        h(\alpha) \coloneq V(\mcN)-\alpha \Phi,
-        \qquad \mcD(h(\alpha))\coloneq\mcD(\mcN^2).
+        \widetilde{h}(\alpha) \coloneq V(\mcN)-\alpha \Phi,
+        \qquad \mcD\prth{\widetilde{h}(\alpha)}\coloneq\mcD(\mcN^2).
     \end{align}
     Its quadratic form domain is $\mcD(\mcN)$.
     
-    If $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu \notin \mbN}$ we prove in Proposition \ref{prop:ground-linear} that there exists a unique nonnegative normalized ground state of $h(\alpha)$ denoted $\varphi(\alpha)$. Here $\varphi(\alpha) \ge 0$ means that its occupation basis coordinates are nonnegative.    
+    If $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu \notin \mbN}$ we prove in Proposition \ref{prop:ground-linear} that there exists a unique nonnegative normalized ground state of $\widetilde{h}(\alpha)$ denoted $\widetilde{\varphi_0}(\alpha)$. Here $\widetilde{\varphi_0}(\alpha) \ge 0$ means that its occupation basis coordinates are nonnegative.    
 
     Viewing $\Phi$ as a perturbation of the free Hamiltonian $V(\mcN)$, $\alpha$ is the perturbation strength and thus we define the induced order parameter and the susceptibility
     \begin{align}\label{eq:suss}
-        m(\alpha) \coloneq \braket{\varphi(\alpha), a\varphi(\alpha)},\qquad \chi(\alpha) \coloneq \frac{m(\alpha)}{\alpha},\qquad \alpha > 0 \text{ or } \prth{\alpha = 0\text{ and }\mu \notin \mbN}.
+        m_0(\alpha) \coloneq \braket{\widetilde{\varphi_0}(\alpha), a\widetilde{\varphi_0}(\alpha)},\qquad
+        \chi_0(\alpha) \coloneq \frac{m_0(\alpha)}{\alpha},\qquad \alpha > 0 \text{ or } \prth{\alpha = 0\text{ and }\mu \notin \mbN}.
     \end{align}
-    If $\alpha = 0\text{ and }\mu \notin \mbN$ then $m(0) = 0$, so $\chi(0) = m'(0)$ is a continuous extension.
+    If $\alpha = 0\text{ and }\mu \notin \mbN$ then $m_0(0) = 0$, so $\chi_0(0) = m_0'(0)$ is a continuous extension.
 
-    Let $\varphi \in \mcD_{mf}$ such that $\alpha_\varphi\geq0$, \eqref{eq:model-functional} becomes
+    Let $\varphi \in \mcD$ such that $\alpha_\varphi\geq0$, \eqref{eq:model-functional} becomes
     \begin{align*}
-        E_{mf}(\varphi)
-        =\bk{\varphi}{h(\alpha_\varphi)\varphi} + \alpha_\varphi^2.
+        E_0(\varphi)
+        =\braket{\varphi, \widetilde{h}(\alpha_\varphi)\varphi} + \alpha_\varphi^2.
     \end{align*}
-    We denote and the linear ground-state energy and the reduced energy
+    We denote the pressure and the reduced energy
     \begin{align}\label{eq:model-reduced-energy}
-        \lambda(\alpha)\coloneq\inf\sigma(h(\alpha)),
+        p_0(\alpha)\coloneq -\inf\sigma\prth{\widetilde{h}(\alpha)},
         \qquad
-        \mcE(\alpha)\coloneq\alpha^2+\lambda(\alpha),
+        e_0(\alpha)\coloneq\alpha^2-p_0(\alpha),
         \qquad \alpha\geq0.
     \end{align}
 
@@ -105,36 +106,36 @@ The symmetries of the model are described in the following lemma.
     \begin{theorem}[Ground state uniqueness and phase transition]\label{thm:ground-uniqueness}
         Let $U>0$ and $\mu\in\mbR$. Then
         \begin{itemize}
-            \item \textbf{Uniqueness:} $E_{mf}$ has a unique nonnegative minimizer $\varphi_0\in\mcD_{mf}$ and all of its normalized complex minimizers are
+            \item \textbf{Uniqueness:} $E_0$ has a unique nonnegative minimizer $\varphi_0\in\mcD$ and all of its normalized complex minimizers are
             \begin{align}\label{eq:ground-minimizer-orbit}
                 e^{i\gamma}e^{i\theta\mcN}\varphi_0,
                 \qquad \gamma,\theta\in\mbR.
+            \end{align}
+            \item \textbf{Self-consistency:} $s\mapsto e_0(\sqrt{s})$ is strictly convex on $[0,\infty)$, and $\alpha_0 \coloneq \braket{\varphi_0, a \varphi_0} \ge 0$ is the unique minimizer of $\mcE$ and satisfies
+            \begin{align}\label{eq:ground-self-consistency}
+                E_0(\varphi_0)= e_0(\alpha_0),\qquad \varphi_0 = \widetilde{\varphi_0}(\alpha_0), \qquad m(\alpha_0) = \alpha_0.
             \end{align}
             \item \textbf{Phase transition:} let $\mcL_n(x) \coloneq \frac{x(1-x)}{n+x},\ x\in\sbra{0, 1},\ n\in\mbN \setminus \sett{0}$, if
             \begin{align}
                 \prth{\mu > 0 \text{ and }\frac{1}{U} \le \mcL_{\ceil{\mu}}(\mu - \floor{\mu})} \text{ or } \mu \le -\frac{1}{U}, \label{eq:lobes}
             \end{align}
             then  $\alpha_0=0$, $\mu\notin\mbN$ and $\varphi_0=\ket{\ceil{\mu}_+}$. Otherwise $\varphi_0 > 0$, in particular $\alpha_0>0$.
-            \item \textbf{Self-consistency:} $s\mapsto \mcE(\sqrt{s})$ is strictly convex on $[0,\infty)$, and $\alpha_0 \coloneq \braket{\varphi_0, a \varphi_0} \ge 0$ is the unique minimizer of $\mcE$ and satisfies
-            \begin{align}\label{eq:ground-self-consistency}
-                E_{mf}(\varphi_0)= \mcE(\alpha_0),\qquad \varphi_0 = \varphi(\alpha_0), \qquad m(\alpha_0) = \alpha_0.
-            \end{align}
         \end{itemize}
     \end{theorem}
 
     Perturbation theory at $\alpha = 0$ identifies the local stability threshold of the Mott state, but does not by itself determine the global minimizer. The uniqueness statement in Theorem~\ref{thm:ground-uniqueness}, excludes additional positive self-consistent solutions and makes the local condition $m'(0)\leq1$ an exact characterization of the Mott phase. This gives a rigorous determination of the entire zero-temperature mean-field phase diagram, including its boundary.     
 
     \begin{corollary}[Fixed point]\label{cor:fixedpoint}
-        Let $U>0,\ \mu\in\mbR,\ \alpha > 0$, successive applications of $m$ converge:
+        Let $U>0,\ \mu\in\mbR,\ \alpha > 0$, successive applications of $m_0$ converge:
         \begin{align*}
-            m^{(n)}(\alpha) \cvgto_{n\to\infty} \alpha_0.
+            m_0^{(n)}(\alpha) \cvgto_{n\to\infty} \alpha_0.
         \end{align*}
     \end{corollary}
 
 \paragraph{Outline of the proof.}\todo{once Section \ref{sec:ground-state} finished}.      
 
 \paragraph{Overview of the phase transition}
-    Let $\varphi_0$ be the normalized nonnegative minimizer of $E_{mf}$ whose uniqueness is proved in Theorem~\ref{thm:ground-uniqueness}. $\alpha_0=0$ is called the Mott phase and $\alpha_0>0$ the superfluid phase, following the mean-field description in \cite{PhysRevB.40.546,Dynamics_2025,GS_2026}. Let its density be $\rho_0 \coloneq \braket{\varphi_0, \mcN \varphi_0}$.
+    Let $\varphi_0$ be the normalized nonnegative minimizer of $E$ whose uniqueness is proved in Theorem~\ref{thm:ground-uniqueness}. $\alpha_0=0$ is called the Mott phase and $\alpha_0>0$ the superfluid phase, following the mean-field description in \cite{PhysRevB.40.546,Dynamics_2025,GS_2026}. Let its density be $\rho_0 \coloneq \braket{\varphi_0, \mcN \varphi_0}$.
 
 
     
@@ -174,7 +175,7 @@ The symmetries of the model are described in the following lemma.
     \end{align*}
     Then the same variational problem, before division by $J$, is
     \begin{align*}
-        J E_{mf}(\varphi)
+        J E(\varphi)
         =&-J\abs{\alpha_\varphi}^2
         +(J-\mu_{\mathrm{BH}})\rho_\varphi
         +\frac{U_{\mathrm{BH}}}{2}
@@ -313,7 +314,7 @@ The symmetries of the model are described in the following lemma.
         \sum_{x\in\Lambda}\braket{\sigma_x}_{\beta,H},
         \qquad M''(H)\leq0,\qquad H>0,
     \end{align*}
-    by \cite[Theorem~1]{GriffithsHurstSherman1970}; see also the proof in \cite{LebowitzGHS1974}. These results provide an analogy for the ground-state response of $h(\alpha)$, but their applicability to this bosonic Hamiltonian is not established here.
+    by \cite[Theorem~1]{GriffithsHurstSherman1970}; see also the proof in \cite{LebowitzGHS1974}. These results provide an analogy for the ground-state response of $h_0(\alpha)$, but their applicability to this bosonic Hamiltonian is not established here.
 
     Figures~\ref{fig:condensate-fraction} and~\ref{fig:response-energy} provide numerical evidence of the conjecture computed in the number basis $\ket{0},\ldots,\ket{20}$.
 

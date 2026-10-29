@@ -5,28 +5,28 @@
     \begin{lem}[Reduction to the scalar energy]\label{lem:ground-reduction}
         The nonlinear and scalar variational problems have the same finite infimum:
         \begin{align}\label{eq:ground-reduction}
-            \inf_{\varphi\in\mcD_{mf}}E_{mf}(\varphi)
+            \inf_{\varphi\in\mcD}E(\varphi)
             =\inf_{\alpha\geq0}\mcE(\alpha)>-\infty.
         \end{align}
-        If $\alpha_0$ minimizes $\mcE$, every normalized ground state $\psi$ of $h(\alpha_0)$ minimizes $E_{mf}$ and satisfies $\alpha_\psi=\alpha_0$. Conversely, if $\psi$ minimizes $E_{mf}$ and $\alpha_\psi\geq0$, then $\alpha_\psi$ minimizes $\mcE$ and $\psi$ is a ground state of $h(\alpha_\psi)$.
+        If $\alpha_0$ minimizes $\mcE$, every normalized ground state $\psi$ of $h(\alpha_0)$ minimizes $E$ and satisfies $\alpha_\psi=\alpha_0$. Conversely, if $\psi$ minimizes $E$ and $\alpha_\psi\geq0$, then $\alpha_\psi$ minimizes $\mcE$ and $\psi$ is a ground state of $h(\alpha_\psi)$.
     \end{lem}
 
     \begin{proof}
-        Completing the square gives, for every $\varphi\in\mcD_{mf}$ and every real $\alpha\geq0$,
+        Completing the square gives, for every $\varphi\in\mcD$ and every real $\alpha\geq0$,
         \begin{align}\label{eq:ground-square}
             \alpha^2+\scp{\varphi}{h(\alpha)\varphi}
-            =E_{mf}(\varphi)+\abs{\alpha-\alpha_\varphi}^2.
+            =E(\varphi)+\abs{\alpha-\alpha_\varphi}^2.
         \end{align}
-        The right-hand side is bounded below by $\inf_{\varphi\in\mcD_{mf}}E_{mf}(\varphi)$. Conversely, any $\varphi$ can be gauge rotated so that its order parameter is nonnegative, after which taking $\alpha\coloneq\alpha_\varphi$ makes the square vanish. Taking both infima and using the variational principle for $h(\alpha)$, whose spectral properties are established independently in Proposition~\ref{prop:ground-linear}, yields
+        The right-hand side is bounded below by $\inf_{\varphi\in\mcD}E(\varphi)$. Conversely, any $\varphi$ can be gauge rotated so that its order parameter is nonnegative, after which taking $\alpha\coloneq\alpha_\varphi$ makes the square vanish. Taking both infima and using the variational principle for $h(\alpha)$, whose spectral properties are established independently in Proposition~\ref{prop:ground-linear}, yields
         \begin{align*}
-            \inf_{\varphi\in\mcD_{mf}}E_{mf}(\varphi)
+            \inf_{\varphi\in\mcD}E(\varphi)
             =\inf_{\alpha\geq0}\left(\alpha^2+
-            \inf_{\varphi\in\mcD_{mf}}\scp{\varphi}{h(\alpha)\varphi}\right)
+            \inf_{\varphi\in\mcD}\scp{\varphi}{h(\alpha)\varphi}\right)
             =\inf_{\alpha\geq0}\mcE(\alpha).
         \end{align*}
         These infima are finite: $\abs{\alpha_\varphi}^2\leq\rho_\varphi$ and $\norm{\mcN\varphi}^2\geq\rho_\varphi^2$, whence
         \begin{align*}
-            E_{mf}(\varphi)\geq\frac U2\rho_\varphi(\rho_\varphi-2\mu-1)-\rho_\varphi
+            E(\varphi)\geq\frac U2\rho_\varphi(\rho_\varphi-2\mu-1)-\rho_\varphi
             \geq-\frac U2\left(\mu+\frac12+\frac1U\right)^2.
         \end{align*}
         The vacuum trial state gives an upper bound of zero.
@@ -34,14 +34,14 @@
         If $\alpha_0$ minimizes $\mcE$ and $\psi$ is a normalized ground state of $h(\alpha_0)$, then
         \begin{align*}
             \mcE(\alpha_0)
-            =E_{mf}(\psi)+\abs{\alpha_0-\alpha_\psi}^2
+            =E(\psi)+\abs{\alpha_0-\alpha_\psi}^2
             \geq \mcE(\alpha_0)+\abs{\alpha_0-\alpha_\psi}^2.
         \end{align*}
-        Thus $\alpha_\psi=\alpha_0$ and $E_{mf}(\psi)=\mcE(\alpha_0)$. Conversely, let $\psi$ minimize $E_{mf}$ with $\alpha_\psi\geq0$. Taking $\alpha\coloneq\alpha_\psi$ in \eqref{eq:ground-square} gives
+        Thus $\alpha_\psi=\alpha_0$ and $E(\psi)=\mcE(\alpha_0)$. Conversely, let $\psi$ minimize $E$ with $\alpha_\psi\geq0$. Taking $\alpha\coloneq\alpha_\psi$ in \eqref{eq:ground-square} gives
         \begin{align*}
             \inf_{\alpha\geq0}\mcE(\alpha)
             \leq \mcE(\alpha_\psi)
-            \leq E_{mf}(\psi)
+            \leq E(\psi)
             =\inf_{\alpha\geq0}\mcE(\alpha).
         \end{align*}
         Equality proves that $\alpha_\psi$ minimizes $\mcE$ and that $\psi$ attains the ground energy of $h(\alpha_\psi)$.
@@ -576,18 +576,18 @@
 \subsection{Phase diagram properties}\label{sec:phase-diagram-properties}
 
     \begin{proof}[Proof of Proposition~\ref{lem:model-coherent-limit}]
-        Fix $\rho>0$. Throughout, $E_{mf}$ and its normalized nonnegative minimizer
+        Fix $\rho>0$. Throughout, $E$ and its normalized nonnegative minimizer
         $\varphi_0$ are evaluated at $(U,-1/U+\rho)$. When needed, we write
         $\varphi_0(U),\rho_0(U),\alpha_0(U)$ to display this dependence.
 
-        For $\varphi\in\mcD_{mf}$, set
+        For $\varphi\in\mcD$, set
         \begin{align*}
             D_\varphi\coloneq\rho_\varphi-\abs{\alpha_\varphi}^2
               =\norm{(a-\alpha_\varphi)\varphi}^2\geq0.
         \end{align*}
         Substitution of $\mu=-1/U+\rho$ into \eqref{eq:model-functional} gives
         \begin{align*}
-            E_{mf}(\varphi)
+            E(\varphi)
               =D_\varphi+\frac U2\norm{\mcN\varphi}^2
                -U\left(\rho+\frac12\right)\rho_\varphi.
         \end{align*}
@@ -611,7 +611,7 @@
         Here the last identity follows by writing $n^2=n(n-1)+n$
         and shifting the two sums. Thus
         $D_{\varphi_{coh}(\sqrt{\rho})}=0$ and
-        $E_{mf}(\varphi_{coh}(\sqrt{\rho}))=-U\rho^2/2$.
+        $E(\varphi_{coh}(\sqrt{\rho}))=-U\rho^2/2$.
         Minimality yields
         \begin{align}\label{eq:model-coherent-comparison}
             \frac{D_{\varphi_0}}{U}
@@ -660,7 +660,7 @@
               \leq\liminf_{j\to\infty}\norm{\mcN\varphi_0(U_j)}^2
               \leq(2\rho+1)^2,
         \end{align*}
-        so $\psi\in\mcD_{mf}$.
+        so $\psi\in\mcD$.
 
         The moment bound also controls the unbounded observable $a$:
         \begin{align*}
