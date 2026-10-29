@@ -105,12 +105,12 @@
         &m(\alpha)=\frac{\sqrt{\mu+1}}2+\mathcal O(\alpha),
         \qquad \alpha\downarrow0.
     \end{align}
-    The derivative formula \eqref{eq:ground-zero-response} applies only in the nondegenerate case.
+    The derivative formula \eqref{eq:ground-zero-response} applies only in the non-degenerate case.
 \end{lem}
 
 \begin{proof}
     Since $V(n+1)-V(n)=U(n-\mu)$ for $n\in\mbN$, the unique minimizing integer is $\ceil{\mu}_+$ when $\mu\notin\mbN$, whereas $\mu,\mu+1$ both minimize $V$ when $\mu\in\mbN$.
-    In the nondegenerate case, analytic perturbation theory applies to the isolated eigenvalue $V(\ceil{\mu}_+)$ of $h(0)$. Choose the normalized analytic eigenvector with $\varphi(0)\coloneq\ket{\ceil{\mu}_+}$ and $\scp{\ket{\ceil{\mu}_+}}{\varphi'(0)}=0$. The first-order eigenvalue shift vanishes because $\scp{\ket{\ceil{\mu}_+}}{\Phi\ket{\ceil{\mu}_+}}=0$. Differentiating the eigenvalue equation therefore gives
+    In the non-degenerate case, analytic perturbation theory applies to the isolated eigenvalue $V(\ceil{\mu}_+)$ of $h(0)$. Choose the normalized analytic eigenvector with $\varphi(0)\coloneq\ket{\ceil{\mu}_+}$ and $\scp{\ket{\ceil{\mu}_+}}{\varphi'(0)}=0$. The first-order eigenvalue shift vanishes because $\scp{\ket{\ceil{\mu}_+}}{\Phi\ket{\ceil{\mu}_+}}=0$. Differentiating the eigenvalue equation therefore gives
     \begin{align*}
         \varphi'(0)
         =\sum_{\substack{j\in\mbN\\j\neq\ceil{\mu}_+}}
@@ -150,7 +150,7 @@
             +\mathcal O(\alpha^6),\notag\\
         &m(\alpha)=m'(0)\alpha-2b\alpha^3+\mathcal O(\alpha^5).
     \end{align}
-    In particular, $m''(\alpha)<0$ for all sufficiently small $\alpha>0$ in the nondegenerate case.
+    In particular, $m''(\alpha)<0$ for all sufficiently small $\alpha>0$ in the non-degenerate case.
     The coefficients are real analytic in $(U,\mu)$ and the remainders, together with their derivatives, are locally uniform wherever the atomic ground eigenvalue remains simple.
 \end{lem}
 
@@ -520,7 +520,7 @@
     \begin{align}\label{eq:ground-coercivity}
         \mcE(\alpha)\cvgto_{\alpha\to\infty}\infty.
     \end{align}
-    By Lemma~\ref{lem:ground-strict-convexity}, $m(\alpha)/\alpha$ is strictly decreasing. In the nondegenerate case, Lemma~\ref{lem:ground-zero-response} gives
+    By Lemma~\ref{lem:ground-strict-convexity}, $m(\alpha)/\alpha$ is strictly decreasing. In the non-degenerate case, Lemma~\ref{lem:ground-zero-response} gives
     \begin{align*}
         \frac{m(\alpha)}{\alpha}\cvgto_{\alpha\downarrow0}m'(0).
     \end{align*}
@@ -766,7 +766,10 @@
         &B(U,\mu)=\frac1{4b(U,\mu)}+\mathcal O(r(U,\mu)),
     \end{align*}
     where, before replacing $r$ by its positive part, substitution of $s=rA$ gives
-    $B\coloneq A-bA^2-rA^3C(U,\mu,rA)$; the displayed expansion follows from that of $A$. In the coordinates $(r,\mu)$, the remainders vanish at $r=0$ and have bounded first derivatives on a smaller neighborhood. This proves the uniform estimates \eqref{eq:phase-local-normal-form}.
+    \begin{align*}
+        B\coloneq A-bA^2-rA^3C(U,\mu,rA)
+    \end{align*}
+    The displayed expansion follows from that of $A$. In the coordinates $(r,\mu)$, the remainders vanish at $r=0$ and have bounded first derivatives on a smaller neighborhood. This proves the uniform estimates \eqref{eq:phase-local-normal-form}.
 
     Along the stated $C^2$ path, one has
     \begin{align*}

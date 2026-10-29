@@ -186,7 +186,7 @@ The symmetries of the model are described in the following lemma.
             \vspace{0pt}
             \centering
             \includegraphics[width=\linewidth]{Media/phase_diagram.pdf}
-            \captionsetup{justification=raggedright,singlelinecheck=false}
+            \captionsetup{justification=raggedright}
             \caption{Mean-field phase diagram: Mott insulator (MI), superfluid (SF), and vacuum. Gold curves show level curves $\rho_0\in \frac{\mbN}{10}$. The lobes boundary is given by $\mcL_n$ as in \eqref{eq:lobes}.}
             \label{fig:phase-diagram}
         \end{minipage}\hfill
@@ -194,7 +194,7 @@ The symmetries of the model are described in the following lemma.
             \vspace{0pt}
             \centering
             \includegraphics[width=\linewidth]{Media/condensate_fraction.pdf}
-            \captionsetup{justification=raggedright,singlelinecheck=false}
+            \captionsetup{justification=raggedright}
             \caption{Condensate fraction $\alpha_0^2/\rho_0$; grey denotes vacuum, where it is undefined.}
             \label{fig:condensate-fraction}
         \end{minipage}
@@ -284,11 +284,9 @@ The symmetries of the model are described in the following lemma.
     \end{corollary}}
     Corollary~\ref{cor:half-integer-transition} describes the transition shown in Figure~\ref{fig:horizontal-observables}. The order parameter $\alpha_0$ vanishes continuously with exponent $1/2$, whereas $\sqrt{\alpha_0}$ has exponent $1/4$. The scaled minimum energy is continuously differentiable, with a jump in its second derivative. Lemma~\ref{lem:phase-transition-order} gives the corresponding result at every finite-$U$ boundary point and distinguishes transverse from tangential crossings.
 
-
     \begin{figure}[H]
         \centering
         \includegraphics[width=\linewidth/2]{Media/horizontal_observables.pdf}
-        \captionsetup{justification=raggedright,singlelinecheck=false}
         \caption{Some observables on the horizontal line $\mu=1/2$.}
         \label{fig:horizontal-observables}
     \end{figure}
@@ -301,7 +299,7 @@ The symmetries of the model are described in the following lemma.
     \end{align*}
     This is the zero-temperature counterpart of the concavity property considered by Bru and Dorlas \cite[Section~2, p.~180]{BD03}. They assume concavity of the finite-temperature source response to infer uniqueness of its positive self-consistent solution.
 
-    For $\mu\notin\mbN$, Lemma~\ref{lem:ground-fourth-order} proves strict concavity near $\alpha=0$ by a fourth-order energy expansion, but for general $\alpha>0$ both the authors and LLMs (as of 14/10/2026) where unsuccessfull in solving this question. Lemma~\ref{lem:ground-strict-convexity} establishes the strict decrease of $\chi(\alpha)=m(\alpha)/\alpha$. 
+    For $\mu\notin\mbN$, Lemma~\ref{lem:ground-fourth-order} proves strict concavity near $\alpha=0$ by a fourth-order energy expansion, but for general $\alpha>0$ both the authors and LLMs (as of 14/10/2026) where unsuccessful in solving this question. Lemma~\ref{lem:ground-strict-convexity} establishes the strict decrease of $\chi(\alpha)=m(\alpha)/\alpha$. 
 
     The conjecture is motivated by the Griffiths--Hurst--Sherman (GHS) inequality for classical Ising ferromagnets with pair interactions. For a finite set $\Lambda$, spins $\sigma_x\in\{-1,1\}$, pair couplings $J_{xy}\geq0$, and a uniform external field $H$, let $\braket{\cdot}_{\beta,H}$ denote the Gibbs expectation at inverse temperature $\beta>0$ for the energy
     \begin{align*}
@@ -325,21 +323,21 @@ The symmetries of the model are described in the following lemma.
             \vspace{0pt}
             \centering
             \includegraphics[width=\linewidth]{Media/phase_samples.pdf}
-            \captionsetup{justification=raggedright,singlelinecheck=false}
-            \caption{Crosses $1$--$6$ mark $\mu=1/2$ and $1/U=0.025,0.10,0.16,0.175,0.25,0.325$, respectively; their colours match Figure~\ref{fig:response-energy}.}
+            \captionsetup{justification=raggedright}
+            \caption{Crosses $1$--$6$ mark $\mu=1/2$ and $1/U=0.025,0.10,0.16,0.175,0.25,0.325$, respectively; their colors match Figure~\ref{fig:response-energy}.}
             \label{fig:phase-samples}
         \end{minipage}\hfill
         \begin{minipage}[t]{0.49\linewidth}
             \vspace{0pt}
             \centering
             \includegraphics[width=\linewidth,height=0.8\textheight,keepaspectratio]{Media/response_energy.pdf}
-            \captionsetup{justification=raggedright,singlelinecheck=false}
+            \captionsetup{justification=raggedright}
             \caption{Response $m(\alpha)$ (top) and shifted reduced energy $\mcE(\alpha)-\mcE(0)$ (bottom) for points $1$--$6$ of Figure~\ref{fig:phase-samples}. The dashed line is $m=\alpha$; dots mark minimizing fixed points and energy minima, linked by vertical guides.}
             \label{fig:response-energy}
         \end{minipage}
     \end{figure}
 
-\subsection{Postive temperature results}
+\subsection{Positive temperature results}
 
     \todo{Include
         \begin{itemize}
