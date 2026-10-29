@@ -727,51 +727,61 @@
     \end{proof}
 
 \begin{proof}[Proof of Lemma~\ref{lem:phase-transition-order}]
-    Additional subscripts on $m_0$ and $p_0$ indicate the parameters $(U,\mu)$.
-    By Lemma~\ref{lem:ground-phase-criterion}, the boundary point satisfies
-    $\mu_c\notin\mbN$ and $m_{0,U_c,\mu_c}'(0)=1$. Set
+    Let $(U_c,\mu_c)$ be any boundary point described in the statement.
+    Lemma~\ref{lem:ground-phase-criterion} gives $\mu_c\notin\mbN$ and
+    $m_0'(0)=1$ at this point. Set
     \begin{align*}
-        &r(x,\mu)\coloneq m_{0,1/x,\mu}'(0)-1,\qquad
-        b_c\coloneq-\frac{\partial_\alpha^4p_{0,U_c,\mu_c}(0)}{24}>0.
+        &r\coloneq m_0'(0)-1,\qquad b\coloneq-\frac{p_0^{(4)}(0)}{24}>0.
     \end{align*}
-    The positivity follows from Lemma~\ref{lem:ground-fourth-order}.
+    Lemma~\ref{lem:ground-fourth-order} gives the positivity and continuity
+    of $b$ near this boundary point, with $b\to b_c>0$ as
+    $(U,\mu)\to(U_c,\mu_c)$.
     For each sufficiently small fixed $\varepsilon>0$,
     Lemma~\ref{lem:ground-strict-convexity} gives
-    $m_{0,U_c,\mu_c}(\varepsilon)/\varepsilon<1$.
+    $m_0(\varepsilon)/\varepsilon<1$ at the boundary.
     The parameter continuity in Lemma~\ref{lem:ground-fourth-order}
-    preserves this inequality near $(U_c,\mu_c)$.
+    preserves this inequality nearby.
     On the superfluid side, the susceptibility equals one at its unique
     positive fixed point and is strictly decreasing. Consequently
-    $0<\alpha_0(U,\mu)<\varepsilon$, so $\alpha_0(U,\mu)\to0$ at the boundary.
-    The locally uniform expansion of $m_0$ in
-    Lemma~\ref{lem:ground-fourth-order}, evaluated at this fixed point, gives
+    $0<\alpha_0<\varepsilon$, so $\alpha_0\to0$ at the boundary.
+    The locally uniform expansion in Lemma~\ref{lem:ground-fourth-order},
+    evaluated at this fixed point and divided by $\alpha_0$, gives
     \begin{align*}
-        \alpha_0(1/x,\mu)^2
-            \sim\frac{r(x,\mu)}{2b_c},
-        \qquad (x,\mu)\to(x_c,\mu_c)\ \text{from the superfluid side}.
+        &r=2b\alpha_0^2+\mathcal O(\alpha_0^4),\qquad
+        \alpha_0^2\sim\frac{r}{2b_c},
+        \qquad (U,\mu)\to(U_c,\mu_c)\ \text{from the superfluid side}.
     \end{align*}
 
-    Put $n\coloneq\ceil{\mu_c}_+$. For nearby $\mu$, one has $\ceil{\mu}_+=n$.
-    Formula~\eqref{eq:ground-zero-response} gives
+    At fixed $\mu=\mu_c$, formula~\eqref{eq:ground-zero-response} and the
+    definition of $U_c$ give exactly
     \begin{align*}
-        r(x,\mu)=
-        \begin{cases}
-            -x/\mu-1,&n=0,\\
-            x/\mcL_n(\mu-n+1)-1,&n\geq1.
-        \end{cases}
+        r=\frac{U_c}{U}-1
+          =U_c\left(\frac1U-\frac1{U_c}\right).
     \end{align*}
-    At fixed $\mu=\mu_c$, this is exactly $(x-x_c)/x_c$, proving the
-    horizontal exponent. On the vacuum boundary, at fixed $x=x_c$,
-    $r(x_c,\mu)$ has a simple zero at $\mu_c=-x_c$, proving the vertical
-    exponent there. For $n\geq1$,
+    Substitution proves the horizontal asymptotic with
+    $C_h=\sqrt{U_c/(2b_c)}$.
+
+    Finally, let $t\mapsto(U(t),\mu(t))$ be a $C^1$ path through
+    $(U_c,\mu_c)$ at $t=0$, and write $U_c(\mu)$ for the smooth
+    boundary value defined in the statement as $\mu$ varies near $\mu_c$.
+    Define
     \begin{align*}
-        &\mcL_n'(y)=-1+\frac{n(n+1)}{(n+y)^2},\qquad
-        \mcL_n''(y)=-\frac{2n(n+1)}{(n+y)^3}<0,\qquad 0<y<1.
+        \delta(t)\coloneq\frac1{U(t)}-\frac1{U_c(\mu(t))}.
     \end{align*}
-    Thus the only critical point of $\mcL_n$ is its nondegenerate
-    maximum, the lobe tip. Away from that point, $r(x_c,\mu)$ has a
-    simple zero and is positive on the superfluid side. At the tip
-    it has a double zero and is positive on both sides.
-    Substitution into the preceding asymptotic gives respectively
-    exponents $1/2$ and $1$.
+    The boundary equation $1/U-1/U_c(\mu)=0$ has nonzero
+    $U$-derivative $-1/U^2$, so transversality means $\delta'(0)\neq0$;
+    reversing $t$ if necessary gives
+    $\delta'(0)>0$ and places the superfluid side at $t>0$.
+    Formula~\eqref{eq:ground-zero-response}, valid also at the vacuum
+    boundary, gives
+    \begin{align*}
+        r=U_c(\mu(t))\delta(t)
+            \sim U_c\delta'(0)t,\qquad t\downarrow0.
+    \end{align*}
+    The preceding locally uniform asymptotic therefore yields
+    \begin{align*}
+        \alpha_0\sim C_h\sqrt{\delta'(0)}\,t^{1/2},
+        \qquad t\downarrow0,
+    \end{align*}
+    proving the assertion for every strict crossing.
 \end{proof}

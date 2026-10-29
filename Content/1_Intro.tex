@@ -223,32 +223,33 @@ The symmetries of the model are described in the following lemma.
         \end{align*}
     \end{proposition}
 
-    \agent{\begin{lem}[Critical exponent at lobe crossings]\label{lem:phase-transition-order}
-        Write $\alpha_0(U,\mu)$ for the minimizing order parameter.
-        Let $(U_c,\mu_c)$ lie on the Mott--superfluid boundary with
-        $0<U_c<\infty$, including the vacuum boundary, and set
-        $x\coloneq1/U$, $x_c\coloneq1/U_c$.
-        In the phase diagram with coordinates $(x,\mu)$, every horizontal
-        crossing has critical exponent $1/2$: for some $C_h>0$,
+    \agent{\begin{lem}[Critical exponent]\label{lem:phase-transition-order}
+        Let $\alpha_0$ be the order parameter defined in Theorem~\ref{thm:ground-uniqueness}.
+        For fixed $\mu\in\mbR\setminus\mbN$, define the horizontal boundary
+        from \eqref{eq:lobes} by
         \begin{align*}
-            \alpha_0(1/x,\mu_c)\sim C_h(x-x_c)^{1/2},
-            \qquad x\downarrow x_c.
+            U_c\coloneq
+            \begin{cases}
+                -1/\mu,&\mu<0,\\
+                \mcL_{\ceil{\mu}}(\mu-\floor{\mu})^{-1},&\mu>0.
+            \end{cases}
         \end{align*}
-        Every vertical crossing away from a lobe tip also has exponent
-        $1/2$: for some $C_v>0$,
+        With the quartic coefficient from Lemma~\ref{lem:ground-fourth-order},
+        set
         \begin{align*}
-            \alpha_0(U_c,\mu)\sim C_v\abs{\mu-\mu_c}^{1/2},
-            \qquad \mu\to\mu_c\ \text{from the superfluid side}.
+            &b_c\coloneq-\left.\frac{p_0^{(4)}(0)}{24}\right|_{U=U_c}>0,
+            \qquad C_h\coloneq\sqrt{\frac{U_c}{2b_c}}.
         \end{align*}
-        At a lobe tip, the vertical line is tangent to the boundary and
-        is locally superfluid on both sides; for some $C_t>0$,
+        Then
         \begin{align*}
-            \alpha_0(U_c,\mu)\sim C_t\abs{\mu-\mu_c},
-            \qquad \mu\to\mu_c.
+            \alpha_0\sim C_h\left(\frac1U-\frac1{U_c}\right)^{1/2},
+            \qquad U\uparrow U_c.
         \end{align*}
+        The critical exponent remains $1/2$ along every strict crossing,
+        meaning a $C^1$ path transverse to the phase boundary.
     \end{lem}}
     Lemma~\ref{lem:phase-transition-order} gives the critical exponent
-    of $\alpha_0$ at horizontal and vertical crossings of the phase boundary,
+    of $\alpha_0$ at strict crossings of the phase boundary,
     including the horizontal slice $\mu=1/2$ shown in
     Figure~\ref{fig:horizontal-observables}.
 
