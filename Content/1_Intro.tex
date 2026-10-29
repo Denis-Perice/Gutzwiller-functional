@@ -111,28 +111,25 @@ The symmetries of the model are described in the following lemma.
                 e^{i\gamma}e^{i\theta\mcN}\varphi_0,
                 \qquad \gamma,\theta\in\mbR.
             \end{align}
-            \item \textbf{Self-consistency:} $s\mapsto e_0(\sqrt{s})$ is strictly convex on $[0,\infty)$, and $\alpha_0 \coloneq \braket{\varphi_0, a \varphi_0} \ge 0$ is the unique minimizer of $\mcE$ and satisfies
+            \item \textbf{Self-consistency:} $s\mapsto e_0(\sqrt{s})$ is strictly convex on $[0,\infty)$, and $\alpha_0 \coloneq \braket{\varphi_0, a \varphi_0} \ge 0$ is the unique minimizer of $e_0$ and satisfies
             \begin{align}\label{eq:ground-self-consistency}
-                E_0(\varphi_0)= e_0(\alpha_0),\qquad \varphi_0 = \widetilde{\varphi_0}(\alpha_0), \qquad m(\alpha_0) = \alpha_0.
+                E_0(\varphi_0)= e_0(\alpha_0),\qquad \varphi_0 = \widetilde{\varphi_0}(\alpha_0), \qquad m_0(\alpha_0) = \alpha_0.
             \end{align}
             \item \textbf{Phase transition:} let $\mcL_n(x) \coloneq \frac{x(1-x)}{n+x},\ x\in\sbra{0, 1},\ n\in\mbN \setminus \sett{0}$, if
             \begin{align}
                 \prth{\mu > 0 \text{ and }\frac{1}{U} \le \mcL_{\ceil{\mu}}(\mu - \floor{\mu})} \text{ or } \mu \le -\frac{1}{U}, \label{eq:lobes}
             \end{align}
             then  $\alpha_0=0$, $\mu\notin\mbN$ and $\varphi_0=\ket{\ceil{\mu}_+}$. Otherwise $\varphi_0 > 0$, in particular $\alpha_0>0$.
+            \item \textbf{Fixed point iterations:} let $\alpha > 0$, successive applications of $m_0$ converge:
+            \begin{align*}
+                m_0^{(n)}(\alpha) \cvgto_{n\to\infty} \alpha_0.
+            \end{align*}
         \end{itemize}
     \end{theorem}
 
-    Perturbation theory at $\alpha = 0$ identifies the local stability threshold of the Mott state, but does not by itself determine the global minimizer. The uniqueness statement in Theorem~\ref{thm:ground-uniqueness}, excludes additional positive self-consistent solutions and makes the local condition $m'(0)\leq1$ an exact characterization of the Mott phase. This gives a rigorous determination of the entire zero-temperature mean-field phase diagram, including its boundary.     
-
-    \begin{corollary}[Fixed point]\label{cor:fixedpoint}
-        Let $U>0,\ \mu\in\mbR,\ \alpha > 0$, successive applications of $m_0$ converge:
-        \begin{align*}
-            m_0^{(n)}(\alpha) \cvgto_{n\to\infty} \alpha_0.
-        \end{align*}
-    \end{corollary}
-
 \paragraph{Outline of the proof.}\todo{once Section \ref{sec:ground-state} finished}.      
+
+    Perturbation theory at $\alpha = 0$ identifies the local stability threshold of the Mott state, but does not by itself determine the global minimizer. The uniqueness statement in Theorem~\ref{thm:ground-uniqueness}, excludes additional positive self-consistent solutions and makes the local condition $m'(0)\leq1$ an exact characterization of the Mott phase. This gives a rigorous determination of the entire zero-temperature mean-field phase diagram, including its boundary.
 
 \paragraph{Overview of the phase transition}
     Let $\varphi_0$ be the normalized nonnegative minimizer of $E$ whose uniqueness is proved in Theorem~\ref{thm:ground-uniqueness}. $\alpha_0=0$ is called the Mott phase and $\alpha_0>0$ the superfluid phase, following the mean-field description in \cite{PhysRevB.40.546,Dynamics_2025,GS_2026}. Let its density be $\rho_0 \coloneq \braket{\varphi_0, \mcN \varphi_0}$.
