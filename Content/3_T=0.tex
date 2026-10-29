@@ -727,66 +727,51 @@
     \end{proof}
 
 \begin{proof}[Proof of Lemma~\ref{lem:phase-transition-order}]
-    By Lemma~\ref{lem:ground-phase-criterion}, a finite-$U$ boundary point satisfies $\mu_c\notin\mbN$ and $m_{0,U_c,\mu_c}'(0)=1$. Indeed, at an atomic degeneracy the positive-source response has a positive limit at zero, so a neighborhood of that point remains superfluid. For the explicit criterion in Lemma~\ref{lem:ground-zero-response}, the susceptibility diverges when approaching such a degeneracy with $U$ bounded. The vacuum boundary instead satisfies $\mu_c=-1/U_c<0$.
+    Additional subscripts on $m_0$ and $p_0$ indicate the parameters $(U,\mu)$.
+    By Lemma~\ref{lem:ground-phase-criterion}, the boundary point satisfies
+    $\mu_c\notin\mbN$ and $m_{0,U_c,\mu_c}'(0)=1$. Set
+    \begin{align*}
+        &r(x,\mu)\coloneq m_{0,1/x,\mu}'(0)-1,\qquad
+        b_c\coloneq-\frac{\partial_\alpha^4p_{0,U_c,\mu_c}(0)}{24}>0.
+    \end{align*}
+    The positivity follows from Lemma~\ref{lem:ground-fourth-order}.
+    For each sufficiently small fixed $\varepsilon>0$,
+    Lemma~\ref{lem:ground-strict-convexity} gives
+    $m_{0,U_c,\mu_c}(\varepsilon)/\varepsilon<1$.
+    The parameter continuity in Lemma~\ref{lem:ground-fourth-order}
+    preserves this inequality near $(U_c,\mu_c)$.
+    On the superfluid side, the susceptibility equals one at its unique
+    positive fixed point and is strictly decreasing. Consequently
+    $0<\alpha_0(U,\mu)<\varepsilon$, so $\alpha_0(U,\mu)\to0$ at the boundary.
+    The locally uniform expansion of $m_0$ in
+    Lemma~\ref{lem:ground-fourth-order}, evaluated at this fixed point, gives
+    \begin{align*}
+        \alpha_0(1/x,\mu)^2
+            \sim\frac{r(x,\mu)}{2b_c},
+        \qquad (x,\mu)\to(x_c,\mu_c)\ \text{from the superfluid side}.
+    \end{align*}
 
-    In a sufficiently small neighborhood of $(U_c,\mu_c)$, the minimizing occupation $\ceil{\mu}_+$ is constant and the atomic spectral gap stays positive. Lemma~\ref{lem:ground-fourth-order} gives $b(U,\mu)>0$ and joint real analyticity of the ground energy in $(U,\mu,\alpha)$ near zero source. Its evenness in $\alpha$ therefore gives a real-analytic extension in $s=\alpha^2$ near $s=0$, of the form
+    Put $n\coloneq\ceil{\mu_c}_+$. For nearby $\mu$, one has $\ceil{\mu}_+=n$.
+    Formula~\eqref{eq:ground-zero-response} gives
     \begin{align*}
-        e_{0,U,\mu}(\sqrt s)-V_{U,\mu}(\ceil{\mu}_+)
-        =-r(U,\mu)s+b(U,\mu)s^2+s^3C(U,\mu,s),
+        r(x,\mu)=
+        \begin{cases}
+            -x/\mu-1,&n=0,\\
+            x/\mcL_n(\mu-n+1)-1,&n\geq1.
+        \end{cases}
     \end{align*}
-    where $C$ denotes the analytic Taylor remainder coefficient. The left side here denotes this analytic extension when $s<0$.
-
-    The stationary equation $\partial_se_{0,U,\mu}(\sqrt s)=0$ holds at $(U_c,\mu_c,0)$, and its derivative with respect to $s$ there is $2b_c>0$. The implicit function theorem produces a unique analytic stationary branch $s=S(U,\mu)$ near this point. The zero-response formula is proportional to $1/U$ at fixed $\mu$; hence
+    At fixed $\mu=\mu_c$, this is exactly $(x-x_c)/x_c$, proving the
+    horizontal exponent. On the vacuum boundary, at fixed $x=x_c$,
+    $r(x_c,\mu)$ has a simple zero at $\mu_c=-x_c$, proving the vertical
+    exponent there. For $n\geq1$,
     \begin{align*}
-        \partial_U r(U_c,\mu_c)=-\frac1{U_c}\neq0.
+        &\mcL_n'(y)=-1+\frac{n(n+1)}{(n+y)^2},\qquad
+        \mcL_n''(y)=-\frac{2n(n+1)}{(n+y)^3}<0,\qquad 0<y<1.
     \end{align*}
-    Thus $(r,\mu)$ form local analytic coordinates. When $r=0$, the stationary equation has the solution $s=0$, so uniqueness implies $S=0$ on that curve. Analyticity in these coordinates gives an analytic function $A$ such that
-    \begin{align*}
-        S(U,\mu)=r(U,\mu)A(U,\mu),
-        \qquad A(U_c,\mu_c)=\frac1{2b_c}.
-    \end{align*}
-    To justify the division at $r=0$, write
-    $A(r,\mu)\coloneq\int_0^1\partial_rS(\tau r,\mu)\,\mathrm d\tau$
-    in the local coordinates. Shrinking the neighborhood makes $A$ positive. Dividing the stationary equation by $r$ and using continuity at $r=0$ gives
-    \begin{align*}
-        A(U,\mu)=\frac1{2b(U,\mu)}+\mathcal O(r(U,\mu)).
-    \end{align*}
-
-    If $r>0$, the stationary branch is positive and equals $\alpha_0^2$ by the uniqueness of the positive stationary point. If $r\leq0$, Lemma~\ref{lem:ground-phase-criterion} gives $\alpha_0=0$. Consequently,
-    \begin{align*}
-        \alpha_0(U,\mu)^2=r(U,\mu)_+A(U,\mu).
-    \end{align*}
-    Substitution in the energy expansion similarly gives an analytic function $B$, positive in a sufficiently small neighborhood, such that
-    \begin{align*}
-        &e_{0,U,\mu}(\alpha_0(U,\mu))
-             -V_{U,\mu}(\ceil{\mu}_+)
-             =-r(U,\mu)_+^2B(U,\mu),\\
-        &B(U,\mu)=\frac1{4b(U,\mu)}+\mathcal O(r(U,\mu)),
-    \end{align*}
-    where, before replacing $r$ by its positive part, substitution of $s=rA$ gives
-    \begin{align*}
-        B\coloneq A-bA^2-rA^3C(U,\mu,rA)
-    \end{align*}
-    The displayed expansion follows from that of $A$. In the coordinates $(r,\mu)$, the remainders vanish at $r=0$ and have bounded first derivatives on a smaller neighborhood. This proves the uniform estimates \eqref{eq:phase-local-normal-form}.
-
-    Along the stated $C^2$ path, one has
-    \begin{align*}
-        &r(U(t),\mu(t))=ct+\mathcal O(t^2),\\
-        &A(U(t),\mu(t))=\frac1{2b_c}+\mathcal O(|t|),\qquad
-          B(U(t),\mu(t))=\frac1{4b_c}+\mathcal O(|t|).
-    \end{align*}
-    For small nonzero $t$, the sign of $r$ is the sign of $t$, and the two exact factorizations above give \eqref{eq:phase-transverse-path}. They also justify differentiating along the path: the energy correction vanishes identically on the Mott side and equals $-r(t)^2B(U(t),\mu(t))$ on the superfluid side. Its first derivative tends to zero, while its second derivative tends to $-c^2/(2b_c)$ from the superfluid side and to zero from the Mott side. The atomic energy along the path is $C^2$, proving the stated regularity and jump for $e$. Dividing the correction by the positive $C^2$ function $U(t)$ gives the jump for $e(t)/U(t)$. Finally, the exact identity $\alpha_0^2=r_+A$ proves the asserted asymptotic for every crossing with $r(t)\sim ct^p$ on its superfluid side.
-\end{proof}
-
-
-
-\begin{proof}[Proof of Corollary~\ref{cor:half-integer-transition}]
-    Lemma~\ref{lem:ground-zero-response} gives $m_0'(0)=6x$, so the phase criterion places the transition at $x=1/6$. In \eqref{eq:ground-quartic-coefficient}, $n=1$ and $d_+=d_-=U/2$, whence
-    \begin{align*}
-        b=\left(\frac1{U/2}+\frac2{U/2}\right)
-              \left(\frac1{(U/2)^2}+\frac2{(U/2)^2}\right)
-            -\frac{2\cdot3}{(U/2)^2(2U)}
-          =\frac{60}{U^3}.
-    \end{align*}
-    At the transition $b_c=5/18$, while $r=6\delta$. Substitution in \eqref{eq:phase-local-normal-form}, followed by division of the energy by $U$, gives the two expansions. Finally, $\chi_0(0)=6x$ in the Mott phase and $m_0(\alpha_0)=\alpha_0$ in the superfluid phase, proving the susceptibility formula.
+    Thus the only critical point of $\mcL_n$ is its nondegenerate
+    maximum, the lobe tip. Away from that point, $r(x_c,\mu)$ has a
+    simple zero and is positive on the superfluid side. At the tip
+    it has a double zero and is positive on both sides.
+    Substitution into the preceding asymptotic gives respectively
+    exponents $1/2$ and $1$.
 \end{proof}

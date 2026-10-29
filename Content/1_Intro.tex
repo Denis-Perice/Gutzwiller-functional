@@ -223,65 +223,34 @@ The symmetries of the model are described in the following lemma.
         \end{align*}
     \end{proposition}
 
-    \agent{\begin{lem}[Order of the phase transition]\label{lem:phase-transition-order}
-        In this statement, subscripts $(U,\mu)$ display the parameters in $V$, $p_0$, $m_0$, and $e_0$; write $\alpha_0(U,\mu)$ for the minimizing order parameter. Let $(U_c,\mu_c)$ be a point of the Mott--superfluid boundary with $0<U_c<\infty$, including the vacuum boundary. Then $\mu_c\notin\mbN$. In a neighborhood of this point, set
+    \agent{\begin{lem}[Critical exponent at lobe crossings]\label{lem:phase-transition-order}
+        Write $\alpha_0(U,\mu)$ for the minimizing order parameter.
+        Let $(U_c,\mu_c)$ lie on the Mott--superfluid boundary with
+        $0<U_c<\infty$, including the vacuum boundary, and set
+        $x\coloneq1/U$, $x_c\coloneq1/U_c$.
+        In the phase diagram with coordinates $(x,\mu)$, every horizontal
+        crossing has critical exponent $1/2$: for some $C_h>0$,
         \begin{align*}
-            &r(U,\mu)\coloneq m_{0,U,\mu}'(0)-1,\qquad
-              b(U,\mu)\coloneq-\frac{\partial_\alpha^4p_{0,U,\mu}(0)}{24}>0.
+            \alpha_0(1/x,\mu_c)\sim C_h(x-x_c)^{1/2},
+            \qquad x\downarrow x_c.
         \end{align*}
-        Uniformly in a sufficiently small neighborhood of $(U_c,\mu_c)$,
-        \begin{align}\label{eq:phase-local-normal-form}
-            &\alpha_0(U,\mu)^2
-               =\frac{r(U,\mu)_+}{2b(U,\mu)}
-                 +\mathcal O\bigl(r(U,\mu)_+^2\bigr),\notag\\
-            &e_{0,U,\mu}(\alpha_0(U,\mu))
-               -V_{U,\mu}(\ceil{\mu}_+)
-               =-\frac{r(U,\mu)_+^2}{4b(U,\mu)}
-                 +\mathcal O\bigl(r(U,\mu)_+^3\bigr).
-        \end{align}
-        Thus these formulas apply along any continuous path through the boundary.
-
-        More precisely, let $t\mapsto(U(t),\mu(t))$ be a $C^2$ path through $(U_c,\mu_c)$ at $t=0$, and put
+        Every vertical crossing away from a lobe tip also has exponent
+        $1/2$: for some $C_v>0$,
         \begin{align*}
-            &c\coloneq\left.\frac{\mathrm d}{\mathrm dt}
-                     r(U(t),\mu(t))\right|_{t=0}>0,\qquad
-              b_c\coloneq b(U_c,\mu_c),\\
-            &e(t)\coloneq
-              e_{0,U(t),\mu(t)}(\alpha_0(U(t),\mu(t))).
+            \alpha_0(U_c,\mu)\sim C_v\abs{\mu-\mu_c}^{1/2},
+            \qquad \mu\to\mu_c\ \text{from the superfluid side}.
         \end{align*}
-        The condition $c>0$ describes a transverse crossing from the Mott to the superfluid side; the opposite orientation is obtained by reversing $t$. As $t\to0$,
-        \begin{align}\label{eq:phase-transverse-path}
-            &\alpha_0(U(t),\mu(t))^2
-                 =\frac{c}{2b_c}t_++\mathcal O(t^2),\notag\\
-            &e(t)-V_{U(t),\mu(t)}(\ceil{\mu_c}_+)
-                 =-\frac{c^2}{4b_c}t_+^2+\mathcal O(|t|^3).
-        \end{align}
-        The order parameter has critical exponent $1/2$ along this path. The minimum energy $e$ is $C^1$ near zero, and
+        At a lobe tip, the vertical line is tangent to the boundary and
+        is locally superfluid on both sides; for some $C_t>0$,
         \begin{align*}
-            \lim_{t\downarrow0}e''(t)-\lim_{t\uparrow0}e''(t)
-                 =-\frac{c^2}{2b_c}.
+            \alpha_0(U_c,\mu)\sim C_t\abs{\mu-\mu_c},
+            \qquad \mu\to\mu_c.
         \end{align*}
-        For $e(t)/U(t)$ the jump is $-c^2/(2U_cb_c)$.
-
-        For a tangential crossing, suppose instead that
-        $r(U(t),\mu(t))\sim c t^p$ as $t\downarrow0$ on the superfluid side, with some $c>0$ and $p>0$. Then
-        \begin{align*}
-            \alpha_0(U(t),\mu(t))
-              \sim\sqrt{\frac{c}{2b_c}}\,t^{p/2}.
-        \end{align*}
-        In particular, the exponent in an arbitrary path parameter need not be $1/2$.
-    \end{lem}
-
-    \begin{corollary}[The plotted half-integer slice]\label{cor:half-integer-transition}
-        At $\mu=1/2$, write $x\coloneq1/U$ and $\delta\coloneq x-1/6$. The Mott phase is $0<x\leq1/6$ and the superfluid phase is $x>1/6$. As $\delta\downarrow0$,
-        \begin{align*}
-            &\alpha_0^2=\frac{54}{5}\delta+\mathcal O(\delta^2),\\
-            &\frac{e_0(\alpha_0)}{U}
-                =-\frac12-\frac{27}{5}\delta^2+\mathcal O(\delta^3).
-        \end{align*}
-        In the Mott phase, $\alpha_0=0$ and $e_0(\alpha_0)/U=-1/2$. Moreover, $\chi_0(\alpha_0)=\min\{6x,1\}$ with the continuous extension $\chi_0(0)\coloneq m_0'(0)$.
-    \end{corollary}}
-    Corollary~\ref{cor:half-integer-transition} describes the transition shown in Figure~\ref{fig:horizontal-observables}. The order parameter $\alpha_0$ vanishes continuously with exponent $1/2$, whereas $\sqrt{\alpha_0}$ has exponent $1/4$. The scaled minimum energy is continuously differentiable, with a jump in its second derivative. Lemma~\ref{lem:phase-transition-order} gives the corresponding result at every finite-$U$ boundary point and distinguishes transverse from tangential crossings.
+    \end{lem}}
+    Lemma~\ref{lem:phase-transition-order} gives the critical exponent
+    of $\alpha_0$ at horizontal and vertical crossings of the phase boundary,
+    including the horizontal slice $\mu=1/2$ shown in
+    Figure~\ref{fig:horizontal-observables}.
 
     \begin{figure}[H]
         \centering
