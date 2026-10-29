@@ -5,52 +5,52 @@
     \begin{lem}[Reduction to the scalar energy]\label{lem:ground-reduction}
         The nonlinear and scalar variational problems have the same finite infimum:
         \begin{align}\label{eq:ground-reduction}
-            \inf_{\varphi\in\mcD}E(\varphi)
-            =\inf_{\alpha\geq0}\mcE(\alpha)>-\infty.
+            \inf_{\varphi\in\mcD}E_0(\varphi)
+            =\inf_{\alpha\geq0}e_0(\alpha)>-\infty.
         \end{align}
-        If $\alpha_0$ minimizes $\mcE$, every normalized ground state $\psi$ of $h(\alpha_0)$ minimizes $E$ and satisfies $\alpha_\psi=\alpha_0$. Conversely, if $\psi$ minimizes $E$ and $\alpha_\psi\geq0$, then $\alpha_\psi$ minimizes $\mcE$ and $\psi$ is a ground state of $h(\alpha_\psi)$.
+        If $\alpha_0$ minimizes $e_0$, every normalized ground state $\psi$ of $\widetilde{h}(\alpha_0)$ minimizes $E_0$ and satisfies $\alpha_\psi=\alpha_0$. Conversely, if $\psi$ minimizes $E_0$ and $\alpha_\psi\geq0$, then $\alpha_\psi$ minimizes $e_0$ and $\psi$ is a ground state of $\widetilde{h}(\alpha_\psi)$.
     \end{lem}
 
     \begin{proof}
         Completing the square gives, for every $\varphi\in\mcD$ and every real $\alpha\geq0$,
         \begin{align}\label{eq:ground-square}
-            \alpha^2+\scp{\varphi}{h(\alpha)\varphi}
-            =E(\varphi)+\abs{\alpha-\alpha_\varphi}^2.
+            \alpha^2+\scp{\varphi}{\widetilde{h}(\alpha)\varphi}
+            =E_0(\varphi)+\abs{\alpha-\alpha_\varphi}^2.
         \end{align}
-        The right-hand side is bounded below by $\inf_{\varphi\in\mcD}E(\varphi)$. Conversely, any $\varphi$ can be gauge rotated so that its order parameter is nonnegative, after which taking $\alpha\coloneq\alpha_\varphi$ makes the square vanish. Taking both infima and using the variational principle for $h(\alpha)$, whose spectral properties are established independently in Proposition~\ref{prop:ground-linear}, yields
+        The right-hand side is bounded below by $\inf_{\varphi\in\mcD}E_0(\varphi)$. Conversely, any $\varphi$ can be gauge rotated so that its order parameter is nonnegative, after which taking $\alpha\coloneq\alpha_\varphi$ makes the square vanish. Taking both infima and using the variational principle for $\widetilde{h}(\alpha)$, whose spectral properties are established independently in Proposition~\ref{prop:ground-linear}, yields
         \begin{align*}
-            \inf_{\varphi\in\mcD}E(\varphi)
+            \inf_{\varphi\in\mcD}E_0(\varphi)
             =\inf_{\alpha\geq0}\left(\alpha^2+
-            \inf_{\varphi\in\mcD}\scp{\varphi}{h(\alpha)\varphi}\right)
-            =\inf_{\alpha\geq0}\mcE(\alpha).
+            \inf_{\varphi\in\mcD}\scp{\varphi}{\widetilde{h}(\alpha)\varphi}\right)
+            =\inf_{\alpha\geq0}e_0(\alpha).
         \end{align*}
         These infima are finite: $\abs{\alpha_\varphi}^2\leq\rho_\varphi$ and $\norm{\mcN\varphi}^2\geq\rho_\varphi^2$, whence
         \begin{align*}
-            E(\varphi)\geq\frac U2\rho_\varphi(\rho_\varphi-2\mu-1)-\rho_\varphi
+            E_0(\varphi)\geq\frac U2\rho_\varphi(\rho_\varphi-2\mu-1)-\rho_\varphi
             \geq-\frac U2\left(\mu+\frac12+\frac1U\right)^2.
         \end{align*}
         The vacuum trial state gives an upper bound of zero.
 
-        If $\alpha_0$ minimizes $\mcE$ and $\psi$ is a normalized ground state of $h(\alpha_0)$, then
+        If $\alpha_0$ minimizes $e_0$ and $\psi$ is a normalized ground state of $\widetilde{h}(\alpha_0)$, then
         \begin{align*}
-            \mcE(\alpha_0)
-            =E(\psi)+\abs{\alpha_0-\alpha_\psi}^2
-            \geq \mcE(\alpha_0)+\abs{\alpha_0-\alpha_\psi}^2.
+            e_0(\alpha_0)
+            =E_0(\psi)+\abs{\alpha_0-\alpha_\psi}^2
+            \geq e_0(\alpha_0)+\abs{\alpha_0-\alpha_\psi}^2.
         \end{align*}
-        Thus $\alpha_\psi=\alpha_0$ and $E(\psi)=\mcE(\alpha_0)$. Conversely, let $\psi$ minimize $E$ with $\alpha_\psi\geq0$. Taking $\alpha\coloneq\alpha_\psi$ in \eqref{eq:ground-square} gives
+        Thus $\alpha_\psi=\alpha_0$ and $E_0(\psi)=e_0(\alpha_0)$. Conversely, let $\psi$ minimize $E_0$ with $\alpha_\psi\geq0$. Taking $\alpha\coloneq\alpha_\psi$ in \eqref{eq:ground-square} gives
         \begin{align*}
-            \inf_{\alpha\geq0}\mcE(\alpha)
-            \leq \mcE(\alpha_\psi)
-            \leq E(\psi)
-            =\inf_{\alpha\geq0}\mcE(\alpha).
+            \inf_{\alpha\geq0}e_0(\alpha)
+            \leq e_0(\alpha_\psi)
+            \leq E_0(\psi)
+            =\inf_{\alpha\geq0}e_0(\alpha).
         \end{align*}
-        Equality proves that $\alpha_\psi$ minimizes $\mcE$ and that $\psi$ attains the ground energy of $h(\alpha_\psi)$.
+        Equality proves that $\alpha_\psi$ minimizes $e_0$ and that $\psi$ attains the ground energy of $\widetilde{h}(\alpha_\psi)$.
     \end{proof}
 
 \begin{proposition}[The linear ground state]\label{prop:ground-linear}
-    For every $\alpha\geq0$, the operator $h(\alpha)$ is self-adjoint on $\mcD(\mcN^2)$, bounded below, and has compact resolvent, with quadratic form domain $\mcD(\mcN)$. For $\alpha>0$, its ground eigenvalue $\lambda(\alpha)$ is simple and has a unique normalized eigenvector $\varphi(\alpha)$ with strictly positive number-basis coefficients. The function $\lambda$ is continuous on $[0,\infty)$ and real analytic on $(0,\infty)$. For $\alpha>0$, the induced order parameter $m(\alpha)$ is strictly positive and
+    For every $\alpha\geq0$, the operator $\widetilde{h}(\alpha)$ is self-adjoint on $\mcD(\mcN^2)$, bounded below, and has compact resolvent, with quadratic form domain $\mcD(\mcN)$. For $\alpha>0$, its ground eigenvalue $-p_0(\alpha)$ is simple and has a unique normalized eigenvector $\widetilde{\varphi_0}(\alpha)$ with strictly positive number-basis coefficients. The function $p_0$ is continuous on $[0,\infty)$ and real analytic on $(0,\infty)$. For $\alpha>0$, the induced order parameter $m_0(\alpha)$ is strictly positive and
     \begin{align}\label{eq:ground-hellmann-feynman}
-        \lambda'(\alpha)=-2m(\alpha).
+        p_0'(\alpha)=2m_0(\alpha).
     \end{align}
 \end{proposition}
 
@@ -62,21 +62,21 @@
     \end{align*}
     Self-adjointness follows from the Kato--Rellich theorem \cite[Chapter~V, Theorem~4.3]{KatoPerturbation}. The lower-order terms also have infinitesimal form bound with respect to $\mcN^2$, so the form is bounded below, has domain $\mcD(\mcN)$, and its form norm is equivalent to the graph norm of $\mcN$. The compact embedding $\mcD(\mcN)\hookrightarrow\ell^2$ gives compact resolvent and hence a ground eigenvector.
 
-    Write $\varphi=\sum_{n\geq0}\varphi_n\ket{n}$, with $\varphi_n\coloneq\scp{\ket{n}}{\varphi}$, and set $\abs{\varphi}\coloneq\sum_{n\geq0}\abs{\varphi_n}\ket{n}$. Replacing $\varphi$ by $\abs{\varphi}$ leaves the diagonal terms unchanged and cannot increase the form of $h(\alpha)$. Thus a nonnegative ground vector exists. For $\alpha>0$, its coefficients satisfy
+    Write $\varphi=\sum_{n\geq0}\varphi_n\ket{n}$, with $\varphi_n\coloneq\scp{\ket{n}}{\varphi}$, and set $\abs{\varphi}\coloneq\sum_{n\geq0}\abs{\varphi_n}\ket{n}$. Replacing $\varphi$ by $\abs{\varphi}$ leaves the diagonal terms unchanged and cannot increase the form of $\widetilde{h}(\alpha)$. Thus a nonnegative ground vector exists. For $\alpha>0$, its coefficients satisfy
     \begin{align}\label{eq:ground-recurrence}
-        \bigl(V(n)-\lambda(\alpha)\bigr)\varphi_n
+        \bigl(V(n)+p_0(\alpha)\bigr)\varphi_n
         =\alpha\bigl(\sqrt{n}\,\varphi_{n-1}+\sqrt{n+1}\,\varphi_{n+1}\bigr),
         \qquad n\geq0,
     \end{align}
     with $\varphi_{-1}\coloneq0$. A zero coefficient would force its neighbors, and then all coefficients, to vanish. Every coefficient is therefore positive. The same recurrence determines any eigenvector from its zeroth coefficient, proving simplicity.
 
-    The common operator domain and the relative bounds make $h(\alpha)$ an analytic family of type (A). Analytic perturbation theory for isolated eigenvalues gives the asserted analyticity and continuity, including continuity at a possibly degenerate ground eigenvalue at zero; see \cite[Chapter~VII, \S\S1--3]{KatoPerturbation}. The positive normalized eigenvector can be chosen locally analytic in the graph norm of $\mcD(\mcN^2)$. Differentiating its eigenvalue equation and using normalization gives the Hellmann--Feynman identity
+    The common operator domain and the relative bounds make $\widetilde{h}(\alpha)$ an analytic family of type (A). Analytic perturbation theory for isolated eigenvalues gives the asserted analyticity and continuity, including continuity at a possibly degenerate ground eigenvalue at zero; see \cite[Chapter~VII, \S\S1--3]{KatoPerturbation}. The positive normalized eigenvector can be chosen locally analytic in the graph norm of $\mcD(\mcN^2)$. Differentiating its eigenvalue equation and using normalization gives the Hellmann--Feynman identity
     \begin{align*}
-        \lambda'(\alpha)
-        =-\scp{\varphi(\alpha)}{\Phi\varphi(\alpha)}
-        =-2\scp{\varphi(\alpha)}{a\varphi(\alpha)}.
+        p_0'(\alpha)
+        =\scp{\widetilde{\varphi_0}(\alpha)}{\Phi\widetilde{\varphi_0}(\alpha)}
+        =2\scp{\widetilde{\varphi_0}(\alpha)}{a\widetilde{\varphi_0}(\alpha)}.
     \end{align*}
-    The last equality uses that $\varphi(\alpha)$ has real coefficients; their strict positivity also gives $m(\alpha)>0$.
+    The last equality uses that $\widetilde{\varphi_0}(\alpha)$ has real coefficients; their strict positivity also gives $m_0(\alpha)>0$.
 \end{proof}
 
 \subsection{Perturbation theory at \texorpdfstring{$\alpha = 0$}{}}\label{sec:ground-zero-response}
@@ -84,9 +84,9 @@
     The second-order calculation below gives the linear response entering the usual mean-field Mott boundary; see \cite[Appendix~A]{PhysRevB.40.546}. Its global phase interpretation is established in Section~\ref{sec:ground-nonlinear-minimizer}.
 
 \begin{lem}[Response at zero]\label{lem:ground-zero-response}
-    Suppose first that $\mu\notin\mbN$, so that $V$ has the unique minimizing integer $\ceil{\mu}_+$. Extend $m$ to zero by $m(0)\coloneq0$. Then
+    Suppose first that $\mu\notin\mbN$, so that $V$ has the unique minimizing integer $\ceil{\mu}_+$. Extend $m_0$ to zero by $m_0(0)\coloneq0$. Then
     \begin{align}\label{eq:ground-zero-response}
-        m'(0)=
+        m_0'(0)=
         \begin{cases}
             \displaystyle-\frac1{U\mu},&\mu<0,\\[2mm]
             \displaystyle\frac{\mu+1}
@@ -95,14 +95,14 @@
     \end{align}
     and, as $\alpha\to0$,
     \begin{align}\label{eq:ground-zero-expansion}
-        &\lambda(\alpha)=V(\ceil{\mu}_+)-m'(0)\alpha^2+\mathcal O(\alpha^4),\notag\\
-        &\mcE(\alpha)=V(\ceil{\mu}_+)+(1-m'(0))\alpha^2+\mathcal O(\alpha^4),\notag\\
-        &m(\alpha)=m'(0)\alpha+\mathcal O(\alpha^3).
+        &p_0(\alpha)=-V(\ceil{\mu}_+)+m_0'(0)\alpha^2+\mathcal O(\alpha^4),\notag\\
+        &e_0(\alpha)=V(\ceil{\mu}_+)+(1-m_0'(0))\alpha^2+\mathcal O(\alpha^4),\notag\\
+        &m_0(\alpha)=m_0'(0)\alpha+\mathcal O(\alpha^3).
     \end{align}
     If instead $\mu\in\mbN$, then $V$ has the two minimizing integers $\mu,\mu+1$, and
     \begin{align}\label{eq:ground-degenerate-expansion}
-        &\lambda(\alpha)=V(\mu)-\sqrt{\mu+1}\,\alpha+\mathcal O(\alpha^2),\notag\\
-        &m(\alpha)=\frac{\sqrt{\mu+1}}2+\mathcal O(\alpha),
+        &p_0(\alpha)=-V(\mu)+\sqrt{\mu+1}\,\alpha+\mathcal O(\alpha^2),\notag\\
+        &m_0(\alpha)=\frac{\sqrt{\mu+1}}2+\mathcal O(\alpha),
         \qquad \alpha\downarrow0.
     \end{align}
     The derivative formula \eqref{eq:ground-zero-response} applies only in the non-degenerate case.
@@ -110,9 +110,9 @@
 
 \begin{proof}
     Since $V(n+1)-V(n)=U(n-\mu)$ for $n\in\mbN$, the unique minimizing integer is $\ceil{\mu}_+$ when $\mu\notin\mbN$, whereas $\mu,\mu+1$ both minimize $V$ when $\mu\in\mbN$.
-    In the non-degenerate case, analytic perturbation theory applies to the isolated eigenvalue $V(\ceil{\mu}_+)$ of $h(0)$. Choose the normalized analytic eigenvector with $\varphi(0)\coloneq\ket{\ceil{\mu}_+}$ and $\scp{\ket{\ceil{\mu}_+}}{\varphi'(0)}=0$. The first-order eigenvalue shift vanishes because $\scp{\ket{\ceil{\mu}_+}}{\Phi\ket{\ceil{\mu}_+}}=0$. Differentiating the eigenvalue equation therefore gives
+    In the non-degenerate case, analytic perturbation theory applies to the isolated eigenvalue $V(\ceil{\mu}_+)$ of $\widetilde{h}(0)$. Choose the normalized analytic eigenvector with $\widetilde{\varphi_0}(0)\coloneq\ket{\ceil{\mu}_+}$ and $\scp{\ket{\ceil{\mu}_+}}{\widetilde{\varphi_0}'(0)}=0$. The first-order eigenvalue shift vanishes because $\scp{\ket{\ceil{\mu}_+}}{\Phi\ket{\ceil{\mu}_+}}=0$. Differentiating the eigenvalue equation therefore gives
     \begin{align*}
-        \varphi'(0)
+        \widetilde{\varphi_0}'(0)
         =\sum_{\substack{j\in\mbN\\j\neq\ceil{\mu}_+}}
         \frac{\scp{\ket{j}}{\Phi\ket{\ceil{\mu}_+}}}
         {V(j)-V(\ceil{\mu}_+)}\ket{j}.
@@ -125,13 +125,13 @@
     \end{align*}
     where the last term is omitted for $\mu<0$. Using the gaps above, the second-order formula reads
     \begin{align*}
-        -\frac{\lambda''(0)}2
-        &=\scp{\Phi\ket{\ceil{\mu}_+}}{\varphi'(0)}\\
+        \frac{p_0''(0)}2
+        &=\scp{\Phi\ket{\ceil{\mu}_+}}{\widetilde{\varphi_0}'(0)}\\
         &=\frac{\ceil{\mu}_++1}{U(\ceil{\mu}_+-\mu)}
          +\frac{\ceil{\mu}_+}{U(\mu-\ceil{\mu}_++1)}.
     \end{align*}
     Again the second summand is omitted for $\mu<0$. The gaps in the denominators are strictly positive. The Hellmann--Feynman identity \eqref{eq:ground-hellmann-feynman}, extended to zero by analyticity, gives \eqref{eq:ground-zero-response} after combining the two fractions when $\mu>0$. Moreover,
-    $h(-\alpha)=e^{i\pi\mcN}h(\alpha)e^{-i\pi\mcN}$,
+    $\widetilde{h}(-\alpha)=e^{i\pi\mcN}\widetilde{h}(\alpha)e^{-i\pi\mcN}$,
     so the analytic ground energy is even near zero. Its Taylor expansion and its derivative give \eqref{eq:ground-zero-expansion}; see \cite[Chapter~VII, \S1.5]{KatoPerturbation}.
 
     At a degenerate point $\mu\in\mbN$, $-\Phi$ in the ground eigenspace $\operatorname{span}\{\ket{\mu},\ket{\mu+1}\}$ is
@@ -145,12 +145,12 @@
 \begin{lem}[Fourth-order response at zero]\label{lem:ground-fourth-order}
     If $\mu\notin\mbN$, then, as $\alpha\to0$,
     \begin{align}\label{eq:ground-fourth-order}
-        &b\coloneq\frac{\lambda^{(4)}(0)}{24}>0,\notag\\
-        &\lambda(\alpha)=V(\ceil{\mu}_+)-m'(0)\alpha^2+b\alpha^4
+        &b\coloneq-\frac{p_0^{(4)}(0)}{24}>0,\notag\\
+        &p_0(\alpha)=-V(\ceil{\mu}_+)+m_0'(0)\alpha^2-b\alpha^4
             +\mathcal O(\alpha^6),\notag\\
-        &m(\alpha)=m'(0)\alpha-2b\alpha^3+\mathcal O(\alpha^5).
+        &m_0(\alpha)=m_0'(0)\alpha-2b\alpha^3+\mathcal O(\alpha^5).
     \end{align}
-    In particular, $m''(\alpha)<0$ for all sufficiently small $\alpha>0$ in the non-degenerate case.
+    In particular, $m_0''(\alpha)<0$ for all sufficiently small $\alpha>0$ in the non-degenerate case.
     The coefficients are real analytic in $(U,\mu)$ and the remainders, together with their derivatives, are locally uniform wherever the atomic ground eigenvalue remains simple.
 \end{lem}
 
@@ -166,21 +166,21 @@
         &u(\alpha)=\ket n+\alpha u_1+\alpha^2u_2+\alpha^3u_3
                      +\mathcal O(\alpha^4),
           \qquad u_j\in Q\ell^2,\\
-        &\lambda(\alpha)=V(n)-m'(0)\alpha^2+b\alpha^4
+        &p_0(\alpha)=-V(n)+m_0'(0)\alpha^2-b\alpha^4
                      +\mathcal O(\alpha^6).
     \end{align*}
     The second expansion is even by number-gauge symmetry. Comparing coefficients in
-    $(V(\mcN)-\alpha\Phi)u(\alpha)=\lambda(\alpha)u(\alpha)$ gives
+    $(V(\mcN)-\alpha\Phi)u(\alpha)=-p_0(\alpha)u(\alpha)$ gives
     \begin{align*}
         &u_1=R_0\Phi\ket n,\qquad
-          m'(0)=\scp{\Phi\ket n}{u_1},\\
+          m_0'(0)=\scp{\Phi\ket n}{u_1},\\
         &u_2=R_0Q\Phi u_1,\qquad
-          u_3=R_0Q\Phi u_2-m'(0)R_0u_1,\qquad
+          u_3=R_0Q\Phi u_2-m_0'(0)R_0u_1,\qquad
           b=-\scp{\Phi\ket n}{u_3}.
     \end{align*}
     Every coefficient displayed here has finite occupation support. These identities therefore involve no undefined product of unbounded operators. Substitution yields
     \begin{align*}
-        b={}&m'(0)\scp{\Phi\ket n}{R_0^2\Phi\ket n}\\
+        b={}&m_0'(0)\scp{\Phi\ket n}{R_0^2\Phi\ket n}\\
              &-\scp{Q\Phi R_0\Phi\ket n}
                         {R_0Q\Phi R_0\Phi\ket n}.
     \end{align*}
@@ -193,7 +193,7 @@
     \end{align*}
     All terms involving $d_-$ are omitted when $n=0$. One has
     \begin{align*}
-        &m'(0)=\frac{n+1}{d_+}+\frac n{d_-},\\
+        &m_0'(0)=\frac{n+1}{d_+}+\frac n{d_-},\\
         &Q\Phi R_0\Phi\ket n
           =\frac{\sqrt{(n+1)(n+2)}}{d_+}\ket{n+2}
            +\frac{\sqrt{n(n-1)}}{d_-}\ket{n-2}.
@@ -217,16 +217,16 @@
     \end{align*}
     In particular, for the vacuum this is $b=U/(d_+^3(2d_++U))>0$.
 
-    Finally, the Hellmann--Feynman identity gives the expansion of $m$ by differentiation. A further differentiation gives $m''(\alpha)=-12b\alpha+\mathcal O(\alpha^3)<0$ for sufficiently small $\alpha>0$. In a sufficiently small parameter neighborhood with a simple atomic ground eigenvalue, its gap stays positive. The common-domain analytic family and its isolated spectral projection then give joint analyticity in $(U,\mu,\alpha)$; see \cite[Chapter~VII, \S\S1--3]{KatoPerturbation}. The Taylor remainders and their derivatives are consequently locally uniform, as asserted.
+    Finally, the Hellmann--Feynman identity gives the expansion of $m_0$ by differentiation. A further differentiation gives $m_0''(\alpha)=-12b\alpha+\mathcal O(\alpha^3)<0$ for sufficiently small $\alpha>0$. In a sufficiently small parameter neighborhood with a simple atomic ground eigenvalue, its gap stays positive. The common-domain analytic family and its isolated spectral projection then give joint analyticity in $(U,\mu,\alpha)$; see \cite[Chapter~VII, \S\S1--3]{KatoPerturbation}. The Taylor remainders and their derivatives are consequently locally uniform, as asserted.
 \end{proof}
 
 \subsection{Strict monotonicity of the susceptibility}\label{sec:ground-correlation}
 
     For $\alpha>0$, set
     \begin{align*}
-        &Q_\alpha\coloneq1-\ketbra{\varphi(\alpha)},\\
+        &Q_\alpha\coloneq1-\ketbra{\widetilde{\varphi_0}(\alpha)},\\
         &R_\alpha\coloneq Q_\alpha
-        \left(\left.(h(\alpha)-\lambda(\alpha))\right|_{Q_\alpha\ell^2}\right)^{-1}
+        \left(\left.(\widetilde{h}(\alpha)+p_0(\alpha))\right|_{Q_\alpha\ell^2}\right)^{-1}
         Q_\alpha.
     \end{align*}
     The inverse is taken on the orthogonal complement of the ground state.
@@ -237,20 +237,20 @@
     For every $\alpha>0$ and every finite $t\geq0$,
     \begin{align}\label{eq:ground-correlation}
         C_\alpha(t)\coloneq
-        \scp{a^*\varphi(\alpha)}{e^{-t(h(\alpha)-\lambda(\alpha))}a\varphi(\alpha)}
-        <m(\alpha)^2.
+        \scp{a^*\widetilde{\varphi_0}(\alpha)}{e^{-t(\widetilde{h}(\alpha)+p_0(\alpha))}a\widetilde{\varphi_0}(\alpha)}
+        <m_0(\alpha)^2.
     \end{align}
     Consequently,
     \begin{align}\label{eq:ground-resolvent-negative}
-        \scp{a^*\varphi(\alpha)}{R_\alpha a\varphi(\alpha)}<0.
+        \scp{a^*\widetilde{\varphi_0}(\alpha)}{R_\alpha a\widetilde{\varphi_0}(\alpha)}<0.
     \end{align}
 \end{proposition}
 \begin{proof}
-    By Proposition~\ref{prop:ground-linear}, the ground eigenvalue is simple and isolated, so $R_\alpha$ is well-defined and bounded. Fix $\alpha>0$ and write $h\coloneq h(\alpha)$, $\lambda\coloneq\lambda(\alpha)$, $\varphi\coloneq\varphi(\alpha)$, and $m\coloneq m(\alpha)$. On $\ell^2\otimes\ell^2$, introduce
+    By Proposition~\ref{prop:ground-linear}, the ground eigenvalue is simple and isolated, so $R_\alpha$ is well-defined and bounded. Fix $\alpha>0$ and write $\widetilde{h}\coloneq \widetilde{h}(\alpha)$, $p_0\coloneq p_0(\alpha)$, $\varphi\coloneq\widetilde{\varphi_0}(\alpha)$, and $m_0\coloneq m_0(\alpha)$. On $\ell^2\otimes\ell^2$, introduce
     \begin{align*}
         &a_1\coloneq a\otimes1,\qquad a_2\coloneq1\otimes a,\\
-        &\mathbb H\coloneq h\otimes1+1\otimes h,\qquad
-        \mathbb K\coloneq\mathbb H-2\lambda,\\
+        &\mathbb H\coloneq \widetilde{h}\otimes1+1\otimes \widetilde{h},\qquad
+        \mathbb K\coloneq\mathbb H+2p_0,\\
         &\Psi\coloneq\varphi\otimes\varphi.
     \end{align*}
     Then $\mathbb K\geq0$ and $\ker\mathbb K$ is spanned by $\Psi$. Rotate the two modes by setting
@@ -333,9 +333,9 @@
     \end{align*}
     Indeed, $(1+tr/j)^{-j}\cvgto_{j\to\infty}e^{-tr}$ for every $r\geq0$, and these scalar functions are bounded by one. Since $\mathbb K\geq0$, dominated convergence in its spectral representation proves the asserted norm convergence for each fixed vector. Each resolvent power preserves coefficientwise positivity, and the cone of nonnegative vectors is norm closed. Thus the semigroup preserves positivity as well.
 
-    Both $c\Psi$ and $c^*\Psi$ are square integrable and nonnegative. Using the tensor product factorization of the semigroup and $e^{-t(h-\lambda)}\varphi=\varphi$, expansion of the two copies gives
+    Both $c\Psi$ and $c^*\Psi$ are square integrable and nonnegative. Using the tensor product factorization of the semigroup and $e^{-t(\widetilde{h}+p_0)}\varphi=\varphi$, expansion of the two copies gives
     \begin{align}\label{eq:ground-doubled-correlation}
-        m^2-C_\alpha(t)
+        m_0^2-C_\alpha(t)
         =\scp{c^*\Psi}{e^{-t\mathbb K}c\Psi}\geq0.
     \end{align}
     All correlations here are scalar products of square-integrable vectors with a bounded semigroup between them, so no product of unbounded operators is required.
@@ -361,16 +361,16 @@
     $\scp{e}{e^{-t\mathbb K}e}=\norm{e^{-t\mathbb K/2}e}^2>0$
     for finite $t$, by the spectral theorem. This proves \eqref{eq:ground-correlation}.
 
-    Finally, let $\Delta\coloneq\inf(\sigma(h)\setminus\{\lambda\})-\lambda>0$ be the spectral gap of $h-\lambda$ above zero. Then
+    Finally, let $\Delta\coloneq\inf(\sigma(\widetilde{h})\setminus\{-p_0\})+p_0>0$ be the spectral gap of $\widetilde{h}+p_0$ above zero. Then
     \begin{align*}
-        \abs{C_\alpha(t)-m^2}
-        &=\abs{\scp{a^*\varphi}{e^{-t(h-\lambda)}Q_\alpha a\varphi}}\\
+        \abs{C_\alpha(t)-m_0^2}
+        &=\abs{\scp{a^*\varphi}{e^{-t(\widetilde{h}+p_0)}Q_\alpha a\varphi}}\\
         &\leq\norm{a^*\varphi}\,\norm{a\varphi}\,e^{-\Delta t}.
     \end{align*}
     Hence the centered correlation is absolutely integrable. Integrating the semigroup on the orthogonal complement of the ground state gives
     \begin{align}\label{eq:ground-resolvent-integral}
         \scp{a^*\varphi}{R_\alpha a\varphi}
-        =\int_0^\infty\bigl(C_\alpha(t)-m^2\bigr)\,\mathrm{d} t<0,
+        =\int_0^\infty\bigl(C_\alpha(t)-m_0^2\bigr)\,\mathrm{d} t<0,
     \end{align}
     proving \eqref{eq:ground-resolvent-negative}.
 \end{proof}
@@ -378,108 +378,108 @@
 \begin{lem}[Strict convexity in the squared order parameter]\label{lem:ground-strict-convexity}
     For every $\alpha>0$,
     \begin{align*}
-        \frac{\mathrm{d}}{\mathrm{d}\alpha}\left(\frac{m(\alpha)}{\alpha}\right)<0.
+        \frac{\mathrm{d}}{\mathrm{d}\alpha}\left(\frac{m_0(\alpha)}{\alpha}\right)<0.
     \end{align*}
-    Consequently, the function $F(s)\coloneq \mcE(\sqrt{s})$, $s\geq0$, satisfies $F''(s)>0$ for $s>0$ and is strictly convex on $[0,\infty)$.
+    Consequently, the function $F(s)\coloneq e_0(\sqrt{s})$, $s\geq0$, satisfies $F''(s)>0$ for $s>0$ and is strictly convex on $[0,\infty)$.
 \end{lem}
 
 \begin{proof}
     We compare the response to a real source with the response to a change of its phase. For $\alpha>0$, differentiation of the simple ground eigenvalue gives
     \begin{align}\label{eq:ground-radial-response}
-        &\lambda'(\alpha)=-2m(\alpha),\notag\\
-        &m'(\alpha)=
-        \scp{\Phi\varphi(\alpha)}{R_\alpha \Phi\varphi(\alpha)}.
+        &p_0'(\alpha)=2m_0(\alpha),\notag\\
+        &m_0'(\alpha)=
+        \scp{\Phi\widetilde{\varphi_0}(\alpha)}{R_\alpha \Phi\widetilde{\varphi_0}(\alpha)}.
     \end{align}
-    For completeness, the positive normalized choice of $\varphi(\alpha)$ is locally differentiable in the common operator domain. Since it is real, normalization gives
-    $\scp{\varphi(\alpha)}{\varphi'(\alpha)}=0$.
+    For completeness, the positive normalized choice of $\widetilde{\varphi_0}(\alpha)$ is locally differentiable in the common operator domain. Since it is real, normalization gives
+    $\scp{\widetilde{\varphi_0}(\alpha)}{\widetilde{\varphi_0}'(\alpha)}=0$.
     Differentiating the eigenvalue equation and projecting onto the orthogonal complement therefore yields
-    $\varphi'(\alpha)=R_\alpha \Phi\varphi(\alpha)$, which proves \eqref{eq:ground-radial-response}.
+    $\widetilde{\varphi_0}'(\alpha)=R_\alpha \Phi\widetilde{\varphi_0}(\alpha)$, which proves \eqref{eq:ground-radial-response}.
 
     To obtain the phase response, put $W\coloneq i(a^*-a)$ and consider
     \begin{align*}
-        &\widetilde h(x,y)\coloneq V(\mcN)-x\Phi-yW
+        &\widehat{h}(x,y)\coloneq V(\mcN)-x\Phi-yW
         =V(\mcN)-(x+iy)a^*-(x-iy)a,\\
-        &\widetilde\lambda(x,y)\coloneq\inf\sigma(\widetilde h(x,y)),
+        &\widehat{p_0}(x,y)\coloneq-\inf\sigma(\widehat{h}(x,y)),
         \qquad x,y\in\mbR.
     \end{align*}
     Gauge rotations show that
-    $\widetilde\lambda(x,y)=\lambda(\sqrt{x^2+y^2})$.
+    $\widehat{p_0}(x,y)=p_0(\sqrt{x^2+y^2})$.
     Fix $\alpha>0$. The chain rule gives
     \begin{align*}
-        &\partial_y\widetilde\lambda(\alpha,y)
-        =\lambda'(\sqrt{\alpha^2+y^2})\frac{y}{\sqrt{\alpha^2+y^2}},\\
-        &\partial_y^2\widetilde\lambda(\alpha,y)
-        =\lambda''(\sqrt{\alpha^2+y^2})\frac{y^2}{\alpha^2+y^2}
-        +\lambda'(\sqrt{\alpha^2+y^2})\frac{\alpha^2}{(\alpha^2+y^2)^{3/2}}.
+        &\partial_y\widehat{p_0}(\alpha,y)
+        =p_0'(\sqrt{\alpha^2+y^2})\frac{y}{\sqrt{\alpha^2+y^2}},\\
+        &\partial_y^2\widehat{p_0}(\alpha,y)
+        =p_0''(\sqrt{\alpha^2+y^2})\frac{y^2}{\alpha^2+y^2}
+        +p_0'(\sqrt{\alpha^2+y^2})\frac{\alpha^2}{(\alpha^2+y^2)^{3/2}}.
     \end{align*}
     In particular,
     \begin{align}\label{eq:ground-phase-chain-rule}
-        \partial_y^2\widetilde\lambda(\alpha,0)
-        =\frac{\lambda'(\alpha)}{\alpha}
-        =-\frac{2m(\alpha)}{\alpha}.
+        \partial_y^2\widehat{p_0}(\alpha,0)
+        =\frac{p_0'(\alpha)}{\alpha}
+        =\frac{2m_0(\alpha)}{\alpha}.
     \end{align}
 
-    We next compute the same derivative from the eigenvalue equation. By analytic perturbation theory, choose a normalized local ground vector $\psi(y)$ of $\widetilde h(\alpha,y)$, analytic in the graph norm of $\mcD(\mcN^2)$, with $\psi(0)=\varphi(\alpha)$. Fix its phase by requiring $\scp{\varphi(\alpha)}{\psi(y)}$ to be real and positive near zero. Differentiating this condition and $\norm{\psi(y)}^2=1$ gives $\scp{\varphi(\alpha)}{\psi'(0)}=0$. Since $W$ is continuous from $\mcD(\mcN^2)$ with its graph norm to $\ell^2$, the following differentiations are justified; see also \cite[Chapter~VII, \S1.5]{KatoPerturbation}.
+    We next compute the same derivative from the eigenvalue equation. By analytic perturbation theory, choose a normalized local ground vector $\psi(y)$ of $\widehat{h}(\alpha,y)$, analytic in the graph norm of $\mcD(\mcN^2)$, with $\psi(0)=\widetilde{\varphi_0}(\alpha)$. Fix its phase by requiring $\scp{\widetilde{\varphi_0}(\alpha)}{\psi(y)}$ to be real and positive near zero. Differentiating this condition and $\norm{\psi(y)}^2=1$ gives $\scp{\widetilde{\varphi_0}(\alpha)}{\psi'(0)}=0$. Since $W$ is continuous from $\mcD(\mcN^2)$ with its graph norm to $\ell^2$, the following differentiations are justified; see also \cite[Chapter~VII, \S1.5]{KatoPerturbation}.
 
     The Hellmann--Feynman formula reads
     \begin{align*}
-        \partial_y\widetilde\lambda(\alpha,y)
-        =-\scp{\psi(y)}{W\psi(y)}.
+        \partial_y\widehat{p_0}(\alpha,y)
+        =\scp{\psi(y)}{W\psi(y)}.
     \end{align*}
-    Since $\varphi(\alpha)$ is real, $\scp{\varphi(\alpha)}{W\varphi(\alpha)}=0$, so $\partial_y\widetilde\lambda(\alpha,0)=0$. Differentiating the eigenvalue equation at zero therefore gives
+    Since $\widetilde{\varphi_0}(\alpha)$ is real, $\scp{\widetilde{\varphi_0}(\alpha)}{W\widetilde{\varphi_0}(\alpha)}=0$, so $\partial_y\widehat{p_0}(\alpha,0)=0$. Differentiating the eigenvalue equation at zero therefore gives
     \begin{align*}
-        &\bigl(h(\alpha)-\lambda(\alpha)\bigr)\psi'(0)
-        =\bigl(W+\partial_y\widetilde\lambda(\alpha,0)\bigr)\varphi(\alpha)
-        =W\varphi(\alpha),\\
-        &\psi'(0)=R_\alpha W\varphi(\alpha).
+        &\bigl(\widetilde{h}(\alpha)+p_0(\alpha)\bigr)\psi'(0)
+        =\bigl(W-\partial_y\widehat{p_0}(\alpha,0)\bigr)\widetilde{\varphi_0}(\alpha)
+        =W\widetilde{\varphi_0}(\alpha),\\
+        &\psi'(0)=R_\alpha W\widetilde{\varphi_0}(\alpha).
     \end{align*}
     Differentiating the Hellmann--Feynman formula once more and using symmetry of $W$ on $\mcD(\mcN^2)$ and self-adjointness of $R_\alpha$, we obtain
     \begin{align*}
-        \partial_y^2\widetilde\lambda(\alpha,0)
-        &=-\scp{\psi'(0)}{W\varphi(\alpha)}
-          -\scp{\varphi(\alpha)}{W\psi'(0)}\\
-        &=-2\Re\scp{\psi'(0)}{W\varphi(\alpha)}\\
-        &=-2\scp{W\varphi(\alpha)}{R_\alpha W\varphi(\alpha)}.
+        \partial_y^2\widehat{p_0}(\alpha,0)
+        &=\scp{\psi'(0)}{W\widetilde{\varphi_0}(\alpha)}
+          +\scp{\widetilde{\varphi_0}(\alpha)}{W\psi'(0)}\\
+        &=2\Re\scp{\psi'(0)}{W\widetilde{\varphi_0}(\alpha)}\\
+        &=2\scp{W\widetilde{\varphi_0}(\alpha)}{R_\alpha W\widetilde{\varphi_0}(\alpha)}.
     \end{align*}
     Comparing with \eqref{eq:ground-phase-chain-rule} gives
     \begin{align}\label{eq:ground-phase-response}
-        \frac{m(\alpha)}{\alpha}
-        =\scp{W\varphi(\alpha)}{R_\alpha W\varphi(\alpha)}.
+        \frac{m_0(\alpha)}{\alpha}
+        =\scp{W\widetilde{\varphi_0}(\alpha)}{R_\alpha W\widetilde{\varphi_0}(\alpha)}.
     \end{align}
     The longitudinal and transverse susceptibilities, normalized as the responses of the real and imaginary parts of $\scp{\psi}{a\psi}$ to the source components $x$ and $y$, are therefore
     \begin{align*}
-        &\chi_{\parallel}(\alpha)\coloneq-\frac12\partial_x^2\widetilde\lambda(\alpha,0)=m'(\alpha),\\
-        &\chi_{\perp}(\alpha)\coloneq-\frac12\partial_y^2\widetilde\lambda(\alpha,0)=\frac{m(\alpha)}{\alpha}=\chi(\alpha).
+        &\chi_{0,\parallel}(\alpha)\coloneq\frac12\partial_x^2\widehat{p_0}(\alpha,0)=m_0'(\alpha),\\
+        &\chi_{0,\perp}(\alpha)\coloneq\frac12\partial_y^2\widehat{p_0}(\alpha,0)=\frac{m_0(\alpha)}{\alpha}=\chi_0(\alpha).
     \end{align*}
-    Indeed, for a normalized ground state $\psi$ of $\widetilde h(x,y)$, the Hellmann--Feynman formula gives $\Re\scp{\psi}{a\psi}=-\partial_x\widetilde\lambda/2$ and $\Im\scp{\psi}{a\psi}=-\partial_y\widetilde\lambda/2$. Subtracting \eqref{eq:ground-phase-response} from \eqref{eq:ground-radial-response}, and expanding $\Phi$ and $W$, gives
+    Indeed, for a normalized ground state $\psi$ of $\widehat{h}(x,y)$, the Hellmann--Feynman formula gives $\Re\scp{\psi}{a\psi}=\partial_x\widehat{p_0}/2$ and $\Im\scp{\psi}{a\psi}=\partial_y\widehat{p_0}/2$. Subtracting \eqref{eq:ground-phase-response} from \eqref{eq:ground-radial-response}, and expanding $\Phi$ and $W$, gives
     \begin{align}\label{eq:ground-ratio-decrease}
-        \frac{\mathrm{d}}{\mathrm{d}\alpha}\left(\frac{m(\alpha)}{\alpha}\right)
+        \frac{\mathrm{d}}{\mathrm{d}\alpha}\left(\frac{m_0(\alpha)}{\alpha}\right)
         &=\frac1\alpha\left(
-          \scp{\Phi\varphi(\alpha)}{R_\alpha \Phi\varphi(\alpha)}
-          -\scp{W\varphi(\alpha)}{R_\alpha W\varphi(\alpha)}
+          \scp{\Phi\widetilde{\varphi_0}(\alpha)}{R_\alpha \Phi\widetilde{\varphi_0}(\alpha)}
+          -\scp{W\widetilde{\varphi_0}(\alpha)}{R_\alpha W\widetilde{\varphi_0}(\alpha)}
           \right)\notag\\
         &=\frac4\alpha
-          \scp{a^*\varphi(\alpha)}{R_\alpha a\varphi(\alpha)}
+          \scp{a^*\widetilde{\varphi_0}(\alpha)}{R_\alpha a\widetilde{\varphi_0}(\alpha)}
           <0.
     \end{align}
-    The cross term is real because $\varphi(\alpha)$ and $R_\alpha$ are real in the number basis. The strict inequality is Proposition~\ref{prop:ground-correlation}. In terms of the susceptibilities, this is
+    The cross term is real because $\widetilde{\varphi_0}(\alpha)$ and $R_\alpha$ are real in the number basis. The strict inequality is Proposition~\ref{prop:ground-correlation}. In terms of the susceptibilities, this is
     \begin{align*}
-        \frac{\mathrm{d}}{\mathrm{d}\alpha}\left(\frac{m(\alpha)}{\alpha}\right)
-        =\frac{\chi_{\parallel}(\alpha)-\chi_{\perp}(\alpha)}{\alpha}<0.
+        \frac{\mathrm{d}}{\mathrm{d}\alpha}\left(\frac{m_0(\alpha)}{\alpha}\right)
+        =\frac{\chi_{0,\parallel}(\alpha)-\chi_{0,\perp}(\alpha)}{\alpha}<0.
     \end{align*}
 
     For $s>0$, \eqref{eq:ground-radial-response} and \eqref{eq:ground-ratio-decrease} imply
     \begin{align}\label{eq:ground-strict-convexity}
-        &F'(s)=1-\frac{m(\sqrt{s})}{\sqrt{s}},\notag\\
+        &F'(s)=1-\frac{m_0(\sqrt{s})}{\sqrt{s}},\notag\\
         &F''(s)=-\frac1{2\sqrt{s}}
-        \left.\frac{\mathrm{d}}{\mathrm{d}\alpha}\left(\frac{m(\alpha)}{\alpha}\right)
+        \left.\frac{\mathrm{d}}{\mathrm{d}\alpha}\left(\frac{m_0(\alpha)}{\alpha}\right)
         \right|_{\alpha=\sqrt{s}}>0.
     \end{align}
     Continuity at zero extends convexity to $[0,\infty)$. Equality in a convexity inequality between two distinct points would force $F$ to be affine on the interval between them, contradicting $F''>0$ in its positive interior. Thus $F$ is strictly convex on the closed half-line as well.
 \end{proof}
 
 \begin{remark}[Susceptibility interpretation]
-    The proof identifies $\chi(\alpha)$ as the transverse susceptibility. At every positive source strength, the induced order parameter responds more strongly to a transverse source perturbation than to a longitudinal perturbation of the same magnitude. The transverse direction is the phase direction in the complex order-parameter plane.
+    The proof identifies $\chi_0(\alpha)$ as the transverse susceptibility. At every positive source strength, the induced order parameter responds more strongly to a transverse source perturbation than to a longitudinal perturbation of the same magnitude. The transverse direction is the phase direction in the complex order-parameter plane.
 \end{remark}
 
 \subsection{Existence and uniqueness of the nonlinear minimizer}\label{sec:ground-nonlinear-minimizer}
@@ -487,64 +487,64 @@
     The local response from Section~\ref{sec:ground-zero-response} and the strict decrease proved in Lemma~\ref{lem:ground-strict-convexity} determine the global minimum.
 
 \begin{lem}[Phase criterion]\label{lem:ground-phase-criterion}
-    The reduced energy $\mcE$ has a unique minimizer $\alpha_0\geq0$. If $V$ has a unique minimizing integer, the response $m'(0)$ from Lemma~\ref{lem:ground-zero-response} determines the phase: if $m'(0)\leq1$, then $\alpha_0=0$ (the Mott regime, including its boundary), while if $m'(0)>1$, then $\alpha_0$ is the unique positive solution of
+    The reduced energy $e_0$ has a unique minimizer $\alpha_0\geq0$. If $V$ has a unique minimizing integer, the response $m_0'(0)$ from Lemma~\ref{lem:ground-zero-response} determines the phase: if $m_0'(0)\leq1$, then $\alpha_0=0$ (the Mott regime, including its boundary), while if $m_0'(0)>1$, then $\alpha_0$ is the unique positive solution of
     \begin{align}\label{eq:ground-positive-crossing}
-        m(\alpha_0)=\alpha_0,
-        \qquad m'(\alpha_0)<1
+        m_0(\alpha_0)=\alpha_0,
+        \qquad m_0'(\alpha_0)<1
     \end{align}
     (the superfluid regime). If $V$ has two minimizing integers, the minimum is again at the unique positive solution of \eqref{eq:ground-positive-crossing}.
 \end{lem}
 
 \begin{proof}
-    We first control the response for large $\alpha$. The vacuum trial state gives $\lambda(\alpha)\leq0$. Evaluating $h(\alpha)$ in its ground state and using the density bounds yields
+    We first control the response for large $\alpha$. The vacuum trial state gives $p_0(\alpha)\geq0$. Evaluating $\widetilde{h}(\alpha)$ in its ground state and using the density bounds yields
     \begin{align*}
-        \frac U2\rho_{\varphi(\alpha)}^2
-        \leq\frac U2\abs{2\mu+1}\rho_{\varphi(\alpha)}
-             +2\alpha\sqrt{\rho_{\varphi(\alpha)}}.
+        \frac U2\rho_{\widetilde{\varphi_0}(\alpha)}^2
+        \leq\frac U2\abs{2\mu+1}\rho_{\widetilde{\varphi_0}(\alpha)}
+             +2\alpha\sqrt{\rho_{\widetilde{\varphi_0}(\alpha)}}.
     \end{align*}
-    If $\rho_{\varphi(\alpha)}\geq1$, divide by this density and use $1/\sqrt{\rho_{\varphi(\alpha)}}\leq1$; otherwise the density is already bounded by one. Thus
+    If $\rho_{\widetilde{\varphi_0}(\alpha)}\geq1$, divide by this density and use $1/\sqrt{\rho_{\widetilde{\varphi_0}(\alpha)}}\leq1$; otherwise the density is already bounded by one. Thus
     \begin{align*}
-        &\rho_{\varphi(\alpha)}
+        &\rho_{\widetilde{\varphi_0}(\alpha)}
         \leq1+\abs{2\mu+1}+\frac{4\alpha}{U},\\
-        &0<\frac{m(\alpha)}{\alpha}
+        &0<\frac{m_0(\alpha)}{\alpha}
         \leq\frac{\sqrt{1+\abs{2\mu+1}+4\alpha/U}}{\alpha}
         \cvgto_{\alpha\to\infty}0.
     \end{align*}
 
     The scalar energy satisfies
     \begin{align}\label{eq:ground-energy-derivative}
-        \mcE'(\alpha)=2\bigl(\alpha-m(\alpha)\bigr)
-        =2\alpha\left(1-\frac{m(\alpha)}{\alpha}\right).
+        e_0'(\alpha)=2\bigl(\alpha-m_0(\alpha)\bigr)
+        =2\alpha\left(1-\frac{m_0(\alpha)}{\alpha}\right).
     \end{align}
-    In particular, $\mcE'(\alpha)\geq\alpha$ for all sufficiently large $\alpha$, so
+    In particular, $e_0'(\alpha)\geq\alpha$ for all sufficiently large $\alpha$, so
     \begin{align}\label{eq:ground-coercivity}
-        \mcE(\alpha)\cvgto_{\alpha\to\infty}\infty.
+        e_0(\alpha)\cvgto_{\alpha\to\infty}\infty.
     \end{align}
-    By Lemma~\ref{lem:ground-strict-convexity}, $m(\alpha)/\alpha$ is strictly decreasing. In the non-degenerate case, Lemma~\ref{lem:ground-zero-response} gives
+    By Lemma~\ref{lem:ground-strict-convexity}, $m_0(\alpha)/\alpha$ is strictly decreasing. In the non-degenerate case, Lemma~\ref{lem:ground-zero-response} gives
     \begin{align*}
-        \frac{m(\alpha)}{\alpha}\cvgto_{\alpha\downarrow0}m'(0).
+        \frac{m_0(\alpha)}{\alpha}\cvgto_{\alpha\downarrow0}m_0'(0).
     \end{align*}
-    If $m'(0)\leq1$, strict decrease implies $m(\alpha)<\alpha$ for every $\alpha>0$, including the case $m'(0)=1$. Hence $\mcE$ is strictly increasing and its unique minimum is at zero.
+    If $m_0'(0)\leq1$, strict decrease implies $m_0(\alpha)<\alpha$ for every $\alpha>0$, including the case $m_0'(0)=1$. Hence $e_0$ is strictly increasing and its unique minimum is at zero.
 
-    If $m'(0)>1$, the ratio decreases continuously from a value above one to zero, so there is exactly one positive intersection $m(\alpha_0)=\alpha_0$. The same conclusion holds in the degenerate case, where \eqref{eq:ground-degenerate-expansion} gives $m(\alpha)/\alpha\cvgto_{\alpha\downarrow0}\infty$. At the intersection,
+    If $m_0'(0)>1$, the ratio decreases continuously from a value above one to zero, so there is exactly one positive intersection $m_0(\alpha_0)=\alpha_0$. The same conclusion holds in the degenerate case, where \eqref{eq:ground-degenerate-expansion} gives $m_0(\alpha)/\alpha\cvgto_{\alpha\downarrow0}\infty$. At the intersection,
     \begin{align*}
-        m'(\alpha_0)-1
+        m_0'(\alpha_0)-1
         =\alpha_0\left.\frac{\mathrm{d}}{\mathrm{d}\alpha}
-          \left(\frac{m(\alpha)}{\alpha}\right)\right|_{\alpha=\alpha_0}<0.
+          \left(\frac{m_0(\alpha)}{\alpha}\right)\right|_{\alpha=\alpha_0}<0.
     \end{align*}
-    Thus the graph of $m$ crosses the identity line from above with slope less than one. By \eqref{eq:ground-energy-derivative}, the energy decreases before this intersection and increases afterwards. The intersection is therefore its unique global minimum, with $\mcE''(\alpha_0)=2(1-m'(\alpha_0))>0$.
+    Thus the graph of $m_0$ crosses the identity line from above with slope less than one. By \eqref{eq:ground-energy-derivative}, the energy decreases before this intersection and increases afterwards. The intersection is therefore its unique global minimum, with $e_0''(\alpha_0)=2(1-m_0'(\alpha_0))>0$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:ground-uniqueness}]
-    Lemma~\ref{lem:ground-phase-criterion} gives the unique minimizing order parameter $\alpha_0\geq0$ by comparing $m(\alpha)$ with the identity line. Strict convexity in the squared order parameter was proved in Lemma~\ref{lem:ground-strict-convexity}.
+    Lemma~\ref{lem:ground-phase-criterion} gives the unique minimizing order parameter $\alpha_0\geq0$ by comparing $m_0(\alpha)$ with the identity line. Strict convexity in the squared order parameter was proved in Lemma~\ref{lem:ground-strict-convexity}.
 
-    By Lemma~\ref{lem:ground-reduction}, every normalized ground state $\psi$ of $h(\alpha_0)$ is a nonlinear minimizer and satisfies the self-consistency relation $\alpha_\psi=\alpha_0$.
+    By Lemma~\ref{lem:ground-reduction}, every normalized ground state $\psi$ of $\widetilde{h}(\alpha_0)$ is a nonlinear minimizer and satisfies the self-consistency relation $\alpha_\psi=\alpha_0$.
 
-    When $\alpha_0>0$, Proposition~\ref{prop:ground-linear} gives a unique normalized positive ground state $\varphi_0\coloneq\varphi(\alpha_0)$. When $\alpha_0=0$, Lemma~\ref{lem:ground-phase-criterion} excludes degeneracy of $h(0)$. By the minimizing-integer characterization in Lemma~\ref{lem:ground-zero-response}, its unique normalized nonnegative ground state is therefore $\varphi_0\coloneq\ket{\ceil{\mu}_+}$.
+    When $\alpha_0>0$, Proposition~\ref{prop:ground-linear} gives a unique normalized positive ground state $\varphi_0\coloneq\widetilde{\varphi_0}(\alpha_0)$. When $\alpha_0=0$, Lemma~\ref{lem:ground-phase-criterion} excludes degeneracy of $\widetilde{h}(0)$. By the minimizing-integer characterization in Lemma~\ref{lem:ground-zero-response}, its unique normalized nonnegative ground state is therefore $\varphi_0\coloneq\ket{\ceil{\mu}_+}$.
 
     To recover the stated phase boundary, suppose first that $\mu<0$. Formula~\eqref{eq:ground-zero-response} gives
     \begin{align*}
-        m'(0)\leq1
+        m_0'(0)\leq1
         \quad\Longleftrightarrow\quad
         -\frac1{U\mu}\leq1
         \quad\Longleftrightarrow\quad
@@ -552,29 +552,29 @@
     \end{align*}
     If $\mu>0$ is not an integer, set $x\coloneq\mu-\floor{\mu}\in(0,1)$. Then $\ceil{\mu}-\mu=1-x$, $\mu-\ceil{\mu}+1=x$, and $\mu+1=\ceil{\mu}+x$, so
     \begin{align*}
-        m'(0)\leq1
+        m_0'(0)\leq1
         \quad\Longleftrightarrow\quad
         \frac1U\leq\frac{x(1-x)}{\ceil{\mu}+x}
         =\mcL_{\ceil{\mu}}(x).
     \end{align*}
     If $\mu\in\mbN$, Lemma~\ref{lem:ground-phase-criterion} gives $\alpha_0>0$. Condition~\eqref{eq:lobes} is then false: for $\mu=0$ both alternatives are excluded, and for $\mu\geq1$ the lobe height at $x=0$ is zero. Thus \eqref{eq:lobes} is precisely the condition $\alpha_0=0$, including the phase boundary.
 
-    Finally, let $\varphi$ be any complex nonlinear minimizer. Choose a gauge rotation so that $\psi\coloneq e^{-i\theta\mcN}\varphi$ has $\alpha_\psi\geq0$. Lemma~\ref{lem:ground-reduction} implies that $\alpha_\psi$ minimizes $\mcE$ and that $\psi$ is a ground state of $h(\alpha_\psi)$. By uniqueness of the minimizing order parameter, $\alpha_\psi=\alpha_0$, and the ground eigenvalue of $h(\alpha_0)$ is simple in both cases considered above. Hence $\psi=e^{i\gamma}\varphi_0$, proving \eqref{eq:ground-minimizer-orbit}. Conversely, every vector in that orbit is a minimizer by gauge and global-phase invariance. Since $\varphi_0$ is positive when $\alpha_0>0$ and a number vector when $\alpha_0=0$, it is the only normalized nonnegative vector in the orbit.
+    Finally, let $\varphi$ be any complex nonlinear minimizer. Choose a gauge rotation so that $\psi\coloneq e^{-i\theta\mcN}\varphi$ has $\alpha_\psi\geq0$. Lemma~\ref{lem:ground-reduction} implies that $\alpha_\psi$ minimizes $e_0$ and that $\psi$ is a ground state of $\widetilde{h}(\alpha_\psi)$. By uniqueness of the minimizing order parameter, $\alpha_\psi=\alpha_0$, and the ground eigenvalue of $\widetilde{h}(\alpha_0)$ is simple in both cases considered above. Hence $\psi=e^{i\gamma}\varphi_0$, proving \eqref{eq:ground-minimizer-orbit}. Conversely, every vector in that orbit is a minimizer by gauge and global-phase invariance. Since $\varphi_0$ is positive when $\alpha_0>0$ and a number vector when $\alpha_0=0$, it is the only normalized nonnegative vector in the orbit.
 
-    Equation~\eqref{eq:ground-radial-response} gives $m'(\alpha)\geq0$. If $\alpha_0>0$, strict decrease of $m(\alpha)/\alpha$ and Lemma~\ref{lem:ground-phase-criterion} imply
+    Equation~\eqref{eq:ground-radial-response} gives $m_0'(\alpha)\geq0$. If $\alpha_0>0$, strict decrease of $m_0(\alpha)/\alpha$ and Lemma~\ref{lem:ground-phase-criterion} imply
     \begin{align*}
         &0<\alpha<\alpha_0\quad\Longrightarrow\quad
-          \alpha<m(\alpha)\leq\alpha_0,\\
+          \alpha<m_0(\alpha)\leq\alpha_0,\\
         &\alpha>\alpha_0\quad\Longrightarrow\quad
-          \alpha_0\leq m(\alpha)<\alpha.
+          \alpha_0\leq m_0(\alpha)<\alpha.
     \end{align*}
-    Thus the iterates converge monotonically between their positive initial value and $\alpha_0$. Their limit is positive and, by continuity, is a fixed point; uniqueness identifies it with $\alpha_0$. If $\alpha_0=0$, the phase criterion gives $0<m(\alpha)<\alpha$ for every $\alpha>0$. The iterates then decrease to zero, since a positive limit would be a positive fixed point.
+    Thus the iterates converge monotonically between their positive initial value and $\alpha_0$. Their limit is positive and, by continuity, is a fixed point; uniqueness identifies it with $\alpha_0$. If $\alpha_0=0$, the phase criterion gives $0<m_0(\alpha)<\alpha$ for every $\alpha>0$. The iterates then decrease to zero, since a positive limit would be a positive fixed point.
 \end{proof}
 
 \subsection{Phase diagram properties}\label{sec:phase-diagram-properties}
 
     \begin{proof}[Proof of Proposition~\ref{lem:model-coherent-limit}]
-        Fix $\rho>0$. Throughout, $E$ and its normalized nonnegative minimizer
+        Fix $\rho>0$. Throughout, $E_0$ and its normalized nonnegative minimizer
         $\varphi_0$ are evaluated at $(U,-1/U+\rho)$. When needed, we write
         $\varphi_0(U),\rho_0(U),\alpha_0(U)$ to display this dependence.
 
@@ -585,7 +585,7 @@
         \end{align*}
         Substitution of $\mu=-1/U+\rho$ into \eqref{eq:model-functional} gives
         \begin{align*}
-            E(\varphi)
+            E_0(\varphi)
               =D_\varphi+\frac U2\norm{\mcN\varphi}^2
                -U\left(\rho+\frac12\right)\rho_\varphi.
         \end{align*}
@@ -609,7 +609,7 @@
         Here the last identity follows by writing $n^2=n(n-1)+n$
         and shifting the two sums. Thus
         $D_{\varphi_{coh}(\sqrt{\rho})}=0$ and
-        $E(\varphi_{coh}(\sqrt{\rho}))=-U\rho^2/2$.
+        $E_0(\varphi_{coh}(\sqrt{\rho}))=-U\rho^2/2$.
         Minimality yields
         \begin{align}\label{eq:model-coherent-comparison}
             \frac{D_{\varphi_0}}{U}
@@ -727,16 +727,16 @@
     \end{proof}
 
 \begin{proof}[Proof of Lemma~\ref{lem:phase-transition-order}]
-    By Lemma~\ref{lem:ground-phase-criterion}, a finite-$U$ boundary point satisfies $\mu_c\notin\mbN$ and $m_{U_c,\mu_c}'(0)=1$. Indeed, at an atomic degeneracy the positive-source response has a positive limit at zero, so a neighborhood of that point remains superfluid. For the explicit criterion in Lemma~\ref{lem:ground-zero-response}, the susceptibility diverges when approaching such a degeneracy with $U$ bounded. The vacuum boundary instead satisfies $\mu_c=-1/U_c<0$.
+    By Lemma~\ref{lem:ground-phase-criterion}, a finite-$U$ boundary point satisfies $\mu_c\notin\mbN$ and $m_{0,U_c,\mu_c}'(0)=1$. Indeed, at an atomic degeneracy the positive-source response has a positive limit at zero, so a neighborhood of that point remains superfluid. For the explicit criterion in Lemma~\ref{lem:ground-zero-response}, the susceptibility diverges when approaching such a degeneracy with $U$ bounded. The vacuum boundary instead satisfies $\mu_c=-1/U_c<0$.
 
     In a sufficiently small neighborhood of $(U_c,\mu_c)$, the minimizing occupation $\ceil{\mu}_+$ is constant and the atomic spectral gap stays positive. Lemma~\ref{lem:ground-fourth-order} gives $b(U,\mu)>0$ and joint real analyticity of the ground energy in $(U,\mu,\alpha)$ near zero source. Its evenness in $\alpha$ therefore gives a real-analytic extension in $s=\alpha^2$ near $s=0$, of the form
     \begin{align*}
-        \mcE_{U,\mu}(\sqrt s)-V_{U,\mu}(\ceil{\mu}_+)
+        e_{0,U,\mu}(\sqrt s)-V_{U,\mu}(\ceil{\mu}_+)
         =-r(U,\mu)s+b(U,\mu)s^2+s^3C(U,\mu,s),
     \end{align*}
     where $C$ denotes the analytic Taylor remainder coefficient. The left side here denotes this analytic extension when $s<0$.
 
-    The stationary equation $\partial_s\mcE_{U,\mu}(\sqrt s)=0$ holds at $(U_c,\mu_c,0)$, and its derivative with respect to $s$ there is $2b_c>0$. The implicit function theorem produces a unique analytic stationary branch $s=S(U,\mu)$ near this point. The zero-response formula is proportional to $1/U$ at fixed $\mu$; hence
+    The stationary equation $\partial_se_{0,U,\mu}(\sqrt s)=0$ holds at $(U_c,\mu_c,0)$, and its derivative with respect to $s$ there is $2b_c>0$. The implicit function theorem produces a unique analytic stationary branch $s=S(U,\mu)$ near this point. The zero-response formula is proportional to $1/U$ at fixed $\mu$; hence
     \begin{align*}
         \partial_U r(U_c,\mu_c)=-\frac1{U_c}\neq0.
     \end{align*}
@@ -758,7 +758,7 @@
     \end{align*}
     Substitution in the energy expansion similarly gives an analytic function $B$, positive in a sufficiently small neighborhood, such that
     \begin{align*}
-        &\mcE_{U,\mu}(\alpha_0(U,\mu))
+        &e_{0,U,\mu}(\alpha_0(U,\mu))
              -V_{U,\mu}(\ceil{\mu}_+)
              =-r(U,\mu)_+^2B(U,\mu),\\
         &B(U,\mu)=\frac1{4b(U,\mu)}+\mathcal O(r(U,\mu)),
@@ -781,12 +781,12 @@
 
 
 \begin{proof}[Proof of Corollary~\ref{cor:half-integer-transition}]
-    Lemma~\ref{lem:ground-zero-response} gives $m'(0)=6x$, so the phase criterion places the transition at $x=1/6$. In \eqref{eq:ground-quartic-coefficient}, $n=1$ and $d_+=d_-=U/2$, whence
+    Lemma~\ref{lem:ground-zero-response} gives $m_0'(0)=6x$, so the phase criterion places the transition at $x=1/6$. In \eqref{eq:ground-quartic-coefficient}, $n=1$ and $d_+=d_-=U/2$, whence
     \begin{align*}
         b=\left(\frac1{U/2}+\frac2{U/2}\right)
               \left(\frac1{(U/2)^2}+\frac2{(U/2)^2}\right)
             -\frac{2\cdot3}{(U/2)^2(2U)}
           =\frac{60}{U^3}.
     \end{align*}
-    At the transition $b_c=5/18$, while $r=6\delta$. Substitution in \eqref{eq:phase-local-normal-form}, followed by division of the energy by $U$, gives the two expansions. Finally, $\chi(0)=6x$ in the Mott phase and $m(\alpha_0)=\alpha_0$ in the superfluid phase, proving the susceptibility formula.
+    At the transition $b_c=5/18$, while $r=6\delta$. Substitution in \eqref{eq:phase-local-normal-form}, followed by division of the energy by $U$, gives the two expansions. Finally, $\chi_0(0)=6x$ in the Mott phase and $m_0(\alpha_0)=\alpha_0$ in the superfluid phase, proving the susceptibility formula.
 \end{proof}

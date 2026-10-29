@@ -47,6 +47,7 @@
         = \braket{\varphi, V(\mcN) \varphi}
         -\abs{\alpha_\varphi}^2.
     \end{align}
+    For $\varphi\in\mcD$, the expectation of $h(\varphi)$ is understood as a quadratic form on $\mcD(\mcN)$.
     We call this the Gutzwiller--Fisher functional \comment{name is open to debate}, referring to the Gutzwiller variational description of lattice bosons \cite{Rokhsar_Kotliar_1991} and to the mean-field analysis of the Mott--superfluid transition by Fisher, Weichman, Grinstein, and Fisher \cite{PhysRevB.40.546}. For the Gutzwiller variational states that are lattice-site-factorized, the Bose--Hubbard model reduces to the one-lattice site approximation that we study in this paper.
 
 The symmetries of the model are described in the following lemma.
@@ -83,10 +84,10 @@ The symmetries of the model are described in the following lemma.
 
     Viewing $\Phi$ as a perturbation of the free Hamiltonian $V(\mcN)$, $\alpha$ is the perturbation strength and thus we define the induced order parameter and the susceptibility
     \begin{align}\label{eq:suss}
-        m_0(\alpha) \coloneq \braket{\widetilde{\varphi_0}(\alpha), a\widetilde{\varphi_0}(\alpha)},\qquad
-        \chi_0(\alpha) \coloneq \frac{m_0(\alpha)}{\alpha},\qquad \alpha > 0 \text{ or } \prth{\alpha = 0\text{ and }\mu \notin \mbN}.
+        &m_0(\alpha) \coloneq \braket{\widetilde{\varphi_0}(\alpha), a\widetilde{\varphi_0}(\alpha)},\qquad \alpha > 0 \text{ or } \prth{\alpha = 0\text{ and }\mu \notin \mbN},\\
+        &\chi_0(\alpha) \coloneq \frac{m_0(\alpha)}{\alpha},\qquad \alpha > 0.
     \end{align}
-    If $\alpha = 0\text{ and }\mu \notin \mbN$ then $m_0(0) = 0$, so $\chi_0(0) = m_0'(0)$ is a continuous extension.
+    If $\alpha = 0\text{ and }\mu \notin \mbN$ then $m_0(0) = 0$, so $\chi_0(0) \coloneq m_0'(0)$ defines its continuous extension.
 
     Let $\varphi \in \mcD$ such that $\alpha_\varphi\geq0$, \eqref{eq:model-functional} becomes
     \begin{align*}
@@ -120,19 +121,19 @@ The symmetries of the model are described in the following lemma.
                 \prth{\mu > 0 \text{ and }\frac{1}{U} \le \mcL_{\ceil{\mu}}(\mu - \floor{\mu})} \text{ or } \mu \le -\frac{1}{U}, \label{eq:lobes}
             \end{align}
             then  $\alpha_0=0$, $\mu\notin\mbN$ and $\varphi_0=\ket{\ceil{\mu}_+}$. Otherwise $\varphi_0 > 0$, in particular $\alpha_0>0$.
-            \item \textbf{Fixed point iterations:} let $\alpha > 0$, successive applications of $m_0$ converge:
+            \item \textbf{Fixed point iterations:} let $m_0^{(n)}$ denotes the $n$-fold composition of $m_0$, then
             \begin{align*}
-                m_0^{(n)}(\alpha) \cvgto_{n\to\infty} \alpha_0.
+                \forall \alpha >0,\ m_0^{(n)}(\alpha) \cvgto_{n\to\infty} \alpha_0.
             \end{align*}
         \end{itemize}
     \end{theorem}
 
 \paragraph{Outline of the proof.}\todo{once Section \ref{sec:ground-state} finished}.      
 
-    Perturbation theory at $\alpha = 0$ identifies the local stability threshold of the Mott state, but does not by itself determine the global minimizer. The uniqueness statement in Theorem~\ref{thm:ground-uniqueness}, excludes additional positive self-consistent solutions and makes the local condition $m'(0)\leq1$ an exact characterization of the Mott phase. This gives a rigorous determination of the entire zero-temperature mean-field phase diagram, including its boundary.
+    Perturbation theory at $\alpha = 0$ identifies the local stability threshold of the Mott state, but does not by itself determine the global minimizer. The uniqueness statement in Theorem~\ref{thm:ground-uniqueness}, excludes additional positive self-consistent solutions and makes the local condition $m_0'(0)\leq1$ an exact characterization of the Mott phase. This gives a rigorous determination of the entire zero-temperature mean-field phase diagram, including its boundary.
 
 \paragraph{Overview of the phase transition}
-    Let $\varphi_0$ be the normalized nonnegative minimizer of $E$ whose uniqueness is proved in Theorem~\ref{thm:ground-uniqueness}. $\alpha_0=0$ is called the Mott phase and $\alpha_0>0$ the superfluid phase, following the mean-field description in \cite{PhysRevB.40.546,Dynamics_2025,GS_2026}. Let its density be $\rho_0 \coloneq \braket{\varphi_0, \mcN \varphi_0}$.
+    Let $\varphi_0$ be the normalized nonnegative minimizer of $E_0$ whose uniqueness is proved in Theorem~\ref{thm:ground-uniqueness}. $\alpha_0=0$ is called the Mott phase and $\alpha_0>0$ the superfluid phase, following the mean-field description in \cite{PhysRevB.40.546,Dynamics_2025,GS_2026}. Let its density be $\rho_0 \coloneq \braket{\varphi_0, \mcN \varphi_0}$.
 
 
     
@@ -172,7 +173,7 @@ The symmetries of the model are described in the following lemma.
     \end{align*}
     Then the same variational problem, before division by $J$, is
     \begin{align*}
-        J E(\varphi)
+        J E_0(\varphi)
         =&-J\abs{\alpha_\varphi}^2
         +(J-\mu_{\mathrm{BH}})\rho_\varphi
         +\frac{U_{\mathrm{BH}}}{2}
@@ -223,17 +224,17 @@ The symmetries of the model are described in the following lemma.
     \end{proposition}
 
     \agent{\begin{lem}[Order of the phase transition]\label{lem:phase-transition-order}
-        In this statement, subscripts $(U,\mu)$ display the parameters in $V$, $\lambda$, $m$, and $\mcE$; write $\alpha_0(U,\mu)$ for the minimizing order parameter. Let $(U_c,\mu_c)$ be a point of the Mott--superfluid boundary with $0<U_c<\infty$, including the vacuum boundary. Then $\mu_c\notin\mbN$. In a neighborhood of this point, set
+        In this statement, subscripts $(U,\mu)$ display the parameters in $V$, $p_0$, $m_0$, and $e_0$; write $\alpha_0(U,\mu)$ for the minimizing order parameter. Let $(U_c,\mu_c)$ be a point of the Mott--superfluid boundary with $0<U_c<\infty$, including the vacuum boundary. Then $\mu_c\notin\mbN$. In a neighborhood of this point, set
         \begin{align*}
-            &r(U,\mu)\coloneq m_{U,\mu}'(0)-1,\qquad
-              b(U,\mu)\coloneq\frac{\partial_\alpha^4\lambda_{U,\mu}(0)}{24}>0.
+            &r(U,\mu)\coloneq m_{0,U,\mu}'(0)-1,\qquad
+              b(U,\mu)\coloneq-\frac{\partial_\alpha^4p_{0,U,\mu}(0)}{24}>0.
         \end{align*}
         Uniformly in a sufficiently small neighborhood of $(U_c,\mu_c)$,
         \begin{align}\label{eq:phase-local-normal-form}
             &\alpha_0(U,\mu)^2
                =\frac{r(U,\mu)_+}{2b(U,\mu)}
                  +\mathcal O\bigl(r(U,\mu)_+^2\bigr),\notag\\
-            &\mcE_{U,\mu}(\alpha_0(U,\mu))
+            &e_{0,U,\mu}(\alpha_0(U,\mu))
                -V_{U,\mu}(\ceil{\mu}_+)
                =-\frac{r(U,\mu)_+^2}{4b(U,\mu)}
                  +\mathcal O\bigl(r(U,\mu)_+^3\bigr).
@@ -246,7 +247,7 @@ The symmetries of the model are described in the following lemma.
                      r(U(t),\mu(t))\right|_{t=0}>0,\qquad
               b_c\coloneq b(U_c,\mu_c),\\
             &e(t)\coloneq
-              \mcE_{U(t),\mu(t)}(\alpha_0(U(t),\mu(t))).
+              e_{0,U(t),\mu(t)}(\alpha_0(U(t),\mu(t))).
         \end{align*}
         The condition $c>0$ describes a transverse crossing from the Mott to the superfluid side; the opposite orientation is obtained by reversing $t$. As $t\to0$,
         \begin{align}\label{eq:phase-transverse-path}
@@ -275,10 +276,10 @@ The symmetries of the model are described in the following lemma.
         At $\mu=1/2$, write $x\coloneq1/U$ and $\delta\coloneq x-1/6$. The Mott phase is $0<x\leq1/6$ and the superfluid phase is $x>1/6$. As $\delta\downarrow0$,
         \begin{align*}
             &\alpha_0^2=\frac{54}{5}\delta+\mathcal O(\delta^2),\\
-            &\frac{\mcE(\alpha_0)}{U}
+            &\frac{e_0(\alpha_0)}{U}
                 =-\frac12-\frac{27}{5}\delta^2+\mathcal O(\delta^3).
         \end{align*}
-        In the Mott phase, $\alpha_0=0$ and $\mcE(\alpha_0)/U=-1/2$. Moreover, $\chi(\alpha_0)=\min\{6x,1\}$ with the continuous extension $\chi(0)\coloneq m'(0)$.
+        In the Mott phase, $\alpha_0=0$ and $e_0(\alpha_0)/U=-1/2$. Moreover, $\chi_0(\alpha_0)=\min\{6x,1\}$ with the continuous extension $\chi_0(0)\coloneq m_0'(0)$.
     \end{corollary}}
     Corollary~\ref{cor:half-integer-transition} describes the transition shown in Figure~\ref{fig:horizontal-observables}. The order parameter $\alpha_0$ vanishes continuously with exponent $1/2$, whereas $\sqrt{\alpha_0}$ has exponent $1/4$. The scaled minimum energy is continuously differentiable, with a jump in its second derivative. Lemma~\ref{lem:phase-transition-order} gives the corresponding result at every finite-$U$ boundary point and distinguishes transverse from tangential crossings.
 
@@ -293,11 +294,11 @@ The symmetries of the model are described in the following lemma.
 
     For every fixed $U>0$ and $\mu\in\mbR$, we conjecture that the induced order parameter is concave:
     \begin{align*}
-        m''(\alpha)\leq0,\qquad \alpha>0.
+        m_0''(\alpha)\leq0,\qquad \alpha>0.
     \end{align*}
     This is the zero-temperature counterpart of the concavity property considered by Bru and Dorlas \cite[Section~2, p.~180]{BD03}. They assume concavity of the finite-temperature source response to infer uniqueness of its positive self-consistent solution.
 
-    For $\mu\notin\mbN$, Lemma~\ref{lem:ground-fourth-order} proves strict concavity near $\alpha=0$ by a fourth-order energy expansion, but for general $\alpha>0$ both the authors and LLMs (as of 14/10/2026) where unsuccessful in solving this question. Lemma~\ref{lem:ground-strict-convexity} establishes the strict decrease of $\chi(\alpha)=m(\alpha)/\alpha$. 
+    For $\mu\notin\mbN$, Lemma~\ref{lem:ground-fourth-order} proves strict concavity near $\alpha=0$ by a fourth-order energy expansion, but for general $\alpha>0$ both the authors and LLMs (as of 14/10/2026) where unsuccessful in solving this question. Lemma~\ref{lem:ground-strict-convexity} establishes the strict decrease of $\chi_0(\alpha)=m_0(\alpha)/\alpha$. 
 
     The conjecture is motivated by the Griffiths--Hurst--Sherman (GHS) inequality for classical Ising ferromagnets with pair interactions. For a finite set $\Lambda$, spins $\sigma_x\in\{-1,1\}$, pair couplings $J_{xy}\geq0$, and a uniform external field $H$, let $\braket{\cdot}_{\beta,H}$ denote the Gibbs expectation at inverse temperature $\beta>0$ for the energy
     \begin{align*}
@@ -311,7 +312,7 @@ The symmetries of the model are described in the following lemma.
         \sum_{x\in\Lambda}\braket{\sigma_x}_{\beta,H},
         \qquad M''(H)\leq0,\qquad H>0,
     \end{align*}
-    by \cite[Theorem~1]{GriffithsHurstSherman1970}; see also the proof in \cite{LebowitzGHS1974}. These results provide an analogy for the ground-state response of $h_0(\alpha)$, but their applicability to this bosonic Hamiltonian is not established here.
+    by \cite[Theorem~1]{GriffithsHurstSherman1970}; see also the proof in \cite{LebowitzGHS1974}. These results provide an analogy for the ground-state response of $\widetilde{h}(\alpha)$, but their applicability to this bosonic Hamiltonian is not established here.
 
     Figures~\ref{fig:condensate-fraction} and~\ref{fig:response-energy} provide numerical evidence of the conjecture computed in the number basis $\ket{0},\ldots,\ket{20}$.
 
@@ -330,7 +331,7 @@ The symmetries of the model are described in the following lemma.
             \centering
             \includegraphics[width=\linewidth,height=0.8\textheight,keepaspectratio]{Media/response_energy.pdf}
             \captionsetup{justification=raggedright}
-            \caption{Response $m(\alpha)$ (top) and shifted reduced energy $\mcE(\alpha)-\mcE(0)$ (bottom) for points $1$--$6$ of Figure~\ref{fig:phase-samples}. The dashed line is $m=\alpha$; dots mark minimizing fixed points and energy minima, linked by vertical guides.}
+            \caption{Response $m_0(\alpha)$ (top) and shifted reduced energy $e_0(\alpha)-e_0(0)$ (bottom) for points $1$--$6$ of Figure~\ref{fig:phase-samples}. The dashed line is $m_0=\alpha$; dots mark minimizing fixed points and energy minima, linked by vertical guides.}
             \label{fig:response-energy}
         \end{minipage}
     \end{figure}
