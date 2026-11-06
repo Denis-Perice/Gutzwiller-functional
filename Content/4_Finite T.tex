@@ -624,10 +624,10 @@ To prove \eqref{eq:finitepath}, select the path
 \]
 Then, using the positivity of the pointwise entries, we get
 \begin{align}
-    (E^{\le K}_\tau)_{(0,2),(0,0)}
-    \geq
+    &(E^{\le K}_\tau)_{(0,2),(0,0)}\notag\\
+    &\geq
     \int_{0<t_1<t_2<t_3<\tau}
-    &\left(
+    \left(
         e^{-(\tau-t_3)D_{\le K}}T_{\le K}
         e^{-(t_3-t_2)D_{\le K}}T_{\le K}
         e^{-(t_2-t_1)D_{\le K}}T_{\le K}
@@ -1247,7 +1247,7 @@ $\tau=0$ and $\sigma>0$.
 Now, we have all the ingredients to prove the main theorem.
 
 \begin{proof}[Proof of Theorem~\ref{thm:mf-uniqueness}]
-By Lemma~\ref{lem:ground-reduction}, the minimization
+By Lemma~\ref{lem:scalar-reduction}, the minimization
 of $E_T$ reduces to that of the scalar functional $e_T$.
 Moreover, Proposition~\ref{lem:criterion-large-source}
 shows that $e_T$ is continuous and coercive, and hence

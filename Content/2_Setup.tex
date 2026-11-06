@@ -119,7 +119,7 @@ On $\ell^2\otimes\ell^2$, define
     
 \begin{proposition}[Two-copy representation and confinement]
 \label{prelim:two-copy}
- Recall $B_\alpha$ is defined in \eqref{Br}. For $\alpha\geq0$, the operator
+ Recall $B_\alpha$ is defined in \eqref{prelim:B}. For $\alpha\geq0$, the operator
 $\mathbb H_\alpha$ has form domain
 $\mathcal D (S)$ and satisfies
 \begin{align}
@@ -256,7 +256,7 @@ Using the bounds  \eqref{lupperbds} in \eqref{eq:two-pre}, we get \eqref{uplobdt
 \subsection{Linearization and reduction to a scalar  variational  problem}\label{reduction}
 
 
-Recall that for $\alpha\geq0$, we introdcued the zero-temperature pressure and
+Recall that for $\alpha\geq0$, we introduced the zero-temperature pressure and
 the pressure at temperature $T>0$, respectively, by
 \begin{align}
     p_0(\alpha)
@@ -277,7 +277,7 @@ corresponding minimizers in the following lemma.
 
 
 \begin{lem}[Reduction to scalar variational problems]
-\label{lem:ground-reduction}
+\label{lem:scalar-reduction}
 For $\#\in\{0,T\}$, the nonlinear and scalar variational
 problems have the same finite infimum:
 \begin{equation}
@@ -305,7 +305,7 @@ We prove the two statements separately.
 
 \noindent Completing the square gives, for every
 $P_\varphi\in\mathcal D$ and every real $\alpha\geq0$,
-\begin{align}\label{eq:ground-square}
+\begin{align}\label{eq:setup-ground-square}
     \alpha^2+\scp{\varphi}{\tilde h(\alpha)\varphi}
     =
     E_0(\varphi)+\abs{\alpha-\alpha_\varphi}^2.
@@ -354,7 +354,7 @@ $E_0(\psi)=e_0(\alpha_0)$.
 Conversely, let $\psi$ minimize $E_0$ with
 $\alpha_\psi\geq0$.
 Taking $\alpha\coloneq\alpha_\psi$ in
-\eqref{eq:ground-square} gives
+\eqref{eq:setup-ground-square} gives
 \begin{align*}
     \inf_{\alpha\geq0}e_0(\alpha)
     \leq e_0(\alpha_\psi)
@@ -707,7 +707,6 @@ By the Gibbs variational principle
         +\alpha\operatorname{Tr}(\Phi\rho)
         +\frac1{\beta_T}S(\rho)
     \right\}.
-    \label{eq:criterion-gibbs-var}
 \end{equation}
 For each fixed $\rho$, the expression in braces is affine
 in $\alpha$; hence $p_T$ is convex.
@@ -740,7 +739,6 @@ implies that the derivative of the partition function is
     \beta_T\operatorname{Tr}\!\left(
         \Phi e^{-\beta_T\tilde h(\alpha)}
     \right).
-    \label{eq:criterion-Zprime}
 \end{align}
 The last equality uses cyclicity of the trace.
 This gives
@@ -750,7 +748,6 @@ This gives
     \operatorname{Tr}(\Phi\rho_T(\alpha))
     =
     2m_T(\alpha),
-    \label{eq:criterion-pprimeV}
 \end{equation}
 where we have used
 \[
@@ -813,7 +810,6 @@ and Gibbs variational principles give
         +\alpha\operatorname{Tr}(\Phi\rho)
         +t_\#S(\rho)
     \right\}.
-    \label{eq:criterion-gibbs-var}
 \end{equation}
 For each fixed $\rho$, the expression in braces is
 affine in $\alpha$; hence $p_\#$ is convex.
@@ -892,7 +888,6 @@ under the trace yields
     \beta_T\operatorname{Tr}\!\left(
         \Phi e^{-\beta_T\tilde h(\alpha)}
     \right),
-    \label{eq:criterion-Zprime}
 \end{align}
 where the last equality follows from cyclicity
 of the trace. Hence
@@ -902,7 +897,6 @@ of the trace. Hence
     \operatorname{Tr}(\Phi\rho_T(\alpha))
     =
     2m_T(\alpha).
-    \label{eq:criterion-pprimeV}
 \end{equation}
 Here we used that $\rho_T(\alpha)$ has real matrix
 entries in the number basis, so
