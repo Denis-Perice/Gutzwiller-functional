@@ -1,26 +1,1512 @@
 \section{Setup of the proofs}
+{\color{blue} This section collects estimates and variational arguments valid for the general model, which will be used in the proofs at zero temperature, at finite temperature, or both. We first establish
+the spectral properties of the one-site and two-copy Hamiltonians in Section \ref{prelim:estimates}. We then
+reduce the two nonlinear minimization problems to scalar problems in Section \ref{reduction} and give
+a common uniqueness criterion in Section  \ref{uniqcrit}. The strict correlation inequalities which
+verify this criterion are left to the respective temperature-dependent
+ Sections \ref{sec:ground-state} and \ref{sec:pos T}. 
+
+\subsection{Hamiltonian bounds and some useful estimates}
+\label{prelim:estimates}
+
+\paragraph{The Hamiltonian bounds.} 
+The result of this section  will  be used in the zero temperature arguments in Section \ref{sec:ground-state} and the positive temperature arguments in Section \ref{sec:pos T}.
+We begin by providing a lower and an upper bound on the Hamiltonian.
+\begin{proposition}[Bounds, domains, and compact resolvent]
+\label{boundsonhamiltonian}
+For every $\alpha\geq 0$, the operator $\tilde h(\alpha)$ is self-adjoint
+on $\mathcal D (\mathcal N^2)$, bounded below, and has compact
+resolvent with quadratic  form domain  $\mathcal D (\mathcal N)$. With
+\begin{equation}
+\label{prelim:B}
+B_\alpha:=\frac{2\nu^2}{U}
+ +3J\left(\frac{J}{2U}\right)^{1/3}|\alpha|^{4/3},
+\end{equation}
+we have
+\begin{equation}
+\label{upperpluslowerbounds}
+\frac U4\mathcal N^2-B_\alpha I
+\leq H_\alpha
+\leq\frac{3U}{4}\mathcal N^2+B_\alpha I.
+\end{equation}
+If $\lambda_j(\alpha)$ are its eigenvalues in increasing order,
+counted with multiplicity from $j=0$, then
+\begin{equation}
+\label{prelim:eigenvalue-bound}
+\lambda_j(\alpha)\geq\frac U4j^2-B_\alpha.
+\end{equation}
+\end{proposition}
 
 
-    This lemma will also be used in the zero temperature arguments in section \ref{sec:ground-state} and the positive temperature arguments in section \ref{sec:pos T}.
 
-    \begin{lem}
-        \begin{align}\label{eq:ground-rotated-hamiltonian}
-            \mathbb H(\alpha)={}&
-            \frac U2\bigl(N_b^2+N_c^2+4N_bN_c+N_b+N_c\bigr)-\mu S\notag\\
-            &-\frac U2\bigl((b^*)^2c^2+(c^*)^2b^2\bigr)
-            -\sqrt2\,\alpha(b+b^*).
-        \end{align}
-        \begin{align*}
-            \frac12S^2\leq\mcN_1^2+\mcN_2^2\leq S^2.
-        \end{align*}
-    \end{lem}
+\begin{proof}
+  Recall  $V=\frac U2\mathcal N^2+\nu\mathcal N$. For a normalized $u\in\mathcal D (\mathcal N)$,  let
+$x=\langle u,\mathcal N^2u\rangle$.  By Cauchy--Schwarz, we have 
+\begin{equation}
+ \langle u,\mathcal Nu\rangle\leq x^{1/2},
+ \qquad
+ |\langle u,\Phi u\rangle|
+ \leq2\langle u,\mathcal Nu\rangle^{1/2}
+ \leq2x^{1/4}.
+ \label{eq:criterion-vector-est}
+\end{equation}
+This gives the following lower bound on $H_\alpha $
+\begin{equation}
+ \langle u,H_\alpha u\rangle
+ \geq\frac U2x-|\nu|x^{1/2}-2J\alpha x^{1/4}.
+ \label{eq:criterion-Hlower-scalar}
+\end{equation}
+The first negative term is controlled by  using $ab\leq a^2/2 +b^2/2$
+\begin{equation}
+ |\nu|x^{1/2}\leq\frac U8x+\frac{2\nu^2}{U}.
+ \label{eq:criterion-young-linear}
+\end{equation}
+For the second term, put $y=x^{1/4}$ and maximize
+$2J\alpha y-(U/8)y^4$ for $y\geq0$.  The maximizer is attained at 
+$y=(4J\alpha/U)^{1/3}$, yielding
+\begin{equation}
+ 2J\alpha x^{1/4}
+ \leq\frac U8x+
+ 3J\left(\frac J{2U}\right)^{1/3} \alpha^{4/3}.
+ \label{eq:criterion-young-source}
+\end{equation}
+Combining \eqref{eq:criterion-Hlower-scalar}--
+\eqref{eq:criterion-young-source} gives the quadratic-form bound
+\begin{equation}
+ H_\alpha \geq \frac U4\mathcal N^2-\frac{2\nu^2}{U}-3J\left(\frac J{2U}\right)^{1/3} \alpha^{4/3}
+.
+ \label{eq:criterion-Hlower-operator}
+\end{equation}
+Similarly, for the upper bound, using \eqref{eq:criterion-young-linear} and \eqref{eq:criterion-young-source}, we get 
+\begin{align*}
+    H_\alpha &\leq \frac U2 \mathcal N ^2 + \frac U8  \mathcal N ^2+\frac{2\nu^2}{U}+ \frac U8  \mathcal N ^2+
+ 3J\left(\frac J{2U}\right)^{1/3} \alpha^{4/3}
+ \\ & \leq  \frac {3U}4\mathcal N^2 +B_\alpha.
+\end{align*}
+\end{proof}
 
 
 
-    \todo{put this in section
-        \begin{itemize}
-            \item uniqueness criterion
-            \item Hamiltonian bounds
-            \item linearization of the energy
-        \end{itemize}
-    }
+
+
+
+
+
+
+\paragraph{The two-copy Hamiltonian.}
+On $\ell^2\otimes\ell^2$, define 
+\begin{align*}
+    &a_1:=a\otimes I,  \qquad \mathcal{N}_1 := a_1^* a_1 =\mathcal N \otimes I
+    \\ & a_2:=I\otimes a, \qquad  \mathcal{N}_2:= a_2^* a_2= I \otimes \mathcal N , 
+    \\&  \mathbb H_\alpha :=\tilde h(\alpha) \otimes I+I\otimes \tilde h(\alpha) .
+\end{align*}
+     Rotate the two modes by setting
+    \begin{align}\label{eq:ground-modes}
+        b\coloneq\frac{a_1+a_2}{\sqrt2},
+        \qquad
+        c\coloneq-i\,\frac{a_1-a_2}{\sqrt2}.
+    \end{align}
+    These operators satisfy the two-mode canonical commutation relations and share the vacuum $\Omega\coloneq\vert 0 \rangle \otimes\vert 0 \rangle$. Their occupation basis is
+\begin{equation}
+{|p,q\rangle}_{b,c}:=\frac{(b^*)^p(c^*)^q}{\sqrt{p!q!}}\Omega ,
+\qquad p,q\geq0.
+\label{eq:bcbasis}
+\end{equation}
+    All coefficientwise positivity statements below refer to this basis. Put $N_b\coloneq b^*b$, $N_c\coloneq c^*c$, and $S\coloneq N_b+N_c$.
+    
+    
+    
+\begin{proposition}[Two-copy representation and confinement]
+\label{prelim:two-copy}
+ Recall $B_\alpha$ is defined in \eqref{Br}. For $\alpha\geq0$, the operator
+$\mathbb H_\alpha$ has form domain
+$\mathcal D (S)$ and satisfies
+\begin{align}
+\label{prelim:two-copy-formula}
+\mathbb H_\alpha
+={}&\frac U4(N_b^2+N_c^2+4N_bN_c)
+ +\left(J-\mu-\frac U4\right)S\nonumber\\
+&-\frac U4\bigl((b^*)^2c^2+(c^*)^2b^2\bigr)
+ -\sqrt2J\alpha(b+b^*).
+\end{align}
+Moreover, the following bounds hold:
+\begin{align}
+\label{uplobdtwocop}
+\frac{U}{8}S^2-2B_\alpha
+\leq \mathbb H_\alpha
+\leq \frac{3U}{4}S^2+2B_\alpha,
+\end{align}
+Its diagonal entries and its only possibly nonzero off-diagonal
+entries, together with their transposes, are
+\begin{align}
+\label{prelim:diagonal}
+d_{p,q}&=\frac U4(p^2+q^2+4pq)
+ +\left(J-\mu-\frac U4\right)(p+q),\\
+\label{prelim:source-entry}
+\langle p+1,q|\mathbb H_\alpha|p,q\rangle
+&=-\sqrt2J\alpha\sqrt{p+1},\\
+\label{prelim:pair-entry}
+\langle p-2,q+2|\mathbb H_\alpha|p,q\rangle
+&=-\frac U4\sqrt{p(p-1)(q+1)(q+2)},\qquad p\geq2.
+\end{align}
+In particular, its off-diagonal entries are nonpositive.
+\end{proposition}
+
+    
+    \begin{proof}
+        
+    To compute the rotated Hamiltonian, set $\mcN_1\coloneq\mcN\otimes1$ and $\mcN_2\coloneq1\otimes\mcN$. The inverse transformation gives
+    \begin{align*}
+        &a_1=\frac{b+ic}{\sqrt2},\qquad a_2=\frac{b-ic}{\sqrt2},\\
+        &\mcN_1=\frac12\bigl(S+i(b^*c-c^*b)\bigr),\qquad
+        \mcN_2=\frac12\bigl(S-i(b^*c-c^*b)\bigr).
+    \end{align*}
+    The following computations hold first on finite linear combinations of two-mode number vectors. Since $[b,b^*]=[c,c^*]=1$ and operators belonging to different modes commute,
+    \begin{align*}
+        &(b^*c)(c^*b)=N_b(N_c+1),\\
+        &(c^*b)(b^*c)=N_c(N_b+1).
+    \end{align*}
+    Expanding the square therefore yields
+    \begin{align*}
+        (b^*c-c^*b)^2
+        &=(b^*)^2c^2+(c^*)^2b^2
+          -N_b(N_c+1)-N_c(N_b+1)\\
+        &=(b^*)^2c^2+(c^*)^2b^2-2N_bN_c-N_b-N_c.
+    \end{align*}
+    Adding the squares of $\mcN_1$ and $\mcN_2$ cancels the mixed terms involving $S$, so
+    \begin{align*}
+        \mcN_1^2+\mcN_2^2
+        &=\frac12\bigl(S^2-(b^*c-c^*b)^2\bigr)\\
+        &=\frac12\bigl(N_b^2+N_c^2+4N_bN_c+N_b+N_c\\
+        &\hspace{3em}-(b^*)^2c^2-(c^*)^2b^2\bigr).
+    \end{align*}
+    Finally, $\mcN_1+\mcN_2=S$ and
+    $a_1+a_1^*+a_2+a_2^*=\sqrt2(b+b^*)$. Substituting these identities into
+    $\mathbb H_\alpha =U(\mcN_1^2+\mcN_2^2)-\mu(\mcN_1+\mcN_2)-\alpha(a_1+a_1^*+a_2+a_2^*)$ gives
+    \begin{align}
+        \mathbb H_\alpha={}&
+        \frac U2\bigl(N_b^2+N_c^2+4N_bN_c+N_b+N_c\bigr)-\mu S\notag\\
+        &-\frac U2\bigl((b^*)^2c^2+(c^*)^2b^2\bigr)
+        -\sqrt2\,\alpha(b+b^*).
+    \end{align}
+    In particular, all off-diagonal matrix elements are nonpositive.
+
+    We apply Proposition \ref{boundsonhamiltonian} to each copy to get 
+\begin{equation}
+\frac U4(\mathcal N_1^2+\mathcal N_2^2)-2B_\alpha \le \mathbb H_\alpha \le\frac{3U}{4}(\mathcal N_1^2+\mathcal N_2^2)+2B_\alpha .
+\label{eq:two-pre}
+\end{equation}
+
+    We justify the resulting positivity statements at the level of quadratic forms. Since $S=\mcN_1+\mcN_2$ and the number operators $\mathcal N _1$ and $\mathcal N_2 $ commute,  one has
+    \begin{align}\label{lupperbds}
+        \frac12S^2\leq\mcN_1^2+\mcN_2^2\leq S^2.
+    \end{align}
+Using the bounds  \eqref{lupperbds} in \eqref{eq:two-pre}, we get \eqref{uplobdtwocop}.
+    \end{proof}
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Linearization and reduction to a scalar  variational  problem}\label{reduction}
+
+
+Recall that for $\alpha\geq0$, we introdcued the zero-temperature pressure and
+the pressure at temperature $T>0$, respectively, by
+\begin{align}
+    p_0(\alpha)
+    &:= -\inf\sigma(H_\alpha) =\inf_\varphi {\rm Tr}(\tilde h(\alpha)P_\varphi) ,\\
+    p_T(\alpha)
+    &:=-T
+       \log\operatorname{Tr}\!\left(e^{- \frac{\tilde h(\alpha)}{T}}\right) =\inf_\rho \{ {\rm Tr}(\tilde h(\alpha )\rho) -T S(\rho )\}.
+\end{align}
+At finite temperature, the partition function satisfies
+$Z_T(\alpha)<\infty$, and the associated Gibbs state $\rho_T  (\alpha) \in \mathcal D$; see Proposition~\ref{lem:gibbs-admissibility}.
+The aim of this section is to reduce the minimization of the nonlinear
+mean-field energy at zero temperature and of the nonlinear mean-field
+free energy at finite temperature to scalar variational problems.
+As we have seen by Lemma \ref{Gaugerotationlemma},   gauge invariance allows us to restrict the order
+parameter to $\alpha\geq0$. 
+We establish these variational reductions and characterize the
+corresponding minimizers in the following lemma.
+
+
+\begin{lem}[Reduction to scalar variational problems]
+\label{lem:ground-reduction}
+For $\#\in\{0,T\}$, the nonlinear and scalar variational
+problems have the same finite infimum:
+\begin{equation}
+\label{eq:ground-reduction}
+    \inf_{\rho\in\mathcal D}E_\#(\rho)
+    =
+    \inf_{\alpha\geq0}e_\#(\alpha)>-\infty.
+\end{equation}
+Moreover, the following statements hold.
+\begin{enumerate}
+    \item At zero temperature,  if $\alpha_0$ minimizes $e_0$, every normalized ground state $\psi$ of $\tilde h({\alpha_0})$ minimizes $E_0$ and satisfies $\alpha_\psi=\alpha_0$. Conversely, if $\psi$ minimizes $E_{0}$ and $\alpha_\psi\geq0$, then $\alpha_\psi$ minimizes $e_0$ and $\psi$ is a ground state of $\tilde h(\alpha_\psi)$.
+\item  At temperature $0<T<\infty$, if $\alpha_T$
+minimizes $e_T$, then $\rho_T(\alpha_T)$ minimizes $E_T$
+and satisfies  $\alpha_{\rho_T(\alpha_T)}=\operatorname{Tr}\!\left(a\rho_T(\alpha_T)\right)=\alpha_T.$  Conversely, if $\rho$ minimizes $E_T$ and
+$\alpha_\rho\geq0$, then $\alpha_\rho$ minimizes $e_T$
+and $\rho=\rho_T(\alpha_\rho)$.
+\end{enumerate}
+\end{lem}
+ \begin{proof}
+We prove the two statements separately.
+\medskip
+
+\noindent\textit{\underline{Zero temperature}.}
+\medskip
+
+\noindent Completing the square gives, for every
+$P_\varphi\in\mathcal D$ and every real $\alpha\geq0$,
+\begin{align}\label{eq:ground-square}
+    \alpha^2+\scp{\varphi}{\tilde h(\alpha)\varphi}
+    =
+    E_0(\varphi)+\abs{\alpha-\alpha_\varphi}^2.
+\end{align}
+The right-hand side is bounded below by
+$\inf_{P_\varphi\in\mathcal D}E_0(\varphi)$.
+Conversely, any $\varphi$ can be gauge rotated so that its
+order parameter is nonnegative, after which taking
+$\alpha\coloneq\alpha_\varphi$ makes the square vanish.
+Taking both infima and using the variational principle for
+$\tilde h(\alpha)$, whose spectral properties are established
+independently in Lemma~\ref{prop:ground-linear}, yields
+\begin{align*}
+    \inf_{P_\varphi\in\mathcal D}E_0(\varphi)
+    &=
+    \inf_{\alpha\geq0}
+    \left(
+        \alpha^2+
+        \inf_{P_\varphi\in\mathcal D}
+        \scp{\varphi}{\tilde h(\alpha)\varphi}
+    \right)\\
+    &=
+    \inf_{\alpha\geq0}e_0(\alpha).
+\end{align*}
+These infima are finite:
+$\abs{\alpha_\varphi}^2\leq\rho_\varphi$ and
+$\norm{\mcN\varphi}^2\geq\rho_\varphi^2$, whence
+\begin{align*}
+    E_0(\varphi)
+    \geq U\rho_\varphi^2-(\mu+1)\rho_\varphi
+    \geq-\frac{(\mu+1)^2}{4U}.
+\end{align*}
+The vacuum trial state gives an upper bound of zero.
+
+If $\alpha_0$ minimizes $e_0$ and $\psi$ is a normalized
+ground state of $\tilde h(\alpha_0)$, then
+\begin{align*}
+    e_0(\alpha_0)
+    =
+    E_0(\psi)+\abs{\alpha_0-\alpha_\psi}^2
+    \geq
+    e_0(\alpha_0)+\abs{\alpha_0-\alpha_\psi}^2.
+\end{align*}
+Thus $\alpha_\psi=\alpha_0$ and
+$E_0(\psi)=e_0(\alpha_0)$.
+Conversely, let $\psi$ minimize $E_0$ with
+$\alpha_\psi\geq0$.
+Taking $\alpha\coloneq\alpha_\psi$ in
+\eqref{eq:ground-square} gives
+\begin{align*}
+    \inf_{\alpha\geq0}e_0(\alpha)
+    \leq e_0(\alpha_\psi)
+    \leq E_0(\psi)
+    =
+    \inf_{\alpha\geq0}e_0(\alpha).
+\end{align*}
+Equality proves that $\alpha_\psi$ minimizes $e_0$ and
+that $\psi$ attains the ground energy of
+$\tilde h(\alpha_\psi)$.
+
+\medskip
+
+\noindent\textit{\underline{Finite temperature}.}
+\medskip
+
+\noindent For $\alpha\in\mathbb C$ and $\rho\in\mathcal D$,
+we define the auxiliary functional
+\begin{align}
+    \tilde E_T(\rho,\alpha)
+    \coloneq
+    \operatorname{Tr}\!\left(\tilde h(\alpha)\rho\right)
+    +|\alpha|^2-\frac1{\beta_T}S(\rho).
+\end{align}
+Since
+$\operatorname{Tr}((\alpha a^*+\bar\alpha a)\rho)
+=\alpha\overline{\alpha_\rho}+\bar\alpha\alpha_\rho$,
+completion of the square gives, for every
+$\rho\in\mathcal D$ and $\alpha\in\mathbb C$,
+\begin{equation}
+\label{eq:mf-square-completion}
+    \tilde E_T(\rho,\alpha)
+    =
+    E_T(\rho)+|\alpha-\alpha_\rho|^2.
+\end{equation}
+Because the coefficient of the square is positive,
+the minimizing parameter for fixed $\rho$ is uniquely
+$\alpha=\alpha_\rho$, and hence
+\[
+\inf_{\rho\in\mathcal D}E_T(\rho)
+=
+\inf_{\alpha\in\mathbb C}
+\inf_{\rho\in\mathcal D}
+\tilde E_T(\rho,\alpha).
+\]
+Recall by gauge invariance, we restricted  the analysis
+to $\alpha\geq0$, while $\rho$ still varies over all
+$\mathcal D$.
+For each fixed $\alpha\geq0$, the Gibbs variational
+principle gives
+\[
+\inf_{\rho\in\mathcal D}
+\tilde E_T(\rho,\alpha)
+=
+e_T(\alpha),
+\]
+with the unique minimizer $\rho=\rho_T(\alpha)$.
+Taking the infimum over $\alpha\geq0$ yields
+\eqref{eq:ground-reduction} for $\#=T$.
+Suppose now that $\alpha_T$ minimizes $e_T$.
+The Gibbs variational principle and
+\eqref{eq:mf-square-completion} give
+\begin{align*}
+    e_T(\alpha_T)
+    &=
+    \tilde E_T(\rho_T(\alpha_T),\alpha_T)\\
+    &=
+    E_T(\rho_T(\alpha_T))
+    +
+    \left|
+        \alpha_T-\operatorname{Tr}\!\left(a\rho_T(\alpha_T)\right)
+    \right|^2\\
+    &\geq
+    e_T(\alpha_T)
+    +
+    \left|
+        \alpha_T-\operatorname{Tr}\!\left(a\rho_T(\alpha_T)\right)
+    \right|^2,
+\end{align*}
+where the last inequality uses the equality of the two
+infima and the minimizing property of $\alpha_T$.
+The square must therefore vanish, so
+\[
+    \operatorname{Tr}\!\left(a\rho_T(\alpha_T)\right)
+    =
+    \alpha_T,
+    \qquad
+    E_T(\rho_T(\alpha_T))
+    =
+    e_T(\alpha_T).
+\]
+Thus $\rho_T(\alpha_T)$ minimizes $E_T$.
+
+Conversely, suppose that $\rho$ minimizes $E_T$ and
+$\alpha_\rho\geq0$.
+Taking $\alpha=\alpha_\rho$ in
+\eqref{eq:mf-square-completion} makes the square vanish.
+The Gibbs variational principle then gives
+\[
+    \inf_{\alpha\geq0}e_T(\alpha)
+    \leq
+    e_T(\alpha_\rho)
+    \leq
+    \tilde E_T(\rho,\alpha_\rho)
+    =
+    E_T(\rho)
+    =
+    \inf_{\alpha\geq0}e_T(\alpha).
+\]
+All inequalities are equalities.
+Hence $\alpha_\rho$ minimizes $e_T$, and $\rho$ attains
+the linear variational minimum at $\alpha_\rho$.
+Uniqueness in the Gibbs variational principle gives
+\[
+    \rho=\rho_T(\alpha_\rho).
+\]
+This proves the correspondence between the scalar
+minimizers and the nonlinear minimizers with nonnegative
+real order parameter, and therefore the equivalence
+of uniqueness in these two classes.
+
+\end{proof}
+
+\comment{Below is a unique proof for both cases (I still need to check the details, I asked AI to combine the above proofs into a unique one), if we are all ok with it we can keep it and remove the above proof!}
+
+
+\begin{proof}[Proof for both cases]
+We use the common domain $\mathcal D$ and set
+\[
+    t_0:=0,\qquad t_T:=\beta_T^{-1}.
+\]
+For $\#\in\{0,T\}$, $\rho\in\mathcal D$, and $\alpha\geq0$,
+introduce the auxiliary functional
+\[
+    \widetilde E_\#(\rho,\alpha)
+    :=
+    \operatorname{Tr}\!\left(\tilde h(\alpha)\rho\right)
+    +\alpha^2-t_\#S(\rho).
+\]
+Completing the square yields
+\begin{equation}\label{eq:unified-square-completion}
+    \widetilde E_\#(\rho,\alpha)
+    =
+    E_\#(\rho)+|\alpha-\alpha_\rho|^2.
+\end{equation}
+
+For each fixed $\alpha\geq0$, the ground-state and Gibbs
+variational principles give, respectively,
+\begin{equation}\label{eq:unified-linear-variation}
+    \inf_{\rho\in\mathcal D}
+    \widetilde E_\#(\rho,\alpha)
+    =
+    e_\#(\alpha).
+\end{equation}
+The infimum is attained precisely by the density matrices
+supported on the ground-state eigenspace of $\tilde h(\alpha)$
+when $\#=0$, and by the unique Gibbs state $\rho_T(\alpha)$
+when $\#=T$. Their admissibility follows from
+Lemma~\ref{prop:ground-linear} and
+Proposition~\ref{lem:gibbs-admissibility}, respectively.
+
+By \eqref{eq:unified-square-completion},
+\[
+    \inf_{\alpha\geq0}e_\#(\alpha)
+    \geq
+    \inf_{\rho\in\mathcal D}E_\#(\rho).
+\]
+Conversely, using the previously established restriction
+to states with $\alpha_\rho\geq0$, take $\alpha=\alpha_\rho$
+in \eqref{eq:unified-square-completion} to obtain
+\[
+    \inf_{\alpha\geq0}e_\#(\alpha)
+    \leq e_\#(\alpha_\rho)
+    \leq\widetilde E_\#(\rho,\alpha_\rho)
+    =
+    E_\#(\rho).
+\]
+Taking the infimum over admissible states proves
+\begin{equation}\label{eq:unified-reduction}
+    \inf_{\rho\in\mathcal D}E_\#(\rho)
+    =
+    \inf_{\alpha\geq0}e_\#(\alpha).
+\end{equation}
+
+These infima are finite. Indeed,
+$|\alpha_\rho|^2\leq\operatorname{Tr}(\mathcal N\rho)$
+implies
+\[
+    E_\#(\rho)
+    \geq
+    \operatorname{Tr}\!\left(
+        (V(\mathcal N)-\mathcal N)\rho
+    \right)
+    -t_\#S(\rho).
+\]
+Choose $c>t_\#$. The quadratic confinement of $V$ ensures that
+\[
+    \operatorname{Tr}\!\left(
+        e^{-(V(\mathcal N)-\mathcal N)/c}
+    \right)<\infty.
+\]
+The Gibbs variational inequality and $S(\rho)\geq0$ therefore
+yield
+\begin{align*}
+    E_\#(\rho)
+    &\geq
+    \operatorname{Tr}\!\left(
+        (V(\mathcal N)-\mathcal N)\rho
+    \right)-cS(\rho)\\
+    &\geq
+    -c\log\operatorname{Tr}\!\left(
+        e^{-(V(\mathcal N)-\mathcal N)/c}
+    \right)>-\infty.
+\end{align*}
+The vacuum trial state provides a finite upper bound.
+
+Finally, suppose that $\alpha_\#$ minimizes $e_\#$ and that
+$\rho_\#$ attains the linear variational infimum
+\eqref{eq:unified-linear-variation} at $\alpha_\#$. Then
+\begin{align*}
+    e_\#(\alpha_\#)
+    &=
+    \widetilde E_\#(\rho_\#,\alpha_\#)\\
+    &=
+    E_\#(\rho_\#)
+    +|\alpha_\#-\alpha_{\rho_\#}|^2\\
+    &\geq
+    e_\#(\alpha_\#)
+    +|\alpha_\#-\alpha_{\rho_\#}|^2.
+\end{align*}
+It follows that $\alpha_{\rho_\#}=\alpha_\#$ and
+$E_\#(\rho_\#)=e_\#(\alpha_\#)$, so $\rho_\#$ minimizes
+$E_\#$.
+
+Conversely, suppose that $\rho$ minimizes $E_\#$ and that
+$\alpha_\rho\geq0$. Then
+\[
+    \inf_{\alpha\geq0}e_\#(\alpha)
+    \leq e_\#(\alpha_\rho)
+    \leq\widetilde E_\#(\rho,\alpha_\rho)
+    =
+    E_\#(\rho)
+    =
+    \inf_{\alpha\geq0}e_\#(\alpha).
+\]
+All inequalities are therefore equalities. Consequently,
+$\alpha_\rho$ minimizes $e_\#$, and $\rho$ attains the
+linear variational infimum at $\alpha_\rho$.
+The equality cases in
+\eqref{eq:unified-linear-variation} give the asserted
+characterizations of the minimizers.
+\end{proof}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Uniqueness criteria} \label{uniqcrit}
+The goal of this section is to show that, after the linearization
+established in Section~\ref{reduction}, uniqueness of the nonlinear
+mean-field minimizer, modulo gauge transformations, at both zero
+and finite temperature reduces to strict monotonicity of the
+corresponding one-site response ratio $\chi_\#$,
+where $\#\in\{0,T\}$.
+This monotonicity will be established in
+Sections~\ref{sec:ground-state} and~\ref{sec:pos T},
+for the zero-temperature and finite-temperature cases, respectively.
+Recall that for $\alpha>0$,   $\widetilde{\varphi_0}(\alpha)$ denotes
+the unique nonnegative normalized ground state of
+$\tilde h(\alpha)$. 
+
+\begin{proposition}[Pressure identities and the critical-point equation]
+\label{lem:criterion-pressure}
+For $\#\in\{0,T\}$, the pressure $p_\#$ extends to an even,
+continuous, convex function on $[0,\infty)$, real analytic
+on $(0,\infty)$.
+At positive temperature, $p_T$ is real analytic also at
+$\alpha=0$. For every $\alpha>0$ and $\#\in\{0,T\}$, the induced order
+parameter satisfies $m_\#(\alpha)>0$, and the derivatives
+of the pressure and the energy are given by
+\begin{align}
+    p_\#'(\alpha)
+    &=2m_\#(\alpha),
+    \label{eq:pressure-derivative}\\
+    e_\#'(\alpha)
+    &=2\alpha\bigl(1-\chi_\#(\alpha)\bigr).
+    \label{eq:energy-derivative}
+\end{align}
+\end{proposition}
+
+\comment{The above proposition  is related to a part of  Proposition \ref{prop:ground-linear} in zero temperature section, one could remove it there to avoid duplication!}
+
+\begin{proof}
+\it{For finite temperature.}
+\vskip 2mm
+\noindent Recall $U_\theta=e^{i\theta\mathcal N}$. Since
+$U_\pi aU_{-\pi}=-a$ and $U_\pi a^*U_{-\pi}=-a^*$,
+we have
+$U_\pi\tilde h(\alpha)U_{-\pi}=\tilde h(-\alpha)$.
+Unitary invariance of the trace gives
+$Z_T(-\alpha)=Z_T(\alpha)$, so $p_T$ is even.
+By the Gibbs variational principle
+\begin{equation}
+    p_T(\alpha)
+    =
+    \sup_{\rho\in\mathcal D}
+    \left\{
+        -\operatorname{Tr}(V(\mathcal N)\rho)
+        +\alpha\operatorname{Tr}(\Phi\rho)
+        +\frac1{\beta_T}S(\rho)
+    \right\}.
+    \label{eq:criterion-gibbs-var}
+\end{equation}
+For each fixed $\rho$, the expression in braces is affine
+in $\alpha$; hence $p_T$ is convex.
+The perturbation $\alpha\Phi$ is infinitesimally bounded
+relative to $\mathcal N^2$, and its Gibbs insertions
+are trace class.
+The Duhamel formula
+\begin{align*}
+    \frac d{d\alpha}e^{-\beta_T\tilde h(\alpha)}
+    &=
+    \beta_T\int_0^1
+    e^{-(1-t)\beta_T\tilde h(\alpha)}
+    \Phi e^{-t\beta_T\tilde h(\alpha)}\,dt\\
+    &=
+    \int_0^{\beta_T}
+    e^{-(\beta_T-t)\tilde h(\alpha)}
+    \Phi e^{-t\tilde h(\alpha)}\,dt,
+\end{align*}
+implies that the derivative of the partition function is
+\begin{align}
+    \frac d{d\alpha}Z_T(\alpha)
+    &=
+    \int_0^{\beta_T}
+    \operatorname{Tr}\!\left(
+        e^{-(\beta_T-s)\tilde h(\alpha)}
+        \Phi e^{-s\tilde h(\alpha)}
+    \right)\,ds
+    \notag\\
+    &=
+    \beta_T\operatorname{Tr}\!\left(
+        \Phi e^{-\beta_T\tilde h(\alpha)}
+    \right).
+    \label{eq:criterion-Zprime}
+\end{align}
+The last equality uses cyclicity of the trace.
+This gives
+\begin{equation}
+    p_T'(\alpha)
+    =
+    \operatorname{Tr}(\Phi\rho_T(\alpha))
+    =
+    2m_T(\alpha),
+    \label{eq:criterion-pprimeV}
+\end{equation}
+where we have used
+\[
+    m_T(\alpha)
+    =
+    \operatorname{Tr}(a\rho_T(\alpha))
+    =
+    \operatorname{Tr}(a^*\rho_T(\alpha))
+    =
+    \frac12\operatorname{Tr}(\Phi\rho_T(\alpha)).
+\]
+Differentiating \eqref{reducedenergy} proves the remaining
+identities.
+Finally, an even convex differentiable function has
+nonnegative derivative on $[0,\infty)$; hence
+$m_T(\alpha)=p_T'(\alpha)/2\geq0$.
+
+\end{proof} 
+
+
+
+
+
+
+
+
+
+
+
+\comment{The above proof misses the zero temperature case, again we can have a unique proof for both cases with some differences, below in purple one proof suggested by AI which it combines after giving it different proofs from our paper!}
+{\color{purple}\begin{proof}
+Recall that $U_\theta=e^{i\theta\mathcal N}$ and
+$\Phi=a+a^*$.
+Since
+\[
+    U_\pi aU_\pi^*=-a,
+    \qquad
+    U_\pi a^*U_\pi^*=-a^*,
+\]
+we have
+\[
+    U_\pi\tilde h(\alpha)U_\pi^*
+    =
+    \tilde h(-\alpha).
+\]
+Unitary invariance of the spectrum and the trace gives
+\[
+    p_0(-\alpha)=p_0(\alpha),
+    \qquad
+    Z_T(-\alpha)=Z_T(\alpha).
+\]
+Thus $p_\#$ is even for $\#\in\{0,T\}$. Writing $t_0:=0$ and $t_T:=\beta_T^{-1}$, the ground-state
+and Gibbs variational principles give
+\begin{equation}
+    p_\#(\alpha)
+    =
+    \sup_{\rho\in\mathcal D}
+    \left\{
+        -\operatorname{Tr}(V(\mathcal N)\rho)
+        +\alpha\operatorname{Tr}(\Phi\rho)
+        +t_\#S(\rho)
+    \right\}.
+    \label{eq:criterion-gibbs-var}
+\end{equation}
+For each fixed $\rho$, the expression in braces is
+affine in $\alpha$; hence $p_\#$ is convex.
+The quadratic confinement of $V$ makes $p_\#$
+finite on $\mathbb R$, so convexity also implies
+continuity on $\mathbb R$.
+
+The perturbation $\alpha\Phi$ is infinitesimally bounded
+relative to $V(\mathcal N)$.
+At zero temperature, simplicity and isolation of the
+ground eigenvalue for $\alpha>0$ allow us to apply
+analytic perturbation theory.
+Thus $p_0$ is real analytic on $(0,\infty)$ and,
+by evenness, on $\mathbb R\setminus\{0\}$.
+At positive temperature, analytic perturbation of the
+Gibbs operator in trace norm, justified by quadratic
+confinement, gives real analyticity of $Z_T$.
+Since $Z_T(\alpha)>0$ for real $\alpha$, the pressure
+$p_T=\beta_T^{-1}\log Z_T$ is real analytic on
+$\mathbb R$.
+
+\medskip
+\noindent\textit{Zero temperature.}
+For $\alpha>0$, the Hellmann--Feynman formula gives
+\[
+    p_0'(\alpha)
+    =
+    \left\langle
+        \widetilde{\varphi_0}(\alpha),
+        \Phi\widetilde{\varphi_0}(\alpha)
+    \right\rangle
+    =
+    2m_0(\alpha).
+\]
+The ground-state components are strictly positive
+in the number basis, so
+\[
+    m_0(\alpha)
+    =
+    \sum_{n\geq0}
+    \sqrt{n+1}\,
+    \widetilde{\varphi_0}(\alpha)_n
+    \widetilde{\varphi_0}(\alpha)_{n+1}
+    >0.
+\]
+
+\medskip
+\noindent\textit{Positive temperature.}
+The Duhamel formula gives
+\begin{align*}
+    \frac{d}{d\alpha}
+    e^{-\beta_T\tilde h(\alpha)}
+    &=
+    \beta_T\int_0^1
+    e^{-(1-t)\beta_T\tilde h(\alpha)}
+    \Phi
+    e^{-t\beta_T\tilde h(\alpha)}\,dt\\
+    &=
+    \int_0^{\beta_T}
+    e^{-(\beta_T-s)\tilde h(\alpha)}
+    \Phi
+    e^{-s\tilde h(\alpha)}\,ds.
+\end{align*}
+The Gibbs insertions are trace class, and differentiation
+under the trace yields
+\begin{align}
+    Z_T'(\alpha)
+    &=
+    \int_0^{\beta_T}
+    \operatorname{Tr}\!\left(
+        e^{-(\beta_T-s)\tilde h(\alpha)}
+        \Phi e^{-s\tilde h(\alpha)}
+    \right)\,ds
+    \notag\\
+    &=
+    \beta_T\operatorname{Tr}\!\left(
+        \Phi e^{-\beta_T\tilde h(\alpha)}
+    \right),
+    \label{eq:criterion-Zprime}
+\end{align}
+where the last equality follows from cyclicity
+of the trace. Hence
+\begin{equation}
+    p_T'(\alpha)
+    =
+    \operatorname{Tr}(\Phi\rho_T(\alpha))
+    =
+    2m_T(\alpha).
+    \label{eq:criterion-pprimeV}
+\end{equation}
+Here we used that $\rho_T(\alpha)$ has real matrix
+entries in the number basis, so
+\[
+    m_T(\alpha)
+    =
+    \operatorname{Tr}(a\rho_T(\alpha))
+    =
+    \operatorname{Tr}(a^*\rho_T(\alpha))
+    =
+    \frac12\operatorname{Tr}(\Phi\rho_T(\alpha)).
+\]
+Evenness and differentiability at zero imply
+$p_T'(0)=0$, and therefore $m_T(0)=0$.
+
+To prove strict positivity for $\alpha>0$, set
+$\rho_\pm:=\rho_T(\pm\alpha)$.
+Since $Z_T(\alpha)=Z_T(-\alpha)$,
+\[
+    \log\rho_+-\log\rho_-
+    =
+    2\beta_T\alpha\Phi.
+\]
+The two Gibbs states are distinct, since equality would
+imply $\Phi=0$.
+Strict positivity of their relative entropy gives
+\[
+    0<
+    \operatorname{Tr}\!\left(
+        \rho_+(\log\rho_+-\log\rho_-)
+    \right)
+    =
+    2\beta_T\alpha\operatorname{Tr}(\Phi\rho_+)
+    =
+    4\beta_T\alpha m_T(\alpha).
+\]
+Thus $m_T(\alpha)>0$ for $\alpha>0$. Finally, differentiating
+$e_\#(\alpha)=\alpha^2-p_\#(\alpha)$ gives
+\[
+    e_\#'(\alpha)
+    =
+    2\alpha-2m_\#(\alpha)
+    =
+    2\alpha\bigl(1-\chi_\#(\alpha)\bigr),
+    \qquad \alpha>0.
+\]
+Since $\alpha>0$, this derivative vanishes exactly
+when $\chi_\#(\alpha)=1$.
+\end{proof}}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ \begin{remark}
+For $\#\in\{0,T\}$, the above proposition implies that
+$\alpha>0$ is a critical point of $e_\#$ if and only if
+it satisfies the self-consistency equation
+\begin{equation}
+    m_\#(\alpha)=\alpha
+    \quad\Longleftrightarrow\quad
+    \chi_\#(\alpha)=1.
+    \label{eq:criterion-fixed-point}
+\end{equation}
+\end{remark}
+
+We next examine the behavior of $\chi_\#$ and $e_\#$
+as $\alpha\downarrow0$ and $\alpha\to\infty$, for
+$\#\in\{0,T\}$.
+These endpoint properties are essential for the uniqueness
+argument. Indeed, strict monotonicity of $\chi_\#$ ensures
+only that the equation $\chi_\#(\alpha)=1$ has at most one
+positive solution. To characterize the global minimizer,
+we also need to establish the coercivity of $e_\#$ and
+the large-source behavior of $\chi_\#$.
+
+
+
+
+\begin{proposition}[Large-source decay of $\chi_\#$ and
+coercivity of $e_\#$]
+\label{lem:criterion-large-source}
+Let $U>0$, $\mu\in\mathbb R$, and $T>0$ be fixed.
+With $\nu$ as in \eqref{upperpluslowerbounds}, define
+\[
+    C_0:=\frac{2\nu^2}{U},
+    \qquad
+    C_T:=\frac{2\nu^2}{U}
+    +\frac{1}{\beta_T}
+    \log\left(
+        \sum_{n=0}^{\infty}e^{-\beta_TUn^2/4}
+    \right).
+\]
+For every $\#\in\{0,T\}$ and $\alpha\geq0$,
+\begin{align}
+    0\leq p_\#(\alpha)
+    &\leq
+    C_\#+3\left(\frac{1}{2U}\right)^{1/3}\alpha^{4/3},
+    \notag\\
+    e_\#(\alpha)
+    &\geq
+    \alpha^2-C_\#
+    -3\left(\frac{1}{2U}\right)^{1/3}\alpha^{4/3}.
+    \label{eq:criterion-pressure-growth}
+\end{align}
+Moreover, for every $\alpha>0$,
+\begin{equation}
+    0<\chi_\#(\alpha)
+    \leq
+    \frac{C_\#}{2\alpha^2}
+    +3\left(\frac{1}{U}\right)^{1/3}\alpha^{-2/3}.
+    \label{eq:criterion-response-bound}
+\end{equation}
+In particular,
+\begin{equation}
+    \lim_{\alpha\to\infty}\chi_\#(\alpha)=0,
+    \qquad
+    \lim_{\alpha\to\infty}e_\#(\alpha)=+\infty.
+    \label{eq:criterion-endpoint-infty}
+\end{equation}
+Thus, $e_\#$ attains its minimum on $[0,\infty)$.
+\end{proposition}
+
+
+
+
+
+\begin{proof}
+\vskip 2mm
+\it{Finite temperature case.}
+\vskip 2mm
+\noindent 
+Using the lower bound in \eqref{upperpluslowerbounds} and
+since $\mathcal N^2$ has eigenvalues $n^2$, $n\in\mathbb N_0$,
+the eigenvalues $\lambda_n(\alpha)$ of $\tilde h(\alpha)$
+satisfy
+\begin{equation}
+    \lambda_n(\alpha)
+    \geq
+    \frac U4n^2-\frac{2\nu^2}{U}
+    -3\left(\frac{1}{2U}\right)^{1/3}\alpha^{4/3}.
+    \label{eq:criterion-eigenbound}
+\end{equation}
+It follows that
+\begin{align}
+    Z_T(\alpha)
+    &=
+    \sum_{n\geq0}e^{-\beta_T\lambda_n(\alpha)}
+    \notag\\
+    &\leq
+    e^{\beta_T\left(
+        \frac{2\nu^2}{U}
+        +3\left(\frac{1}{2U}\right)^{1/3}\alpha^{4/3}
+    \right)}
+    \sum_{n\geq0}e^{-\beta_TUn^2/4}.
+    \label{eq:criterion-Zupper}
+\end{align}
+Thus, the pressure has the upper bound
+\begin{equation}
+    p_T(\alpha)
+    \leq
+    C_T+3\left(\frac{1}{2U}\right)^{1/3}\alpha^{4/3},
+    \qquad
+    C_T
+    =
+    \frac{2\nu^2}{U}
+    +\frac1{\beta_T}
+    \log\left(\sum_{n\geq0}e^{-\beta_TUn^2/4}\right).
+    \label{eq:criterion-Cbeta}
+\end{equation}
+Since $p_T$ is even and convex, its minimum occurs
+at $\alpha=0$.
+Furthermore, $V(\mathcal N)|0\rangle=0$, so the vacuum
+contributes $1$ to $Z_T(0)$ and therefore
+$p_T(\alpha)\geq p_T(0)\geq0$.
+The bound for $e_T$ in \eqref{eq:criterion-pressure-growth}
+follows from $e_T(\alpha)=\alpha^2-p_T(\alpha)$.
+To control $\chi_T(\alpha)$, convexity gives, for $\alpha>0$,
+\begin{align}
+    \alpha p_T'(\alpha)
+    &\leq
+    \int_\alpha^{2\alpha}p_T'(s)\,ds
+    =
+    p_T(2\alpha)-p_T(\alpha)
+    \notag\\
+    &\leq
+    p_T(2\alpha)
+    \leq
+    C_T+3\left(\frac{1}{2U}\right)^{1/3}(2\alpha)^{4/3}.
+    \label{eq:criterion-secant}
+\end{align}
+Combining this with
+$\chi_T(\alpha)=p_T'(\alpha)/(2\alpha)$ gives
+\eqref{eq:criterion-response-bound}.
+Both terms on the right-hand side tend to zero
+as $\alpha\to\infty$.
+Finally,
+\[
+    \alpha^2
+    -3\left(\frac{1}{2U}\right)^{1/3}\alpha^{4/3}
+    -C_T
+    \longrightarrow+\infty
+    \qquad\text{as }\alpha\to\infty.
+\]
+%and continuity of $e_T$ gives existence of a global minimizer.
+\end{proof}
+
+
+
+
+
+
+
+
+
+
+
+
+
+Below, we describe the behavior of $\chi_\#$
+as $\alpha\downarrow0$, for $\#\in\{0,T\}$.
+Together with strict monotonicity, these endpoint values
+determine whether the unique minimizing radius is zero
+or strictly positive.
+
+\begin{proposition}[Zero-field susceptibility]
+\label{lem:criterion-susceptibility}
+For the quadratic on-site potential $V$, the limits
+\[
+    \chi_\#(0+)
+    :=\lim_{\alpha\downarrow0}\chi_\#(\alpha),
+    \qquad \#\in\{0,T\},
+\]
+exist in $(0,\infty]$ and have the following descriptions.
+
+\begin{enumerate}
+    \item \textbf{Positive temperature.}
+    Let $T>0$ and define
+    \begin{equation}
+        Z_T(0)
+        :=\sum_{n\geq0}e^{-\beta_TV(n)},
+        \qquad
+        \pi_{T,n}
+        :=\frac{e^{-\beta_TV(n)}}{Z_T(0)}.
+        \label{eq:criterion-diagonalweights}
+    \end{equation}
+    Then $m_T(0)=0$ and
+    \begin{align}
+        \chi_T(0+)=m_T'(0)
+        &=
+        \frac{1}{Z_T(0)}
+        \sum_{n\geq0}(n+1)
+        \int_0^{\beta_T}
+        e^{-(\beta_T-s)V(n)-sV(n+1)}\,ds
+        \label{eq:criterion-chi-integral}\\
+        &=
+        \sum_{n\geq0}(n+1)
+        \frac{\pi_{T,n}-\pi_{T,n+1}}
+             {V(n+1)-V(n)}.
+        \label{eq:criterion-chi-series}
+    \end{align}
+    Whenever $V(n+1)=V(n)$, the quotient in
+    \eqref{eq:criterion-chi-series} is interpreted as
+    $\beta_T\pi_{T,n}$.
+    In particular,
+    \[
+        0<\chi_T(0+)<\infty
+    \]
+    for every $T>0$, including at level crossings.
+
+    \item \textbf{Zero temperature: nondegenerate case.}
+    Suppose that $V$ has a unique minimizer
+    $n_0\in\mathbb N_0$.
+    Then $m_0$ extends differentiably to $\alpha=0$,
+    with $m_0(0)=0$, and
+    \begin{equation}
+        \chi_0(0+)=m_0'(0)
+        =
+        \frac{n_0+1}{V(n_0+1)-V(n_0)}
+        +
+        \frac{n_0}{V(n_0-1)-V(n_0)}.
+        \label{eq:criterion-chi-zero-simple}
+    \end{equation}
+    The second term is omitted when $n_0=0$.
+    In particular, $0<\chi_0(0+)<\infty$.
+
+    \item \textbf{Zero temperature: degenerate case.}
+    Suppose that
+    \[
+        V(n_0)=V(n_0+1)
+        =\min_{n\geq0}V(n).
+    \]
+    Then, as $\alpha\downarrow0$,
+    \begin{equation}
+        m_0(\alpha)
+        =\frac{\sqrt{n_0+1}}{2}+O(\alpha),
+        \qquad
+        \chi_0(\alpha)
+        =\frac{\sqrt{n_0+1}}{2\alpha}+O(1).
+        \label{eq:criterion-chi-zero-degenerate}
+    \end{equation}
+    In particular, $\chi_0(0+)=+\infty$.
+\end{enumerate}
+The two zero-temperature cases exhaust all possibilities
+for the strictly convex quadratic potential $V$.
+\end{proposition}
+
+
+
+
+
+
+
+
+\begin{proof}
+    \vskip 2mm
+\it{Finite temperature case.}
+\vskip 2mm
+\noindent 
+At $\alpha=0$, the Gibbs state is diagonal in the number
+basis, which implies
+$m_T(0)=\operatorname{Tr}(a\rho_T(0))=0$.
+The latter identity yields
+\begin{equation}
+    \lim_{\alpha\downarrow0}\frac{m_T(\alpha)}{\alpha}
+    =
+    \lim_{\alpha\downarrow0}
+    \frac{m_T(\alpha)-m_T(0)}{\alpha}
+    =
+    m_T'(0).
+    \label{eq:criterion-chi-limit}
+\end{equation}
+As $Z_T'(0)=0$, Duhamel differentiation at the origin gives
+\begin{equation}
+    m_T'(0)
+    =
+    \frac{1}{Z_T(0)}
+    \int_0^{\beta_T}
+    \operatorname{Tr}\!\left(
+        a e^{-(\beta_T-s)V(\mathcal N)}
+        \Phi e^{-sV(\mathcal N)}
+    \right)\,ds.
+    \label{eq:criterion-mprime0}
+\end{equation}
+Now $V(\mathcal N)|n\rangle=V(n)|n\rangle$ and
+\begin{equation}
+    a|n\rangle=\sqrt n\,|n-1\rangle,
+    \qquad
+    \Phi|n\rangle
+    =
+    \sqrt{n+1}\,|n+1\rangle
+    +\sqrt n\,|n-1\rangle.
+    \label{eq:criterion-a-basis}
+\end{equation}
+So, the trace in \eqref{eq:criterion-mprime0} equals
+\begin{equation}
+    \sum_{n\geq0}(n+1)
+    e^{-(\beta_T-s)V(n+1)-sV(n)}.
+    \label{eq:criterion-adjacent}
+\end{equation}
+The change of variable $s\mapsto\beta_T-s$ gives
+\eqref{eq:criterion-chi-integral}.
+For $V(n+1)\neq V(n)$, we have
+\begin{equation}
+    \int_0^{\beta_T}
+    e^{-(\beta_T-s)V(n)-sV(n+1)}\,ds
+    =
+    \frac{e^{-\beta_TV(n)}-e^{-\beta_TV(n+1)}}
+         {V(n+1)-V(n)}.
+    \label{eq:criterion-divided-difference}
+\end{equation}
+The series converges absolutely since
+$V(n)=\frac U2n^2+O(n)$, so the exponential weights
+decay quadratically in $n$ even after multiplication
+by $n+1$. This proves all assertions.
+\comment{also miss the zero temperature proof!!}
+\end{proof}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+We can now state the uniqueness criterion for both temperature
+regimes. The strict monotonicity assumption will be established
+in Sections~\ref{sec:ground-state} and~\ref{sec:pos T}.
+The proof below uses this assumption together with the pressure
+identities and endpoint estimates established above.
+
+\begin{proposition}[Uniqueness criterion and characterization of the minimizing radius]
+\label{prop:criterion-uniqueness}
+Let $\#\in\{0,T\}$ and suppose that
+\begin{equation}
+    \chi_\#:(0,\infty)\longrightarrow(0,\infty),
+    \qquad
+    \chi_\#(\alpha):=\frac{m_\#(\alpha)}{\alpha},
+    \label{eq:criterion-assumed-response}
+\end{equation}
+is strictly decreasing. Set
+\[
+    \chi_\#(0+)
+    :=\lim_{\alpha\downarrow0}\chi_\#(\alpha)
+    \in(0,\infty].
+\]
+Then $e_\#$ has exactly one global minimizer
+$\alpha_\#\in[0,\infty)$. More precisely:
+\begin{enumerate}
+    \item If $\chi_\#(0+)\leq1$, then $\alpha_\#=0$,
+    and $e_\#$ is strictly increasing on $(0,\infty)$.
+
+    \item If $\chi_\#(0+)>1$, including the case
+    $\chi_\#(0+)=+\infty$, there is exactly one
+    $\alpha_\#>0$ satisfying
+    \begin{equation}
+        m_\#(\alpha_\#)=\alpha_\#
+        \quad\Longleftrightarrow\quad
+        \chi_\#(\alpha_\#)=1.
+        \label{eq:criterion-unique-positive-root}
+    \end{equation}
+    This implies  $e_\#$ is strictly decreasing on
+    $(0,\alpha_\#)$ and strictly increasing on
+    $(\alpha_\#,\infty)$.
+\end{enumerate}
+%If, in addition, $\chi_\#'(\alpha_\#)<0$ at the positive
+%minimizer, then this minimizer is nondegenerate in the
+%radial direction:
+%\begin{equation}
+ %   e_\#''(\alpha_\#)
+   % =
+  %  -2\alpha_\#\chi_\#'(\alpha_\#)>0.
+   % \label{eq:criterion-radial-stability}
+%\end{equation}
+Moreover, the minimizing density matrices of $E_\#$
+over $\mathcal D$ are precisely
+\begin{equation}
+    \operatorname*{arg\,min}_{\rho\in\mathcal D}E_\#(\rho)
+    =
+    \left\{
+        U_\theta\rho_\#(\alpha_\#)U_\theta^*:
+        0\leq\theta<2\pi
+    \right\},
+    \qquad U_\theta:=e^{i\theta\mathcal N},
+    \label{eq:criterion-full-minimizers}
+\end{equation}
+where $\rho_T(\alpha_T)$ is the Gibbs state and $\rho_0(\alpha_0)
+    :=
+    P_{\widetilde{\varphi_0}(\alpha_0)}.$ 
+Here $\widetilde{\varphi_0}(\alpha_0)$ is the unique
+nonnegative normalized ground state of $\tilde h(\alpha_0)$,
+whose ground eigenvalue is simple at the minimizing radius.
+
+If $\alpha_\#=0$, the set in
+\eqref{eq:criterion-full-minimizers} consists of the
+single density matrix $\rho_\#(0)$.
+If $\alpha_\#>0$, it is one $U(1)$ gauge orbit.
+In either case, there is exactly one minimizing density
+matrix whose order parameter is nonnegative real.
+At zero temperature, all minimizing density matrices
+are pure states.
+\end{proposition}
+
+
+
+
+
+\comment{Denis, could you check please if the zero temperature part is okay  in the above two  propositions?}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\begin{proof}
+    \vskip 2mm
+\it{Finite temperature case.}
+\vskip 2mm
+\noindent 
+By Proposition~\ref{lem:criterion-large-source}, $e_T$ is
+continuous and coercive, hence it has at least one global
+minimizer. Proposition~\ref{lem:criterion-pressure} shows
+that for every $\alpha>0$,
+\begin{equation}
+    \operatorname{sgn}e_T'(\alpha)
+    =
+    \operatorname{sgn}(1-\chi_T(\alpha)),
+    \label{eq:criterion-sign}
+\end{equation}
+because $2\alpha>0$.
+
+Suppose first that $m_T'(0)\leq1$.
+Since $\chi_T$ is strictly decreasing and
+$\lim_{\alpha\downarrow0}\chi_T(\alpha)=m_T'(0)$,
+we have $\chi_T(\alpha)<m_T'(0)\leq1$ for every $\alpha>0$.
+Indeed, given $\alpha>0$, choose $s\in(0,\alpha)$; then
+$\chi_T(\alpha)<\chi_T(s)\leq m_T'(0)$.
+It follows that $e_T'(\alpha)>0$ for every $\alpha>0$.
+Thus $e_T$ is strictly increasing on $(0,\infty)$, and
+by continuity its unique global minimizer on $[0,\infty)$
+is $\alpha_T=0$.
+This also covers the borderline case $m_T'(0)=1$.
+
+Suppose next that $m_T'(0)>1$.
+By the definition of the right limit, there exists
+$\alpha_1>0$ such that $\chi_T(\alpha_1)>1$.
+On the other hand,
+$\lim_{\alpha\to\infty}\chi_T(\alpha)=0<1$ by
+Proposition~\ref{lem:criterion-large-source}.
+Continuity of $\chi_T$ and the intermediate value theorem
+therefore produce a solution $\alpha_T>0$ of
+$\chi_T(\alpha_T)=1$.
+Strict decrease makes this solution unique.
+Moreover,
+\begin{equation}
+    \chi_T(\alpha)>1
+    \quad(0<\alpha<\alpha_T),
+    \qquad
+    \chi_T(\alpha)<1
+    \quad(\alpha>\alpha_T).
+    \label{eq:criterion-crossing}
+\end{equation}
+Equation~\eqref{eq:criterion-sign} now gives
+\begin{equation}
+    e_T'(\alpha)<0
+    \quad(0<\alpha<\alpha_T),
+    \qquad
+    e_T'(\alpha)>0
+    \quad(\alpha>\alpha_T).
+    \label{eq:criterion-g-signs}
+\end{equation}
+Thus $\alpha_T$ is the unique global minimizer.
+
+By gauge invariance, every minimizer in $\mathcal D$ is
+of the form
+\[
+    U_\theta\rho_T(\alpha)U_\theta^*,
+    \qquad
+    \alpha\in\operatorname{Argmin}_{s\geq0}e_T(s).
+\]
+If the scalar minimizer $\alpha_T$ is unique, the full set
+of minimizers is therefore its gauge orbit.
+For $\alpha_T=0$, $\rho_T(0)$ is a function of $\mathcal N$,
+so this orbit is a single state.
+For $\alpha_T>0$, the order parameters
+$e^{i\theta}\alpha_T$ distinguish the phases,
+giving uniqueness only up to gauge transformations.
+
+
+\comment{also the proof misses the zero temperature case!}
+\end{proof}
+
+
+
+}

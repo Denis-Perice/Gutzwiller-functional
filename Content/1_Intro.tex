@@ -301,6 +301,427 @@ The symmetries of the model are described in the following lemma.
     \end{figure}
 
 \subsection{Positive temperature results}
+ \comment{I tried directly to adapt the section about the model, I did not change the original text I only added the positive temperature part. This purple part should be moved to the model (Section 1.1), or adapted to it to include finite temperature notations.}
+{\color{purple} 
+
+\paragraph{Mean field energy and order parameter.}
+
+We work on the one-site bosonic Fock space
+$\ell^2\coloneq L^2(\mbN,\mbC)$, where
+$\mbN\coloneq\{0,1,\ldots\}$, with number basis
+$(\ket{n}\coloneq(\delta_{nm})_{m\in\mbN})_{n\in\mbN}$
+and scalar product linear in its second argument.
+The standard annihilation and creation operators satisfy
+\begin{align*}
+    &a\ket{0}\coloneq0,\qquad
+    \forall n\in\mbN\setminus\{0\},\
+    a\ket{n}\coloneq\sqrt{n}\,\ket{n-1},\\
+    &\forall n\in\mbN,\
+    a^*\ket{n}\coloneq\sqrt{n+1}\,\ket{n+1}.
+\end{align*}
+They obey $[a,a^*]=1$. The particle number operator is
+\begin{align*}
+    \mathcal N\coloneq a^*a,
+\end{align*}
+with
+\begin{align*}
+    \mcD(\mcN^k)
+    \coloneq
+    \sett{
+        \varphi\coloneq
+        \sum_{n\in\mbN}\varphi_n\ket{n}\in\ell^2:
+        \sum_{n\in\mbN}n^{2k}\abs{\varphi_n}^2<\infty
+    },
+    \qquad k\geq0.
+\end{align*}
+Denote the common mean-field domain at zero and finite
+temperature by
+\begin{align*}
+    \mcD\coloneq
+    \sett{
+        \rho\in\mathfrak S_1(\ell^2):
+        \rho\geq0,\quad
+        \operatorname{Tr}\rho=1,\quad
+        \operatorname{Tr}(\mcN^2\rho)<\infty
+    }.
+\end{align*}
+Here $\mathfrak S_1(\ell^2)$ denotes the trace-class operators.
+Pure states are identified with the rank-one projectors
+$P_\varphi\coloneq|\varphi\rangle\langle\varphi|$, where
+$\varphi\in\mcD(\mcN)$ and $\|\varphi\|_{\ell^2}=1$.
+In particular,
+\[
+\operatorname{Tr}(\mcN^2P_\varphi)=\|\mcN\varphi\|_{\ell^2}^2.
+\]
+The domain $\mcD$ is temperature independent.
+For $T>0$, we set $\beta_T\coloneq T^{-1}$ and use
+$\#\in\{0,T\}$ for statements common to both temperatures. 
+For $\rho\in\mcD$, the order parameter is
+$\alpha_\rho\coloneq\operatorname{Tr}(a\rho)\in\mbC$.
+For a pure state,
+$\alpha_{P_\varphi}=\alpha_\varphi
+\coloneq\scp{\varphi}{a\varphi}$.
+For a chemical potential $\mu\in\mbR$ and the interaction
+strength $U>0$, set
+\begin{align}\label{eq:convention}
+    V(n)\coloneq\frac U2 n(n-1-2\mu),
+    \qquad n\in\mbN.
+\end{align}
+We write $x_+\coloneq\max\{x,0\}$ for the positive part
+of $x\in\mbR$, and $\ceil{x}$ for its ceiling.
+The choice of parameters conventions makes computations
+convenient as the unique minimizer of \eqref{eq:convention}
+is $\ceil{\mu}_+$ if $\mu\notin\mbN$.
+When $\mu\in\mbN$ both $\mu,\mu+1$ minimize $V$.
+
+The mean-field Hamiltonian is
+\begin{align*}
+    h(\rho)
+    \coloneq
+    V(\mcN)+\abs{\alpha_\rho}^2
+    -\alpha_\rho a^*
+    -\overline{\alpha_\rho}a,
+    \qquad \rho\in\mcD.
+\end{align*}
+It acts non-linearly on states through the order parameter
+dependence on the state.
+The dependence on the state through $\alpha_\rho$ is
+analogous to the self-consistent potential in Hartree theory
+\cite[Section~1]{lewin2015}, where the state dependence
+appears in the density.
+In the present setting, the density is the mean occupation
+number $\operatorname{Tr}(\mcN\rho)$, which for a pure state
+is $\rho_\varphi\coloneq\braket{\varphi,\mcN\varphi}$.
+
+The nonlinear mean-field energy functional at zero temperature
+and free-energy functional at finite temperature are
+\begin{align}\label{eq:model-functional}
+    E_0(\rho)
+    &\coloneq
+    \operatorname{Tr}\!\left(h(\rho)\rho\right)
+    =
+    \operatorname{Tr}(V(\mcN)\rho)
+    -\abs{\alpha_\rho}^2,
+    \\
+    E_T(\rho)
+    &\coloneq
+    \operatorname{Tr}\!\left(h(\rho)\rho\right)
+    -T S(\rho)
+    \notag\\
+    &=
+    \operatorname{Tr}(V(\mcN)\rho)
+    -\abs{\alpha_\rho}^2
+    - T S(\rho),
+    \qquad \rho\in\mcD,
+    \notag
+\end{align}
+where $S(\rho)\coloneq-\operatorname{Tr}(\rho\log\rho)$
+denotes the von Neumann entropy.
+At zero temperature, for a pure state $P_\varphi\in\mcD$, the expectation of $h(\varphi)\equiv h(P_\varphi)$ is understood as a quadratic form on $\mcD(\mcN)$
+
+\[
+E_0(P_\varphi)
+=
+\braket{\varphi,V(\mcN)\varphi}
+-\abs{\alpha_\varphi}^2,
+\]
+where the expectation is understood as a quadratic form
+on $\mcD(\mcN)$.
+
+Allowing mixed states at zero temperature does not change
+the variational infimum. Indeed, for a spectral decomposition
+$\rho=\sum_j\lambda_jP_{\varphi_j}\in\mcD$, with $p_j>0$, one has
+$\varphi_j\in\mcD(\mcN)$ and
+\begin{align*}
+E_0(\rho)
+&=
+\sum_j\lambda_jE_0(P_{\varphi_j})
++\sum_j\lambda_j|\alpha_{\varphi_j}-\alpha_\rho|^2\\
+&\geq
+\inf_{\substack{\varphi\in\mcD(\mcN)\\
+                \|\varphi\|_{\ell^2}=1}}
+E_0(P_\varphi).
+\end{align*}
+Since pure states belong to $\mcD$, it follows that
+\[
+\inf_{\rho\in\mcD}E_0(\rho)
+=
+\inf_{\substack{\varphi\in\mcD(\mcN)\\
+                \|\varphi\|_{\ell^2}=1}}
+E_0(P_\varphi).
+\]
+
+We call the zero-temperature functional the Gutzwiller--Fisher
+functional \comment{name is open to debate}, referring to the
+Gutzwiller variational description of lattice bosons
+\cite{Rokhsar_Kotliar_1991} and to the mean-field analysis of the
+Mott--superfluid transition by Fisher, Weichman, Grinstein,
+and Fisher \cite{PhysRevB.40.546}.
+For the Gutzwiller variational states that are
+lattice-site-factorized, the Bose--Hubbard model reduces to
+the one-lattice site approximation that we study in this paper.
+
+The symmetries of the model are described in the following lemma.
+
+\begin{lem}[Gauge rotation]
+    Let $\rho\in\mcD$, $\theta\in\mbR$, and $\#\in\{0,T\}$.
+    Then $e^{i\theta\mcN}\rho e^{-i\theta\mcN}\in\mcD$ and
+    \begin{align}
+        \operatorname{Tr}
+        \left(ae^{i\theta\mcN}\rho e^{-i\theta\mcN}\right)
+        &=e^{i\theta}\alpha_\rho,
+        \\
+        E_\#\left(e^{i\theta\mcN}\rho e^{-i\theta\mcN}\right)
+        &=E_\#(\rho).
+    \end{align}
+\end{lem}
+
+\begin{proof}
+    \begin{align*}
+        \operatorname{Tr}
+        \left(ae^{i\theta\mcN}\rho e^{-i\theta\mcN}\right)
+        &=
+        \operatorname{Tr}
+        \left(e^{-i\theta\mcN}ae^{i\theta\mcN}\rho\right)\\
+        &=
+        \operatorname{Tr}
+        \left(e^{-i\theta\mcN}
+        e^{i\theta(\mcN+1)}a\rho\right)\\
+        &=
+        e^{i\theta}\operatorname{Tr}(a\rho).
+    \end{align*}
+    Since $e^{i\theta\mcN}$ commutes with $V(\mcN)$ and
+    preserves $\abs{\alpha_\rho}$, the energy is invariant
+    as well. At finite temperature, the entropy is also
+    invariant under unitary conjugation.
+\end{proof}
+
+This allows restricting the study of $E_\#$ to
+$\alpha_\rho\geq0$.
+Global phase changes of pure-state vectors also preserve
+the energy.
+
+\paragraph{Linearized energy.}
+
+The self-consistency of the order parameter is solved by
+introducing the following functional.
+Let $\Phi\coloneq a+a^*$; for $\alpha\geq0$, the linearized
+mean-field Hamiltonian is
+\begin{align}
+    \widetilde h(\alpha)
+    \coloneq V(\mcN)-\alpha\Phi,
+    \qquad
+    \mcD\prth{\widetilde h(\alpha)}
+    \coloneq\mcD(\mcN^2).
+\end{align}
+Its quadratic form domain is $\mcD(\mcN)$.
+
+If $\alpha>0$ or
+$\prth{\alpha=0\text{ and }\mu\notin\mbN}$,
+we prove in Proposition~\ref{prop:ground-linear} that there
+exists a unique nonnegative normalized ground state of
+$\widetilde h(\alpha)$ denoted
+$\widetilde{\varphi_0}(\alpha)$.
+Here $\widetilde{\varphi_0}(\alpha)\geq0$ means that its
+occupation basis coordinates are nonnegative.
+
+At finite temperature, the associated partition function
+and Gibbs state are
+\begin{align}
+    Z_{\beta_T}(\alpha)
+    &\coloneq
+    \operatorname{Tr}
+    \left(e^{-\beta_T\widetilde h(\alpha)}\right),
+    &
+    \rho_{\beta_T}(\alpha)
+    &\coloneq
+    \frac{e^{-\beta_T\widetilde h(\alpha)}}
+    {Z_{\beta_T}(\alpha)}.
+\end{align}
+
+\comment{ One can simply also omit the notation $\beta$ and only keep $T$, I prefer so 
+\begin{align}
+    Z_{T}(\alpha)
+    &\coloneq
+    \operatorname{Tr}
+    \left(e^{-\frac{\widetilde h(\alpha)}{T}}\right),
+    &
+    \rho_{T}(\alpha)
+    &\coloneq
+    \frac{e^{-\frac{\widetilde h(\alpha)}{T}}}
+    {Z_{T}(\alpha)}.
+\end{align}}
+Viewing $\Phi$ as a perturbation of the free Hamiltonian
+$V(\mcN)$, $\alpha$ is the perturbation strength and thus
+we define the induced order parameters
+\begin{align}
+    m_0(\alpha)
+    &\coloneq
+    \braket{
+        \widetilde{\varphi_0}(\alpha),
+        a\widetilde{\varphi_0}(\alpha)
+    },
+    \qquad
+    \alpha>0
+    \text{ or }
+    \prth{\alpha=0\text{ and }\mu\notin\mbN},
+    \\
+    m_T(\alpha)
+    &\coloneq
+    \operatorname{Tr}
+    \left(a\rho_{\beta_T}(\alpha)\right),
+    \qquad \alpha\geq0,
+\end{align}
+and the susceptibilities
+\begin{align}
+    \chi_\#(\alpha)
+    \coloneq\frac{m_\#(\alpha)}{\alpha},
+    \qquad \alpha>0,\quad \#\in\{0,T\}.
+\end{align}
+If $\alpha=0$ and $\mu\notin\mbN$, then $m_0(0)=0$,
+so $\chi_0(0)\coloneq m_0'(0)$ defines its continuous extension.
+At finite temperature, $m_T(0)=0$ for every $\mu\in\mbR$,
+so $\chi_T(0)\coloneq m_T'(0)$ defines its continuous extension.
+
+Let $\rho\in\mcD$ such that $\alpha_\rho\geq0$.
+Then \eqref{eq:model-functional} becomes
+\begin{align*}
+    E_0(\rho)
+    &=
+    \operatorname{Tr}
+    \left(\widetilde h(\alpha_\rho)\rho\right)
+    +\alpha_\rho^2,
+    \\
+    E_T(\rho)
+    &=
+    \operatorname{Tr}
+    \left(\widetilde h(\alpha_\rho)\rho\right)
+    +\alpha_\rho^2-T S(\rho).
+\end{align*}
+We denote the pressures by
+\begin{align}
+    p_0(\alpha)
+    &\coloneq
+    -\inf\sigma\prth{\widetilde h(\alpha)},
+    \\
+    p_T(\alpha)
+    &\coloneq
+   -T \log Z_{\beta_T}(\alpha),
+\end{align}
+and the reduced energy and free energy by
+\begin{align}\label{reducedenergy}
+    e_\#(\alpha)
+    \coloneq\alpha^2-p_\#(\alpha),
+    \qquad \alpha\geq0,\quad \#\in\{0,T\}.
+\end{align}
+}
+\comment{From below on, these should stay in this section.}
+{\color{red} TO BE ADDED TO THE INTROUCTION:  For the infinite-range-hopping Bose--Hubbard model,
+Bru and Dorlas~\cite{BD03} established an exact variational
+formula for the thermodynamic pressure and analyzed the
+occurrence and suppression of Bose--Einstein condensation.
+Adams and Dorlas~\cite{AD07} subsequently provided a
+$C^*$-algebraic derivation of this formula and proved
+Bose--Einstein condensation in the small-coupling regime.}
+
+We first state the result about the  
+uniqueness of the minimizer of the nonlinear mean-field free
+energy.
+\begin{theorem}[Uniqueness of the mean-field free-energy minimizer]
+\label{thm:mf-uniqueness}
+Let $U,T>0$ and $\mu\in\mathbb R$.
+Then the mean-field free energy $E_T$ admits a minimizer
+in $\mathcal D$, which is unique up to $U(1)$ gauge
+transformations.
+More precisely, there exists a unique minimizer $\rho_*$
+satisfying $\alpha_{\rho_*}\geq0$, and the set of all
+minimizers is given by
+\[
+    \left\{
+        U_\theta\rho_*U_\theta^*:
+        \theta\in[0,2\pi)
+    \right\},
+    \qquad
+    U_\theta=e^{i\theta\mathcal N}.
+\]
+In particular, if $\alpha_{\rho_*}=0$, the minimizer
+is unique without fixing the gauge.
+\end{theorem}
+
+The proof of this theorem proceeds by reducing uniqueness
+modulo the $U(1)$ gauge symmetry to strict decrease of the
+one-site response ratio $\chi_T$. On the full state space, the corresponding uniqueness statement
+is understood modulo the $U(1)$ gauge symmetry. We first explain why
+strict decrease of a one-site response ratio implies uniqueness. We then
+prove that decrease using an explicit two-copy correlation identity. To this end, we do two  approximation procedures. A cutoff on the
+transformed Hamiltonian is used to establish positivity of its
+full heat kernel. Once this is done, only the unbounded insertions
+are truncated when recovering the correlation trace.  The main result is the theorem below.
+
+{\color{red}
+\begin{remark}[The zero-temperature limit ($T\downarrow0$)]
+The preceding results concern positive temperatures
+$T>0$. In view of the uniqueness result at $T=0$
+established in the first part of Section~\ref{sec:ground-state},
+it is natural to investigate whether this result can also
+be recovered by taking the zero-temperature limit
+$T\downarrow0$ of the finite-temperature analysis.
+For every fixed $\alpha>0$, the simplicity
+and isolation of the ground state of $\tilde h(\alpha)$ imply
+\[
+m_T(\alpha)\underset{T\downarrow0}{\longrightarrow}
+m_0(\alpha)
+:=\left\langle
+\widetilde{\varphi_0}(\alpha),
+a\widetilde{\varphi_0}(\alpha)
+\right\rangle,
+\qquad
+\chi_T(\alpha)\underset{T\downarrow0}{\longrightarrow}
+\chi_0(\alpha)
+:=\frac{m_0(\alpha)}{\alpha}.
+\]
+However, the strict inequality $\chi_T'(\alpha)<0$
+alone does not guarantee strict monotonicity of $\chi_0$.
+To preserve strictness, it suffices to establish that,
+for every compact interval $I\subset(0,\infty)$,
+there exist $c_I>0$ and $T_I>0$ such that
+\[
+\chi_T'(\alpha)\leq-c_I,
+\qquad \alpha\in I,\quad 0<T\leq T_I.
+\]
+The main ingredients required for this estimate are
+a uniform spectral gap above the ground state,
+uniform positivity of suitable ground-state matrix
+elements of the two-copy Hamiltonian, and a uniform
+bound on the normalized partition function.
+These estimates allow us to control the two-copy
+correlation uniformly as $T\downarrow0$. Integrating
+the differential inequality and then passing to the limit yields
+\[
+\chi_0(\alpha_2)-\chi_0(\alpha_1)
+\leq-c_I(\alpha_2-\alpha_1)<0,
+\qquad 0<\alpha_1<\alpha_2,\quad
+I=[\alpha_1,\alpha_2].
+\]
+Since $I$ is arbitrary, $\chi_0$ is strictly
+decreasing on $(0,\infty)$, providing the key
+ingredient for uniqueness of the zero-temperature
+mean-field minimizer. The case $\alpha=0$, where
+the unperturbed ground state may be degenerate,
+requires separate consideration.
+\end{remark}
+}
+
+
+
+
+
+
+
+
+
+
+
 
     \todo{Include
         \begin{itemize}
