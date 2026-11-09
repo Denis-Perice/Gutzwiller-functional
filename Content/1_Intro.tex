@@ -104,41 +104,38 @@
     \begin{theorem}[Ground state uniqueness and phase transition]\label{thm:ground-uniqueness}
         Let $U>0$ and $\mu\in\mbR$. Then
         \thmit{
-            \item\label{item:ground-uniqueness} \textbf{Uniqueness.} $E_0$ has a unique nonnegative minimizer $\varphi_0\in\mcD$ and all of its normalized complex minimizers are
+        \item\label{item:ground-uniqueness} \textbf{Uniqueness.} $E_0$ has a unique nonnegative minimizer $\varphi_0\in\mcD$ and all of its normalized complex minimizers are
             \begin{align}\label{eq:ground-minimizer-orbit}
                 e^{i\gamma}e^{i\theta\mcN}\varphi_0,
                 \qquad \gamma,\theta\in\mbR.
             \end{align}
-            \item\label{item:ground-self-consistency} \textbf{Self-consistency.} $s\mapsto e_0(\sqrt{s})$ is strictly convex on $[0,\infty)$, and $\alpha_0 \coloneq \braket{\varphi_0, a \varphi_0} \ge 0$ is the unique minimizer of $e_0$ and satisfies
+        \item\label{item:ground-self-consistency} \textbf{Self-consistency.} $s\mapsto e_0(\sqrt{s})$ is strictly convex on $[0,\infty)$, and $\alpha_0 \coloneq \braket{\varphi_0, a \varphi_0} \ge 0$ is the unique minimizer of $e_0$ and satisfies
             \begin{align}
                 E_0(\varphi_0)= e_0(\alpha_0),\qquad \varphi_0 = \widetilde{\varphi_0}(\alpha_0), \qquad m_0(\alpha_0) = \alpha_0.
             \end{align}
-            \item\label{item:ground-phase-transition} \textbf{Phase transition.} Define
-            \begin{align*}
-                \mcL_n(x) \coloneq \frac{x(1-x)}{n+x},\qquad x\in\sbra{0, 1},\ n\in\mbN \setminus \sett{0},
-            \end{align*}
-            and
-            \begin{align*}
-                \frac1{U_c}\coloneq
+        \item\label{item:ground-phase-transition} \textbf{Phase transition.} Define
+            \begin{align}\label{eq:lobes}
+                &\mcL_n(x) \coloneq \frac{x(1-x)}{n+x},\qquad x\in\sbra{0, 1},\ n\in\mbN \setminus \sett{0}, \nonumber \\
+                &\frac1{U_c}\coloneq
                 \begin{cases}
                     -\mu,&\mu\leq0,\\
                     \mcL_{\ceil{\mu}}(\mu-\floor{\mu}),&\mu>0,
                 \end{cases}
-            \end{align*}
-            with $U_c=\infty$ for $\mu\in\mbN$. If
-            \begin{align}
-                \frac1U\leq\frac1{U_c}, \label{eq:lobes}
+                \qquad \text{ with } U_c=\infty \text{ for } \mu\in\mbN.
             \end{align}
-            then  $\alpha_0=0$, $\mu\notin\mbN$ and $\varphi_0=\ket{\ceil{\mu}_+}$. Otherwise $\varphi_0 > 0$, in particular $\alpha_0>0$, and there exists $C\coloneq C(U,\mu)\geq1$ such that
+            \begin{itemize}
+            \item \textbf{Mott insulator.} If $\frac1U\leq\frac1{U_c}$, then $\alpha_0=0$, $\mu\notin\mbN$ and $\varphi_0=\ket{\ceil{\mu}_+}$.
+            \item \textbf{Superfluid.} If $\frac1U>\frac1{U_c}$, then $\varphi_0 > 0$, in particular $\alpha_0>0$, and there exists $C_{U,\mu}\geq1$ such that
             \begin{align*}
                 \braket{\varphi_0,\mathds{1}_{\mcN\ge n}\varphi_0}
-                \leq\frac{C^n}{(n!)^3},\qquad n\in\mbN.
+                \leq\frac{C_{U,\mu}^n}{(n!)^3},\qquad n\in\mbN.
             \end{align*}
-            \item\label{item:ground-iterations} \textbf{Fixed point iterations.} Let $m_0^{(n)}$ denotes the $n$-fold composition of $m_0$, then
+            \end{itemize}
+        \item\label{item:ground-iterations} \textbf{Fixed point iterations.} Let $m_0^{(n)}$ denotes the $n$-fold composition of $m_0$, then
             \begin{align*}
                 \forall \alpha >0,\ m_0^{(n)}(\alpha) \cvgto_{n\to\infty} \alpha_0.
             \end{align*}
-            \item\label{item:ground-critical-exponent} \textbf{Critical exponent.}
+        \item\label{item:ground-critical-exponent} \textbf{Critical exponent.}
             If $\mu \notin \mbN$, then
             \begin{align*}
                 \alpha_0\underset{\frac{1}{U}\downarrow \frac{1}{U_c}}{\sim}
@@ -149,11 +146,16 @@
         }
     \end{theorem}
 
-Theorem~\ref{item:ground-uniqueness}, \ref{item:ground-self-consistency}, and~\ref{item:ground-iterations}, together with the phase criterion in Theorem~\ref{item:ground-phase-transition}, are proved in Section~\ref{sec:ground-nonlinear-minimizer}. The decay in Theorem~\ref{item:ground-phase-transition} is proved in Paragraph~\ref{par:ground-decay} of Section~\ref{sec:ground-phase-properties}; Theorem~\ref{item:ground-critical-exponent} is proved in Paragraph~\ref{par:critical-exponent-proof}.
+\paragraph{Outline of the proof.}
+    \unchecked{
+        Section~\ref{sec:ground-state} contains the proofs. We first reduce the nonlinear variational problem to the scalar energy $e_0$ and establish existence, positivity, and simplicity of the linear ground state for positive sources. Section~\ref{sec:ground-zero-response} computes the response at zero, including the degenerate case, and the fourth-order expansion in the non-degenerate case. The main step is Section~\ref{sec:ground-correlation}: positivity on a doubled Fock space gives a strict correlation inequality, and comparison of longitudinal and transverse responses yields the strict decrease of $m_0(\alpha)/\alpha$ and strict convexity of $s\mapsto e_0(\sqrt{s})$.
 
-\paragraph{Outline of the proof.}\todo{Update the outline}.      
+        Section~\ref{sec:ground-nonlinear-minimizer} combines these results to prove Theorem~\ref{item:ground-uniqueness}, \ref{item:ground-self-consistency}, and~\ref{item:ground-iterations}, together with the phase criterion in Theorem~\ref{item:ground-phase-transition}. Finally, Section~\ref{sec:ground-phase-properties} treats the limits of the superfluid ground state, order parameter, and density in Proposition~\ref{item:model-boundary-limit} and Proposition~\ref{item:model-coherent-limit}. Paragraph~\ref{par:ground-decay} proves the occupation-tail bound $C^n/(n!)^3$ in Theorem~\ref{item:ground-phase-transition}, and Paragraph~\ref{par:critical-exponent-proof} proves Theorem~\ref{item:ground-critical-exponent}.
 
-    Perturbation theory at $\alpha = 0$ identifies the local stability threshold of the Mott state, but does not by itself determine the global minimizer. The uniqueness statement in Theorem~\ref{thm:ground-uniqueness}, excludes additional positive self-consistent solutions and makes the local condition $m_0'(0)\leq1$ an exact characterization of the Mott phase. This gives a rigorous determination of the entire zero-temperature mean-field phase diagram, including its boundary.
+        Perturbation theory at $\alpha = 0$ identifies the local stability threshold of the Mott state, but does not by itself determine the global minimizer. The uniqueness statement in Theorem~\ref{thm:ground-uniqueness}, excludes additional positive self-consistent solutions and makes the local condition $m_0'(0)\leq1$ an exact characterization of the Mott phase. This gives a rigorous determination of the entire zero-temperature mean-field phase diagram, including its boundary.
+
+    }
+
 
 \subsection{Context}
 
@@ -319,6 +321,22 @@ Theorem~\ref{item:ground-uniqueness}, \ref{item:ground-self-consistency}, and~\r
         \end{minipage}
     \end{figure}
 
-\paragraph{Bibliography.}
+\paragraph{Litterature.}
 
-    \todo{Extensive mathematical and physics bibliography review}
+    \unchecked{
+        \emph{Mean-field phase diagram.} Fisher et al.\ \cite{PhysRevB.40.546}, Rokhsar and Kotliar \cite{Rokhsar_Kotliar_1991}, and van Oosten et al.\ \cite{vanOosten2001} develop the mean-field and Gutzwiller descriptions of the Mott--superfluid transition. We establish global uniqueness of the minimizer of the corresponding one-site functional and justify its phase boundary without assuming concavity of $m_0$.
+
+        \emph{Optical-lattice realization.} Jaksch et al.\ \cite{Jaksch1998} connect ultracold atoms in optical lattices to a tunable Bose--Hubbard Hamiltonian, and Greiner et al.\ \cite{Greiner2002} observe the superfluid--Mott-insulator transition. These works provide the physical setting for the mean-field phase structure studied here.
+
+        \emph{Lattice effects and fluctuations.} Strong-coupling expansions \cite{FreericksMonien1996}, the review \cite{Krutitsky2016}, and the recent strong-coupling random-phase approximation \cite{DupuisBhatejaRancon2025} study lattice phase diagrams, excitations, and critical behavior. Our theorem concerns the static one-site functional; it does not identify the exact phase boundary at fixed finite lattice dimension.
+
+        \emph{Infinite-range hopping.} Bru and Dorlas \cite{BD03} derive an exact variational formula for the pressure of the infinite-range-hopping Bose--Hubbard model. Their uniqueness argument for the positive finite-temperature solution assumes concavity of the source response; here, at zero temperature, the weaker strict decrease of $m_0(\alpha)/\alpha$ suffices.
+
+        \emph{Large-coordination limits.} Farhat, P\'erice, and Petrat \cite{Dynamics_2025,GS_2026} justify mean-field dynamics in high dimension and convergence of the ground-state energy as the coordination number grows, retaining the on-site interaction. We determine the minimizers and phase structure of the limiting functional.
+
+        \emph{Rigorous lattice phase transitions.} Aizenman et al.\ \cite{AizenmanEtAl2004} prove condensation and a Mott regime for a hard-core lattice gas with a periodic potential; Fern\'andez et al.\ \cite{FernandezFrohlichUeltschi2006} locate Mott and non-Mott regions perturbatively in a related hard-core model. These results concern spatially correlated lattice systems, whereas we analyze the one-site variational problem.
+
+        \emph{Correlation inequalities.} Ginibre's framework \cite{Ginibre1970} and Miyao's quantum formulation \cite{MiyaoGriffiths} relate correlation inequalities to positivity on a doubled space. Miyao's Bose--Hubbard inequality supplies the non-strict bound underlying our argument; we prove strictness in the one-site ground state and deduce strict monotonicity of the susceptibility.
+
+        \emph{Response concavity.} The GHS inequality and Lebowitz's proof \cite{GriffithsHurstSherman1970,LebowitzGHS1974} establish concavity of the magnetization for classical Ising ferromagnets in a positive field. They motivate the stronger concavity conjecture stated above, whose validity for the present bosonic Hamiltonian remains open here.
+    }
