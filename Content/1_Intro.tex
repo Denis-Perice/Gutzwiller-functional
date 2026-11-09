@@ -138,8 +138,6 @@ The symmetries of the model are described in the following lemma.
 \paragraph{Overview of the phase transition}
     Let $\varphi_0$ be the normalized nonnegative minimizer of $E_0$ whose uniqueness is proved in Theorem~\ref{thm:ground-uniqueness}. $\alpha_0=0$ is called the Mott phase and $\alpha_0>0$ the superfluid phase, following the mean-field description in \cite{PhysRevB.40.546,Dynamics_2025,GS_2026}. Let its density be $\rho_0 \coloneq \braket{\varphi_0, \mcN \varphi_0}$.
 
-
-    
     The phase transition is better understood on a lattice with lattice product states: let $\Lambda$ denote a finite lattice, set $\Psi_\Lambda\coloneq\varphi_0^{\otimes|\Lambda|}$ and let $a_x$ denote the annihilation operator at site $x$.
 
     In the Mott regime, the occupation number at every lattice sites is fixed to $\ceil{\mu}_+$ and $\Psi_\Lambda \coloneq \ket{\ceil{\mu}_+}^{\otimes|\Lambda|}$. The system is an isolant as $\ceil{\mu}_+$ bosons are localized on every lattice site.
@@ -169,11 +167,11 @@ The symmetries of the model are described in the following lemma.
             \cvgto_{\abs{\Lambda}\to\infty}  \frac{\abs{\alpha_0}^2}{\rho_0}.
     \end{align*}
     To compare the following phase diagram with the unscaled conventions of \cite{Dynamics_2025,GS_2026}, choose a hopping coefficient $J>0$ and define
-    \begin{align*}
+    \begin{align}
         U_{\mathrm{BH}}\coloneq JU,
         \qquad
-        \mu_{\mathrm{BH}}\coloneq J(1+U\mu).
-    \end{align*}
+        \mu_{\mathrm{BH}}\coloneq J(1+U\mu). \label{eq:mu-U-choice}
+    \end{align}
     Then the same variational problem, before division by $J$, is
     \begin{align*}
         J E_0(\varphi)
@@ -189,7 +187,7 @@ The symmetries of the model are described in the following lemma.
             \centering
             \includegraphics[width=\linewidth]{Media/phase_diagram.pdf}
             \captionsetup{justification=raggedright}
-            \caption{Mean-field phase diagram: Mott insulator (MI), superfluid (SF), and vacuum. Gold curves show level curves $\rho_0\in \frac{\mbN}{10}$. The lobes boundary is given by $\mcL_n$ as in \eqref{eq:lobes}.}
+            \caption{Mean-field phase diagram: Mott insulator (MI), superfluid (SF), and vacuum. Gold curves show level curves $\rho_0\in \frac{\mbN}{10}$. The lobes boundary is given by $\mcL_n$ as in \eqref{eq:lobes}. We refer to \eqref{eq:mu-U-choice} for a parameter comparison with \cite{PhysRevB.40.546}.} 
         \end{minipage}\hfill
         \begin{minipage}[t]{0.49\linewidth}
             \vspace{0pt}
