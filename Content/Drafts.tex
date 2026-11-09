@@ -1,45 +1,4 @@
 \section{Drafts (not part of the paper)}
-\subsection{Energy minimizer uniqueness}
-    
-    \begin{proposition}
-        If $J > 0$, then 
-        \begin{align*}
-            E_{mf}(\varphi) \ge E_{mf}(\abs{\varphi})
-        \end{align*}
-        with
-        \begin{align*}
-            \abs{\varphi} = \sum_{n\in \mbN} \abs{\lambda_n}\ket{n}
-        \end{align*}
-        Moreover we have equality if and only if
-        \begin{align*}
-            \exists \theta \in \sbra{0, 2\pi} \| \ \forall n \in \mbN,\ \overline{\lambda_n} \lambda_{n+1} =  e^{i\theta}\abs{\lambda_n \lambda_{n+1}}
-        \end{align*}
-    \end{proposition}
-    \begin{proof}
-        Decomposing
-        \begin{align}\label{eq:alpha decomposition}
-            \varphi \eqcolon \sum_{n\in\N} \lambda_n \ket{n} 
-        \end{align}
-        since
-        \begin{align*}
-            \alpha_\varphi 
-                = \sum_{n, m\in\N} \overline{\lambda_n} \lambda_m \bra{n} a \ket{m} 
-                =  \sum_{n \in \N, m\in\N^*} \overline{\lambda_n} \lambda_m \bra{n} \sqrt{m}\ket{m-1}
-                = \sum_{n\in\N} \sqrt{n+1} \ \overline{\lambda_n} \lambda_{n+1}
-        \end{align*}
-        we have
-        \begin{align*}
-            E_{mf}(\varphi) 
-             = - \abs{\sum_{n\in\N} \sqrt{n+1} \ \overline{\lambda_n} \lambda_{n+1}}^2 + \sum_{n\in\N^*} f(n) \abs{\lambda_n}^2.
-        \end{align*}
-    \end{proof}
-    Let $\varphi(\alpha) \in \mcD_{mf}$ be the ground state of $h(\alpha)$. We study
-    \begin{align*}
-        e_0(\alpha)
-            = \alpha^2 +  \braket{\varphi(\alpha), h(\alpha)\varphi(\alpha)}
-            = \alpha^2  + \braket{\varphi(\alpha), f(\mcN)\varphi(\alpha)} - \alpha \braket{\varphi(\alpha), V \varphi(\alpha)}.
-    \end{align*}
-
 \subsection{Concavity ? of the order parameter}
 
 

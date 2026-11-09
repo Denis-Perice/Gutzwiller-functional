@@ -95,11 +95,11 @@ The symmetries of the model are described in the following lemma.
         E_0(\varphi)
         =\braket{\varphi, \widetilde{h}(\alpha_\varphi)\varphi} + \alpha_\varphi^2.
     \end{align*}
-    We denote the pressure and the reduced energy
+    We denote the linear ground-state energy and the reduced energy by
     \begin{align}
-        p_0(\alpha)\coloneq -\inf\sigma\prth{\widetilde{h}(\alpha)},
+        \varepsilon_0(\alpha)\coloneq \inf\sigma\prth{\widetilde{h}(\alpha)},
         \qquad
-        e_0(\alpha)\coloneq\alpha^2-p_0(\alpha),
+        e_0(\alpha)\coloneq\alpha^2+\varepsilon_0(\alpha),
         \qquad \alpha\geq0.
     \end{align}
 
@@ -126,8 +126,28 @@ The symmetries of the model are described in the following lemma.
             \begin{align*}
                 \forall \alpha >0,\ m_0^{(n)}(\alpha) \cvgto_{n\to\infty} \alpha_0.
             \end{align*}
+            \item \textbf{Critical exponent:}
+            For fixed $\mu\in\mbR\setminus\mbN$, define the horizontal boundary
+            from \eqref{eq:lobes} by
+            \begin{align*}
+                U_c\coloneq
+                \begin{cases}
+                    -1/\mu,&\mu<0,\\
+                    \mcL_{\ceil{\mu}}(\mu-\floor{\mu})^{-1},&\mu>0.
+                \end{cases}
+            \end{align*}
+            Then
+            \begin{align*}
+                \alpha_0\underset{U\uparrow U_c}{\sim}
+                \left(\frac{12U_c}
+                    {\left.\varepsilon_0^{(4)}(0)\right|_{U=U_c}}\right)^{1/2}
+                \left(\frac1U-\frac1{U_c}\right)^{1/2}.
+            \end{align*}
+            The critical exponent remains $1/2$ along every $C^1$ path transverse to the phase boundary.
         \end{itemize}
     \end{theorem}
+
+The first four items are proved in Section~\ref{sec:ground-nonlinear-minimizer}; the fifth is proved in Section~\ref{sec:critical-exponent-proof}.
 
 \paragraph{Outline of the proof.}\todo{once Section \ref{sec:ground-state} finished}.      
 
@@ -223,27 +243,7 @@ The symmetries of the model are described in the following lemma.
         \end{align*}
     \end{proposition}
 
-    \begin{proposition}[Critical exponent]\label{prop:phase-transition-order}
-        Let $\alpha_0$ be the order parameter defined in Theorem~\ref{thm:ground-uniqueness}.
-        For fixed $\mu\in\mbR\setminus\mbN$, define the horizontal boundary
-        from \eqref{eq:lobes} by
-        \begin{align*}
-            U_c\coloneq
-            \begin{cases}
-                -1/\mu,&\mu<0,\\
-                \mcL_{\ceil{\mu}}(\mu-\floor{\mu})^{-1},&\mu>0.
-            \end{cases}
-        \end{align*}
-        Then
-        \begin{align*}
-            \alpha_0\underset{U\uparrow U_c}{\sim}
-            \left(-\frac{12U_c}
-                {\left.p_0^{(4)}(0)\right|_{U=U_c}}\right)^{1/2}
-            \left(\frac1U-\frac1{U_c}\right)^{1/2}.
-        \end{align*}
-        The critical exponent remains $1/2$ along every $C^1$ path transverse to the phase boundary.
-    \end{proposition}
-    Proposition~\ref{prop:phase-transition-order} gives the critical exponent
+    Theorem~\ref{thm:ground-uniqueness} gives the critical exponent
     of $\alpha_0$ at strict crossings of the phase boundary,
     including the horizontal slice $\mu=1/2$ shown in
     Figure~\ref{fig:horizontal-observables}.
