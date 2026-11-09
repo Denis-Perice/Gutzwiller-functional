@@ -79,7 +79,7 @@
         \norm{\Phi u}\leq2\norm{(\mcN+1)^{1/2}u}
         \leq\varepsilon\norm{\mcN^2u}+C_\varepsilon\norm{u}.
     \end{align*}
-    Self-adjointness follows from the Kato--Rellich theorem \cite[Chapter~V, Theorem~4.3]{KatoPerturbation}. The lower-order terms also have infinitesimal form bound with respect to $\mcN^2$, so the form is bounded below, has domain $\mcD(\mcN)$, and its form norm is equivalent to the graph norm of $\mcN$. The compact embedding $\mcD(\mcN)\hookrightarrow\ell^2$ gives compact resolvent and hence a ground eigenvector.
+    Self-adjointness follows from the Kato--Rellich theorem \cite[Chapter~V, Theorem~4.3]{KatoPerturbation}. The lower-order terms also have infinitesimal form bound with respect to $\mcN^2$, so the form is bounded below and has domain $\mcD(\mcN)$. After adding a sufficiently large multiple of $\norm{u}^2$, its form norm is equivalent to the graph norm of $\mcN$. The compact embedding $\mcD(\mcN)\hookrightarrow\ell^2$ gives compact resolvent and hence a ground eigenvector.
 
     Lemma~\ref{lem:ground-positivity} gives strict positivity and simplicity for $\alpha>0$.
 
@@ -230,7 +230,7 @@
     \end{align*}
     In particular, for the vacuum this is $b=U/(d_+^3(2d_++U))>0$.
 
-    Finally, the Hellmann--Feynman identity gives the expansion of $m_0$ by differentiation. A further differentiation gives $m_0''(\alpha)=-12b\alpha+\mathcal O(\alpha^3)<0$ for sufficiently small $\alpha>0$. In a sufficiently small parameter neighborhood with a simple atomic ground eigenvalue, its gap stays positive. The common-domain analytic family and its isolated spectral projection then give joint analyticity in $(U,\mu,\alpha)$; see \cite[Chapter~VII, \S\S1--3]{KatoPerturbation}. The Taylor remainders and their derivatives are consequently locally uniform, as asserted.
+    Finally, the Hellmann--Feynman identity gives the expansion of $m_0$ by differentiation. Differentiating twice more gives $m_0''(\alpha)=-12b\alpha+\mathcal O(\alpha^3)<0$ for sufficiently small $\alpha>0$. In a sufficiently small parameter neighborhood with a simple atomic ground eigenvalue, its gap stays positive. The common-domain analytic family and its isolated spectral projection then give joint analyticity in $(U,\mu,\alpha)$; see \cite[Chapter~VII, \S\S1--3]{KatoPerturbation}. The Taylor remainders and their derivatives are consequently locally uniform, as asserted.
 \end{proof}
 
 \subsection{Strict monotonicity of the susceptibility}\label{sec:ground-correlation}
@@ -338,13 +338,7 @@
         =\operatorname*{s-lim}_{j\to\infty}
         \left(1+\frac{t}{j}\mathbb K\right)^{-j}.
     \end{align*}
-    Here $\operatorname{s-lim}$ denotes convergence in the strong operator topology: for every $v\in\ell^2\otimes\ell^2$,
-    \begin{align*}
-        \norm{\left(1+\frac{t}{j}\mathbb K\right)^{-j}v
-        -e^{-t\mathbb K}v}
-        \cvgto_{j\to\infty}0.
-    \end{align*}
-    Indeed, $(1+tr/j)^{-j}\cvgto_{j\to\infty}e^{-tr}$ for every $r\geq0$, and these scalar functions are bounded by one. Since $\mathbb K\geq0$, dominated convergence in its spectral representation proves the asserted norm convergence for each fixed vector. Each resolvent power preserves coefficientwise positivity, and the cone of nonnegative vectors is norm closed. Thus the semigroup preserves positivity as well.
+    Indeed, $(1+tr/j)^{-j}\cvgto_{j\to\infty}e^{-tr}$ for every $r\geq0$, and these functions are bounded by one. Dominated convergence with respect to the spectral measure of each vector proves convergence in the strong operator topology. Each resolvent power preserves coefficientwise positivity, and the cone of nonnegative vectors is norm closed. Thus the semigroup preserves positivity as well.
 
     Both $c\Psi$ and $c^*\Psi$ are square integrable and nonnegative. Using the tensor product factorization of the semigroup and $e^{-t(\widetilde{h}-\varepsilon_0)}\varphi=\varphi$, expansion of the two copies gives
     \begin{align}
@@ -417,42 +411,24 @@
     \end{align*}
     Gauge rotations show that
     $\widehat{\varepsilon_0}(x,y)=\varepsilon_0(\sqrt{x^2+y^2})$.
-    Fix $\alpha>0$. The chain rule gives
-    \begin{align*}
-        &\partial_y\widehat{\varepsilon_0}(\alpha,y)
-        =\varepsilon_0'(\sqrt{\alpha^2+y^2})\frac{y}{\sqrt{\alpha^2+y^2}},\\
-        &\partial_y^2\widehat{\varepsilon_0}(\alpha,y)
-        =\varepsilon_0''(\sqrt{\alpha^2+y^2})\frac{y^2}{\alpha^2+y^2}
-        +\varepsilon_0'(\sqrt{\alpha^2+y^2})\frac{\alpha^2}{(\alpha^2+y^2)^{3/2}}.
-    \end{align*}
-    In particular,
+    For $\alpha>0$, differentiating this radial identity at $y=0$ gives
     \begin{align}\label{eq:ground-phase-chain-rule}
         \partial_y^2\widehat{\varepsilon_0}(\alpha,0)
         =\frac{\varepsilon_0'(\alpha)}{\alpha}
         =-\frac{2m_0(\alpha)}{\alpha}.
     \end{align}
 
-    We next compute the same derivative from the eigenvalue equation. By analytic perturbation theory, choose a normalized local ground vector $\psi(y)$ of $\widehat{h}(\alpha,y)$, analytic in the graph norm of $\mcD(\mcN^2)$, with $\psi(0)=\widetilde{\varphi_0}(\alpha)$. Fix its phase by requiring $\scp{\widetilde{\varphi_0}(\alpha)}{\psi(y)}$ to be real and positive near zero. Differentiating this condition and $\norm{\psi(y)}^2=1$ gives $\scp{\widetilde{\varphi_0}(\alpha)}{\psi'(0)}=0$. Since $W$ is continuous from $\mcD(\mcN^2)$ with its graph norm to $\ell^2$, the following differentiations are justified; see also \cite[Chapter~VII, \S1.5]{KatoPerturbation}.
-
-    The Hellmann--Feynman formula reads
+    For the spectral calculation, analytic perturbation theory gives a normalized local ground vector $\psi(y)$ of $\widehat h(\alpha,y)$, analytic in the graph norm of $\mcD(\mcN^2)$, with $\psi(0)=\widetilde{\varphi_0}(\alpha)$. Choose its phase so that $\scp{\widetilde{\varphi_0}(\alpha)}{\psi(y)}$ is real and positive near zero. Normalization then gives $\scp{\widetilde{\varphi_0}(\alpha)}{\psi'(0)}=0$. Since $W$ is continuous from this graph norm to $\ell^2$, we may differentiate the eigenvalue equation and the Hellmann--Feynman identity
     \begin{align*}
         \partial_y\widehat{\varepsilon_0}(\alpha,y)
-        =-\scp{\psi(y)}{W\psi(y)}.
+        =-\scp{\psi(y)}{W\psi(y)};
     \end{align*}
-    Since $\widetilde{\varphi_0}(\alpha)$ is real, $\scp{\widetilde{\varphi_0}(\alpha)}{W\widetilde{\varphi_0}(\alpha)}=0$, so $\partial_y\widehat{\varepsilon_0}(\alpha,0)=0$. Differentiating the eigenvalue equation at zero therefore gives
+    see \cite[Chapter~VII, \S1.5]{KatoPerturbation}. The ground vector at $y=0$ is real, so its expectation of $W=i(a^*-a)$ is zero. Projecting the differentiated eigenvalue equation onto its orthogonal complement therefore gives
     \begin{align*}
-        &\bigl(\widetilde{h}(\alpha)-\varepsilon_0(\alpha)\bigr)\psi'(0)
-        =\bigl(W+\partial_y\widehat{\varepsilon_0}(\alpha,0)\bigr)\widetilde{\varphi_0}(\alpha)
-        =W\widetilde{\varphi_0}(\alpha),\\
-        &\psi'(0)=R_\alpha W\widetilde{\varphi_0}(\alpha).
-    \end{align*}
-    Differentiating the Hellmann--Feynman formula once more and using symmetry of $W$ on $\mcD(\mcN^2)$ and self-adjointness of $R_\alpha$, we obtain
-    \begin{align*}
-        \partial_y^2\widehat{\varepsilon_0}(\alpha,0)
-        &=-\scp{\psi'(0)}{W\widetilde{\varphi_0}(\alpha)}
-          -\scp{\widetilde{\varphi_0}(\alpha)}{W\psi'(0)}\\
-        &=-2\Re\scp{\psi'(0)}{W\widetilde{\varphi_0}(\alpha)}\\
-        &=-2\scp{W\widetilde{\varphi_0}(\alpha)}{R_\alpha W\widetilde{\varphi_0}(\alpha)}.
+        &\psi'(0)=R_\alpha W\widetilde{\varphi_0}(\alpha),\\
+        &\partial_y^2\widehat{\varepsilon_0}(\alpha,0)
+        =-2\Re\scp{\psi'(0)}{W\widetilde{\varphi_0}(\alpha)}
+        =-2\scp{W\widetilde{\varphi_0}(\alpha)}{R_\alpha W\widetilde{\varphi_0}(\alpha)}.
     \end{align*}
     Comparing with \eqref{eq:ground-phase-chain-rule} gives
     \begin{align}\label{eq:ground-phase-response}
@@ -570,7 +546,12 @@
         \frac1U\leq\frac{x(1-x)}{\ceil{\mu}+x}
         =\mcL_{\ceil{\mu}}(x).
     \end{align*}
-    By the definition of $1/U_c$ in Theorem~\ref{item:ground-phase-transition}, both non-degenerate cases give precisely \eqref{eq:lobes}. If $\mu\in\mbN$, Lemma~\ref{lem:ground-phase-criterion} gives $\alpha_0>0$, while $1/U_c=0<1/U$, so \eqref{eq:lobes} is false. Thus \eqref{eq:lobes} is precisely the condition $\alpha_0=0$, including the phase boundary.
+    By the definition of $1/U_c$ in \eqref{eq:lobes}, both non-degenerate
+    cases give $m_0'(0)\leq1$ if and only if $1/U\leq1/U_c$.
+    If $\mu\in\mbN$, Lemma~\ref{lem:ground-phase-criterion} gives
+    $\alpha_0>0$, while $1/U_c=0<1/U$.
+    Thus $1/U\leq1/U_c$ is precisely the condition $\alpha_0=0$,
+    including the phase boundary.
 
     Finally, let $\varphi$ be any complex nonlinear minimizer. Choose a gauge rotation so that $\psi\coloneq e^{-i\theta\mcN}\varphi$ has $\alpha_\psi\geq0$. Lemma~\ref{lem:ground-reduction} implies that $\alpha_\psi$ minimizes $e_0$ and that $\psi$ is a ground state of $\widetilde{h}(\alpha_\psi)$. By uniqueness of the minimizing order parameter, $\alpha_\psi=\alpha_0$, and the ground eigenvalue of $\widetilde{h}(\alpha_0)$ is simple in both cases considered above. Hence $\psi=e^{i\gamma}\varphi_0$, proving \eqref{eq:ground-minimizer-orbit}. Conversely, every vector in that orbit is a minimizer by gauge and global-phase invariance. Since $\varphi_0$ is positive when $\alpha_0>0$ and a number vector when $\alpha_0=0$, it is the only normalized nonnegative vector in the orbit.
 
@@ -676,92 +657,65 @@
     In the Mott phase, $\varphi_0=\ket{\ceil{\mu}_+}$, so the occupation
     tail vanishes for $n>\ceil{\mu}_+$. For $0\leq n\leq\ceil{\mu}_+$,
     we have $n!\leq(1+\ceil{\mu}_+)^n$.
-    Thus the bound holds with $C\coloneq(1+\ceil{\mu}_+)^3$.
-    In the superfluid phase, Lemma~\ref{lem:ground-positivity}
-    gives $\varphi_0>0$. For $m\in\mbN$, define
-    \begin{align*}
-        &\varphi_{\le m}\coloneq\mathds{1}_{\mcN\le m}\varphi_0,
-        \qquad q_m\coloneq\norm{\varphi_{\le m}}^2,
-        \qquad p_m\coloneq\abs{\braket{m|\varphi_0}}^2,\\
-        &T_m\coloneq\braket{\varphi_0,\mcN\mathds{1}_{\mcN>m}\varphi_0},
-        \qquad
-        \gamma_m\coloneq\alpha_0-\braket{\varphi_{\le m},a\varphi_{\le m}}.
-    \end{align*}
-    Positivity and Cauchy--Schwarz give
-    \begin{align*}
-        &\gamma_m
-          =\sum_{n=m}^{\infty}\sqrt{n+1}\,
-             \braket{n|\varphi_0}\braket{n+1|\varphi_0}\geq0,\\
-        &\gamma_m^2
-          \leq\left(\sum_{n=m}^{\infty}p_n\right)T_m
-          \leq\left(p_m+\frac{T_m}{m+1}\right)T_m,\qquad
-        1-q_m\leq\frac{T_m}{m+1}.
-    \end{align*}
+    Thus the bound holds with $C_{U,\mu}\coloneq(1+\ceil{\mu}_+)^3$.
 
-    We compare $\varphi_0$ with the normalized truncation
-    $\varphi_{\le m}/\sqrt{q_m}\in\mcD$. The normalization error is
-    controlled by
+    In the superfluid phase, $\varphi_0$ is a strictly positive ground
+    eigenvector of $\widetilde h(\alpha_0)$ and belongs to
+    $\mcD(\mcN^2)$ by Proposition~\ref{prop:ground-linear}.
+    For $u\in\mcD(\mcN)$, the inequality $2|xy|\leq|x|^2+|y|^2$
+    gives
     \begin{align*}
-        B\coloneq\braket{\varphi_0,V(\mcN)_+\varphi_0}<\infty,
+        \abs{\braket{u,\Phi u}}
+        \leq\sum_{n\in\mbN}(\sqrt n+\sqrt{n+1})
+                       \abs{\braket{n|u}}^2.
     \end{align*}
-    where finiteness follows from $\varphi_0\in\mcD$.
-    Expanding the two normalized energies gives
+    Since $V(n)=Un^2/2-U(\mu+1/2)n$, choose an integer $M\geq1$ such that
     \begin{align*}
-        &E_0(\varphi_0)-E_0\left(\frac{\varphi_{\le m}}{\sqrt{q_m}}\right)\\
-        &\quad=\braket{\varphi_0,V(\mcN)\mathds{1}_{\mcN>m}\varphi_0}
-            -\frac{1-q_m}{q_m}
-                 \braket{\varphi_{\le m},V(\mcN)\varphi_{\le m}}
-            -\alpha_0^2+\frac{(\alpha_0-\gamma_m)^2}{q_m^2}\\
-        &\quad\geq
-            \braket{\varphi_0,V(\mcN)\mathds{1}_{\mcN>m}\varphi_0}
-            -\frac{B T_m}{q_m(m+1)}
-            -2\sqrt{\rho_{\varphi_0}}\,\gamma_m.
+        V(n)-\varepsilon_0(\alpha_0)
+          -\alpha_0(\sqrt n+\sqrt{n+1})
+        \geq\frac U4n^2,\qquad n\geq M+1.
     \end{align*}
-    Here we used $0<q_m\leq1$,
-    $\braket{\varphi_{\le m},V(\mcN)\varphi_{\le m}}\leq B$,
-    and $\alpha_0\leq\sqrt{\rho_{\varphi_0}}$.
-    The left-hand side is nonpositive by minimality.
-    For all sufficiently large $m$, the potential satisfies
-    $V(n)\geq Un^2/4$ whenever $n>m$. Consequently,
+    This choice depends only on $(U,\mu)$.
+
+    For $m\geq M$, set
+    $w_m\coloneq\mathds{1}_{\mcN\geq m+1}\varphi_0$.
+    The projection preserves $\mcD(\mcN^2)$. The preceding form bound
+    and the ground-state equation yield
     \begin{align*}
-        \frac U4(m+1)T_m
-        &\leq\left(\frac{B}{q_m(m+1)}
-                  +2\sqrt{\frac{\rho_{\varphi_0}}{m+1}}\right)T_m
-              +2\sqrt{\rho_{\varphi_0}p_mT_m}.
+        \frac U4(m+1)^2\norm{w_m}^2
+        &\leq\braket{w_m,
+            (\widetilde h(\alpha_0)-\varepsilon_0(\alpha_0))w_m}\\
+        &=\alpha_0\sqrt{m+1}\,
+             \braket{m|\varphi_0}\braket{m+1|\varphi_0}\\
+        &\leq\alpha_0\sqrt{m+1}\,
+             \braket{m|\varphi_0}\norm{w_m}.
     \end{align*}
-    Young's inequality yields
+    The equality uses that the only hopping term between the two
+    occupation ranges connects $m$ to $m+1$.
+    Strict positivity gives $\norm{w_m}>0$.
+    Dividing and squaring therefore gives
     \begin{align*}
-        2\sqrt{\rho_{\varphi_0}p_mT_m}
-        \leq\frac U8(m+1)T_m
-             +\frac{8\rho_{\varphi_0}}{U(m+1)}p_m.
-    \end{align*}
-    Since $q_m\to1$ as $m\to\infty$, the remaining coefficient of
-    $T_m$ on the right is $o(m)$. Absorbing it into the left gives
-    a constant $A>0$ and an integer $M\geq1$, depending only on
-    $(U,\mu)$, such that
-    \begin{align*}
-        T_m\leq\frac{A}{(m+1)^2}p_m,\qquad m\geq M.
+        \braket{\varphi_0,\mathds{1}_{\mcN\geq m+1}\varphi_0}
+        \leq\frac{16\alpha_0^2}{U^2(m+1)^3}
+              \abs{\braket{m|\varphi_0}}^2.
     \end{align*}
     Define
     \begin{align*}
-        C\coloneq\max\{1,A,M^3\}.
+        C_{U,\mu}\coloneq\max\left\{1,\frac{16\alpha_0^2}{U^2},M^3\right\}.
     \end{align*}
-    For $m\geq M$, the occupation tails therefore satisfy
+    For $m\geq M$, we consequently have
     \begin{align*}
-        \braket{\varphi_0,\mathds{1}_{\mcN\ge m+1}\varphi_0}
-        &\leq\frac{T_m}{m+1}
-         \leq\frac{C}{(m+1)^3}p_m\\
-        &\leq\frac{C}{(m+1)^3}
-                 \braket{\varphi_0,\mathds{1}_{\mcN\ge m}\varphi_0}.
+        \braket{\varphi_0,\mathds{1}_{\mcN\geq m+1}\varphi_0}
+        \leq\frac{C_{U,\mu}}{(m+1)^3}
+             \braket{\varphi_0,\mathds{1}_{\mcN\geq m}\varphi_0}.
     \end{align*}
-    For $0\leq m<M$, the same bound holds because the tails are
-    nonincreasing and $C/(m+1)^3\geq1$.
-    Iterating from
-    $\braket{\varphi_0,\mathds{1}_{\mcN\ge0}\varphi_0}=1$ gives
+    For $0\leq m<M$, the same bound follows from monotonicity of the
+    tails and $C_{U,\mu}/(m+1)^3\geq1$.
+    Iteration from the total mass one gives
     \begin{align*}
-        \braket{\varphi_0,\mathds{1}_{\mcN\ge n}\varphi_0}
-        \leq\prod_{m=0}^{n-1}\frac{C}{(m+1)^3}
-        =\frac{C^n}{(n!)^3},\qquad n\geq1.
+        \braket{\varphi_0,\mathds{1}_{\mcN\geq n}\varphi_0}
+        \leq\prod_{m=0}^{n-1}\frac{C_{U,\mu}}{(m+1)^3}
+        =\frac{C_{U,\mu}^n}{(n!)^3},\qquad n\geq1.
     \end{align*}
     The case $n=0$ is equality by normalization.
 \end{proof}
