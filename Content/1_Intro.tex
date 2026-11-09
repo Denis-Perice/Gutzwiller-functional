@@ -152,8 +152,7 @@
 
         Section~\ref{sec:ground-nonlinear-minimizer} combines these results to prove Theorem~\ref{item:ground-uniqueness}, \ref{item:ground-self-consistency}, and~\ref{item:ground-iterations}, together with the phase criterion in Theorem~\ref{item:ground-phase-transition}. Finally, Section~\ref{sec:ground-phase-properties} treats the limits of the superfluid ground state, order parameter, and density in Proposition~\ref{item:model-boundary-limit} and Proposition~\ref{item:model-coherent-limit}. Paragraph~\ref{par:ground-decay} proves the occupation-tail bound $C_{U,\mu}^n/(n!)^3$ in Theorem~\ref{item:ground-phase-transition}, and Paragraph~\ref{par:critical-exponent-proof} proves Theorem~\ref{item:ground-critical-exponent}.
 
-        Perturbation theory at $\alpha = 0$ identifies the local stability threshold of the Mott state, but does not by itself determine the global minimizer. The uniqueness statement in Theorem~\ref{thm:ground-uniqueness} excludes additional positive self-consistent solutions and makes the local condition $m_0'(0)\leq1$ an exact characterization of the Mott phase. This gives a rigorous determination of the entire zero-temperature mean-field phase diagram, including its boundary.
-        \agent{Uniqueness of the global minimizer alone does not exclude other positive stationary points. Attribute the absence of additional positive fixed points to the strict decrease of $\chi_0$, as in Lemma~\ref{lem:ground-phase-criterion}. Also restrict the criterion $m_0'(0)\leq1$ to $\mu\notin\mbN$; at integer $\mu$, the positive-source response has a nonzero limit at zero.}
+        Perturbation theory at $\alpha = 0$ identifies the local stability threshold of the Mott state, but does not by itself determine the global minimizer. The strict decrease of $\chi_0(\alpha)=m_0(\alpha)/\alpha$ implies that there is at most one positive self-consistent solution and, for $\mu\notin\mbN$, makes the local condition $m_0'(0)\leq1$ an exact characterization of the Mott phase; see Lemma~\ref{lem:ground-phase-criterion}. For $\mu\in\mbN$, the positive-source response has a nonzero limit at zero and the ground state is superfluid for every finite $U>0$. This gives a rigorous determination of the entire zero-temperature mean-field phase diagram, including its boundary.
 
     }
 
@@ -163,10 +162,17 @@
 \paragraph{Overview of the phase transition}
     Let $\varphi_0$ be the normalized nonnegative minimizer of $E_0$ whose uniqueness is proved in Theorem~\ref{thm:ground-uniqueness}. $\alpha_0=0$ is called the Mott phase and $\alpha_0>0$ the superfluid phase, following the mean-field description in \cite{PhysRevB.40.546,Dynamics_2025,GS_2026}. Let its density be $\rho_0 \coloneq \braket{\varphi_0, \mcN \varphi_0}$.
 
-    The phase transition is better understood on a lattice with lattice product states: let $\Lambda$ denote a finite lattice, set $\Psi_\Lambda\coloneq\varphi_0^{\otimes|\Lambda|}$ and let $a_x$ denote the annihilation operator at site $x$.
+    The phase transition is better understood on a lattice with lattice product states: let $\Lambda$ denote a finite lattice, set
+    \begin{align*}
+        \Psi_\Lambda\coloneq\varphi_0^{\otimes|\Lambda|},
+    \end{align*}
+    and let $a_x$ denote the annihilation operator at site $x$.
 
-    In the Mott regime, the occupation number at every lattice site is fixed to $\ceil{\mu}_+$ and $\Psi_\Lambda \coloneq \ket{\ceil{\mu}_+}^{\otimes|\Lambda|}$. The system is an insulator as $\ceil{\mu}_+$ bosons are localized on every lattice site.
-    \agent{Keep this physical interpretation explicitly at the level of the mean-field product states. The calculation below establishes their condensate fraction; insulating transport and superfluid stiffness for the full lattice Hamiltonian are not proved by it.}
+    In the Mott regime, the occupation number at every lattice site is fixed to $\ceil{\mu}_+$ with no occupation-number fluctuations and the product state is
+    \begin{align*}
+        \Psi_\Lambda \coloneq \ket{\ceil{\mu}_+}^{\otimes|\Lambda|}.
+    \end{align*}
+    The mean-field system is an insulator as $\ceil{\mu}_+$ bosons are localized on every lattice site.
 
     For the normalized constant mode $c(x)\coloneq|\Lambda|^{-1/2}$ and the operators
     \begin{align*}
