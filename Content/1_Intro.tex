@@ -103,7 +103,7 @@ The symmetries of the model are described in the following lemma.
         \qquad \alpha\geq0.
     \end{align}
 
-\subsection{Zero temperature results}
+\subsection{Results}
 
     \begin{theorem}[Ground state uniqueness and phase transition]\label{thm:ground-uniqueness}
         Let $U>0$ and $\mu\in\mbR$. Then
@@ -132,6 +132,8 @@ The symmetries of the model are described in the following lemma.
 \paragraph{Outline of the proof.}\todo{once Section \ref{sec:ground-state} finished}.      
 
     Perturbation theory at $\alpha = 0$ identifies the local stability threshold of the Mott state, but does not by itself determine the global minimizer. The uniqueness statement in Theorem~\ref{thm:ground-uniqueness}, excludes additional positive self-consistent solutions and makes the local condition $m_0'(0)\leq1$ an exact characterization of the Mott phase. This gives a rigorous determination of the entire zero-temperature mean-field phase diagram, including its boundary.
+
+\subsection{Context}
 
 \paragraph{Overview of the phase transition}
     Let $\varphi_0$ be the normalized nonnegative minimizer of $E_0$ whose uniqueness is proved in Theorem~\ref{thm:ground-uniqueness}. $\alpha_0=0$ is called the Mott phase and $\alpha_0>0$ the superfluid phase, following the mean-field description in \cite{PhysRevB.40.546,Dynamics_2025,GS_2026}. Let its density be $\rho_0 \coloneq \braket{\varphi_0, \mcN \varphi_0}$.
@@ -301,101 +303,6 @@ The symmetries of the model are described in the following lemma.
         \end{minipage}
     \end{figure}
 
-\subsection{Positive temperature results}
+\paragraph{bibliography}
 
-\comment{From below on, these should stay in this section.}
-{\color{red} TO BE ADDED TO THE INTRODUCTION:  For the infinite-range-hopping Bose--Hubbard model,
-Bru and Dorlas~\cite{BD03} established an exact variational
-formula for the thermodynamic pressure and analyzed the
-occurrence and suppression of Bose--Einstein condensation.
-Adams and Dorlas~\cite{AD07} subsequently provided a
-$C^*$-algebraic derivation of this formula and proved
-Bose--Einstein condensation in the small-coupling regime.}
-
-We first state the result about the  
-uniqueness of the minimizer of the nonlinear mean-field free
-energy.
-\begin{theorem}[Uniqueness of the mean-field free-energy minimizer]
-\label{thm:mf-uniqueness}
-Let $U,T>0$ and $\mu\in\mathbb R$.
-Then the mean-field free energy $E_T$ admits a minimizer
-in $\mathcal D$, which is unique up to $U(1)$ gauge
-transformations.
-More precisely, there exists a unique minimizer $\rho_*$
-satisfying $\alpha_{\rho_*}\geq0$, and the set of all
-minimizers is given by
-\[
-    \left\{
-        U_\theta\rho_*U_\theta^*:
-        \theta\in[0,2\pi)
-    \right\},
-    \qquad
-    U_\theta=e^{i\theta\mathcal N}.
-\]
-In particular, if $\alpha_{\rho_*}=0$, the minimizer
-is unique without fixing the gauge.
-\end{theorem}
-
-The proof of this theorem proceeds by reducing uniqueness
-modulo the $U(1)$ gauge symmetry to strict decrease of the
-one-site response ratio $\chi_T$. On the full state space, the corresponding uniqueness statement
-is understood modulo the $U(1)$ gauge symmetry. We first explain why
-strict decrease of a one-site response ratio implies uniqueness. We then
-prove that decrease using an explicit two-copy correlation identity. To this end, we do two  approximation procedures. A cutoff on the
-transformed Hamiltonian is used to establish positivity of its
-full heat kernel. Once this is done, only the unbounded insertions
-are truncated when recovering the correlation trace.  The main result is the theorem below.
-
-{\color{red}
-\begin{remark}[The zero-temperature limit ($T\downarrow0$)]
-The preceding results concern positive temperatures
-$T>0$. In view of the uniqueness result at $T=0$
-established in the first part of Section~\ref{sec:ground-state},
-it is natural to investigate whether this result can also
-be recovered by taking the zero-temperature limit
-$T\downarrow0$ of the finite-temperature analysis.
-For every fixed $\alpha>0$, the simplicity
-and isolation of the ground state of $\tilde h(\alpha)$ imply
-\[
-m_T(\alpha)\underset{T\downarrow0}{\longrightarrow}
-m_0(\alpha)
-:=\left\langle
-\widetilde{\varphi_0}(\alpha),
-a\widetilde{\varphi_0}(\alpha)
-\right\rangle,
-\qquad
-\chi_T(\alpha)\underset{T\downarrow0}{\longrightarrow}
-\chi_0(\alpha)
-:=\frac{m_0(\alpha)}{\alpha}.
-\]
-However, the strict inequality $\chi_T'(\alpha)<0$
-alone does not guarantee strict monotonicity of $\chi_0$.
-To preserve strictness, it suffices to establish that,
-for every compact interval $I\subset(0,\infty)$,
-there exist $c_I>0$ and $T_I>0$ such that
-\[
-\chi_T'(\alpha)\leq-c_I,
-\qquad \alpha\in I,\quad 0<T\leq T_I.
-\]
-The main ingredients required for this estimate are
-a uniform spectral gap above the ground state,
-uniform positivity of suitable ground-state matrix
-elements of the two-copy Hamiltonian, and a uniform
-bound on the normalized partition function.
-These estimates allow us to control the two-copy
-correlation uniformly as $T\downarrow0$. Integrating
-the differential inequality and then passing to the limit yields
-\[
-\chi_0(\alpha_2)-\chi_0(\alpha_1)
-\leq-c_I(\alpha_2-\alpha_1)<0,
-\qquad 0<\alpha_1<\alpha_2,\quad
-I=[\alpha_1,\alpha_2].
-\]
-Since $I$ is arbitrary, $\chi_0$ is strictly
-decreasing on $(0,\infty)$, providing the key
-ingredient for uniqueness of the zero-temperature
-mean-field minimizer. The case $\alpha=0$, where
-the unperturbed ground state may be degenerate,
-requires separate consideration.
-\end{remark}
-}
+    \todo{Extensive mathematical and physics bibliography review}
