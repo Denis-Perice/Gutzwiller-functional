@@ -149,7 +149,7 @@
         }
     \end{theorem}
 
-Items~\ref{item:ground-uniqueness}, \ref{item:ground-self-consistency}, and~\ref{item:ground-iterations}, together with the phase criterion in item~\ref{item:ground-phase-transition}, are proved in Section~\ref{sec:ground-nonlinear-minimizer}. The decay in item~\ref{item:ground-phase-transition} is proved in Paragraph~\ref{par:ground-decay} of Section~\ref{sec:ground-phase-properties}; item~\ref{item:ground-critical-exponent} is proved in Paragraph~\ref{par:critical-exponent-proof}.
+Theorem~\ref{item:ground-uniqueness}, \ref{item:ground-self-consistency}, and~\ref{item:ground-iterations}, together with the phase criterion in Theorem~\ref{item:ground-phase-transition}, are proved in Section~\ref{sec:ground-nonlinear-minimizer}. The decay in Theorem~\ref{item:ground-phase-transition} is proved in Paragraph~\ref{par:ground-decay} of Section~\ref{sec:ground-phase-properties}; Theorem~\ref{item:ground-critical-exponent} is proved in Paragraph~\ref{par:critical-exponent-proof}.
 
 \paragraph{Outline of the proof.}\todo{Update the outline}.      
 
@@ -235,14 +235,14 @@ Items~\ref{item:ground-uniqueness}, \ref{item:ground-self-consistency}, and~\ref
             = e^{-|\Lambda|\abs{\alpha}^2/2} e^{\alpha\sqrt{|\Lambda|}\,a^*(c)} \ket{0}^{\otimes\abs{\Lambda}}.
     \end{align*}
 
-    \begin{proposition}[Superfluid ground state limits]\label{lem:model-coherent-limit}
+    \begin{proposition}[Superfluid ground state limits]
         We have the following limits for $(\varphi_0,\alpha_0,\rho_0)$ in $\ell^2\times\mbR\times\mbR$:
     \thmit{
-    \item \textbf{Coherent state limit.} Fix $\rho>0$, then
+    \item\label{item:model-coherent-limit} \textbf{Coherent state limit.} Fix $\rho>0$, then
         \begin{align*}
             (\varphi_0, \alpha_0, \rho_0) \cvgto_{\substack{U\downarrow0\\ \mu = -\frac1U+\rho}} \left(\varphi_{coh}(\sqrt{\rho}), \sqrt{\rho}, \rho\right).
         \end{align*}
-    \item \textbf{Mott state limit.}
+    \item\label{item:model-boundary-limit} \textbf{Mott state limit.}
         Let $\mu \in \mbR$, with $U_c$ as in Theorem~\ref{item:ground-phase-transition}, then
         \begin{align*}
             (\varphi_0,\alpha_0,\rho_0)\cvgto_{\frac1U\downarrow\frac1{U_c}}
@@ -257,8 +257,8 @@ Items~\ref{item:ground-uniqueness}, \ref{item:ground-self-consistency}, and~\ref
 
     \end{proposition}
 
-    The coherent-state and boundary limits are proved in
-    Paragraphs~\ref{par:model-coherent-limit-proof} and~\ref{par:ground-boundary-limits}
+    Proposition~\ref{item:model-coherent-limit} and Proposition~\ref{item:model-boundary-limit}
+    are proved in Paragraphs~\ref{par:model-coherent-limit-proof} and~\ref{par:ground-boundary-limits}
     of Section~\ref{sec:ground-phase-properties}, respectively.
 
     Theorem~\ref{item:ground-critical-exponent} gives the critical exponent
