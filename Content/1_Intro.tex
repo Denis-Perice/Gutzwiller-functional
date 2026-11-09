@@ -129,7 +129,11 @@
             \begin{align}
                 \frac1U\leq\frac1{U_c}, \label{eq:lobes}
             \end{align}
-            then  $\alpha_0=0$, $\mu\notin\mbN$ and $\varphi_0=\ket{\ceil{\mu}_+}$. Otherwise $\varphi_0 > 0$, in particular $\alpha_0>0$.
+            then  $\alpha_0=0$, $\mu\notin\mbN$ and $\varphi_0=\ket{\ceil{\mu}_+}$. Otherwise $\varphi_0 > 0$, in particular $\alpha_0>0$, and there exists $C\coloneq C(U,\mu)\geq1$ such that
+            \begin{align*}
+                \braket{\varphi_0,\mathds{1}_{\mcN\ge n}\varphi_0}
+                \leq\frac{C^n}{(n!)^3},\qquad n\in\mbN.
+            \end{align*}
             \item\label{item:ground-iterations} \textbf{Fixed point iterations.} Let $m_0^{(n)}$ denotes the $n$-fold composition of $m_0$, then
             \begin{align*}
                 \forall \alpha >0,\ m_0^{(n)}(\alpha) \cvgto_{n\to\infty} \alpha_0.
@@ -145,7 +149,7 @@
         }
     \end{theorem}
 
-Items~\ref{item:ground-uniqueness}, \ref{item:ground-self-consistency}, \ref{item:ground-phase-transition}, and~\ref{item:ground-iterations} are proved in Section~\ref{sec:ground-nonlinear-minimizer}; item~\ref{item:ground-critical-exponent} is proved in Paragraph~\ref{par:critical-exponent-proof}.
+Items~\ref{item:ground-uniqueness}, \ref{item:ground-self-consistency}, and~\ref{item:ground-iterations}, together with the phase criterion in item~\ref{item:ground-phase-transition}, are proved in Section~\ref{sec:ground-nonlinear-minimizer}. The decay in item~\ref{item:ground-phase-transition} is proved in Paragraph~\ref{par:ground-decay} of Section~\ref{sec:ground-phase-properties}; item~\ref{item:ground-critical-exponent} is proved in Paragraph~\ref{par:critical-exponent-proof}.
 
 \paragraph{Outline of the proof.}\todo{Update the outline}.      
 
@@ -231,15 +235,31 @@ Items~\ref{item:ground-uniqueness}, \ref{item:ground-self-consistency}, \ref{ite
             = e^{-|\Lambda|\abs{\alpha}^2/2} e^{\alpha\sqrt{|\Lambda|}\,a^*(c)} \ket{0}^{\otimes\abs{\Lambda}}.
     \end{align*}
 
-    \begin{proposition}[Coherent-state limit]\label{lem:model-coherent-limit}
-        Fix $\rho>0$, then
+    \begin{proposition}[Superfluid ground state limits]\label{lem:model-coherent-limit}
+        We have the following limits for $(\varphi_0,\alpha_0,\rho_0)$ in $\ell^2\times\mbR\times\mbR$:
+    \thmit{
+    \item \textbf{Coherent state limit.} Fix $\rho>0$, then
         \begin{align*}
-            \norm{\varphi_0-\varphi_{coh}(\sqrt{\rho})}_{\ell^2} \to 0,\qquad 
-            \rho_0\to \rho,\qquad
-            \alpha_0 \to \sqrt{\rho},\qquad
-            \text{ as } U\downarrow0,\ \mu = -\frac1U+\rho.
+            (\varphi_0, \alpha_0, \rho_0) \cvgto_{\substack{U\downarrow0\\ \mu = -\frac1U+\rho}} \left(\varphi_{coh}(\sqrt{\rho}), \sqrt{\rho}, \rho\right).
         \end{align*}
+    \item \textbf{Mott state limit.}
+        Let $\mu \in \mbR$, with $U_c$ as in Theorem~\ref{item:ground-phase-transition}, then
+        \begin{align*}
+            (\varphi_0,\alpha_0,\rho_0)\cvgto_{\frac1U\downarrow\frac1{U_c}}
+            \begin{cases}
+                \left(\ket{\ceil{\mu}_+},0,\ceil{\mu}_+\right),&\mu\notin\mbN,\\[1mm]
+                \left(\dfrac{\ket{\mu}+\ket{\mu+1}}{\sqrt2},
+                  \dfrac{\sqrt{\mu+1}}2,\mu+\dfrac12\right),&\mu\in\mbN.
+            \end{cases}
+        \end{align*}
+    }
+
+
     \end{proposition}
+
+    The coherent-state and boundary limits are proved in
+    Paragraphs~\ref{par:model-coherent-limit-proof} and~\ref{par:ground-boundary-limits}
+    of Section~\ref{sec:ground-phase-properties}, respectively.
 
     Theorem~\ref{item:ground-critical-exponent} gives the critical exponent
     of $\alpha_0$ at strict crossings of the phase boundary,
@@ -253,7 +273,7 @@ Items~\ref{item:ground-uniqueness}, \ref{item:ground-self-consistency}, \ref{ite
         \label{fig:horizontal-observables}
     \end{figure}
 
-\paragraph{An open conjecture: concavity of the induced order parameter}
+\paragraph{An open conjecture: concavity of the induced order parameter.}
 
     For every fixed $U>0$ and $\mu\in\mbR$, we conjecture that the induced order parameter is concave:
     \begin{align*}

@@ -548,7 +548,7 @@
     Thus the graph of $m_0$ crosses the identity line from above with slope less than one. By \eqref{eq:ground-energy-derivative}, the energy decreases before this intersection and increases afterwards. The intersection is therefore its unique global minimum, with $e_0''(\alpha_0)=2(1-m_0'(\alpha_0))>0$.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{item:ground-uniqueness}--\ref{item:ground-iterations}]
+\begin{proof}[Proof of~\ref{item:ground-uniqueness}--\ref{item:ground-iterations}]
     Lemma~\ref{lem:ground-phase-criterion} gives the unique minimizing order parameter $\alpha_0\geq0$ by comparing $m_0(\alpha)$ with the identity line. Strict convexity in the squared order parameter was proved in Lemma~\ref{lem:ground-strict-convexity}.
 
     By Lemma~\ref{lem:ground-reduction}, every normalized ground state $\psi$ of $\widetilde{h}(\alpha_0)$ is a nonlinear minimizer and satisfies the self-consistency relation $\alpha_\psi=\alpha_0$.
@@ -584,9 +584,191 @@
     Thus the iterates converge monotonically between their positive initial value and $\alpha_0$. Their limit is positive and, by continuity, is a fixed point; uniqueness identifies it with $\alpha_0$. If $\alpha_0=0$, the phase criterion gives $0<m_0(\alpha)<\alpha$ for every $\alpha>0$. The iterates then decrease to zero, since a positive limit would be a positive fixed point.
 \end{proof}
 
-\subsection{Phase diagram properties}
+\subsection{Phase diagram properties}\label{sec:ground-phase-properties}
 
-    \begin{proof}[Proof of Proposition~\ref{lem:model-coherent-limit}]
+\paragraph{Limits at the phase boundary}\label{par:ground-boundary-limits}
+
+\begin{proof}[Proof of~\ref{lem:model-coherent-limit}]
+    Fix $\mu\in\mbR$ and define the interaction-independent potential
+    \begin{align*}
+        W(n)\coloneq\frac{V(n)}U=\frac12n(n-1-2\mu),\qquad n\in\mbN.
+    \end{align*}
+    Throughout this proof, $\varphi_0(U)$ denotes the nonnegative minimizer
+    at $(U,\mu)$. The vacuum trial state and
+    $\alpha_0^2\leq\rho_{\varphi_0}$ give
+    \begin{align*}
+        0\geq\frac{E_0(\varphi_0)}U
+        \geq\frac12\norm{\mcN\varphi_0}^2
+           -\left(\mu+\frac12+\frac1U\right)\rho_{\varphi_0}.
+    \end{align*}
+    Since $\rho_{\varphi_0}\leq\norm{\mcN\varphi_0}$, it follows that
+    \begin{align*}
+        \norm{\mcN\varphi_0}
+        \leq2\left(\mu+\frac12+\frac1U\right)_+.
+    \end{align*}
+    This bound is uniform as $1/U\downarrow1/U_c$, including $U_c=\infty$.
+    In particular, the occupation tails satisfy
+    \begin{align*}
+        \norm{\mathds{1}_{\mcN>M}\varphi_0}^2
+        \leq\frac{\norm{\mcN\varphi_0}^2}{(M+1)^2},
+        \qquad M\in\mbN.
+    \end{align*}
+    Boundedness of the finite-dimensional projections and this uniform
+    tail bound imply precompactness in $\ell^2$.
+
+    Given any sequence $1/U_j\downarrow1/U_c$, extract a subsequence
+    such that $\varphi_j\coloneq\varphi_0(U_j)$ converges in $\ell^2$
+    to a normalized nonnegative vector $\psi$. Fatou's lemma gives
+    $\psi\in\mcD$. Moreover,
+    \begin{align*}
+        \norm{a(\varphi_j-\psi)}^2
+        \leq\norm{\varphi_j-\psi}\,\norm{\mcN(\varphi_j-\psi)}
+        \cvgto_{j\to\infty}0.
+    \end{align*}
+    Hence $\alpha_{\varphi_j}\to\alpha_\psi$ and
+    $\rho_{\varphi_j}\to\rho_\psi$ as $j\to\infty$.
+    Since $W$ is bounded below, lower semicontinuity and minimality
+    give, for every $\eta\in\mcD$,
+    \begin{align*}
+        \braket{\psi,W(\mcN)\psi}-\frac{\alpha_\psi^2}{U_c}
+        &\leq\liminf_{j\to\infty}\frac{E_0(\varphi_j)}{U_j}\\
+        &\leq\braket{\eta,W(\mcN)\eta}
+                   -\frac{\abs{\alpha_\eta}^2}{U_c}.
+    \end{align*}
+    If $\mu\notin\mbN$, then $U_c<\infty$ and $\psi$ is therefore
+    the nonnegative minimizer at $(U_c,\mu)$. The phase criterion
+    proved in Section~\ref{sec:ground-nonlinear-minimizer} gives
+    $\psi=\ket{\ceil{\mu}_+}$, $\alpha_\psi=0$, and
+    $\rho_\psi=\ceil{\mu}_+$.
+
+    If $\mu\in\mbN$, then $1/U_c=0$ and the preceding inequality
+    implies that $\psi$ is supported on $\{\mu,\mu+1\}$.
+    To determine its two coefficients, use the trial state
+    \begin{align*}
+        \eta\coloneq\frac{\ket{\mu}+\ket{\mu+1}}{\sqrt2}.
+    \end{align*}
+    Since $W(\mu)=W(\mu+1)=\min_{n\in\mbN}W(n)$,
+    minimality gives
+    \begin{align*}
+        0\leq U\braket{\varphi_0,(W(\mcN)-W(\mu))\varphi_0}
+        \leq\alpha_0^2-\frac{\mu+1}{4}.
+    \end{align*}
+    Thus $\alpha_\psi^2\geq(\mu+1)/4$.
+    Write $c\coloneq\braket{\mu|\psi}$ and
+    $d\coloneq\braket{\mu+1|\psi}$. These coefficients are nonnegative,
+    $c^2+d^2=1$, and
+    \begin{align*}
+        \alpha_\psi^2=(\mu+1)c^2d^2\leq\frac{\mu+1}{4}.
+    \end{align*}
+    Equality forces $c=d=1/\sqrt2$, and hence
+    \begin{align*}
+        \rho_\psi=\mu c^2+(\mu+1)d^2=\mu+\frac12.
+    \end{align*}
+    This proves the stated integer limits.
+    In either case every convergent subsequence has the same limit.
+    Precompactness and convergence of the order parameters and densities
+    therefore give the asserted limits for the whole family.
+\end{proof}
+
+\paragraph{Decay in the occupation number}\label{par:ground-decay}
+
+\begin{proof}[Proof of~\ref{item:ground-phase-transition}]
+    In the Mott phase, $\varphi_0=\ket{\ceil{\mu}_+}$, so the occupation
+    tail vanishes for $n>\ceil{\mu}_+$. For $0\leq n\leq\ceil{\mu}_+$,
+    we have $n!\leq(1+\ceil{\mu}_+)^n$.
+    Thus the bound holds with $C\coloneq(1+\ceil{\mu}_+)^3$.
+    In the superfluid phase, Lemma~\ref{lem:ground-positivity}
+    gives $\varphi_0>0$. For $m\in\mbN$, define
+    \begin{align*}
+        &\varphi_{\le m}\coloneq\mathds{1}_{\mcN\le m}\varphi_0,
+        \qquad q_m\coloneq\norm{\varphi_{\le m}}^2,
+        \qquad p_m\coloneq\abs{\braket{m|\varphi_0}}^2,\\
+        &T_m\coloneq\braket{\varphi_0,\mcN\mathds{1}_{\mcN>m}\varphi_0},
+        \qquad
+        \gamma_m\coloneq\alpha_0-\braket{\varphi_{\le m},a\varphi_{\le m}}.
+    \end{align*}
+    Positivity and Cauchy--Schwarz give
+    \begin{align*}
+        &\gamma_m
+          =\sum_{n=m}^{\infty}\sqrt{n+1}\,
+             \braket{n|\varphi_0}\braket{n+1|\varphi_0}\geq0,\\
+        &\gamma_m^2
+          \leq\left(\sum_{n=m}^{\infty}p_n\right)T_m
+          \leq\left(p_m+\frac{T_m}{m+1}\right)T_m,\qquad
+        1-q_m\leq\frac{T_m}{m+1}.
+    \end{align*}
+
+    We compare $\varphi_0$ with the normalized truncation
+    $\varphi_{\le m}/\sqrt{q_m}\in\mcD$. The normalization error is
+    controlled by
+    \begin{align*}
+        B\coloneq\braket{\varphi_0,V(\mcN)_+\varphi_0}<\infty,
+    \end{align*}
+    where finiteness follows from $\varphi_0\in\mcD$.
+    Expanding the two normalized energies gives
+    \begin{align*}
+        &E_0(\varphi_0)-E_0\left(\frac{\varphi_{\le m}}{\sqrt{q_m}}\right)\\
+        &\quad=\braket{\varphi_0,V(\mcN)\mathds{1}_{\mcN>m}\varphi_0}
+            -\frac{1-q_m}{q_m}
+                 \braket{\varphi_{\le m},V(\mcN)\varphi_{\le m}}
+            -\alpha_0^2+\frac{(\alpha_0-\gamma_m)^2}{q_m^2}\\
+        &\quad\geq
+            \braket{\varphi_0,V(\mcN)\mathds{1}_{\mcN>m}\varphi_0}
+            -\frac{B T_m}{q_m(m+1)}
+            -2\sqrt{\rho_{\varphi_0}}\,\gamma_m.
+    \end{align*}
+    Here we used $0<q_m\leq1$,
+    $\braket{\varphi_{\le m},V(\mcN)\varphi_{\le m}}\leq B$,
+    and $\alpha_0\leq\sqrt{\rho_{\varphi_0}}$.
+    The left-hand side is nonpositive by minimality.
+    For all sufficiently large $m$, the potential satisfies
+    $V(n)\geq Un^2/4$ whenever $n>m$. Consequently,
+    \begin{align*}
+        \frac U4(m+1)T_m
+        &\leq\left(\frac{B}{q_m(m+1)}
+                  +2\sqrt{\frac{\rho_{\varphi_0}}{m+1}}\right)T_m
+              +2\sqrt{\rho_{\varphi_0}p_mT_m}.
+    \end{align*}
+    Young's inequality yields
+    \begin{align*}
+        2\sqrt{\rho_{\varphi_0}p_mT_m}
+        \leq\frac U8(m+1)T_m
+             +\frac{8\rho_{\varphi_0}}{U(m+1)}p_m.
+    \end{align*}
+    Since $q_m\to1$ as $m\to\infty$, the remaining coefficient of
+    $T_m$ on the right is $o(m)$. Absorbing it into the left gives
+    a constant $A>0$ and an integer $M\geq1$, depending only on
+    $(U,\mu)$, such that
+    \begin{align*}
+        T_m\leq\frac{A}{(m+1)^2}p_m,\qquad m\geq M.
+    \end{align*}
+    Define
+    \begin{align*}
+        C\coloneq\max\{1,A,M^3\}.
+    \end{align*}
+    For $m\geq M$, the occupation tails therefore satisfy
+    \begin{align*}
+        \braket{\varphi_0,\mathds{1}_{\mcN\ge m+1}\varphi_0}
+        &\leq\frac{T_m}{m+1}
+         \leq\frac{C}{(m+1)^3}p_m\\
+        &\leq\frac{C}{(m+1)^3}
+                 \braket{\varphi_0,\mathds{1}_{\mcN\ge m}\varphi_0}.
+    \end{align*}
+    For $0\leq m<M$, the same bound holds because the tails are
+    nonincreasing and $C/(m+1)^3\geq1$.
+    Iterating from
+    $\braket{\varphi_0,\mathds{1}_{\mcN\ge0}\varphi_0}=1$ gives
+    \begin{align*}
+        \braket{\varphi_0,\mathds{1}_{\mcN\ge n}\varphi_0}
+        \leq\prod_{m=0}^{n-1}\frac{C}{(m+1)^3}
+        =\frac{C^n}{(n!)^3},\qquad n\geq1.
+    \end{align*}
+    The case $n=0$ is equality by normalization.
+\end{proof}
+
+\paragraph{Coherent-state limit}\label{par:model-coherent-limit-proof}
+
+    \begin{proof}[Proof of~\ref{lem:model-coherent-limit}]
         Fix $\rho>0$. Throughout, $E_0$ and its normalized nonnegative minimizer
         $\varphi_0$ are evaluated at $(U,-1/U+\rho)$. When needed, we write
         $\varphi_0(U),\rho_0(U),\alpha_0(U)$ to display this dependence.
@@ -741,7 +923,7 @@
 
 \paragraph{Critical exponent}\label{par:critical-exponent-proof}
 
-\begin{proof}[Proof of Theorem~\ref{item:ground-critical-exponent}]
+\begin{proof}[Proof of~\ref{item:ground-critical-exponent}]
     Fix $\mu_c\in\mbR\setminus\mbN$ and let $U_c\in(0,\infty)$ be the critical value defined in Theorem~\ref{item:ground-phase-transition}.
     Formula~\eqref{eq:ground-zero-response} gives $m_0'(0)=1$ at $(U_c,\mu_c)$.
     For parameters near this point, set
