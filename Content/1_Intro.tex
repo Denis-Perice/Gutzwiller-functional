@@ -28,37 +28,6 @@
     \begin{align*}
         \mcD \coloneq \sett{\varphi\in\mcD(\mcN) : \norm{\varphi}_{\ell^2}=1}.
     \end{align*}
-    \unchecked{
-        \textbf{Mixed-state domain and order parameter.}
-
-        Proposed replacement of the vector domain above by a common
-        mixed-state domain at zero and finite temperature:
-        \begin{align*}
-            \mcD\coloneq
-            \sett{
-                \rho\in\mathfrak S_1(\ell^2):
-                \rho\geq0,\quad
-                \operatorname{Tr}\rho=1,\quad
-                \operatorname{Tr}(\mcN^2\rho)<\infty
-            }.
-        \end{align*}
-        Here $\mathfrak S_1(\ell^2)$ denotes the trace-class operators.
-        Pure states are identified with the rank-one projectors
-        $P_\varphi\coloneq|\varphi\rangle\langle\varphi|$, where
-        $\varphi\in\mcD(\mcN)$ and $\|\varphi\|_{\ell^2}=1$.
-        In particular,
-        \[
-        \operatorname{Tr}(\mcN^2P_\varphi)=\|\mcN\varphi\|_{\ell^2}^2.
-        \]
-        The domain $\mcD$ is temperature independent.
-        For $T>0$, we set $\beta_T\coloneq T^{-1}$ and use
-        $\#\in\{0,T\}$ for statements common to both temperatures. 
-        For $\rho\in\mcD$, the order parameter is
-        $\alpha_\rho\coloneq\operatorname{Tr}(a\rho)\in\mbC$.
-        For a pure state,
-        $\alpha_{P_\varphi}=\alpha_\varphi$.
-    }
-
     For $\varphi \in \mcD$, the order parameter is $ \alpha_\varphi \coloneq \scp{\varphi}{a\varphi} \in \mbC$. For a chemical potential $\mu\in\mbR$ and the interaction strength $U>0$, set
     \begin{align}\label{eq:convention}
         V(n)\coloneq\frac U2 n(n-1-2\mu),\qquad n\in\mbN.
@@ -70,20 +39,7 @@
         h(\varphi) \coloneq V(\mcN) +  \abs{\alpha_\varphi}^2 - \alpha_\varphi a^* - \overline{\alpha_\varphi}a,\qquad \varphi \in \mcD.
     \end{align*}
     It acts non-linearly on states through the order parameter dependence on the state. The dependence on the state through $\alpha_\varphi$ is analogous to the self-consistent potential in Hartree theory \cite[Section~1]{lewin2015}, where the state dependence appears in the density. In the present setting, the density is the mean occupation number $\rho_\varphi\coloneq\braket{\varphi,\mcN\varphi}$.
-       
-    \unchecked{
-        \textbf{Mixed-state Hamiltonian and density.}
-
-        For $\rho$ in the proposed mixed-state domain, set
-        \begin{align*}
-            h(\rho)\coloneq V(\mcN)+\abs{\alpha_\rho}^2
-                -\alpha_\rho a^*-\overline{\alpha_\rho}a.
-        \end{align*}
-        The density is the mean occupation number $\operatorname{Tr}(\mcN\rho)$.
-        For a pure state, $h(P_\varphi)\equiv h(\varphi)$ and
-        $\operatorname{Tr}(\mcN P_\varphi)=\rho_\varphi$.
-    }
-
+    
     The nonlinear mean-field energy functional is
     \begin{align}\label{eq:model-functional}
         E_0(\varphi)
@@ -92,51 +48,6 @@
         -\abs{\alpha_\varphi}^2.
     \end{align}
     For $\varphi\in\mcD$, the expectation of $h(\varphi)$ is understood as a quadratic form on $\mcD(\mcN)$.
-    \unchecked{
-        \textbf{Energy, free energy, and pure-state reduction.}
-
-        The nonlinear mean-field energy at zero temperature and
-        free energy at finite temperature are
-        \begin{align*}
-            &E_0(\rho)\coloneq\operatorname{Tr}\!\left(h(\rho)\rho\right)
-                =\operatorname{Tr}(V(\mcN)\rho)-\abs{\alpha_\rho}^2,\\
-            &E_T(\rho)\coloneq\operatorname{Tr}\!\left(h(\rho)\rho\right)-T S(\rho)
-                =\operatorname{Tr}(V(\mcN)\rho)-\abs{\alpha_\rho}^2-T S(\rho),
-                \qquad \rho\in\mcD,
-        \end{align*}
-        where $S(\rho)\coloneq-\operatorname{Tr}(\rho\log\rho)$
-        denotes the von Neumann entropy and $\mcD$ denotes the proposed
-        mixed-state domain.
-        For a pure state,
-        \begin{align*}
-            E_0(P_\varphi)=E_0(\varphi)
-                =\braket{\varphi,V(\mcN)\varphi}-\abs{\alpha_\varphi}^2,
-        \end{align*}
-        with the expectation understood as a quadratic form on $\mcD(\mcN)$.
-
-        \begin{lem}[Pure-state reduction at zero temperature]
-            Allowing mixed states does not change the variational infimum:
-            \begin{align*}
-                \inf_{\rho\in\mcD}E_0(\rho)
-                =\inf_{\substack{\varphi\in\mcD(\mcN)\\
-                                 \norm{\varphi}_{\ell^2}=1}}E_0(P_\varphi).
-            \end{align*}
-        \end{lem}
-        \begin{proof}
-            For a spectral decomposition
-            $\rho=\sum_j\lambda_jP_{\varphi_j}\in\mcD$, with $\lambda_j>0$,
-            the finite second moment gives $\varphi_j\in\mcD(\mcN)$, and
-            \begin{align*}
-                E_0(\rho)
-                &=\sum_j\lambda_jE_0(P_{\varphi_j})
-                  +\sum_j\lambda_j\abs{\alpha_{\varphi_j}-\alpha_\rho}^2\\
-                &\geq\inf_{\substack{\varphi\in\mcD(\mcN)\\
-                                    \norm{\varphi}_{\ell^2}=1}}E_0(P_\varphi).
-            \end{align*}
-            Since pure states belong to $\mcD$, the reverse inequality
-            between the infima also holds.
-        \end{proof}
-    }
 
     We call this the Gutzwiller--Fisher functional \comment{name is open to debate}, referring to the Gutzwiller variational description of lattice bosons \cite{Rokhsar_Kotliar_1991} and to the mean-field analysis of the Mott--superfluid transition by Fisher, Weichman, Grinstein, and Fisher \cite{PhysRevB.40.546}. For the Gutzwiller variational states that are lattice-site-factorized, the Bose--Hubbard model reduces to the one-lattice site approximation that we study in this paper.
 
@@ -160,46 +71,6 @@ The symmetries of the model are described in the following lemma.
         Since $e^{i\theta\mcN}$ commutes with $V(\mcN)$ and preserves $\abs{\alpha_\varphi}$, the energy is invariant as well.
     \end{proof}
     This allows restricting the study of $E_0$ to $\alpha_\varphi \ge 0$. Global phase changes also preserve the energy.
- 
-    \unchecked{
-        \textbf{Gauge rotations for mixed states.}
-
-        Proposed replacement of the preceding lemma, using the mixed-state domain.
-
-        \begin{lem}[Gauge rotation]\label{Gaugerotationlemma}
-            Let $\rho\in\mcD$, $\theta\in\mbR$, and $\#\in\{0,T\}$.
-            Then $e^{i\theta\mcN}\rho e^{-i\theta\mcN}\in\mcD$ and
-            \begin{align}
-                &\operatorname{Tr}
-                \left(ae^{i\theta\mcN}\rho e^{-i\theta\mcN}\right)
-                =e^{i\theta}\alpha_\rho,
-                \\
-                &E_\#\left(e^{i\theta\mcN}\rho e^{-i\theta\mcN}\right)
-                =E_\#(\rho).
-            \end{align}
-        \end{lem}
-        \begin{proof}
-            \begin{align*}
-                \operatorname{Tr}
-                \left(ae^{i\theta\mcN}\rho e^{-i\theta\mcN}\right)
-                &=
-                \operatorname{Tr}
-                \left(e^{-i\theta\mcN}ae^{i\theta\mcN}\rho\right)\\
-                &=
-                \operatorname{Tr}
-                \left(e^{-i\theta\mcN}
-                e^{i\theta(\mcN+1)}a\rho\right)\\
-                &=
-                e^{i\theta}\operatorname{Tr}(a\rho).
-            \end{align*}
-            Since $e^{i\theta\mcN}$ commutes with $V(\mcN)$ and
-            preserves $\abs{\alpha_\rho}$, the energy is invariant
-            as well. At finite temperature, the entropy is also
-            invariant under unitary conjugation.
-            This allows restricting the study of $E_\#$ to
-            $\alpha_\rho\geq0$.
-        \end{proof}
-    }
 
 \paragraph{Linearized energy.}
 
@@ -212,47 +83,12 @@ The symmetries of the model are described in the following lemma.
     
     If $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu \notin \mbN}$ we prove in Proposition \ref{prop:ground-linear} that there exists a unique nonnegative normalized ground state of $\widetilde{h}(\alpha)$ denoted $\widetilde{\varphi_0}(\alpha)$. Here $\widetilde{\varphi_0}(\alpha) \ge 0$ means that its occupation basis coordinates are nonnegative.    
 
-    \unchecked{
-        \textbf{Partition function and Gibbs state.}
-
-        At finite temperature, the associated partition function and Gibbs state are
-        \begin{align*}
-            &Z_{\beta_T}(\alpha)\coloneq\operatorname{Tr}
-                \left(e^{-\beta_T\widetilde h(\alpha)}\right),\\
-            &\rho_{\beta_T}(\alpha)\coloneq
-                \frac{e^{-\beta_T\widetilde h(\alpha)}}{Z_{\beta_T}(\alpha)}.
-        \end{align*}
-
-        \comment{ One can simply also omit the notation $\beta$ and only keep $T$, I prefer so
-        \begin{align*}
-            &Z_T(\alpha)\coloneq\operatorname{Tr}
-                \left(e^{-\frac{\widetilde h(\alpha)}{T}}\right),\\
-            &\rho_T(\alpha)\coloneq
-                \frac{e^{-\frac{\widetilde h(\alpha)}{T}}}{Z_T(\alpha)}.
-        \end{align*}}
-    }
-
     Viewing $\Phi$ as a perturbation of the free Hamiltonian $V(\mcN)$, $\alpha$ is the perturbation strength and thus we define the induced order parameter and the susceptibility
     \begin{align}
         &m_0(\alpha) \coloneq \braket{\widetilde{\varphi_0}(\alpha), a\widetilde{\varphi_0}(\alpha)},\qquad \alpha > 0 \text{ or } \prth{\alpha = 0\text{ and }\mu \notin \mbN},\\
         &\chi_0(\alpha) \coloneq \frac{m_0(\alpha)}{\alpha},\qquad \alpha > 0.
     \end{align}
     If $\alpha = 0\text{ and }\mu \notin \mbN$ then $m_0(0) = 0$, so $\chi_0(0) \coloneq m_0'(0)$ defines its continuous extension.
-
-    \unchecked{
-        \textbf{Positive-temperature response and susceptibilities.}
-
-        The proposed finite-temperature induced order parameter and common
-        susceptibility notation are
-        \begin{align*}
-            &m_T(\alpha)\coloneq\operatorname{Tr}
-                \left(a\rho_{\beta_T}(\alpha)\right),\qquad \alpha\geq0,\\
-            &\chi_\#(\alpha)\coloneq\frac{m_\#(\alpha)}{\alpha},
-                \qquad \alpha>0,\quad \#\in\{0,T\}.
-        \end{align*}
-        At finite temperature, $m_T(0)=0$ for every $\mu\in\mbR$,
-        so $\chi_T(0)\coloneq m_T'(0)$ defines its continuous extension.
-    }
 
     Let $\varphi \in \mcD$ such that $\alpha_\varphi\geq0$, \eqref{eq:model-functional} becomes
     \begin{align*}
@@ -266,30 +102,6 @@ The symmetries of the model are described in the following lemma.
         e_0(\alpha)\coloneq\alpha^2-p_0(\alpha),
         \qquad \alpha\geq0.
     \end{align}
-
-    \unchecked{
-        \textbf{Reduced energy and free energy.}
-
-        For $\rho$ in the proposed mixed-state domain with $\alpha_\rho\geq0$,
-        the proposed functionals read
-        \begin{align*}
-            &E_0(\rho)=\operatorname{Tr}
-                \left(\widetilde h(\alpha_\rho)\rho\right)+\alpha_\rho^2,\\
-            &E_T(\rho)=\operatorname{Tr}
-                \left(\widetilde h(\alpha_\rho)\rho\right)+\alpha_\rho^2-T S(\rho).
-        \end{align*}
-        Keeping $p_0$ as defined above, the proposed finite-temperature pressure is
-        \begin{align*}
-            p_T(\alpha)\coloneq-T\log Z_{\beta_T}(\alpha),
-        \end{align*}
-        and the common reduced energy and free energy are
-        \begin{align}\label{reducedenergy}
-            e_\#(\alpha)\coloneq\alpha^2-p_\#(\alpha),
-            \qquad \alpha\geq0,\quad \#\in\{0,T\}.
-        \end{align}
-        \comment{Sign to check: the convention $e_T=\alpha^2-p_T$
-        requires $p_T=+T\log Z_{\beta_T}$ to match the proposed free energy.}
-    }
 
 \subsection{Zero temperature results}
 
