@@ -107,47 +107,49 @@ The symmetries of the model are described in the following lemma.
 
     \begin{theorem}[Ground state uniqueness and phase transition]\label{thm:ground-uniqueness}
         Let $U>0$ and $\mu\in\mbR$. Then
-        \begin{itemize}
-            \item \textbf{Uniqueness:} $E_0$ has a unique nonnegative minimizer $\varphi_0\in\mcD$ and all of its normalized complex minimizers are
+        \thmit{
+            \item\label{item:ground-uniqueness} \textbf{Uniqueness.} $E_0$ has a unique nonnegative minimizer $\varphi_0\in\mcD$ and all of its normalized complex minimizers are
             \begin{align}\label{eq:ground-minimizer-orbit}
                 e^{i\gamma}e^{i\theta\mcN}\varphi_0,
                 \qquad \gamma,\theta\in\mbR.
             \end{align}
-            \item \textbf{Self-consistency:} $s\mapsto e_0(\sqrt{s})$ is strictly convex on $[0,\infty)$, and $\alpha_0 \coloneq \braket{\varphi_0, a \varphi_0} \ge 0$ is the unique minimizer of $e_0$ and satisfies
+            \item\label{item:ground-self-consistency} \textbf{Self-consistency.} $s\mapsto e_0(\sqrt{s})$ is strictly convex on $[0,\infty)$, and $\alpha_0 \coloneq \braket{\varphi_0, a \varphi_0} \ge 0$ is the unique minimizer of $e_0$ and satisfies
             \begin{align}
                 E_0(\varphi_0)= e_0(\alpha_0),\qquad \varphi_0 = \widetilde{\varphi_0}(\alpha_0), \qquad m_0(\alpha_0) = \alpha_0.
             \end{align}
-            \item \textbf{Phase transition:} let $\mcL_n(x) \coloneq \frac{x(1-x)}{n+x},\ x\in\sbra{0, 1},\ n\in\mbN \setminus \sett{0}$, if
+            \item\label{item:ground-phase-transition} \textbf{Phase transition.} Define
+            \begin{align*}
+                \mcL_n(x) \coloneq \frac{x(1-x)}{n+x},\qquad x\in\sbra{0, 1},\ n\in\mbN \setminus \sett{0},
+            \end{align*}
+            and
+            \begin{align*}
+                \frac1{U_c}\coloneq
+                \begin{cases}
+                    -\mu,&\mu\leq0,\\
+                    \mcL_{\ceil{\mu}}(\mu-\floor{\mu}),&\mu>0,
+                \end{cases}
+            \end{align*}
+            with $U_c=\infty$ for $\mu\in\mbN$. If
             \begin{align}
-                \prth{\mu > 0 \text{ and }\frac{1}{U} \le \mcL_{\ceil{\mu}}(\mu - \floor{\mu})} \text{ or } \mu \le -\frac{1}{U}, \label{eq:lobes}
+                \frac1U\leq\frac1{U_c}, \label{eq:lobes}
             \end{align}
             then  $\alpha_0=0$, $\mu\notin\mbN$ and $\varphi_0=\ket{\ceil{\mu}_+}$. Otherwise $\varphi_0 > 0$, in particular $\alpha_0>0$.
-            \item \textbf{Fixed point iterations:} let $m_0^{(n)}$ denotes the $n$-fold composition of $m_0$, then
+            \item\label{item:ground-iterations} \textbf{Fixed point iterations:} let $m_0^{(n)}$ denotes the $n$-fold composition of $m_0$, then
             \begin{align*}
                 \forall \alpha >0,\ m_0^{(n)}(\alpha) \cvgto_{n\to\infty} \alpha_0.
             \end{align*}
-            \item \textbf{Critical exponent:}
-            For fixed $\mu\in\mbR\setminus\mbN$, define the horizontal boundary
-            from \eqref{eq:lobes} by
+            \item\label{item:ground-critical-exponent} \textbf{Critical exponent:}
+            If $\mu \notin \mbN$, then
             \begin{align*}
-                U_c\coloneq
-                \begin{cases}
-                    -1/\mu,&\mu<0,\\
-                    \mcL_{\ceil{\mu}}(\mu-\floor{\mu})^{-1},&\mu>0.
-                \end{cases}
-            \end{align*}
-            Then
-            \begin{align*}
-                \alpha_0\underset{U\uparrow U_c}{\sim}
+                \alpha_0\underset{\frac{1}{U}\downarrow \frac{1}{U_c}}{\sim}
                 \left(\frac{12U_c}
-                    {\left.\varepsilon_0^{(4)}(0)\right|_{U=U_c}}\right)^{1/2}
-                \left(\frac1U-\frac1{U_c}\right)^{1/2}.
+                    {\left.\varepsilon_0^{(4)}(0)\right|_{U=U_c}}\right)^{1/2}\left(\frac1U-\frac1{U_c}\right)^{1/2},\qquad \text{ with } \left.\varepsilon_0^{(4)}(0)\right|_{U=U_c} > 0.
             \end{align*}
-            The critical exponent remains $1/2$ along every $C^1$ path transverse to the phase boundary.
-        \end{itemize}
+            The critical exponent remains $1/2$ along every $C^1$ path crossing the phase boundary with a nonzero normal velocity.
+        }
     \end{theorem}
 
-The first four items are proved in Section~\ref{sec:ground-nonlinear-minimizer}; the fifth is proved in Section~\ref{sec:critical-exponent-proof}.
+Items~\ref{item:ground-uniqueness}, \ref{item:ground-self-consistency}, \ref{item:ground-phase-transition}, and~\ref{item:ground-iterations} are proved in Section~\ref{sec:ground-nonlinear-minimizer}; item~\ref{item:ground-critical-exponent} is proved in Section~\ref{sec:critical-exponent-proof}.
 
 \paragraph{Outline of the proof.}\todo{once Section \ref{sec:ground-state} finished}.      
 
@@ -243,7 +245,7 @@ The first four items are proved in Section~\ref{sec:ground-nonlinear-minimizer};
         \end{align*}
     \end{proposition}
 
-    Theorem~\ref{thm:ground-uniqueness} gives the critical exponent
+    Theorem~\ref{item:ground-critical-exponent} gives the critical exponent
     of $\alpha_0$ at strict crossings of the phase boundary,
     including the horizontal slice $\mu=1/2$ shown in
     Figure~\ref{fig:horizontal-observables}.
@@ -301,6 +303,6 @@ The first four items are proved in Section~\ref{sec:ground-nonlinear-minimizer};
         \end{minipage}
     \end{figure}
 
-\paragraph{bibliography}
+\paragraph{Bibliography.}
 
     \todo{Extensive mathematical and physics bibliography review}

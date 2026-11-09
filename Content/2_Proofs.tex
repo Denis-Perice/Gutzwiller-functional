@@ -548,7 +548,7 @@
     Thus the graph of $m_0$ crosses the identity line from above with slope less than one. By \eqref{eq:ground-energy-derivative}, the energy decreases before this intersection and increases afterwards. The intersection is therefore its unique global minimum, with $e_0''(\alpha_0)=2(1-m_0'(\alpha_0))>0$.
 \end{proof}
 
-\begin{proof}[Proof of the first four items of Theorem~\ref{thm:ground-uniqueness}]
+\begin{proof}[Proof of Theorem~\ref{item:ground-uniqueness}--\ref{item:ground-iterations}]
     Lemma~\ref{lem:ground-phase-criterion} gives the unique minimizing order parameter $\alpha_0\geq0$ by comparing $m_0(\alpha)$ with the identity line. Strict convexity in the squared order parameter was proved in Lemma~\ref{lem:ground-strict-convexity}.
 
     By Lemma~\ref{lem:ground-reduction}, every normalized ground state $\psi$ of $\widetilde{h}(\alpha_0)$ is a nonlinear minimizer and satisfies the self-consistency relation $\alpha_\psi=\alpha_0$.
@@ -570,7 +570,7 @@
         \frac1U\leq\frac{x(1-x)}{\ceil{\mu}+x}
         =\mcL_{\ceil{\mu}}(x).
     \end{align*}
-    If $\mu\in\mbN$, Lemma~\ref{lem:ground-phase-criterion} gives $\alpha_0>0$. Condition~\eqref{eq:lobes} is then false: for $\mu=0$ both alternatives are excluded, and for $\mu\geq1$ the lobe height at $x=0$ is zero. Thus \eqref{eq:lobes} is precisely the condition $\alpha_0=0$, including the phase boundary.
+    By the definition of $1/U_c$ in Theorem~\ref{item:ground-phase-transition}, both non-degenerate cases give precisely \eqref{eq:lobes}. If $\mu\in\mbN$, Lemma~\ref{lem:ground-phase-criterion} gives $\alpha_0>0$, while $1/U_c=0<1/U$, so \eqref{eq:lobes} is false. Thus \eqref{eq:lobes} is precisely the condition $\alpha_0=0$, including the phase boundary.
 
     Finally, let $\varphi$ be any complex nonlinear minimizer. Choose a gauge rotation so that $\psi\coloneq e^{-i\theta\mcN}\varphi$ has $\alpha_\psi\geq0$. Lemma~\ref{lem:ground-reduction} implies that $\alpha_\psi$ minimizes $e_0$ and that $\psi$ is a ground state of $\widetilde{h}(\alpha_\psi)$. By uniqueness of the minimizing order parameter, $\alpha_\psi=\alpha_0$, and the ground eigenvalue of $\widetilde{h}(\alpha_0)$ is simple in both cases considered above. Hence $\psi=e^{i\gamma}\varphi_0$, proving \eqref{eq:ground-minimizer-orbit}. Conversely, every vector in that orbit is a minimizer by gauge and global-phase invariance. Since $\varphi_0$ is positive when $\alpha_0>0$ and a number vector when $\alpha_0=0$, it is the only normalized nonnegative vector in the orbit.
 
@@ -741,7 +741,7 @@
 
 \subsection{Critical exponent}\label{sec:critical-exponent-proof}
 
-\begin{proof}[Proof of the fifth item of Theorem~\ref{thm:ground-uniqueness}]
+\begin{proof}[Proof of Theorem~\ref{item:ground-critical-exponent}]
     Let $(U_c,\mu_c)$ be any boundary point described in the statement.
     Lemma~\ref{lem:ground-phase-criterion} gives $\mu_c\notin\mbN$ and
     $m_0'(0)=1$ at this point. Set
