@@ -739,17 +739,20 @@
         \end{align*}
     \end{proof}
 
-\subsection{Critical exponent}\label{sec:critical-exponent-proof}
+\paragraph{Critical exponent}\label{par:critical-exponent-proof}
 
 \begin{proof}[Proof of Theorem~\ref{item:ground-critical-exponent}]
-    Let $(U_c,\mu_c)$ be any boundary point described in the statement.
-    Lemma~\ref{lem:ground-phase-criterion} gives $\mu_c\notin\mbN$ and
-    $m_0'(0)=1$ at this point. Set
+    Fix $\mu_c\in\mbR\setminus\mbN$ and let $U_c\in(0,\infty)$ be the critical value defined in Theorem~\ref{item:ground-phase-transition}.
+    Formula~\eqref{eq:ground-zero-response} gives $m_0'(0)=1$ at $(U_c,\mu_c)$.
+    For parameters near this point, set
     \begin{align*}
         &r\coloneq m_0'(0)-1,\qquad b\coloneq\frac{\varepsilon_0^{(4)}(0)}{24}>0.
     \end{align*}
-    Lemma~\ref{lem:ground-fourth-order} gives the continuity of $b$ and
-    its strictly positive value at the boundary.
+    Lemma~\ref{lem:ground-fourth-order} gives the continuity of $b$ and, in particular,
+    \begin{align*}
+        \left.\varepsilon_0^{(4)}(0)\right|_{(U,\mu)=(U_c,\mu_c)}
+        =24\left.b\right|_{(U,\mu)=(U_c,\mu_c)}>0.
+    \end{align*}
     For each sufficiently small fixed $\varepsilon>0$,
     Lemma~\ref{lem:ground-strict-convexity} gives
     $m_0(\varepsilon)/\varepsilon<1$ at the boundary.
@@ -772,8 +775,15 @@
         r=\frac{U_c}{U}-1
           =U_c\left(\frac1U-\frac1{U_c}\right).
     \end{align*}
-    Substitution, the definition of $b$, and its continuity prove
-    the stated horizontal asymptotic.
+    At fixed $\mu=\mu_c$, the superfluid side is $1/U>1/U_c$.
+    Substitution, the definition of $b$, and its continuity therefore give
+    \begin{align*}
+        \alpha_0\underset{1/U\downarrow1/U_c}{\sim}
+        \left(\frac{12U_c}
+            {\left.\varepsilon_0^{(4)}(0)\right|_{U=U_c}}\right)^{1/2}
+        \left(\frac1U-\frac1{U_c}\right)^{1/2},
+    \end{align*}
+    as asserted.
 
     Finally, let $t\mapsto(U(t),\mu(t))$ be a $C^1$ path through
     $(U_c,\mu_c)$ at $t=0$, and write $U_c(\mu)$ for the smooth
@@ -782,9 +792,9 @@
     \begin{align*}
         \delta(t)\coloneq\frac1{U(t)}-\frac1{U_c(\mu(t))}.
     \end{align*}
-    The boundary equation $1/U-1/U_c(\mu)=0$ has nonzero
-    $U$-derivative $-1/U^2$, so transversality means $\delta'(0)\neq0$;
-    reversing $t$ if necessary gives
+    In the phase-diagram coordinates $(1/U,\mu)$, the boundary is the smooth graph $1/U=1/U_c(\mu)$.
+    A crossing with nonzero normal velocity is therefore equivalent to $\delta'(0)\neq0$.
+    Reversing $t$ if necessary gives
     $\delta'(0)>0$ and places the superfluid side at $t>0$.
     Formula~\eqref{eq:ground-zero-response}, valid also at the vacuum
     boundary, gives
@@ -797,5 +807,5 @@
         \frac{\alpha_0^2}{t}\cvgto_{t\downarrow0}
         \left.\frac{U_c\delta'(0)}{2b}\right|_{(U,\mu)=(U_c,\mu_c)}>0,
     \end{align*}
-    proving the assertion for every strict crossing.
+    proving the exponent $1/2$ along every crossing with nonzero normal velocity.
 \end{proof}

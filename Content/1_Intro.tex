@@ -8,7 +8,7 @@
 
 \subsection{Model}
 
-\paragraph{Mean field energy and order parameter.}
+\paragraph{Mean-field energy functional.}
     
     We work on the one-site bosonic Fock space $\ell^2 \coloneq L^2(\mbN,\mbC)$, where $\mbN\coloneq\{0,1,\ldots\}$, with number basis $(\ket{n} \coloneq (\delta_{nm})_{m\in\mbN})_{n\in\mbN}$ and scalar product linear in its second argument. The standard annihilation and creation operators satisfy
     \begin{align*}
@@ -49,27 +49,23 @@
     \end{align}
     For $\varphi\in\mcD$, the expectation of $h(\varphi)$ is understood as a quadratic form on $\mcD(\mcN)$.
 
-    We call this the Gutzwiller--Fisher functional \comment{name is open to debate}, referring to the Gutzwiller variational description of lattice bosons \cite{Rokhsar_Kotliar_1991} and to the mean-field analysis of the Mott--superfluid transition by Fisher, Weichman, Grinstein, and Fisher \cite{PhysRevB.40.546}. For the Gutzwiller variational states that are lattice-site-factorized, the Bose--Hubbard model reduces to the one-lattice site approximation that we study in this paper.
+    We call this the Gutzwiller--Fisher functional, referring to the Gutzwiller variational description of lattice bosons \cite{Rokhsar_Kotliar_1991} and to the mean-field analysis of the Mott--superfluid transition by Fisher, Weichman, Grinstein, and Fisher \cite{PhysRevB.40.546}. For the Gutzwiller variational states that are lattice-site-factorized, the Bose--Hubbard model reduces to the one-lattice site approximation that we study in this paper.
 
-The symmetries of the model are described in the following lemma.
+\paragraph{Gauge rotations.}
 
-    \begin{lem}[Gauge rotation]
-        Let $\varphi \in \mcD,\ \theta \in \mbR$, 
-        \begin{align}
-            \braket{e^{i\theta\mcN}\varphi, a e^{i\theta\mcN}\varphi} = e^{i\theta}\alpha_\varphi,
-            \qquad
-            E_0(e^{i\theta\mcN}\varphi)=E_0(\varphi).
-        \end{align}
-    \end{lem}
-    \begin{proof}
-        \begin{align*}
-            \braket{e^{i\theta\mcN}\varphi, a e^{i\theta\mcN}\varphi} 
-                = \braket{\varphi, e^{-i\theta\mcN} a e^{i\theta\mcN}\varphi}
-                = \braket{\varphi, e^{-i\theta\mcN} e^{i\theta(\mcN+1)}a \varphi}
-                =  e^{i\theta}\braket{\varphi, a \varphi}.
-        \end{align*}
-        Since $e^{i\theta\mcN}$ commutes with $V(\mcN)$ and preserves $\abs{\alpha_\varphi}$, the energy is invariant as well.
-    \end{proof}
+    Let $\varphi \in \mcD,\ \theta \in \mbR$,
+    \begin{align*}
+        \braket{e^{i\theta\mcN}\varphi, a e^{i\theta\mcN}\varphi} 
+        = \braket{\varphi, e^{-i\theta\mcN} a e^{i\theta\mcN}\varphi}
+        = \braket{\varphi, e^{-i\theta\mcN} e^{i\theta(\mcN+1)}a \varphi}
+        =  e^{i\theta}\braket{\varphi, a \varphi}.
+    \end{align*}
+    Since $e^{i\theta\mcN}$ commutes with $V(\mcN)$ and preserves $\abs{\alpha_\varphi}$,
+    \begin{align}
+        \braket{e^{i\theta\mcN}\varphi, a e^{i\theta\mcN}\varphi} = e^{i\theta}\alpha_\varphi,
+        \qquad
+        E_0(e^{i\theta\mcN}\varphi)=E_0(\varphi).
+    \end{align}
     This allows restricting the study of $E_0$ to $\alpha_\varphi \ge 0$. Global phase changes also preserve the energy.
 
 \paragraph{Linearized energy.}
@@ -134,11 +130,11 @@ The symmetries of the model are described in the following lemma.
                 \frac1U\leq\frac1{U_c}, \label{eq:lobes}
             \end{align}
             then  $\alpha_0=0$, $\mu\notin\mbN$ and $\varphi_0=\ket{\ceil{\mu}_+}$. Otherwise $\varphi_0 > 0$, in particular $\alpha_0>0$.
-            \item\label{item:ground-iterations} \textbf{Fixed point iterations:} let $m_0^{(n)}$ denotes the $n$-fold composition of $m_0$, then
+            \item\label{item:ground-iterations} \textbf{Fixed point iterations.} Let $m_0^{(n)}$ denotes the $n$-fold composition of $m_0$, then
             \begin{align*}
                 \forall \alpha >0,\ m_0^{(n)}(\alpha) \cvgto_{n\to\infty} \alpha_0.
             \end{align*}
-            \item\label{item:ground-critical-exponent} \textbf{Critical exponent:}
+            \item\label{item:ground-critical-exponent} \textbf{Critical exponent.}
             If $\mu \notin \mbN$, then
             \begin{align*}
                 \alpha_0\underset{\frac{1}{U}\downarrow \frac{1}{U_c}}{\sim}
@@ -149,9 +145,9 @@ The symmetries of the model are described in the following lemma.
         }
     \end{theorem}
 
-Items~\ref{item:ground-uniqueness}, \ref{item:ground-self-consistency}, \ref{item:ground-phase-transition}, and~\ref{item:ground-iterations} are proved in Section~\ref{sec:ground-nonlinear-minimizer}; item~\ref{item:ground-critical-exponent} is proved in Section~\ref{sec:critical-exponent-proof}.
+Items~\ref{item:ground-uniqueness}, \ref{item:ground-self-consistency}, \ref{item:ground-phase-transition}, and~\ref{item:ground-iterations} are proved in Section~\ref{sec:ground-nonlinear-minimizer}; item~\ref{item:ground-critical-exponent} is proved in Paragraph~\ref{par:critical-exponent-proof}.
 
-\paragraph{Outline of the proof.}\todo{once Section \ref{sec:ground-state} finished}.      
+\paragraph{Outline of the proof.}\todo{Update the outline}.      
 
     Perturbation theory at $\alpha = 0$ identifies the local stability threshold of the Mott state, but does not by itself determine the global minimizer. The uniqueness statement in Theorem~\ref{thm:ground-uniqueness}, excludes additional positive self-consistent solutions and makes the local condition $m_0'(0)\leq1$ an exact characterization of the Mott phase. This gives a rigorous determination of the entire zero-temperature mean-field phase diagram, including its boundary.
 
