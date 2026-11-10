@@ -11,6 +11,13 @@
         -U\left(\mu+\frac12\right)_+^2
         -3\left(\frac{\alpha^4}{4U}\right)^{1/3}.
     \end{align*}
+    Its ground-state energy satisfies
+    \begin{align*}
+        \widetilde{e}_0(\alpha)
+        \leq - \prth{\,
+            \frac32U^{-1/3}\alpha^{4/3}
+            + \mu U^{1/3}\alpha^{2/3}}_+.
+    \end{align*}
     \item\label{item:ground-linear-positivity} If $\alpha>0$, then $\widetilde{e}_0(\alpha)$ is simple and has a unique normalized eigenvector $\widetilde{\varphi}_0(\alpha)>0$.
     \item\label{item:ground-linear-regularity} $\widetilde{e}_0$ is real analytic on $(0,\infty)$ and continuous at $\alpha = 0$.
     \item\label{item:ground-linear-response} If $\alpha>0$, then
@@ -88,6 +95,28 @@
 
     After adding a sufficiently large multiple of $\norm{u}_{\ell^2}^2$, the form norm is equivalent to the graph norm of $\mcN$. The compact embedding $\mcD(\mcN)\hookrightarrow\ell^2$ gives compact resolvent and hence a ground eigenvector.
 
+    For the upper bound, set $\beta\coloneq(\alpha/U)^{1/3}$ and use the coherent trial state
+    \begin{align*}
+        \varphi_{coh}(\beta)
+        =e^{-\beta^2/2}\sum_{n\in\mbN}\frac{\beta^n}{\sqrt{n!}}\ket n.
+    \end{align*}
+    Summing its squared coefficients gives norm one, and their factorial decay implies $\varphi_{coh}(\beta)\in\mcD(\mcN^2)$. Termwise computation yields
+    \begin{align*}
+        &a\varphi_{coh}(\beta)=\beta\varphi_{coh}(\beta),
+        \qquad \rho_{\varphi_{coh}(\beta)}=\beta^2,\\
+        &\scp{\varphi_{coh}(\beta)}{\mcN(\mcN-1)\varphi_{coh}(\beta)}
+        =e^{-\beta^2}\sum_{n=2}^{\infty}\frac{\beta^{2n}}{(n-2)!}
+        =\beta^4.
+    \end{align*}
+    The variational principle therefore gives
+    \begin{align*}
+        \widetilde{e}_0(\alpha)
+        &\leq\frac U2\beta^4-U\mu\beta^2-2\alpha\beta\\
+        &=-\frac32U^{-1/3}\alpha^{4/3}
+            -\mu U^{1/3}\alpha^{2/3}.
+    \end{align*}
+    The vacuum trial state also gives $\widetilde{e}_0(\alpha)\leq0$, proving the asserted upper bound.
+
     \subProof{Proof of Proposition~\ref{item:ground-linear-positivity}.}
 
     For $\alpha>0$, let $\varphi$ be a normalized ground eigenvector of $\widetilde h(\alpha)$ and write $\varphi=\sum_{n\geq0}\varphi_n\ket{n}$, with $\varphi_n\coloneq\scp{\ket{n}}{\varphi}$, and set $\abs{\varphi}\coloneq\sum_{n\geq0}\abs{\varphi_n}\ket{n}$. Replacing $\varphi$ by $\abs{\varphi}$ leaves the diagonal terms unchanged and cannot increase the form of $\widetilde{h}(\alpha)$. By the variational principle, $\abs{\varphi}$ is also a ground eigenvector. Relabel it as $\varphi$, so that $\varphi_n\geq0$ for every $n\in\mbN$. Its coefficients satisfy
@@ -140,12 +169,7 @@
             \inf_{\varphi\in\mcD}\scp{\varphi}{\widetilde{h}(\alpha)\varphi}\right)
             =\inf_{\alpha\geq0}e_0(\alpha).
         \end{align*}
-        These infima are finite: $\abs{\alpha_\varphi}^2\leq\rho_\varphi$ and $\norm{\mcN\varphi}_{\ell^2}^2\geq\rho_\varphi^2$, whence
-        \begin{align*}
-            E_0(\varphi)\geq\frac U2\rho_\varphi(\rho_\varphi-2\mu-1)-\rho_\varphi
-            \geq-\frac U2\left(\mu+\frac12+\frac1U\right)^2.
-        \end{align*}
-        The vacuum trial state gives an upper bound of zero.
+        The lower bound in Proposition~\ref{item:ground-linear-operator} implies that $e_0(\alpha)$ is bounded below on $[0,\infty)$, since its $\alpha^2$ term dominates the negative $\alpha^{4/3}$ term. Thus the common infimum is finite. The vacuum trial state gives an upper bound of zero.
 
         If $\alpha_0$ minimizes $e_0$ and $\widetilde{\varphi}$ is a normalized ground state of $\widetilde{h}(\alpha_0)$, then
         \begin{align*}
@@ -569,29 +593,17 @@
 \end{lem}
 
 \begin{proof}
-    We first control the response for large $\alpha$. The vacuum trial state gives $\widetilde{e}_0(\alpha)\leq0$. Evaluating $\widetilde{h}(\alpha)$ in its ground state and using the density bounds yields
-    \begin{align*}
-        \frac U2\rho_{\widetilde{\varphi}_0(\alpha)}^2
-        \leq\frac U2\abs{2\mu+1}\rho_{\widetilde{\varphi}_0(\alpha)}
-             +2\alpha\sqrt{\rho_{\widetilde{\varphi}_0(\alpha)}}.
-    \end{align*}
-    If $\rho_{\widetilde{\varphi}_0(\alpha)}\geq1$, divide by this density and use $1/\sqrt{\rho_{\widetilde{\varphi}_0(\alpha)}}\leq1$; otherwise the density is already bounded by one. Thus
-    \begin{align*}
-        &\rho_{\widetilde{\varphi}_0(\alpha)}
-        \leq1+\abs{2\mu+1}+\frac{4\alpha}{U},\\
-        &0<\frac{m_0(\alpha)}{\alpha}
-        \leq\frac{\sqrt{1+\abs{2\mu+1}+4\alpha/U}}{\alpha}
-        \cvgto_{\alpha\to\infty}0.
-    \end{align*}
-
-    The scalar energy satisfies
+    Proposition~\ref{item:ground-linear-operator} gives
+    \begin{align}\label{eq:ground-coercivity}
+        e_0(\alpha)
+        \geq\alpha^2-U\left(\mu+\frac12\right)_+^2
+            -3\left(\frac{\alpha^4}{4U}\right)^{1/3}
+        \cvgto_{\alpha\to\infty}\infty.
+    \end{align}
+    By the continuity established in Proposition~\ref{item:ground-linear-regularity}, $e_0$ therefore attains a global minimum on $[0,\infty)$. For $\alpha>0$, Proposition~\ref{item:ground-linear-response} gives
     \begin{align}\label{eq:ground-energy-derivative}
         e_0'(\alpha)=2\bigl(\alpha-m_0(\alpha)\bigr)
         =2\alpha\left(1-\frac{m_0(\alpha)}{\alpha}\right).
-    \end{align}
-    In particular, $e_0'(\alpha)\geq\alpha$ for all sufficiently large $\alpha$, so
-    \begin{align}\label{eq:ground-coercivity}
-        e_0(\alpha)\cvgto_{\alpha\to\infty}\infty.
     \end{align}
     By Lemma~\ref{lem:ground-strict-convexity}, $m_0(\alpha)/\alpha$ is strictly decreasing. In the non-degenerate case, Lemma~\ref{lem:ground-zero-response} gives
     \begin{align*}
@@ -599,7 +611,7 @@
     \end{align*}
     If $m_0'(0)\leq1$, strict decrease implies $m_0(\alpha)<\alpha$ for every $\alpha>0$, including the case $m_0'(0)=1$. Hence $e_0$ is strictly increasing and its unique minimum is at zero.
 
-    If $m_0'(0)>1$, the ratio decreases continuously from a value above one to zero, so there is exactly one positive intersection $m_0(\alpha_0)=\alpha_0$. The same conclusion holds in the degenerate case, where \eqref{eq:ground-degenerate-expansion} gives $m_0(\alpha)/\alpha\cvgto_{\alpha\downarrow0}\infty$. At the intersection,
+    If $m_0'(0)>1$, then $e_0'(\alpha)<0$ for all sufficiently small $\alpha>0$. The same conclusion holds in the degenerate case, where \eqref{eq:ground-degenerate-expansion} gives $m_0(\alpha)/\alpha\cvgto_{\alpha\downarrow0}\infty$. Every global minimizer is therefore positive and satisfies $m_0(\alpha_0)=\alpha_0$. Strict decrease of $m_0(\alpha)/\alpha$ makes this positive fixed point unique. At the intersection,
     \begin{align*}
         m_0'(\alpha_0)-1
         =\alpha_0\left.\frac{\mathrm{d}}{\mathrm{d}\alpha}
