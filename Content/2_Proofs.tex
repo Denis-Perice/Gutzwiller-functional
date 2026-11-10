@@ -3,19 +3,92 @@
 \subsection{Linearization}
 
 \begin{proposition}[The linear ground state]\label{prop:ground-linear}
-    For every $\alpha\geq0$, the operator $\widetilde{h}(\alpha)$ is self-adjoint on $\mcD(\mcN^2)$, bounded below, and has compact resolvent, with quadratic form domain $\mcD(\mcN)$. For $\alpha>0$, its ground eigenvalue $\widetilde{e}_0(\alpha)$ is simple and has a unique normalized eigenvector $\widetilde{\varphi}_0(\alpha)$ with strictly positive number-basis coefficients. The function $\widetilde{e}_0$ is continuous on $[0,\infty)$ and real analytic on $(0,\infty)$. For $\alpha>0$, the induced order parameter $m_0(\alpha)$ is strictly positive and
+    Let $\alpha\geq0$.
+\thmit{
+    \item\label{item:ground-linear-operator} $\widetilde{h}(\alpha)$ is self-adjoint on $\mcD(\mcN^2)$ and has compact resolvent, with quadratic form domain $\mcD(\mcN)$. In the sense of quadratic forms,
+    \begin{align*}
+        \widetilde{h}(\alpha)\geq
+        -U\left(\mu+\frac12\right)_+^2
+        -3\left(\frac{\alpha^4}{4U}\right)^{1/3}.
+    \end{align*}
+    \item\label{item:ground-linear-positivity} If $\alpha>0$, then $\widetilde{e}_0(\alpha)$ is simple and has a unique normalized eigenvector $\widetilde{\varphi}_0(\alpha)>0$.
+    \item\label{item:ground-linear-regularity} $\widetilde{e}_0$ is real analytic on $(0,\infty)$ and continuous at $\alpha = 0$.
+    \item\label{item:ground-linear-response} If $\alpha>0$, then
     \begin{align}\label{eq:ground-hellmann-feynman}
-        \widetilde{e}_0'(\alpha)=-2m_0(\alpha).
+        \widetilde{e}_0^{\,\prime}(\alpha)=-2m_0(\alpha), \qquad m_0(\alpha) > 0.
     \end{align}
+    }
 \end{proposition}
 
 \begin{proof}
-    The operators $\mcN$ and $\Phi$ have relative bound zero with respect to $\mcN^2$. For $\Phi$, this follows from
+    \subProof{Proof of Proposition~\ref{item:ground-linear-operator}.}
+
+    We write
     \begin{align*}
-        \norm{\Phi u}\leq2\norm{(\mcN+1)^{1/2}u}
-        \leq\varepsilon\norm{\mcN^2u}+C_\varepsilon\norm{u}.
+        \widetilde{h}(\alpha)
+        =\frac U2\mcN^2-U\left(\mu+\frac12\right)\mcN-\alpha\Phi.
     \end{align*}
-    Self-adjointness follows from the Kato--Rellich theorem \cite[Chapter~V, Theorem~4.3]{KatoPerturbation}. The lower-order terms also have infinitesimal form bound with respect to $\mcN^2$, so the form is bounded below and has domain $\mcD(\mcN)$. After adding a sufficiently large multiple of $\norm{u}^2$, its form norm is equivalent to the graph norm of $\mcN$. The compact embedding $\mcD(\mcN)\hookrightarrow\ell^2$ gives compact resolvent and hence a ground eigenvector.
+    The lower-order terms relative to $\frac U2\mcN^2$ are
+    $-U(\mu+\frac12)\mcN$ and $-\alpha\Phi$.
+    For every $\varepsilon>0$ and $u\in\mcD(\mcN^2)$, the scalar inequality
+    $n\leq\varepsilon n^2+(4\varepsilon)^{-1}$, $n\in\mbN$, gives
+    \begin{align*}
+        &\norm{\mcN u}_{\ell^2}
+        \leq\varepsilon\norm{\mcN^2u}_{\ell^2}
+             +\frac1{4\varepsilon}\norm{u}_{\ell^2},\\
+        &\norm{\Phi u}_{\ell^2}
+        \leq2\norm{(\mcN+1)^{1/2}u}_{\ell^2}
+        \leq2\norm{\mcN u}_{\ell^2}+2\norm{u}_{\ell^2}.
+    \end{align*}
+    The second estimate uses the triangle inequality and
+    $\sqrt{n+1}\leq n+1$. Applying the first estimate with
+    $\varepsilon/2$ therefore yields
+    \begin{align*}
+        \norm{\Phi u}_{\ell^2}
+        \leq\varepsilon\norm{\mcN^2u}_{\ell^2}
+             +C_\varepsilon\norm{u}_{\ell^2},
+        \qquad C_\varepsilon\coloneq2+\frac1\varepsilon.
+    \end{align*}
+    Thus both $\mcN$ and $\Phi$ have relative bound zero with respect to
+    $\frac U2\mcN^2$. Self-adjointness on $\mcD(\mcN^2)$ follows from the
+    Kato--Rellich theorem \cite[Chapter~V, Theorem~4.3]{KatoPerturbation}.
+
+    For $u\in\mcD(\mcN)$, we have
+    $\norm{au}_{\ell^2}\leq\norm{\mcN u}_{\ell^2}$ since $n\leq n^2$ on $\mbN$,
+    and $\scp{u}{\Phi u}=2\Re\scp{u}{au}$. Hence, for every $\varepsilon>0$,
+    \begin{align*}
+        &\abs{\scp{u}{\left[-U(\mu+\frac12)\mcN-\alpha\Phi\right]u}}\\
+        &\quad\leq\left(U\abs{\mu+\frac12}+2\alpha\right)
+            \norm{\mcN u}_{\ell^2}\norm{u}_{\ell^2}\\
+        &\quad\leq\varepsilon\norm{\mcN u}_{\ell^2}^2
+            +\frac{\left(U\abs{\mu+\frac12}+2\alpha\right)^2}{4\varepsilon}
+                 \norm{u}_{\ell^2}^2.
+    \end{align*}
+    Since $\varepsilon$ is arbitrary, the lower-order terms have
+    infinitesimal form bound with respect to $\frac U2\mcN^2$,
+    so the quadratic form domain is $\mcD(\mcN)$.
+
+    For $\varphi\in\mcD$, the inequalities $\norm{\mcN\varphi}_{\ell^2}^2\geq\rho_\varphi^2$ and $\abs{\alpha_\varphi}\leq\sqrt{\rho_\varphi}$ give
+    \begin{align*}
+        \scp{\varphi}{\widetilde{h}(\alpha)\varphi}
+        \geq\frac U2\rho_\varphi^2
+            -U\left(\mu+\frac12\right)\rho_\varphi
+            -2\alpha\sqrt{\rho_\varphi}.
+    \end{align*}
+    Young's inequality yields
+    \begin{align*}
+        &U\left(\mu+\frac12\right)\rho_\varphi
+        \leq\frac U4\rho_\varphi^2
+            +U\left(\mu+\frac12\right)_+^2,\\
+        &2\alpha\sqrt{\rho_\varphi}
+        \leq\frac U4\rho_\varphi^2
+            +3\left(\frac{\alpha^4}{4U}\right)^{1/3}.
+    \end{align*}
+    Combining these estimates and scaling proves the asserted quadratic-form bound on $\mcD(\mcN)$.
+
+    After adding a sufficiently large multiple of $\norm{u}_{\ell^2}^2$, the form norm is equivalent to the graph norm of $\mcN$. The compact embedding $\mcD(\mcN)\hookrightarrow\ell^2$ gives compact resolvent and hence a ground eigenvector.
+
+    \subProof{Proof of Proposition~\ref{item:ground-linear-positivity}.}
 
     For $\alpha>0$, let $\varphi$ be a normalized ground eigenvector of $\widetilde h(\alpha)$ and write $\varphi=\sum_{n\geq0}\varphi_n\ket{n}$, with $\varphi_n\coloneq\scp{\ket{n}}{\varphi}$, and set $\abs{\varphi}\coloneq\sum_{n\geq0}\abs{\varphi_n}\ket{n}$. Replacing $\varphi$ by $\abs{\varphi}$ leaves the diagonal terms unchanged and cannot increase the form of $\widetilde{h}(\alpha)$. By the variational principle, $\abs{\varphi}$ is also a ground eigenvector. Relabel it as $\varphi$, so that $\varphi_n\geq0$ for every $n\in\mbN$. Its coefficients satisfy
     \begin{align}
@@ -25,9 +98,15 @@
     \end{align}
     with $\varphi_{-1}\coloneq0$. A zero coefficient would force its neighbors, and then all coefficients, to vanish. Every coefficient is therefore positive. The same recurrence determines any eigenvector from its zeroth coefficient, proving simplicity.
 
-    The common operator domain and the relative bounds make $\widetilde{h}(\alpha)$ an analytic family of type (A). Analytic perturbation theory for isolated eigenvalues gives the asserted analyticity and continuity, including continuity at a possibly degenerate ground eigenvalue at zero; see \cite[Chapter~VII, \S\S1--3]{KatoPerturbation}. The positive normalized eigenvector can be chosen locally analytic in the graph norm of $\mcD(\mcN^2)$. Differentiating its eigenvalue equation and using normalization gives the Hellmann--Feynman identity
+    \subProof{Proof of Proposition~\ref{item:ground-linear-regularity}.}
+
+    The common operator domain and the relative bounds make $\widetilde{h}(\alpha)$ an analytic family of type (A). Analytic perturbation theory for isolated eigenvalues gives the asserted analyticity and continuity, including continuity at a possibly degenerate ground eigenvalue at zero; see \cite[Chapter~VII, \S\S1--3]{KatoPerturbation}. For $\alpha>0$, the positive normalized eigenvector can be chosen locally analytic in the graph norm of $\mcD(\mcN^2)$.
+
+    \subProof{Proof of Proposition~\ref{item:ground-linear-response}.}
+
+    For $\alpha>0$, differentiating its eigenvalue equation and using normalization gives the Hellmann--Feynman identity
     \begin{align*}
-        \widetilde{e}_0'(\alpha)
+        \widetilde{e}_0^{\,\prime}(\alpha)
         =-\scp{\widetilde{\varphi}_0(\alpha)}{\Phi\widetilde{\varphi}_0(\alpha)}
         =-2\scp{\widetilde{\varphi}_0(\alpha)}{a\widetilde{\varphi}_0(\alpha)}.
     \end{align*}
@@ -61,7 +140,7 @@
             \inf_{\varphi\in\mcD}\scp{\varphi}{\widetilde{h}(\alpha)\varphi}\right)
             =\inf_{\alpha\geq0}e_0(\alpha).
         \end{align*}
-        These infima are finite: $\abs{\alpha_\varphi}^2\leq\rho_\varphi$ and $\norm{\mcN\varphi}^2\geq\rho_\varphi^2$, whence
+        These infima are finite: $\abs{\alpha_\varphi}^2\leq\rho_\varphi$ and $\norm{\mcN\varphi}_{\ell^2}^2\geq\rho_\varphi^2$, whence
         \begin{align*}
             E_0(\varphi)\geq\frac U2\rho_\varphi(\rho_\varphi-2\mu-1)-\rho_\varphi
             \geq-\frac U2\left(\mu+\frac12+\frac1U\right)^2.
@@ -140,7 +219,7 @@
     \end{align*}
     where the last term is omitted for $\mu<0$. Using the gaps above, the second-order formula reads
     \begin{align*}
-        -\frac{\widetilde{e}_0''(0)}2
+        -\frac{\widetilde{e}_0^{\,\prime\prime}(0)}2
         &=\scp{\Phi\ket{\ceil{\mu}_+}}{\widetilde{\varphi}_0'(0)}\\
         &=\frac{\ceil{\mu}_++1}{U(\ceil{\mu}_+-\mu)}
          +\frac{\ceil{\mu}_+}{U(\mu-\ceil{\mu}_++1)}.
@@ -324,17 +403,17 @@
     \end{align*}
     Thus the form domain of $\mathbb K$ is $\mcD(S)$, which is stable under coefficientwise absolute values in the rotated basis. For finite sums, the off-diagonal signs give
     \begin{align}
-        \norm{\mathbb K^{1/2}\abs{u}}^2\leq\norm{\mathbb K^{1/2}u}^2,
+        \norm{\mathbb K^{1/2}\abs{u}}_{\ell^2\otimes\ell^2}^2\leq\norm{\mathbb K^{1/2}u}_{\ell^2\otimes\ell^2}^2,
         \qquad u\in\mcD(S),
     \end{align}
     where the squared norms are the quadratic form of $\mathbb K$. The same inequality holds on the full domain by truncation in total particle number: all terms in \eqref{eq:ground-rotated-hamiltonian-zero}, viewed as quadratic forms, are continuous in the graph norm of $S$. In particular, the pair-transfer form obeys
     \begin{align*}
-        \abs{\scp{b^2u}{c^2u}}\leq\norm{Su}^2.
+        \abs{\scp{b^2u}{c^2u}}\leq\norm{Su}_{\ell^2\otimes\ell^2}^2.
     \end{align*}
 
-    Since $0\leq\norm{\mathbb K^{1/2}\abs{\Psi}}^2\leq\norm{\mathbb K^{1/2}\Psi}^2=0$, the vector $\abs{\Psi}$ also belongs to $\ker\mathbb K$. Simplicity and the positive vacuum coefficient $\scp{\Omega}{\Psi}=\abs{\braket{0|\varphi}}^2$ imply that $\Psi$ itself has nonnegative coefficients. Furthermore, for a nonnegative vector $v$ and $\tau>0$, the resolvent $(1+\tau\mathbb K)^{-1}v$ uniquely minimizes
+    Since $0\leq\norm{\mathbb K^{1/2}\abs{\Psi}}_{\ell^2\otimes\ell^2}^2\leq\norm{\mathbb K^{1/2}\Psi}_{\ell^2\otimes\ell^2}^2=0$, the vector $\abs{\Psi}$ also belongs to $\ker\mathbb K$. Simplicity and the positive vacuum coefficient $\scp{\Omega}{\Psi}=\abs{\braket{0|\varphi}}^2$ imply that $\Psi$ itself has nonnegative coefficients. Furthermore, for a nonnegative vector $v$ and $\tau>0$, the resolvent $(1+\tau\mathbb K)^{-1}v$ uniquely minimizes
     \begin{align*}
-        \norm{u}^2+\tau\norm{\mathbb K^{1/2}u}^2-2\Re\scp{v}{u},
+        \norm{u}_{\ell^2\otimes\ell^2}^2+\tau\norm{\mathbb K^{1/2}u}_{\ell^2\otimes\ell^2}^2-2\Re\scp{v}{u},
         \qquad u\in\mcD(S).
     \end{align*}
     Taking absolute values cannot increase this expression, so the resolvent preserves positivity. For each fixed $t\geq0$, the spectral theorem gives
@@ -370,14 +449,14 @@
           \scp{e}{e^{-t\mathbb K}e}>0.
     \end{align*}
     The last inequality follows from
-    $\scp{e}{e^{-t\mathbb K}e}=\norm{e^{-t\mathbb K/2}e}^2>0$
+    $\scp{e}{e^{-t\mathbb K}e}=\norm{e^{-t\mathbb K/2}e}_{\ell^2\otimes\ell^2}^2>0$
     for finite $t$, by the spectral theorem. This proves \eqref{eq:ground-correlation}.
 
     Finally, let $\Delta\coloneq\inf(\sigma(\widetilde{h})\setminus\{\widetilde{e}_0\})-\widetilde{e}_0>0$ be the spectral gap of $\widetilde{h}-\widetilde{e}_0$ above zero. Then
     \begin{align*}
         \abs{C_\alpha(t)-m_0^2}
         &=\abs{\scp{a^*\varphi}{e^{-t(\widetilde{h}-\widetilde{e}_0)}Q_\alpha a\varphi}}\\
-        &\leq\norm{a^*\varphi}\,\norm{a\varphi}\,e^{-\Delta t}.
+        &\leq\norm{a^*\varphi}_{\ell^2}\,\norm{a\varphi}_{\ell^2}\,e^{-\Delta t}.
     \end{align*}
     Hence the centered correlation is absolutely integrable. Integrating the semigroup on the orthogonal complement of the ground state gives
     \begin{align}
@@ -398,7 +477,7 @@
 \begin{proof}
     We compare the response to a real source with the response to a change of its phase. For $\alpha>0$, differentiation of the simple ground eigenvalue gives
     \begin{align}\label{eq:ground-radial-response}
-        &\widetilde{e}_0'(\alpha)=-2m_0(\alpha),\notag\\
+        &\widetilde{e}_0^{\,\prime}(\alpha)=-2m_0(\alpha),\notag\\
         &m_0'(\alpha)=
         \scp{\Phi\widetilde{\varphi}_0(\alpha)}{R_\alpha \Phi\widetilde{\varphi}_0(\alpha)}.
     \end{align}
@@ -419,7 +498,7 @@
     For $\alpha>0$, differentiating this radial identity at $y=0$ gives
     \begin{align}\label{eq:ground-phase-chain-rule}
         \partial_y^2\widehat{e}_0(\alpha,0)
-        =\frac{\widetilde{e}_0'(\alpha)}{\alpha}
+        =\frac{\widetilde{e}_0^{\,\prime}(\alpha)}{\alpha}
         =-\frac{2m_0(\alpha)}{\alpha}.
     \end{align}
 
@@ -603,17 +682,17 @@
     The projection preserves $\mcD(\mcN^2)$. The preceding form bound
     and the ground-state equation yield
     \begin{align*}
-        \frac U4(m+1)^2\norm{w_m}^2
+        \frac U4(m+1)^2\norm{w_m}_{\ell^2}^2
         &\leq\braket{w_m,
             (\widetilde h(\alpha_0)-\widetilde{e}_0(\alpha_0))w_m}\\
         &=\alpha_0\sqrt{m+1}\,
              \braket{m|\varphi_0}\braket{m+1|\varphi_0}\\
         &\leq\alpha_0\sqrt{m+1}\,
-             \braket{m|\varphi_0}\norm{w_m}.
+             \braket{m|\varphi_0}\norm{w_m}_{\ell^2}.
     \end{align*}
     The equality uses that the only hopping term between the two
     occupation ranges connects $m$ to $m+1$.
-    Strict positivity gives $\norm{w_m}>0$.
+    Strict positivity gives $\norm{w_m}_{\ell^2}>0$.
     Dividing and squaring therefore gives
     \begin{align*}
         \braket{\varphi_0,\mathds{1}_{\mcN\geq m+1}\varphi_0}
@@ -653,19 +732,19 @@
     $\alpha_0^2\leq\rho_{\varphi_0}$ give
     \begin{align*}
         0\geq\frac{E_0(\varphi_0)}U
-        \geq\frac12\norm{\mcN\varphi_0}^2
+        \geq\frac12\norm{\mcN\varphi_0}_{\ell^2}^2
            -\left(\mu+\frac12+\frac1U\right)\rho_{\varphi_0}.
     \end{align*}
-    Since $\rho_{\varphi_0}\leq\norm{\mcN\varphi_0}$, it follows that
+    Since $\rho_{\varphi_0}\leq\norm{\mcN\varphi_0}_{\ell^2}$, it follows that
     \begin{align*}
-        \norm{\mcN\varphi_0}
+        \norm{\mcN\varphi_0}_{\ell^2}
         \leq2\left(\mu+\frac12+\frac1U\right)_+.
     \end{align*}
     This bound is uniform as $1/U\downarrow1/U_c$, including $U_c=\infty$.
     In particular, the occupation tails satisfy
     \begin{align*}
-        \norm{\mathds{1}_{\mcN>M}\varphi_0}^2
-        \leq\frac{\norm{\mcN\varphi_0}^2}{(M+1)^2},
+        \norm{\mathds{1}_{\mcN>M}\varphi_0}_{\ell^2}^2
+        \leq\frac{\norm{\mcN\varphi_0}_{\ell^2}^2}{(M+1)^2},
         \qquad M\in\mbN.
     \end{align*}
     Boundedness of the finite-dimensional projections and this uniform
@@ -676,8 +755,8 @@
     to a normalized nonnegative vector $\psi$. Fatou's lemma gives
     $\psi\in\mcD$. Moreover,
     \begin{align*}
-        \norm{a(\varphi_j-\psi)}^2
-        \leq\norm{\varphi_j-\psi}\,\norm{\mcN(\varphi_j-\psi)}
+        \norm{a(\varphi_j-\psi)}_{\ell^2}^2
+        \leq\norm{\varphi_j-\psi}_{\ell^2}\,\norm{\mcN(\varphi_j-\psi)}_{\ell^2}
         \cvgto_{j\to\infty}0.
     \end{align*}
     Hence $\alpha_{\varphi_j}\to\alpha_\psi$ and
@@ -735,12 +814,12 @@
         For $\varphi\in\mcD$, set
         \begin{align*}
             D_\varphi\coloneq\rho_\varphi-\abs{\alpha_\varphi}^2
-              =\norm{(a-\alpha_\varphi)\varphi}^2\geq0.
+              =\norm{(a-\alpha_\varphi)\varphi}_{\ell^2}^2\geq0.
         \end{align*}
         Substitution of $\mu=-1/U+\rho$ into \eqref{eq:model-functional} gives
         \begin{align*}
             E_0(\varphi)
-              =D_\varphi+\frac U2\norm{\mcN\varphi}^2
+              =D_\varphi+\frac U2\norm{\mcN\varphi}_{\ell^2}^2
                -U\left(\rho+\frac12\right)\rho_\varphi.
         \end{align*}
         The coherent-state expansion
@@ -755,7 +834,7 @@
             &a\varphi_{coh}(\alpha)
                =\alpha\varphi_{coh}(\alpha),\qquad
              \rho_{\varphi_{coh}(\alpha)}=\abs{\alpha}^2,\\
-            &\norm{\mcN\varphi_{coh}(\alpha)}^2
+            &\norm{\mcN\varphi_{coh}(\alpha)}_{\ell^2}^2
                =e^{-\abs{\alpha}^2}
                   \sum_{n\in\mbN}\frac{n^2\abs{\alpha}^{2n}}{n!}
                =\abs{\alpha}^4+\abs{\alpha}^2.
@@ -767,19 +846,19 @@
         Minimality yields
         \begin{align}\label{eq:model-coherent-comparison}
             \frac{D_{\varphi_0}}{U}
-              +\frac12\norm{\mcN\varphi_0}^2
+              +\frac12\norm{\mcN\varphi_0}_{\ell^2}^2
               -\left(\rho+\frac12\right)\rho_0
             \leq-\frac{\rho^2}{2}.
         \end{align}
 
         Since $D_{\varphi_0}\geq0$ and
-        $\rho_0\leq\norm{\mcN\varphi_0}$ by Cauchy--Schwarz,
+        $\rho_0\leq\norm{\mcN\varphi_0}_{\ell^2}$ by Cauchy--Schwarz,
         \begin{align*}
-            \norm{\mcN\varphi_0}^2
+            \norm{\mcN\varphi_0}_{\ell^2}^2
               \leq(2\rho+1)\rho_0-\rho^2
-              \leq(2\rho+1)\norm{\mcN\varphi_0}.
+              \leq(2\rho+1)\norm{\mcN\varphi_0}_{\ell^2}.
         \end{align*}
-        Also $\norm{\mcN\varphi_0}^2\geq\rho_0^2$, so completing the square
+        Also $\norm{\mcN\varphi_0}_{\ell^2}^2\geq\rho_0^2$, so completing the square
         in \eqref{eq:model-coherent-comparison} gives
         \begin{align*}
             \frac{D_{\varphi_0}}{U}
@@ -788,7 +867,7 @@
         \end{align*}
         Consequently, uniformly in $U>0$,
         \begin{align}\label{eq:model-coherent-bounds}
-            &\norm{\mcN\varphi_0}\leq2\rho+1,\notag\\
+            &\norm{\mcN\varphi_0}_{\ell^2}\leq2\rho+1,\notag\\
             &0\leq D_{\varphi_0}
               \leq U\left(\frac{\rho}{2}+\frac18\right).
         \end{align}
@@ -808,24 +887,24 @@
         \end{align*}
         The limit is normalized and nonnegative. Fatou's lemma gives
         \begin{align*}
-            \norm{\mcN\psi}^2
-              \leq\liminf_{j\to\infty}\norm{\mcN\varphi_0(U_j)}^2
+            \norm{\mcN\psi}_{\ell^2}^2
+              \leq\liminf_{j\to\infty}\norm{\mcN\varphi_0(U_j)}_{\ell^2}^2
               \leq(2\rho+1)^2,
         \end{align*}
         so $\psi\in\mcD$.
 
         The moment bound also controls the unbounded observable $a$:
         \begin{align*}
-            \norm{a(\varphi_0(U_j)-\psi)}^2
-              &\leq\norm{\mcN(\varphi_0(U_j)-\psi)}
-                    \norm{\varphi_0(U_j)-\psi}\\
-              &\leq2(2\rho+1)\norm{\varphi_0(U_j)-\psi}
+            \norm{a(\varphi_0(U_j)-\psi)}_{\ell^2}^2
+              &\leq\norm{\mcN(\varphi_0(U_j)-\psi)}_{\ell^2}
+                    \norm{\varphi_0(U_j)-\psi}_{\ell^2}\\
+              &\leq2(2\rho+1)\norm{\varphi_0(U_j)-\psi}_{\ell^2}
                  \cvgto_{j\to\infty}0.
         \end{align*}
         Therefore
         \begin{align*}
-            &\rho_0(U_j)=\norm{a\varphi_0(U_j)}^2
-                 \cvgto_{j\to\infty}\norm{a\psi}^2=\rho_\psi,\\
+            &\rho_0(U_j)=\norm{a\varphi_0(U_j)}_{\ell^2}^2
+                 \cvgto_{j\to\infty}\norm{a\psi}_{\ell^2}^2=\rho_\psi,\\
             &\alpha_0(U_j)=\scp{\varphi_0(U_j)}{a\varphi_0(U_j)}
                  \cvgto_{j\to\infty}\scp{\psi}{a\psi}=\alpha_\psi.
         \end{align*}
@@ -839,18 +918,18 @@
         This recurrence and normalization determine
         $\psi=\varphi_{coh}(\alpha_\psi)$. In particular,
         $\rho_\psi=\alpha_\psi^2$ and
-        $\norm{\mcN\psi}^2=\rho_\psi^2+\rho_\psi$.
+        $\norm{\mcN\psi}_{\ell^2}^2=\rho_\psi^2+\rho_\psi$.
 
         Dropping the nonnegative term $D_{\varphi_0}/U$ in
         \eqref{eq:model-coherent-comparison}, using the convergence of the
         densities, and applying lower semicontinuity gives
         \begin{align*}
             \frac12(\rho_\psi-\rho)^2-\frac{\rho^2}{2}
-              &=\frac12\norm{\mcN\psi}^2
+              &=\frac12\norm{\mcN\psi}_{\ell^2}^2
                   -\left(\rho+\frac12\right)\rho_\psi\\
               &\leq\liminf_{j\to\infty}
                  \left[
-                   \frac12\norm{\mcN\varphi_0(U_j)}^2
+                   \frac12\norm{\mcN\varphi_0(U_j)}_{\ell^2}^2
                    -\left(\rho+\frac12\right)\rho_0(U_j)
                  \right]
               \leq-\frac{\rho^2}{2}.
