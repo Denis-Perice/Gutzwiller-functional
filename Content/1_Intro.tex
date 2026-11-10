@@ -6,7 +6,7 @@
 
     In this work, we prove uniqueness of the mean-field ground state, up to its natural phase symmetries, for every repulsive interaction strength and chemical potential. The main ingredient is a strict correlation inequality implying that the susceptibility decreases with the source strength. Combined with perturbation theory around the Mott phase, in which the model is solvable, this determines the Mott--superfluid phase boundary and the phase diagram. Convergence of the fixed-point iteration on the order parameter from every positive initial value follows.
 
-\subsection{Model}
+\subsection{Model}\label{ssec:model}
 
 \paragraph{Mean-field energy functional.}
     
@@ -32,7 +32,7 @@
     \begin{align}\label{eq:convention}
         V(n)\coloneq\frac U2 n(n-1-2\mu),\qquad n\in\mbN.
     \end{align}
-    We write $x_+\coloneq\max\{x,0\}$ for the positive part of $x\in\mbR$, and $\ceil{x}$ for its ceiling. This parameter convention makes computations convenient since the unique minimizer of \eqref{eq:convention} is $\ceil{\mu}_+$ if $\mu \notin \mbN$. When $\mu \in \mbN$ both $\mu, \mu+1$ minimize $V$.
+    We write $x_+\coloneq\max\{x,0\}$ for the positive part of $x\in\mbR$, and $\ceil{x}$ for its ceiling. This parameter convention makes computations convenient since the unique minimizer of \eqref{eq:convention} is $\ceil{\mu}_+$ if $\mu \notin \mbN$. When $\mu \in \mbN$, both $\mu$ and $\mu+1$ minimize $V$.
     
     The mean-field Hamiltonian is 
     \begin{align*}
@@ -77,25 +77,25 @@
     \end{align}
     Its quadratic form domain is $\mcD(\mcN)$.
     
-    If $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu \notin \mbN}$ Proposition~\ref{prop:ground-linear} and Lemma~\ref{lem:ground-zero-response} show that there exists a unique nonnegative normalized ground state of $\widetilde{h}(\alpha)$ denoted $\widetilde{\varphi_0}(\alpha)$. Here $\widetilde{\varphi_0}(\alpha) \ge 0$ means that its occupation basis coordinates are nonnegative.    
+    If $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu \notin \mbN}$, Proposition~\ref{prop:ground-linear} and Lemma~\ref{lem:ground-zero-response} show that there exists a unique nonnegative normalized ground state of $\widetilde{h}(\alpha)$ denoted $\widetilde{\varphi}_0(\alpha)$. Here $\widetilde{\varphi}_0(\alpha) \ge 0$ means that its occupation basis coordinates are nonnegative.    
 
-    Viewing $\Phi$ as a perturbation of the free Hamiltonian $V(\mcN)$, $\alpha$ is the perturbation strength and thus we define the induced order parameter and the susceptibility
+    We view $\Phi$ as a perturbation of the free Hamiltonian $V(\mcN)$. $\alpha$ is the perturbation strength, and thus we define the induced order parameter and the susceptibility
     \begin{align}
-        &m_0(\alpha) \coloneq \braket{\widetilde{\varphi_0}(\alpha), a\widetilde{\varphi_0}(\alpha)},\qquad \alpha > 0 \text{ or } \prth{\alpha = 0\text{ and }\mu \notin \mbN},\\
+        &m_0(\alpha) \coloneq \braket{\widetilde{\varphi}_0(\alpha), a\widetilde{\varphi}_0(\alpha)},\qquad \alpha > 0 \text{ or } \prth{\alpha = 0\text{ and }\mu \notin \mbN},\\
         &\chi_0(\alpha) \coloneq \frac{m_0(\alpha)}{\alpha},\qquad \alpha > 0.
     \end{align}
-    If $\alpha = 0\text{ and }\mu \notin \mbN$ then $m_0(0) = 0$, so $\chi_0(0) \coloneq m_0'(0)$ defines its continuous extension.
+    If $\alpha = 0$ and $\mu \notin \mbN$, then $m_0(0) = 0$, so $\chi_0(0) \coloneq m_0'(0)$ defines its continuous extension.
 
-    Let $\varphi \in \mcD$ such that $\alpha_\varphi\geq0$, \eqref{eq:model-functional} becomes
+    Let $\varphi \in \mcD$ be such that $\alpha_\varphi\geq0$. Then \eqref{eq:model-functional} becomes
     \begin{align*}
         E_0(\varphi)
         =\braket{\varphi, \widetilde{h}(\alpha_\varphi)\varphi} + \alpha_\varphi^2.
     \end{align*}
     We denote the linear ground-state energy and the reduced energy by
     \begin{align}
-        \varepsilon_0(\alpha)\coloneq \inf\sigma\prth{\widetilde{h}(\alpha)},
+        \widetilde{e}_0(\alpha)\coloneq \inf\sigma\prth{\widetilde{h}(\alpha)},
         \qquad
-        e_0(\alpha)\coloneq\alpha^2+\varepsilon_0(\alpha),
+        e_0(\alpha)\coloneq\alpha^2+\widetilde{e}_0(\alpha),
         \qquad \alpha\geq0.
     \end{align}
 
@@ -111,7 +111,7 @@
             \end{align}
         \item\label{item:ground-self-consistency} \textbf{Self-consistency.} $s\mapsto e_0(\sqrt{s})$ is strictly convex on $[0,\infty)$, and $\alpha_0 \coloneq \braket{\varphi_0, a \varphi_0} \ge 0$ is the unique minimizer of $e_0$ and satisfies
             \begin{align}
-                E_0(\varphi_0)= e_0(\alpha_0),\qquad \varphi_0 = \widetilde{\varphi_0}(\alpha_0), \qquad m_0(\alpha_0) = \alpha_0.
+                E_0(\varphi_0)= e_0(\alpha_0),\qquad \varphi_0 = \widetilde{\varphi}_0(\alpha_0), \qquad m_0(\alpha_0) = \alpha_0.
             \end{align}
         \item\label{item:ground-phase-transition} \textbf{Phase transition.} Define
             \begin{align}\label{eq:lobes}
@@ -140,7 +140,7 @@
             \begin{align*}
                 \alpha_0\underset{\frac{1}{U}\downarrow \frac{1}{U_c}}{\sim}
                 \left(\frac{12U_c}
-                    {\left.\varepsilon_0^{(4)}(0)\right|_{U=U_c}}\right)^{1/2}\left(\frac1U-\frac1{U_c}\right)^{1/2},\qquad \text{ with } \left.\varepsilon_0^{(4)}(0)\right|_{U=U_c} > 0.
+                    {\left.\widetilde{e}_0^{(4)}(0)\right|_{U=U_c}}\right)^{1/2}\left(\frac1U-\frac1{U_c}\right)^{1/2},\qquad \text{ with } \left.\widetilde{e}_0^{(4)}(0)\right|_{U=U_c} > 0.
             \end{align*}
             The critical exponent remains $1/2$ along every $C^1$ path crossing the phase boundary with a nonzero normal velocity.
         }
@@ -248,12 +248,12 @@
     \begin{proposition}[Superfluid ground state limits]
         We have the following limits for $(\varphi_0,\alpha_0,\rho_0)$ in $\ell^2\times\mbR\times\mbR$:
     \thmit{
-    \item\label{item:model-coherent-limit} \textbf{Coherent state limit.} Let $\rho>0$, then
+    \item\label{item:model-coherent-limit} \textbf{Coherent state limit.} Let $\rho>0$. Then
         \begin{align*}
             (\varphi_0, \alpha_0, \rho_0) \cvgto_{\substack{U\downarrow0\\ \mu = -\frac1U+\rho}} \left(\varphi_{coh}(\sqrt{\rho}), \sqrt{\rho}, \rho\right).
         \end{align*}
     \item\label{item:model-boundary-limit} \textbf{Mott state limit.}
-        Let $\mu \in \mbR$, with $U_c$ as in Theorem~\ref{item:ground-phase-transition}, then
+        Let $\mu \in \mbR$, with $U_c$ as in Theorem~\ref{item:ground-phase-transition}. Then
         \begin{align*}
             (\varphi_0,\alpha_0,\rho_0)\cvgto_{\frac1U\downarrow\frac1{U_c}}
             \begin{cases}
