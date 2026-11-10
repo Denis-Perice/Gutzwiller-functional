@@ -14,13 +14,37 @@
 \usepackage{cancel}
 \usepackage{float} %\begin{figure}[H]
 
+\newif\ifpage@darktheme
+\DeclareOption{darktheme}{\page@darkthemetrue}
+\DeclareOption{lighttheme}{\page@darkthemefalse}
+\ExecuteOptions{lighttheme}
+\ProcessOptions\relax
+
+\definecolor{myFont}{rgb}{0.86,0.87,0.84}
+\definecolor{myPage}{rgb}{0.10,0.11,0.12}
+
+% Set the text color before xcolor records the default at begin-document,
+% so normal text, headings and page numbers all use the selected theme.
+\ifpage@darktheme
+    \pagecolor{myPage}
+    \color{myFont}
+    \newcommand{\todo}[1]{\leavevmode{\color[HTML]{ecad9b}\normalfont\bfseries TODO: #1}}
+    \newcommand{\question}[1]{\leavevmode{\color[HTML]{80a5e3}\normalfont\bfseries QUESTION: #1?}}
+    \newcommand{\comment}[1]{\leavevmode{\color[HTML]{a4f9ee}\normalfont\bfseries COMMENT: #1}}
+    \newcommand{\agent}[1]{\leavevmode{\color[HTML]{ecb3ff}\normalfont\bfseries AGENT: #1}}
+    \newcommand{\unchecked}[1]{\leavevmode{\color[HTML]{e9c4ff}\normalfont #1}}
+\else
+    \pagecolor{white}
+    \color{black}
+    \newcommand{\todo}[1]{\leavevmode{\color[HTML]{A63D20}\normalfont\bfseries TODO: #1}}
+    \newcommand{\question}[1]{\leavevmode{\color[HTML]{2456A6}\normalfont\bfseries QUESTION: #1?}}
+    \newcommand{\comment}[1]{\leavevmode{\color[HTML]{087568}\normalfont\bfseries COMMENT: #1}}
+    \newcommand{\agent}[1]{\leavevmode{\color[HTML]{50006a}\normalfont\bfseries AGENT: #1}}
+    \newcommand{\unchecked}[1]{\leavevmode{\color[HTML]{43006a}\normalfont #1}}
+\fi
+
 \bibliographystyle{abbrv}
 
-\newcommand{\todo}[1]{\leavevmode{\color[HTML]{A63D20}\normalfont\bfseries TODO: #1}}
-\newcommand{\question}[1]{\leavevmode{\color[HTML]{2456A6}\normalfont\bfseries QUESTION: #1?}}
-\newcommand{\comment}[1]{\leavevmode{\color[HTML]{087568}\normalfont\bfseries COMMENT: #1}}
-\newcommand{\agent}[1]{\leavevmode{\color[HTML]{50006a}\normalfont\bfseries AGENT: #1}}
-\newcommand{\unchecked}[1]{\leavevmode{\color[HTML]{43006a}\normalfont #1}}
 % Upright remarks with a closing diamond; retain the existing headings and numbering.
 \let\originalremark\remark
 \let\endoriginalremark\endremark
