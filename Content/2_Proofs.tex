@@ -6,18 +6,18 @@
     Let $\alpha\geq0$.
 \thmit{
     \item\label{item:ground-linear-operator} $\widetilde{h}(\alpha)$ is self-adjoint on $\mcD(\mcN^2)$ and has compact resolvent, with quadratic form domain $\mcD(\mcN)$. In the sense of quadratic forms,
-    \begin{align*}
+    \begin{align}\label{eq:lower-bound-h}
         \widetilde{h}(\alpha)\geq
         -U\left(\mu+\frac12\right)_+^2
         -3\left(\frac{\alpha^4}{4U}\right)^{1/3}.
-    \end{align*}
+    \end{align}
     Its ground-state energy satisfies
-    \begin{align*}
+    \begin{align}\label{eq:upper-bound-e}
         \widetilde{e}_0(\alpha)
         \leq - \prth{\,
             \frac32U^{-1/3}\alpha^{4/3}
             + \mu U^{1/3}\alpha^{2/3}}_+.
-    \end{align*}
+    \end{align}
     \item\label{item:ground-linear-positivity} If $\alpha>0$, then $\widetilde{e}_0(\alpha)$ is simple and has a unique normalized eigenvector $\widetilde{\varphi}_0(\alpha)>0$.
     \item\label{item:ground-linear-regularity} $\widetilde{e}_0$ is real analytic on $(0,\infty)$ and continuous at $\alpha = 0$.
     \item\label{item:ground-linear-response} If $\alpha>0$, then
@@ -42,12 +42,12 @@
     Thus both $\mcN$ and $\Phi$ have relative bound zero with respect to $\frac U2\mcN^2$. Self-adjointness on $\mcD(\mcN^2)$ follows from the self-adjointness of $\mcN^2$ and the Kato--Rellich theorem \cite[Chapter~V, Theorem~4.3]{KatoPerturbation}. Similarly, the form domain is the one of $\mcN^2$, i.e. $\mcD(\mcN)$.
 
     For $\varphi\in\mcD$, the inequalities $\norm{\mcN\varphi}_{\ell^2}^2\geq\rho_\varphi^2$ and $\abs{\alpha_\varphi}\leq\sqrt{\rho_\varphi}$ give
-    \begin{align*}
+    \begin{align}\label{eq:lower-bound-start}
         \scp{\varphi}{\widetilde{h}(\alpha)\varphi}
         \geq\frac U2\rho_\varphi^2
             -U\left(\mu+\frac12\right)\rho_\varphi
             -2\alpha\sqrt{\rho_\varphi}.
-    \end{align*}
+    \end{align}
     Young's inequality yields
     \begin{align*}
         &U\left(\mu+\frac12\right)\rho_\varphi
@@ -57,35 +57,34 @@
         \leq\frac U4\rho_\varphi^2
             +3\left(\frac{\alpha^4}{4U}\right)^{1/3}.
     \end{align*}
-    Combining these estimates and scaling proves the asserted quadratic-form bound on $\mcD(\mcN)$.
+    Inserting these estimates in \eqref{eq:lower-bound-start} proves \eqref{eq:lower-bound-h}.
 
     After adding a sufficiently large multiple of $\norm{u}_{\ell^2}^2$, the form norm is equivalent to the graph norm of $\mcN$. The compact embedding $\mcD(\mcN)\hookrightarrow\ell^2$ gives compact resolvent and hence a ground eigenvector.
 
-    For the upper bound, set $\beta\coloneq(\alpha/U)^{1/3}$ and use the coherent trial state
-    \begin{align*}
-        \varphi_{coh}(\beta)
-        =e^{-\beta^2/2}\sum_{n\in\mbN}\frac{\beta^n}{\sqrt{n!}}\ket n.
-    \end{align*}
-    Summing its squared coefficients gives norm one, and their factorial decay implies $\varphi_{coh}(\beta)\in\mcD(\mcN^2)$. Termwise computation yields
-    \begin{align*}
-        &a\varphi_{coh}(\beta)=\beta\varphi_{coh}(\beta),
-        \qquad \rho_{\varphi_{coh}(\beta)}=\beta^2,\\
-        &\scp{\varphi_{coh}(\beta)}{\mcN(\mcN-1)\varphi_{coh}(\beta)}
-        =e^{-\beta^2}\sum_{n=2}^{\infty}\frac{\beta^{2n}}{(n-2)!}
-        =\beta^4.
-    \end{align*}
-    The variational principle therefore gives
+    For the upper bound, we use the coherent trial state \eqref{eq:coh-state}. Taking $\beta\coloneq(\alpha/U)^{1/3}$,
     \begin{align*}
         \widetilde{e}_0(\alpha)
-        &\leq\frac U2\beta^4-U\mu\beta^2-2\alpha\beta\\
-        &=-\frac32U^{-1/3}\alpha^{4/3}
+        \leq \braket{\varphi_{coh}(\beta), \widetilde{h}(\alpha) \varphi_{coh}(\beta)}
+        =\frac U2\beta^4-U\mu\beta^2-2\alpha\beta
+        =-\frac32U^{-1/3}\alpha^{4/3}
             -\mu U^{1/3}\alpha^{2/3}.
     \end{align*}
-    The vacuum trial state also gives $\widetilde{e}_0(\alpha)\leq0$, proving the asserted upper bound.
+    \eqref{eq:upper-bound-e} is obtained by combining this with the vacuum trial state.
+ 
+\subProof{Proof of Proposition~\ref{item:ground-linear-positivity}.}
 
-    \subProof{Proof of Proposition~\ref{item:ground-linear-positivity}.}
-
-    For $\alpha>0$, let $\varphi$ be a normalized ground eigenvector of $\widetilde h(\alpha)$ and write $\varphi=\sum_{n\geq0}\varphi_n\ket{n}$, with $\varphi_n\coloneq\scp{\ket{n}}{\varphi}$, and set $\abs{\varphi}\coloneq\sum_{n\geq0}\abs{\varphi_n}\ket{n}$. Replacing $\varphi$ by $\abs{\varphi}$ leaves the diagonal terms unchanged and cannot increase the form of $\widetilde{h}(\alpha)$. By the variational principle, $\abs{\varphi}$ is also a ground eigenvector. Relabel it as $\varphi$, so that $\varphi_n\geq0$ for every $n\in\mbN$. Its coefficients satisfy
+    For $\alpha>0$, let $\varphi$ be a normalized ground eigenvector of $\widetilde h(\alpha)$ and write
+    \begin{align*}
+        \varphi=\sum_{n\geq0}\varphi_n\ket{n}, \quad \text{ with }\varphi_n\coloneq\braket{n \mid \varphi},
+    \end{align*}
+    and set $\abs{\varphi}\coloneq\sum\limits_{n\geq0}\abs{\varphi_n}\ket{n}$ \todo{replace $\phi$ by $\widetilde{\varphi}$}
+    
+    Replacing $\varphi$ by $\abs{\varphi}$ leaves the diagonal terms unchanged and cannot increase the form of $\widetilde{h}(\alpha)$ \todo{write detailed estimate :
+    \begin{align*}
+        \braket{\varphi, \widetilde{h}(\alpha) \varphi} = \cdots \ge \braket{\abs{\varphi}, \widetilde{h}(\alpha) \abs{\varphi}}
+    \end{align*}
+    }
+    So $\abs{\varphi}$ is also a ground eigenvector. \todo{keep $\abs{\varphi$} for the rest of the proof point} Relabel it as $\varphi$, so that $\varphi_n\geq0$ for every $n\in\mbN$. Its coefficients satisfy
     \begin{align}
         \bigl(V(n)-\widetilde{e}_0(\alpha)\bigr)\varphi_n
         =\alpha\bigl(\sqrt{n}\,\varphi_{n-1}+\sqrt{n+1}\,\varphi_{n+1}\bigr),
