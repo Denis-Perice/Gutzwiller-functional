@@ -28,17 +28,9 @@
 \end{proposition}
 
 \begin{proof}
-    \subProof{Proof of Proposition~\ref{item:ground-linear-operator}.}
+\subProof{Proof of Proposition~\ref{item:ground-linear-operator}.}
 
-    We write
-    \begin{align*}
-        \widetilde{h}(\alpha)
-        =\frac U2\mcN^2-U\left(\mu+\frac12\right)\mcN-\alpha\Phi.
-    \end{align*}
-    The lower-order terms relative to $\frac U2\mcN^2$ are
-    $-U(\mu+\frac12)\mcN$ and $-\alpha\Phi$.
-    For every $\varepsilon>0$ and $u\in\mcD(\mcN^2)$, the scalar inequality
-    $n\leq\varepsilon n^2+(4\varepsilon)^{-1}$, $n\in\mbN$, gives
+    Let $\varepsilon>0$ and $u\in\mcD(\mcN^2)$, Cauchy–Schwarz' and Young's inequalities give
     \begin{align*}
         &\norm{\mcN u}_{\ell^2}
         \leq\varepsilon\norm{\mcN^2u}_{\ell^2}
@@ -47,33 +39,7 @@
         \leq2\norm{(\mcN+1)^{1/2}u}_{\ell^2}
         \leq2\norm{\mcN u}_{\ell^2}+2\norm{u}_{\ell^2}.
     \end{align*}
-    The second estimate uses the triangle inequality and
-    $\sqrt{n+1}\leq n+1$. Applying the first estimate with
-    $\varepsilon/2$ therefore yields
-    \begin{align*}
-        \norm{\Phi u}_{\ell^2}
-        \leq\varepsilon\norm{\mcN^2u}_{\ell^2}
-             +C_\varepsilon\norm{u}_{\ell^2},
-        \qquad C_\varepsilon\coloneq2+\frac1\varepsilon.
-    \end{align*}
-    Thus both $\mcN$ and $\Phi$ have relative bound zero with respect to
-    $\frac U2\mcN^2$. Self-adjointness on $\mcD(\mcN^2)$ follows from the
-    Kato--Rellich theorem \cite[Chapter~V, Theorem~4.3]{KatoPerturbation}.
-
-    For $u\in\mcD(\mcN)$, we have
-    $\norm{au}_{\ell^2}\leq\norm{\mcN u}_{\ell^2}$ since $n\leq n^2$ on $\mbN$,
-    and $\scp{u}{\Phi u}=2\Re\scp{u}{au}$. Hence, for every $\varepsilon>0$,
-    \begin{align*}
-        &\abs{\scp{u}{\left[-U(\mu+\frac12)\mcN-\alpha\Phi\right]u}}\\
-        &\quad\leq\left(U\abs{\mu+\frac12}+2\alpha\right)
-            \norm{\mcN u}_{\ell^2}\norm{u}_{\ell^2}\\
-        &\quad\leq\varepsilon\norm{\mcN u}_{\ell^2}^2
-            +\frac{\left(U\abs{\mu+\frac12}+2\alpha\right)^2}{4\varepsilon}
-                 \norm{u}_{\ell^2}^2.
-    \end{align*}
-    Since $\varepsilon$ is arbitrary, the lower-order terms have
-    infinitesimal form bound with respect to $\frac U2\mcN^2$,
-    so the quadratic form domain is $\mcD(\mcN)$.
+    Thus both $\mcN$ and $\Phi$ have relative bound zero with respect to $\frac U2\mcN^2$. Self-adjointness on $\mcD(\mcN^2)$ follows from the self-adjointness of $\mcN^2$ and the Kato--Rellich theorem \cite[Chapter~V, Theorem~4.3]{KatoPerturbation}. Similarly, the form domain is the one of $\mcN^2$, i.e. $\mcD(\mcN)$.
 
     For $\varphi\in\mcD$, the inequalities $\norm{\mcN\varphi}_{\ell^2}^2\geq\rho_\varphi^2$ and $\abs{\alpha_\varphi}\leq\sqrt{\rho_\varphi}$ give
     \begin{align*}

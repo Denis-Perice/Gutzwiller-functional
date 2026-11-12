@@ -21,37 +21,38 @@
 \ProcessOptions\relax
 
 \ifpage@darktheme
-    \definecolor{myFont}{rgb}{0.86,0.87,0.84}
-    \definecolor{myPage}{rgb}{0.10,0.11,0.12}
-    \definecolor{todoColor}{HTML}{ECAD9B}
-    \definecolor{questionColor}{HTML}{80A5E3}
-    \definecolor{commentColor}{HTML}{A4F9EE}
-    \definecolor{agentColor}{HTML}{ECB3FF}
-    \definecolor{uncheckedColor}{HTML}{E9C4FF}
+    \definecolor{myFont}{HTML}{CCEFFA}
+    \definecolor{myPage}{HTML}{241F1F}
+    \definecolor{myRed}{HTML}{FFB4B5}
+    \definecolor{myYellow}{HTML}{FFFCB7}
+    \definecolor{myGreen}{HTML}{C4FFC2}
+    \definecolor{myBlue}{HTML}{8EF9FF}
+    \definecolor{myPurple}{HTML}{BFC9FF}
+    \definecolor{myPink}{HTML}{FBCDFF}
 \else
-    \definecolor{myFont}{rgb}{0,0,0}
-    \definecolor{myPage}{rgb}{1,1,1}
-    \definecolor{todoColor}{HTML}{A63D20}
-    \definecolor{questionColor}{HTML}{2456A6}
-    \definecolor{commentColor}{HTML}{087568}
-    \definecolor{agentColor}{HTML}{50006A}
-    \definecolor{uncheckedColor}{HTML}{43006A}
+    \definecolor{myFont}{HTML}{000000}
+    \definecolor{myPage}{HTML}{ffffff}
+    \definecolor{myRed}{HTML}{690002}
+    \definecolor{myYellow}{HTML}{787600}
+    \definecolor{myGreen}{HTML}{056900}
+    \definecolor{myBlue}{HTML}{005F73}
+    \definecolor{myPurple}{HTML}{721AD1}
+    \definecolor{myPink}{HTML}{A10462}
 \fi
 
 % Set the text color before xcolor records the default at begin-document,
 % so normal text, headings and page numbers all use the selected theme.
 \pagecolor{myPage}
 \color{myFont}
-
-\newcommand{\todo}[1]{\leavevmode{\color{todoColor}\normalfont\bfseries TODO: #1}}
-\newcommand{\question}[1]{\leavevmode{\color{questionColor}\normalfont\bfseries QUESTION: #1?}}
-\newcommand{\comment}[1]{\leavevmode{\color{commentColor}\normalfont\bfseries COMMENT: #1}}
-\newcommand{\agent}[1]{\leavevmode{\color{agentColor}\normalfont\bfseries AGENT: #1}}
-\newcommand{\unchecked}[1]{\leavevmode{\color{uncheckedColor}\normalfont #1}}
+\newcommand{\todo}[1]{\leavevmode{\color{myRed}\normalfont\bfseries TODO: #1}}
+\newcommand{\question}[1]{\leavevmode{\color{myGreen}\normalfont\bfseries QUESTION: #1?}}
+\newcommand{\comment}[1]{\leavevmode{\color{myYellow}\normalfont\bfseries COMMENT: #1}}
+\newcommand{\agent}[1]{\leavevmode{\color{myPurple}\normalfont\bfseries AGENT: #1}}
+\newcommand{\unchecked}[1]{\leavevmode{\color{myPink}\normalfont #1}}
 
 \hypersetup{
     colorlinks=true,
-    allcolors=commentColor
+    allcolors=myBlue
 }
 
 \bibliographystyle{abbrv}
