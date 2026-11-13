@@ -31,14 +31,14 @@
 \subProof{Proof of Proposition~\ref{item:ground-linear-operator}.}
 
     Let $\varepsilon>0$ and $u\in\mcD(\mcN^2)$, Cauchy–Schwarz' and Young's inequalities give
-    \begin{align*}
+    \begin{align}
         &\norm{\mcN u}_{\ell^2}
         \leq\varepsilon\norm{\mcN^2u}_{\ell^2}
-             +\frac1{4\varepsilon}\norm{u}_{\ell^2},\\
+             +\frac1{4\varepsilon}\norm{u}_{\ell^2},\label{eq:ground-relative-number}\\
         &\norm{\Phi u}_{\ell^2}
         \leq2\norm{(\mcN+1)^{1/2}u}_{\ell^2}
-        \leq2\norm{\mcN u}_{\ell^2}+2\norm{u}_{\ell^2}.
-    \end{align*}
+        \leq2\norm{\mcN u}_{\ell^2}+2\norm{u}_{\ell^2}.\label{eq:ground-relative-field}
+    \end{align}
     Thus both $\mcN$ and $\Phi$ have relative bound zero with respect to $\frac U2\mcN^2$. Self-adjointness on $\mcD(\mcN^2)$ follows from the self-adjointness of $\mcN^2$ and the Kato--Rellich theorem \cite[Chapter~V, Theorem~4.3]{KatoPerturbation}. Similarly, the form domain is the one of $\mcN^2$, i.e. $\mcD(\mcN)$.
 
     For $\varphi\in\mcD$, the inequalities $\norm{\mcN\varphi}_{\ell^2}^2\geq\rho_\varphi^2$ and $\abs{\alpha_\varphi}\leq\sqrt{\rho_\varphi}$ give
@@ -99,7 +99,7 @@
 
 \subProof{Proof of Proposition~\ref{item:ground-linear-regularity}.}
 
-    The operator domain and the relative bounds make $\widetilde{h}(\alpha)$ an analytic family of type (A). Analytic perturbation theory for isolated eigenvalues gives the asserted analyticity and continuity, including continuity at a possibly degenerate ground eigenvalue at $\alpha = 0$; see \cite[Chapter~VII, \S\S1--3]{KatoPerturbation}.
+    For each $z\in\mbC$, the bounds \eqref{eq:ground-relative-number} and \eqref{eq:ground-relative-field} imply that the complex continuation $\widetilde{h}(z)\coloneq V(\mcN)-z\Phi$ is closed on $\mcD(\mcN^2)$. Let $u \in \mcD(\mcN^2)$, $z\mapsto\widetilde{h}(z)u$ is affine and therefore entire as an $\ell^2$-valued map. This proves that the family is analytic of type (A). Analytic perturbation theory for isolated eigenvalues gives the asserted analyticity and continuity, including continuity at a possibly degenerate ground eigenvalue at $\alpha = 0$; see \cite[Chapter~VII, \S\S1--3]{KatoPerturbation}.
 
 \subProof{Proof of Proposition~\ref{item:ground-linear-response}.}
 
