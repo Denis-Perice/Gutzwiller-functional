@@ -99,7 +99,7 @@
 
 \subProof{Proof of Proposition~\ref{item:ground-linear-regularity}.}
 
-    For each $z\in\mbC$, the bounds \eqref{eq:ground-relative-number} and \eqref{eq:ground-relative-field} imply that the complex continuation $\widetilde{h}(z)\coloneq V(\mcN)-z\Phi$ is closed on $\mcD(\mcN^2)$. Let $u \in \mcD(\mcN^2)$, $z\mapsto\widetilde{h}(z)u$ is affine and therefore entire as an $\ell^2$-valued map. This proves that the family is analytic of type (A). Analytic perturbation theory for isolated eigenvalues gives the asserted analyticity and continuity, including continuity at a possibly degenerate ground eigenvalue at $\alpha = 0$; see \cite[Chapter~VII, \S\S1--3]{KatoPerturbation}.
+    For each $z\in\mbC$, the bounds \eqref{eq:ground-relative-number} and \eqref{eq:ground-relative-field} imply that the complex continuation $\widetilde{h}(z)\coloneq V(\mcN)-z\Phi$ is closed on $\mcD(\mcN^2)$. For each $u\in\mcD(\mcN^2)$, the map $z\mapsto\widetilde{h}(z)u$ is affine and therefore entire as an $\ell^2$-valued map. Thus the operator family $(\widetilde{h}(z))_{z\in\mbC}$ is analytic of type (A). Analytic perturbation theory for isolated eigenvalues gives the asserted analyticity and continuity, including continuity at a possibly degenerate ground eigenvalue at $\alpha = 0$; see \cite[Chapter~VII, \S\S1--3]{KatoPerturbation}.
 
 \subProof{Proof of Proposition~\ref{item:ground-linear-response}.}
 
@@ -156,16 +156,6 @@
         \end{align*}
         Equality proves that $\alpha_{\widetilde{\varphi}}$ minimizes $e_0$ and that $\widetilde{\varphi}$ attains the ground energy of $\widetilde{h}(\alpha_{\widetilde{\varphi}})$.
     \end{proof}
-
-\begin{lem}[Strict positivity in the superfluid phase]\label{lem:ground-positivity}
-    Every normalized nonnegative minimizer $\varphi_0$ of $E_0$ with $\alpha_0\coloneq\alpha_{\varphi_0}>0$ satisfies
-    \begin{align*}
-        \braket{n|\varphi_0}>0,\qquad n\in\mbN.
-    \end{align*}
-\end{lem}
-\begin{proof}
-    Lemma~\ref{lem:ground-reduction} identifies $\varphi_0$ as a ground vector of $\widetilde h(\alpha_0)$. Proposition~\ref{prop:ground-linear} then gives strict positivity since $\alpha_0>0$.
-\end{proof}
 
 \subsection{Perturbation theory at \texorpdfstring{$\alpha = 0$}{}}\label{sec:ground-zero-response}
 
@@ -595,7 +585,7 @@
 
     By Lemma~\ref{lem:ground-reduction}, every normalized ground state $\widetilde{\varphi}$ of $\widetilde{h}(\alpha_0)$ is a nonlinear minimizer and satisfies the self-consistency relation $\alpha_{\widetilde{\varphi}}=\alpha_0$.
 
-    When $\alpha_0>0$, Proposition~\ref{prop:ground-linear} gives a simple ground eigenvalue and a unique normalized nonnegative ground state $\varphi_0\coloneq\widetilde{\varphi}_0(\alpha_0)$. This state is a nonlinear minimizer by the preceding paragraph, and Lemma~\ref{lem:ground-positivity} gives its strict positivity. When $\alpha_0=0$, Lemma~\ref{lem:ground-phase-criterion} excludes degeneracy of $\widetilde{h}(0)$. By the minimizing-integer characterization in Lemma~\ref{lem:ground-zero-response}, its unique normalized nonnegative ground state is therefore $\varphi_0\coloneq\ket{\ceil{\mu}_+}$.
+    When $\alpha_0>0$, Proposition~\ref{item:ground-linear-positivity} gives a simple ground eigenvalue and a unique normalized positive ground state $\varphi_0\coloneq\widetilde{\varphi}_0(\alpha_0)$. Thus the nonlinear minimizer identified by Lemma~\ref{lem:ground-reduction} satisfies $\braket{n|\varphi_0}>0$ for every $n\in\mbN$. When $\alpha_0=0$, Lemma~\ref{lem:ground-phase-criterion} excludes degeneracy of $\widetilde{h}(0)$. By the minimizing-integer characterization in Lemma~\ref{lem:ground-zero-response}, its unique normalized nonnegative ground state is therefore $\varphi_0\coloneq\ket{\ceil{\mu}_+}$.
 
     To recover the stated phase boundary, suppose first that $\mu<0$. Formula~\eqref{eq:ground-zero-response} gives
     \begin{align*}
