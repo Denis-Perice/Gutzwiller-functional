@@ -158,13 +158,13 @@
         \newcommand{\depNum}[1]{\depLink{#1}{\ref*{#1}}}
         \newcommand{\depName}[3]{\depLink{#1}{\textbf{#2\ref*{#1}}\enspace #3}}
         \begin{tikzpicture}[x=1bp,y=-1bp,text=myFont,
-            font=\sffamily\fontsize{9}{11}\selectfont,
+            font=\sffamily\fontsize{9.5}{11}\selectfont,
             box/.style={draw=myBlue,rounded corners=3bp,line width=.6bp,
                         minimum height=21bp,inner xsep=5bp,inner ysep=2bp},
             result/.style={box,draw=myPurple,minimum width=152bp,anchor=west},
             arrow/.style={draw=myBlue,line width=.65bp,-{Stealth[length=3.6bp,width=3.2bp]}},
             inputs/.style={anchor=east,inner sep=1.5bp,font=\sffamily\fontsize{9}{10}\selectfont},
-            heading/.style={anchor=west,inner sep=0pt,font=\sffamily\bfseries\fontsize{10.95}{12}\selectfont}]
+            heading/.style={anchor=west,inner sep=0pt,font=\sffamily\bfseries\fontsize{10.5}{12}\selectfont}]
 
             \node[box] (linear) at (234,11) {\depName{prop:ground-linear}{Proposition~}{Linear ground state}};
             \node[box] (reduction) at (71,43) {\depName{lem:ground-reduction}{Lemma~}{Scalar reduction}};
@@ -303,7 +303,7 @@
             \label{fig:condensate-fraction}
         \end{minipage}
     \end{figure}
-    The condensate fraction shown in Figure~\ref{fig:condensate-fraction} converges to $1$ in the following setting. For $\alpha\in\mbC$, define the coherent state
+    The condensate fraction shown in Figure~\ref{fig:condensate-fraction} converges to in some limits of Proposition~\ref{prop:superfluid-ground-limits} below. For $\alpha\in\mbC$, define the coherent state
     \begin{align}\label{eq:coh-state}
         &\varphi_{coh}(\alpha)\coloneq e^{-\abs{\alpha}^2/2}
             e^{\alpha a^*}\ket0.
@@ -319,25 +319,35 @@
     \end{align}
 
     \begin{proposition}[Superfluid ground state limits]\label{prop:superfluid-ground-limits}
-        We have the following limits for $(\varphi_0,\alpha_0,\rho_0)$ in $\ell^2\times\mbR\times\mbR$:
+        \leavevmode
     \thmit{
     \item\label{item:model-coherent-limit} \textbf{Coherent state limit.} Let $\rho>0$. Then
         \begin{align*}
-            (\varphi_0, \alpha_0, \rho_0) \cvgto_{\substack{U\downarrow0\\ \mu = -\frac1U+\rho}} \left(\varphi_{coh}(\sqrt{\rho}), \sqrt{\rho}, \rho\right).
+            \prth{\varphi_0, \alpha_0, \rho_0, \frac{\alpha_0^2}{\rho_0}} \cvgto_{\substack{U\downarrow0\\ \mu = -\frac1U+\rho}} \left(\varphi_{coh}(\sqrt{\rho}), \sqrt{\rho}, \rho, 1\right).
         \end{align*}
     \item\label{item:model-boundary-limit} \textbf{Mott state limit.}
         Let $\mu \in \mbR$, with $U_c$ as in Theorem~\ref{item:ground-phase-transition}. Then
         \begin{align*}
-            (\varphi_0,\alpha_0,\rho_0)\cvgto_{\frac1U\downarrow\frac1{U_c}}
+            \prth{\varphi_0, \alpha_0, \rho_0, \frac{\alpha_0^2}{\rho_0}} \cvgto_{\frac1U\downarrow\frac1{U_c}}
             \begin{cases}
-                \left(\ket{\ceil{\mu}_+},0,\ceil{\mu}_+\right),&\mu\notin\mbN,\\[1mm]
+                \left(\ket{\ceil{\mu}_+},0,\ceil{\mu}_+,0\right),&\mu\notin\mbN,\\[1mm]
                 \left(\dfrac{\ket{\mu}+\ket{\mu+1}}{\sqrt2},
-                  \dfrac{\sqrt{\mu+1}}2,\mu+\dfrac12\right),&\mu\in\mbN.
+                  \dfrac{\sqrt{\mu+1}}2,\mu+\dfrac12, \dfrac{\mu+1}{4\mu + 2}\right),&\mu\in\mbN.
             \end{cases}
         \end{align*}
+    \item \textbf{Low density limit.}
+        Let $U > 0$,
+        \begin{align*}
+            \left(\varphi_0,\alpha_0,\rho_0,\frac{\alpha_0^2}{\rho_0}\right)\xrightarrow[\mu\downarrow-1/U]{}\bigl(\lvert0\rangle,0,0,1\bigr).
+        \end{align*}
+    \item \textbf{Large density limit.}
+        Along every path such that \(\mu+1/U\to+\infty\),
+        \begin{align*}
+            \rho_0\sim\mu+\frac1U, \qquad
+            \varphi_0\rightharpoonup0\quad\text{weakly in }\ell^2, \qquad
+            \frac{\alpha_0^2}{\rho_0}\longrightarrow1 \quad\Longleftrightarrow\quad \frac{U}{\mu+1/U}\longrightarrow0.
+        \end{align*}
     }
-
-
     \end{proposition}
 
     See \proofref{proof:model-coherent-limit} and \proofref{proof:model-boundary-limit}.
