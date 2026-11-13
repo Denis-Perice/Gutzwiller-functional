@@ -158,13 +158,13 @@
         \newcommand{\depNum}[1]{\depLink{#1}{\ref*{#1}}}
         \newcommand{\depName}[3]{\depLink{#1}{\textbf{#2\ref*{#1}}\enspace #3}}
         \begin{tikzpicture}[x=1bp,y=-1bp,text=myFont,
-            font=\sffamily\fontsize{9.5}{11}\selectfont,
+            font=\sffamily\fontsize{9}{11}\selectfont,
             box/.style={draw=myBlue,rounded corners=3bp,line width=.6bp,
                         minimum height=21bp,inner xsep=5bp,inner ysep=2bp},
             result/.style={box,draw=myPurple,minimum width=152bp,anchor=west},
             arrow/.style={draw=myBlue,line width=.65bp,-{Stealth[length=3.6bp,width=3.2bp]}},
             inputs/.style={anchor=east,inner sep=1.5bp,font=\sffamily\fontsize{9}{10}\selectfont},
-            heading/.style={anchor=west,inner sep=0pt,font=\sffamily\bfseries\fontsize{10.5}{12}\selectfont}]
+            heading/.style={anchor=west,inner sep=0pt,font=\sffamily\bfseries\fontsize{10.95}{12}\selectfont}]
 
             \node[box] (linear) at (234,11) {\depName{prop:ground-linear}{Proposition~}{Linear ground state}};
             \node[box] (reduction) at (71,43) {\depName{lem:ground-reduction}{Lemma~}{Scalar reduction}};
