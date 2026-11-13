@@ -150,7 +150,69 @@
 
 \paragraph{Outline of the proof.}
 
-    Section~\ref{sec:ground-state} contains the proofs. We first establish existence, positivity, and simplicity of the linear ground state for positive sources, then reduce the nonlinear variational problem to the scalar energy $e_0$. Section~\ref{sec:ground-zero-response} computes the response at zero, including the degenerate case, and the fourth-order expansion in the non-degenerate case. The main step is Section~\ref{sec:ground-correlation}: positivity on a doubled Fock space gives a strict correlation inequality, and comparison of longitudinal and transverse responses yields the strict decrease of $m_0(\alpha)/\alpha$ and strict convexity of $s\mapsto e_0(\sqrt{s})$.
+    \begin{figure}[H]
+        \centering
+        \begingroup
+        \hypersetup{linkcolor=myFont,filecolor=myFont}
+        \providecommand{\depLink}[2]{\hyperref[#1]{#2}}
+        \newcommand{\depNum}[1]{\depLink{#1}{\ref*{#1}}}
+        \newcommand{\depName}[3]{\depLink{#1}{\textbf{#2\ref*{#1}}\enspace #3}}
+        \begin{tikzpicture}[x=1bp,y=-1bp,text=myFont,
+            font=\sffamily\fontsize{9.5}{11}\selectfont,
+            box/.style={draw=myBlue,rounded corners=3bp,line width=.6bp,
+                        minimum height=21bp,inner xsep=5bp,inner ysep=2bp},
+            result/.style={box,draw=myPurple,minimum width=152bp,anchor=west},
+            arrow/.style={draw=myBlue,line width=.65bp,-{Stealth[length=3.6bp,width=3.2bp]}},
+            inputs/.style={anchor=east,inner sep=1.5bp,font=\sffamily\fontsize{9}{10}\selectfont},
+            heading/.style={anchor=west,inner sep=0pt,font=\sffamily\bfseries\fontsize{10.5}{12}\selectfont}]
+
+            \node[box] (linear) at (234,11) {\depName{prop:ground-linear}{Proposition~}{Linear ground state}};
+            \node[box] (reduction) at (71,43) {\depName{lem:ground-reduction}{Lemma~}{Scalar reduction}};
+            \node[box] (zero) at (234,43) {\depName{lem:ground-zero-response}{Lemma~}{Response at zero}};
+            \node[box] (correlation) at (391,43) {\depName{prop:ground-correlation}{Prop.~}{Strict correlation}};
+            \node[box] (fourth) at (71,75) {\depName{lem:ground-fourth-order}{Lemma~}{Fourth-order response}};
+            \node[box] (convex) at (391,75) {\depName{lem:ground-strict-convexity}{Lemma~}{Strict convexity}};
+            \node[box] (criterion) at (234,107) {\depName{lem:ground-phase-criterion}{Lemma~}{Phase criterion}};
+            \node[box] (susceptibility) at (391,107) {\depName{rmk:susceptibility-interpretation}{Remark~}{Susceptibility}};
+
+            \draw[arrow] (linear.south west) -- (reduction.north);
+            \draw[arrow] (linear.south) -- (zero.north);
+            \draw[arrow] (linear.south east) -- (correlation.north);
+            \draw[arrow] (zero.south west) -- (fourth.north);
+            \draw[arrow] (zero.south) -- (criterion.north);
+            \draw[arrow] (correlation.south) -- (convex.north);
+            \draw[arrow] (convex.south west) -- (criterion.north east);
+            \draw[arrow] (convex.south) -- (susceptibility.north);
+
+            % Each row gives the prerequisites, followed by the main-result item.
+            \newcommand{\depEntry}[5]{%
+                \node[inputs] (from) at (#1+59,#2) {#3};
+                \node[result] (to) at (#1+77,#2) {\depName{#4}{}{#5}};
+                \draw[arrow] (from.east) -- (to.west);}
+            \node[heading] at (0,136) {\depName{thm:ground-uniqueness}{Theorem~}{Uniqueness and phase transition}};
+            \depEntry{0}{156}{\depNum{prop:ground-linear}, \depNum{lem:ground-reduction}, \depNum{lem:ground-zero-response}, \depNum{lem:ground-phase-criterion}}
+                {item:ground-uniqueness}{Uniqueness}
+            \depEntry{0}{181}{\depNum{item:ground-uniqueness}, \depNum{lem:ground-reduction}, \depNum{lem:ground-strict-convexity}}
+                {item:ground-self-consistency}{Self-consistency}
+            \depEntry{0}{206}{\depNum{item:ground-uniqueness}, \depNum{prop:ground-linear}, \depNum{lem:ground-zero-response}, \depNum{lem:ground-phase-criterion}}
+                {item:ground-phase-transition}{Phase and occupation tail}
+            \depEntry{240}{156}{\depNum{prop:ground-linear}, \depNum{lem:ground-strict-convexity}, \depNum{lem:ground-phase-criterion}}
+                {item:ground-iterations}{Fixed-point iteration}
+            \depEntry{240}{181}{\depNum{item:ground-phase-transition}, \depNum{lem:ground-zero-response}, \depNum{lem:ground-fourth-order}, \depNum{lem:ground-strict-convexity}, \depNum{lem:ground-phase-criterion}}
+                {item:ground-critical-exponent}{Critical exponent}
+
+            \node[heading] at (0,236) {\depName{prop:superfluid-ground-limits}{Proposition~}{Superfluid ground-state limits}};
+            \depEntry{0}{256}{\depNum{item:ground-uniqueness}}
+                {item:model-coherent-limit}{Coherent-state limit}
+            \depEntry{240}{256}{\depNum{item:ground-uniqueness}, \depNum{item:ground-phase-transition}, \depNum{lem:ground-reduction}, \depNum{lem:ground-phase-criterion}}
+                {item:model-boundary-limit}{Mott-boundary limit}
+        \end{tikzpicture}
+        \endgroup
+        \caption{Proof dependencies in Section~\ref{sec:ground-state}.}
+        \label{fig:section2-dependencies}
+    \end{figure}
+
+    We first establish existence, positivity, and simplicity of the linear ground state for positive sources, then reduce the nonlinear variational problem to the scalar energy $e_0$. Section~\ref{sec:ground-zero-response} computes the response at zero, including the degenerate case, and the fourth-order expansion in the non-degenerate case. The main step is Section~\ref{sec:ground-correlation}: positivity on a doubled Fock space gives a strict correlation inequality, and comparison of longitudinal and transverse responses yields the strict decrease of $m_0(\alpha)/\alpha$ and strict convexity of $s\mapsto e_0(\sqrt{s})$.
 
         Section~\ref{sec:ground-nonlinear-minimizer} combines these results to prove Theorem~\ref{item:ground-uniqueness}, \ref{item:ground-self-consistency}, and~\ref{item:ground-iterations}, together with the phase criterion and strict positivity of the superfluid minimizer in Theorem~\ref{item:ground-phase-transition}. Finally, Section~\ref{sec:ground-phase-properties} begins with the occupation-tail bound $C_{U,\mu}^n/(n!)^3$ in Theorem~\ref{item:ground-phase-transition}; see Paragraph~\ref{par:ground-decay}. It then treats the limits of the superfluid ground state, order parameter, and density in Proposition~\ref{item:model-coherent-limit} and Proposition~\ref{item:model-boundary-limit}. Paragraph~\ref{par:critical-exponent-proof} proves Theorem~\ref{item:ground-critical-exponent}.
 
@@ -244,7 +306,7 @@
             = e^{-|\Lambda|\abs{\alpha}^2/2} e^{\alpha\sqrt{|\Lambda|}\,a^*(c)} \ket{0}^{\otimes\abs{\Lambda}}.
     \end{align}
 
-    \begin{proposition}[Superfluid ground state limits]
+    \begin{proposition}[Superfluid ground state limits]\label{prop:superfluid-ground-limits}
         We have the following limits for $(\varphi_0,\alpha_0,\rho_0)$ in $\ell^2\times\mbR\times\mbR$:
     \thmit{
     \item\label{item:model-coherent-limit} \textbf{Coherent state limit.} Let $\rho>0$. Then
