@@ -27,7 +27,7 @@
     }
 \end{proposition}
 
-\begin{proof}
+\begin{proof}\prooflabel{proof:ground-linear}{Proposition~\ref*{prop:ground-linear}}
 \subProof{Proof of Proposition~\ref{item:ground-linear-operator}.}
 
     Let $\varepsilon>0$ and $u\in\mcD(\mcN^2)$, Cauchy–Schwarz' and Young's inequalities give
@@ -195,7 +195,7 @@
         &d_-\coloneq V(n-1)-V(n)=U(\mu-n+1)>0
           \qquad(n\geq1).
     \end{align}
-    The atomic eigenvalue $V(n)$ is isolated and simple. As in the proof of Proposition~\ref{item:ground-linear-regularity}, the common-domain analytic family has an analytic eigenprojection near zero by \cite[Chapter~VII, \S1.3, Theorem~1.7]{KatoPerturbation}. For real $\alpha$ near zero, choose a normalized real-analytic eigenvector with $\widetilde{\varphi}_0(0)\coloneq\ket n$ and $\braket{n|\widetilde{\varphi}_0'(0)}=0$. The first-order eigenvalue shift vanishes because $\braket{n|\Phi|n}=0$. Differentiating the eigenvalue equation therefore gives
+    The atomic eigenvalue $V(n)$ is isolated and simple. As in the argument for item~\ref{item:ground-linear-regularity} (see \proofref{proof:ground-linear}), the common-domain analytic family has an analytic eigenprojection near zero by \cite[Chapter~VII, \S1.3, Theorem~1.7]{KatoPerturbation}. For real $\alpha$ near zero, choose a normalized real-analytic eigenvector with $\widetilde{\varphi}_0(0)\coloneq\ket n$ and $\braket{n|\widetilde{\varphi}_0'(0)}=0$. The first-order eigenvalue shift vanishes because $\braket{n|\Phi|n}=0$. Differentiating the eigenvalue equation therefore gives
     \begin{align*}
         \widetilde{\varphi}_0'(0)
         =\sum_{\substack{j\in\mbN\\j\neq n}}
@@ -502,7 +502,7 @@
     Consequently, the function $F(s)\coloneq e_0(\sqrt{s})$, $s\geq0$, satisfies $F''(s)>0$ for $s>0$ and is strictly convex on $[0,\infty)$.
 \end{lem}
 
-\begin{proof}
+\begin{proof}\prooflabel{proof:ground-strict-convexity}{Lemma~\ref*{lem:ground-strict-convexity}}
 \subProof{Signed response formula and convexity.}
 
     We shall establish, for $\alpha>0$,
@@ -591,7 +591,7 @@
 \end{proof}
 
 \begin{remark}[Susceptibility interpretation]\label{rmk:susceptibility-interpretation}
-    The proof identifies $\chi_0(\alpha)$ as the transverse susceptibility. At every positive source strength, the induced order parameter responds more strongly to a transverse source perturbation than to a longitudinal perturbation of the same magnitude. The transverse direction is the phase direction in the complex order-parameter plane.
+    The ratio $\chi_0(\alpha)$ equals the transverse susceptibility (see \proofref{proof:ground-strict-convexity}). At every positive source strength, the induced order parameter responds more strongly to a transverse source perturbation than to a longitudinal perturbation of the same magnitude. The transverse direction is the phase direction in the complex order-parameter plane.
 \end{remark}
 
 \subsection{Existence and uniqueness of the nonlinear minimizer}\label{sec:ground-nonlinear-minimizer}
@@ -635,7 +635,7 @@
     Thus the graph of $m_0$ crosses the identity line from above with slope less than one. By \eqref{eq:ground-energy-derivative}, the energy decreases before this intersection and increases afterwards. The intersection is therefore its unique global minimum, with $e_0''(\alpha_0)=2(1-m_0'(\alpha_0))>0$.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:ground-uniqueness}, items~\ref{item:ground-uniqueness}--\ref{item:ground-iterations}]\phantomsection\label{proof:ground-main}
+\begin{proof}[Proof of Theorem~\ref{thm:ground-uniqueness}, items~\ref{item:ground-uniqueness}--\ref{item:ground-iterations}]\prooflabel{proof:ground-main}{Theorem~\ref*{item:ground-uniqueness}--\ref*{item:ground-iterations}}
 \subProof{Proof of Theorem~\ref{item:ground-uniqueness}.}
 
     Lemma~\ref{lem:ground-phase-criterion} gives a unique minimizing order parameter $\alpha_0\geq0$.
@@ -652,7 +652,7 @@
 
 \subProof{Proof of Theorem~\ref{item:ground-phase-transition}.}
 
-    We prove the phase criterion here and the occupation bound in Paragraph~\ref{par:ground-decay}.
+    We prove the phase criterion here. For the occupation bound, see \proofref{proof:ground-occupation}.
 
     To recover the stated phase boundary, suppose first that $\mu<0$. Formula~\eqref{eq:ground-zero-response} gives
     \begin{align*}
@@ -674,7 +674,7 @@
     If $\mu\in\mbN$, Lemma~\ref{lem:ground-phase-criterion} gives
     $\alpha_0>0$, while $1/U_c=0<1/U$.
     Thus $1/U\leq1/U_c$ is precisely the condition $\alpha_0=0$,
-    including the phase boundary. The Mott and superfluid states have the positivity properties established in the uniqueness argument. The occupation bound is proved in Paragraph~\ref{par:ground-decay}.
+    including the phase boundary. The Mott and superfluid states have the positivity properties established in the uniqueness argument.
 
 \subProof{Proof of Theorem~\ref{item:ground-iterations}.}
 
@@ -690,9 +690,9 @@
 
 \subsection{Phase diagram properties}\label{sec:ground-phase-properties}
 
-\paragraph{Decay in the occupation number}\label{par:ground-decay}
+\paragraph{Decay in the occupation number}
 
-\begin{proof}[Proof of Theorem~\ref{item:ground-phase-transition}]\phantomsection\label{proof:ground-occupation}
+\begin{proof}[Proof of Theorem~\ref{item:ground-phase-transition}]\prooflabel{proof:ground-occupation}{Theorem~\ref*{item:ground-phase-transition}}
     We prove the occupation bound. The phase criterion was established in Section~\ref{sec:ground-nonlinear-minimizer}.
     For the normalized nonnegative minimizer $\varphi_0$, set
     \begin{align*}
@@ -701,7 +701,7 @@
     \end{align*}
     In the Mott phase, $\varphi_0=\ket{\ceil{\mu}_+}$, so $T_n=0$ for $n>\ceil{\mu}_+$. For $0\leq n\leq\ceil{\mu}_+$, the bound $n!\leq(1+\ceil{\mu}_+)^n$ gives the asserted estimate with $C_{U,\mu}\coloneq(1+\ceil{\mu}_+)^3$.
 
-    In the superfluid phase, $\alpha_0>0$ and $\varphi_0>0$ by Theorem~\ref{item:ground-uniqueness} and~\ref{item:ground-phase-transition}, as proved in Section~\ref{sec:ground-nonlinear-minimizer}. Since $V(n)$ grows quadratically whereas the source term grows as $\sqrt n$, there is a finite integer $M\geq1$ such that
+    In the superfluid phase, $\alpha_0>0$ and $\varphi_0>0$ by Theorem~\ref{item:ground-uniqueness} and~\ref{item:ground-phase-transition} (see \proofref{proof:ground-main}). Since $V(n)$ grows quadratically whereas the source term grows as $\sqrt n$, there is a finite integer $M\geq1$ such that
     \begin{align}\label{eq:ground-tail-threshold}
         V(n)-\widetilde e_0(\alpha_0)
         -\alpha_0(\sqrt n+\sqrt{n+1})
@@ -747,9 +747,9 @@
     This proves \eqref{eq:ground-tail-recurrence} for $m\geq M$. For $0\leq m<M$, it follows from $T_{m+1}\leq T_m$ and $C_{U,\mu}/(m+1)^3\geq1$.
 \end{proof}
 
-\paragraph{Coherent-state limit}\label{par:model-coherent-limit-proof}
+\paragraph{Coherent-state limit}
 
-    \begin{proof}[Proof of Proposition~\ref{item:model-coherent-limit}]\phantomsection\label{proof:model-coherent-limit}
+    \begin{proof}[Proof of Proposition~\ref{item:model-coherent-limit}]\prooflabel{proof:model-coherent-limit}{Proposition~\ref*{item:model-coherent-limit}}
 \subProof{Compactness under a uniform number-moment bound.}
 
         We first give an argument also used in the boundary limit. Let $(v_j)_{j\geq1}\subset\mcD$ satisfy $\norm{\mcN v_j}_{\ell^2}\leq B<\infty$ for all $j$. Then
@@ -891,9 +891,9 @@
         \end{align*}
     \end{proof}
 
-\paragraph{Limits at the phase boundary}\label{par:ground-boundary-limits}
+\paragraph{Limits at the phase boundary}
 
-\begin{proof}[Proof of Proposition~\ref{item:model-boundary-limit}]\phantomsection\label{proof:model-boundary-limit}
+\begin{proof}[Proof of Proposition~\ref{item:model-boundary-limit}]\prooflabel{proof:model-boundary-limit}{Proposition~\ref*{item:model-boundary-limit}}
 \subProof{Compactness and the limiting variational problem.}
 
     Fix $\mu\in\mbR$ and define the interaction-independent potential
@@ -961,9 +961,9 @@
     therefore give the asserted limits for the whole family.
 \end{proof}
 
-\paragraph{Critical exponent}\label{par:critical-exponent-proof}
+\paragraph{Critical exponent}
 
-\begin{proof}[Proof of Theorem~\ref{item:ground-critical-exponent}]\phantomsection\label{proof:ground-critical-exponent}
+\begin{proof}[Proof of Theorem~\ref{item:ground-critical-exponent}]\prooflabel{proof:ground-critical-exponent}{Theorem~\ref*{item:ground-critical-exponent}}
     Fix $\mu_c\in\mbR\setminus\mbN$ and let $U_c\in(0,\infty)$ be the critical value defined in Theorem~\ref{item:ground-phase-transition}.
     Formula~\eqref{eq:ground-zero-response} gives $m_0'(0)=1$ at $(U_c,\mu_c)$.
     For parameters near this point, set

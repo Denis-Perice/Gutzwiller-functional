@@ -59,6 +59,14 @@
     allcolors=myBlue
 }
 
+\newcommand{\prooflabel}[2]{%
+    \phantomsection
+    \begingroup
+        \def\@currentlabelname{Proof of #2}%
+        \label{#1}%
+    \endgroup}
+\newcommand{\proofref}[1]{\nameref{#1}}
+
 \bibliographystyle{abbrv}
 
 % Upright remarks with a closing diamond; retain the existing headings and numbering.
