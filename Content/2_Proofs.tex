@@ -73,24 +73,29 @@
  
 \subProof{Proof of Proposition~\ref{item:ground-linear-positivity}.}
 
-    For $\alpha>0$, let $\varphi$ be a normalized ground eigenvector of $\widetilde h(\alpha)$ and write
+    For $\alpha>0$, let $\widetilde{\varphi}$ be a normalized ground eigenvector of $\widetilde{h}(\alpha)$ and write
     \begin{align*}
-        \varphi=\sum_{n\geq0}\varphi_n\ket{n}, \quad \text{ with }\varphi_n\coloneq\braket{n \mid \varphi},
+        \widetilde{\varphi}=\sum_{n\geq0}\widetilde{\varphi}_n\ket{n},
+        \qquad \widetilde{\varphi}_n\coloneq\braket{n\mid\widetilde{\varphi}}.
     \end{align*}
-    and set $\abs{\varphi}\coloneq\sum\limits_{n\geq0}\abs{\varphi_n}\ket{n}$ \todo{replace $\phi$ by $\widetilde{\varphi}$}
-    
-    Replacing $\varphi$ by $\abs{\varphi}$ leaves the diagonal terms unchanged and cannot increase the form of $\widetilde{h}(\alpha)$ \todo{write detailed estimate :
+    Consider $\abs{\widetilde{\varphi}}\coloneq\sum\limits_{n\geq0}\abs{\widetilde{\varphi}_n}\ket{n} \in \mcD(\mcN^2)$, also normalized. We obtain
     \begin{align*}
-        \braket{\varphi, \widetilde{h}(\alpha) \varphi} = \cdots \ge \braket{\abs{\varphi}, \widetilde{h}(\alpha) \abs{\varphi}}
+        \scp{\widetilde{\varphi}}{\widetilde{h}(\alpha)\widetilde{\varphi}}
+        &=\sum_{n\geq0}V(n)\abs{\widetilde{\varphi}_n}^2
+          -2\alpha\sum_{n\geq0}\sqrt{n+1}\,\Re\bigl(\overline{\widetilde{\varphi}_n}\,\widetilde{\varphi}_{n+1}\bigr)\\
+        &\geq\sum_{n\geq0}V(n)\abs{\widetilde{\varphi}_n}^2
+          -2\alpha\sum_{n\geq0}\sqrt{n+1}\,\abs{\widetilde{\varphi}_n}\abs{\widetilde{\varphi}_{n+1}}
+        =\scp{\abs{\widetilde{\varphi}}}{\widetilde{h}(\alpha)\abs{\widetilde{\varphi}}}.
     \end{align*}
-    }
-    So $\abs{\varphi}$ is also a ground eigenvector. \todo{keep $\abs{\varphi$} for the rest of the proof point} Relabel it as $\varphi$, so that $\varphi_n\geq0$ for every $n\in\mbN$. Its coefficients satisfy
-    \begin{align}
-        \bigl(V(n)-\widetilde{e}_0(\alpha)\bigr)\varphi_n
-        =\alpha\bigl(\sqrt{n}\,\varphi_{n-1}+\sqrt{n+1}\,\varphi_{n+1}\bigr),
+    So $\abs{\widetilde{\varphi}}$ is a ground eigenvector. Its eigenvalue equation reads
+    \begin{align} \label{eq:EL-ground-state}
+        \bigl(V(n)-\widetilde{e}_0(\alpha)\bigr)\abs{\widetilde{\varphi}_n}
+        =\alpha\bigl(\sqrt{n}\,\abs{\widetilde{\varphi}_{n-1}}+\sqrt{n+1}\,\abs{\widetilde{\varphi}_{n+1}}\bigr),
         \qquad n\geq0,
     \end{align}
-    with $\varphi_{-1}\coloneq0$. A zero coefficient would force its neighbors, and then all coefficients, to vanish. Every coefficient is therefore positive. The same recurrence determines any eigenvector from its zeroth coefficient, proving simplicity.
+    with $\widetilde{\varphi}_{-1}\coloneq0$. If a coefficient vanishes, the nonnegative terms on the right force each neighboring coefficient to vanish and induction contradicts normalization. Thus $\abs{\widetilde{\varphi}} > 0$.
+
+    \eqref{eq:EL-ground-state} also proves that every ground state occupation coefficient is determined by the vacuum ($n=0$) coefficient. The ground eigenspace is therefore one-dimensional, and $\abs{\widetilde{\varphi}}$ is its unique normalized strictly positive eigenvector.
 
     \subProof{Proof of Proposition~\ref{item:ground-linear-regularity}.}
 
