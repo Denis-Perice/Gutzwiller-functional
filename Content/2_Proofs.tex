@@ -777,10 +777,10 @@
         $\varphi_0(U),\rho_0(U),\alpha_0(U)$ to display this dependence.
 
         For $\varphi\in\mcD$, set
-        \begin{align*}
+        \begin{align}\label{eq:model-coherent-defect}
             D_\varphi\coloneq\rho_\varphi-\abs{\alpha_\varphi}^2
               =\norm{(a-\alpha_\varphi)\varphi}_{\ell^2}^2\geq0.
-        \end{align*}
+        \end{align}
         Substitution of $\mu=-1/U+\rho$ into \eqref{eq:model-functional} gives
         \begin{align}\label{eq:model-coherent-energy}
             E_0(\varphi)
@@ -871,6 +871,7 @@
         to zero has a subsequence with this same limit, so the whole family
         converges in $\ell^2$. Equation~\eqref{eq:ground-moment-interpolation} gives
         $\rho_0\to\rho$ and $\alpha_0\to\sqrt\rho$.
+        Since $\rho>0$, the density is positive for all sufficiently small $U>0$, and division gives $\alpha_0^2/\rho_0\to1$.
         
 \subProof{Finite-product coherent identity.}
 
@@ -896,7 +897,7 @@
 \begin{proof}[Proof of Proposition~\ref{item:model-boundary-limit}]\prooflabel{proof:model-boundary-limit}{Proposition~\ref*{item:model-boundary-limit}}
 \subProof{Compactness and the limiting variational problem.}
 
-    Fix $\mu\in\mbR$ and define the interaction-independent potential
+    Fix $\mu>0$ and define the interaction-independent potential
     \begin{align*}
         W(n)\coloneq\frac{V(n)}U=\frac12n(n-1-2\mu),\qquad n\in\mbN.
     \end{align*}
@@ -927,12 +928,12 @@
 
     If $\mu\notin\mbN$, then $U_c<\infty$ and $\psi$ is therefore
     the nonnegative minimizer at $(U_c,\mu)$ by \eqref{eq:ground-boundary-variational}. Lemmas~\ref{lem:ground-phase-criterion} and~\ref{lem:ground-reduction} give
-    $\psi=\ket{\ceil{\mu}_+}$, $\alpha_\psi=0$, and
-    $\rho_\psi=\ceil{\mu}_+$. This includes $\mu<0$, where the limiting state is the vacuum and both observables vanish.
+    $\psi=\ket{\ceil{\mu}}$, $\alpha_\psi=0$, and
+    $\rho_\psi=\ceil{\mu}$. Since the limiting density $\ceil{\mu}$ is positive, \eqref{eq:ground-moment-observables} gives $\alpha_0^2/\rho_0\to0$.
 
 \subProof{Degenerate atomic limit.}
 
-    If $\mu\in\mbN$, then $1/U_c=0$ and \eqref{eq:ground-boundary-variational}
+    If $\mu\in\mbN\setminus\{0\}$, then $1/U_c=0$ and \eqref{eq:ground-boundary-variational}
     implies that $\psi$ is supported on $\{\mu,\mu+1\}$.
     To determine its two coefficients, use the trial state
     \begin{align*}
@@ -955,10 +956,97 @@
     \begin{align*}
         \rho_\psi=\mu c^2+(\mu+1)d^2=\mu+\frac12.
     \end{align*}
-    This proves the stated integer limits.
+    The limiting density $\mu+1/2$ is positive, so \eqref{eq:ground-moment-observables} gives
+    \begin{align*}
+        \frac{\alpha_0^2}{\rho_0}
+        \cvgto_{\frac1U\downarrow0}
+        \frac{(\mu+1)/4}{\mu+1/2}
+        =\frac{\mu+1}{4\mu+2}.
+    \end{align*}
+    This proves all four stated integer limits.
     In either case every convergent subsequence has the same limit.
     Precompactness and convergence of the order parameters and densities
     therefore give the asserted limits for the whole family.
+\end{proof}
+
+\paragraph{Low-density limit}
+
+\begin{proof}[Proof of Proposition~\ref{item:model-low-density-limit}]\prooflabel{proof:model-low-density-limit}{Proposition~\ref*{item:model-low-density-limit}}
+    Fix $U>0$ and put $b\coloneq\mu+1/U\downarrow0$. Substituting $\rho=b>0$ in the pointwise comparison \eqref{eq:model-coherent-comparison} gives
+    \begin{align}\label{eq:model-vacuum-comparison}
+        D_{\varphi_0}+\frac U2\braket{\varphi_0,\mcN(\mcN-1)\varphi_0}
+        \leq Ub\rho_0-\frac U2b^2.
+    \end{align}
+    Its nonnegative left-hand side implies $\rho_0>0$, so division yields
+    $0\leq1-\alpha_0^2/\rho_0=D_{\varphi_0}/\rho_0\leq Ub\to0$.
+
+    The moment bound \eqref{eq:model-coherent-bounds}, with $\rho=b$, gives $\norm{\mcN\varphi_0}_{\ell^2}\leq2b+1$. Thus \eqref{eq:ground-moment-tail}--\eqref{eq:ground-moment-observables} give convergent subsequences with normalized nonnegative limits $\psi\in\mcD$ and converging densities and order parameters. By \eqref{eq:model-vacuum-comparison} and lower semicontinuity, $D_\psi=0$ and $\braket{\psi,\mcN(\mcN-1)\psi}=0$. Hence $\psi=c_0\ket0+c_1\ket1$, where $c_0,c_1\geq0$ and $c_0^2+c_1^2=1$. Since $D_\psi=c_1^2-c_0^2c_1^2=c_1^4$, necessarily $\psi=\ket0$. Every subsequential limit is therefore the vacuum, proving all the asserted limits.
+\end{proof}
+
+\paragraph{Large-density limit}
+
+\begin{proof}[Proof of Proposition~\ref{item:model-large-density-limit}]\prooflabel{proof:model-large-density-limit}{Proposition~\ref*{item:model-large-density-limit}}
+    Put $b\coloneq\mu+1/U\to\infty$, $t\coloneq b+1/2$, and $\sigma\coloneq\norm{(\mcN-\rho_0)\varphi_0}_{\ell^2}$.
+
+\subProof{Density and weak convergence.}
+    Substituting $\rho=b$ in \eqref{eq:model-coherent-comparison} and using $\norm{\mcN\varphi_0}_{\ell^2}^2=\rho_0^2+\sigma^2$ gives
+    \begin{align}\label{eq:model-large-density-comparison}
+        (\rho_0-b)^2+\sigma^2+\frac{2D_{\varphi_0}}U\leq\rho_0.
+    \end{align}
+    For $b>0$, this inequality gives $\rho_0>0$. Also $|\rho_0-b|\leq\sqrt{\rho_0}\leq\sqrt b+1$, so $\rho_0\sim b\sim t$. For fixed $K\in\mbN$ and $\rho_0>K$, \eqref{eq:model-large-density-comparison} yields
+    \begin{align*}
+        \norm{\mathds{1}_{\mcN\leq K}\varphi_0}_{\ell^2}^2
+        \leq\frac{\sigma^2}{(\rho_0-K)^2}
+        \leq\frac{\rho_0}{(\rho_0-K)^2}\cvgto_{b\to\infty}0.
+    \end{align*}
+    Normalization and density of finite sums of number states give $\varphi_0\rightharpoonup0$.
+
+\subProof{Sufficiency for complete condensation.}
+    Suppose $U/t\to0$. By \eqref{eq:model-functional} and \eqref{eq:model-coherent-defect}, $\varphi_0$ minimizes
+    \begin{align}\label{eq:model-large-density-shift}
+        E_0(\varphi)+\frac U2t^2
+        =D_\varphi+\frac U2\norm{(\mcN-t)\varphi}_{\ell^2}^2,
+        \qquad \varphi\in\mcD.
+    \end{align}
+    Fix an integer $L\geq1$ and put $m\coloneq\floor{t+1/2}$. Eventually $m\geq L$, and the normalized packet $\eta_L\coloneq(2L+1)^{-1/2}\sum_{n=m-L}^{m+L}\ket n$ satisfies
+    \begin{align}\label{eq:model-large-density-packet}
+        &\rho_{\eta_L}=m,\qquad
+        \alpha_{\eta_L}=\frac{\sum_{n=m-L+1}^{m+L}\sqrt n}{2L+1},\qquad
+        \frac{\alpha_{\eta_L}^2}t\cvgto_{b\to\infty}\left(\frac{2L}{2L+1}\right)^2,\notag\\
+        &\norm{(\mcN-t)\eta_L}_{\ell^2}^2
+        =\frac{L(L+1)}3+(m-t)^2\leq(L+1)^2.
+    \end{align}
+    By \eqref{eq:model-coherent-defect}, \eqref{eq:model-large-density-packet} and $m/t\to1$, minimality in \eqref{eq:model-large-density-shift} gives
+    \begin{align*}
+        0\leq\limsup_{b\to\infty}\frac{D_{\varphi_0}}t
+        \leq\lim_{b\to\infty}\left(\frac{D_{\eta_L}}t+\frac{U(L+1)^2}{2t}\right)
+        =1-\left(\frac{2L}{2L+1}\right)^2.
+    \end{align*}
+    Sending $L\to\infty$ gives $D_{\varphi_0}/t\to0$. Since $\rho_0/t\to1$ by \eqref{eq:model-large-density-comparison}, this proves $\alpha_0^2/\rho_0\to1$, and in particular eventual superfluidity.
+
+\subProof{Necessity and lobe scaling.}
+    Suppose $\alpha_0^2/\rho_0\to1$ and take a subsequence with $U/t\geq c>0$. Testing \eqref{eq:model-large-density-shift} with $\ket m$, $m=\floor{t+1/2}$, gives
+    \begin{align}\label{eq:model-large-density-variance}
+        \sigma^2\leq\norm{(\mcN-t)\varphi_0}_{\ell^2}^2
+        \leq\frac{2m}U+\frac14\leq\frac3c+\frac14,\qquad t\geq1.
+    \end{align}
+    Finite occupation cutoffs converge in the graph norm of $\mcN$, hence also after applying $a,a^*$. The identity $[\mcN,a]=-a$ on finite sums therefore gives, as a form identity for $\varphi_0\in\mcD$,
+    \begin{align}\label{eq:model-large-density-commutator}
+        -\alpha_0
+        =\scp{(\mcN-\rho_0)\varphi_0}{(a-\alpha_0)\varphi_0}
+          -\scp{(a^*-\alpha_0)\varphi_0}{(\mcN-\rho_0)\varphi_0}.
+    \end{align}
+    The two centered source norms are $\sqrt{D_{\varphi_0}}$ and $\sqrt{D_{\varphi_0}+1}$. Cauchy--Schwarz in \eqref{eq:model-large-density-commutator} and \eqref{eq:model-large-density-variance} yield
+    \begin{align*}
+        \frac{\alpha_0}{\sqrt{\rho_0}}
+        \leq\sqrt{\frac3c+\frac14}
+        \left(\sqrt{\frac{D_{\varphi_0}}{\rho_0}}
+            +\sqrt{\frac{D_{\varphi_0}+1}{\rho_0}}\right)
+        \cvgto_{b\to\infty}0.
+    \end{align*}
+    Here $\rho_0\to\infty$ by \eqref{eq:model-large-density-comparison}, while $D_{\varphi_0}/\rho_0\to0$ by assumption. This contradicts $\alpha_0/\sqrt{\rho_0}\to1$. Thus $U/t\to0$, equivalently $U/b\to0$.
+
+    For $\mu\to\infty$, the identity $U/(\mu+1/U)=1/(\mu/U+1/U^2)$ shows that the criterion is $\mu/U\to\infty$: on any subsequence where $\mu/U$ is bounded, $U\to\infty$ and the denominator stays bounded. By \eqref{eq:lobes}, Mott lobes satisfy $1/U\leq1/(4\ceil\mu)$. Thus $U=\mu\to\infty$ is superfluid but fails the complete-condensation criterion.
 \end{proof}
 
 \paragraph{Critical exponent}

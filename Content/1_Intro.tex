@@ -201,20 +201,24 @@
             \depEntry{240}{181}{\depNum{item:ground-phase-transition}, \depNum{lem:ground-zero-response}, \depNum{lem:ground-fourth-order}, \depNum{lem:ground-strict-convexity}, \depNum{lem:ground-phase-criterion}}
                 {item:ground-critical-exponent}{Critical exponent}
 
-            \node[heading] at (0,236) {\depName{prop:superfluid-ground-limits}{Proposition~}{Superfluid ground-state limits}};
+            \node[heading] at (0,236) {\depName{prop:superfluid-ground-limits}{Proposition~}{Ground-state limits}};
             \depEntry{0}{256}{\depNum{item:ground-uniqueness}}
                 {item:model-coherent-limit}{Coherent-state limit}
-            \depEntry{240}{256}{\depNum{item:ground-uniqueness}, \depNum{item:ground-phase-transition}, \depNum{lem:ground-reduction}, \depNum{lem:ground-phase-criterion}}
-                {item:model-boundary-limit}{Mott-boundary limit}
+            \depEntry{240}{256}{\depNum{item:ground-uniqueness}, \depNum{item:ground-phase-transition}, \depNum{item:model-coherent-limit}, \depNum{lem:ground-reduction}, \depNum{lem:ground-phase-criterion}}
+                {item:model-boundary-limit}{Mott boundary ($\mu>0$)}
+            \depEntry{0}{281}{\depNum{item:ground-uniqueness}, \depNum{item:model-coherent-limit}}
+                {item:model-low-density-limit}{Low-density limit}
+            \depEntry{240}{281}{\depNum{item:ground-uniqueness}, \depNum{item:model-coherent-limit}}
+                {item:model-large-density-limit}{Large-density limit}
         \end{tikzpicture}
         \endgroup
-        \caption{Proof dependencies in Section~\ref{sec:ground-state}.}
+        \caption{Proof dependencies in Section~\ref{sec:ground-state}. The proof of \ref{item:model-boundary-limit} uses the compactness argument from \ref{item:model-coherent-limit}. The proofs of \ref{item:model-low-density-limit} and \ref{item:model-large-density-limit} use its coherent-state comparison.}
         \label{fig:section2-dependencies}
     \end{figure}
 
     We first establish existence, positivity, and simplicity of the linear ground state for positive sources, then reduce the nonlinear variational problem to the scalar energy $e_0$. Section~\ref{sec:ground-zero-response} computes the response at zero, including the degenerate case, and the fourth-order expansion in the non-degenerate case. The main step is Section~\ref{sec:ground-correlation}: positivity on a doubled Fock space gives a strict correlation inequality, and comparison of longitudinal and transverse responses yields the strict decrease of $m_0(\alpha)/\alpha$ and strict convexity of $s\mapsto e_0(\sqrt{s})$.
 
-        Section~\ref{sec:ground-nonlinear-minimizer} combines these results to prove Theorem~\ref{item:ground-uniqueness}, \ref{item:ground-self-consistency}, and~\ref{item:ground-iterations}, together with the phase criterion and strict positivity of the superfluid minimizer in Theorem~\ref{item:ground-phase-transition}. Finally, Section~\ref{sec:ground-phase-properties} begins with the occupation-tail bound $C_{U,\mu}^n/(n!)^3$ (see \proofref{proof:ground-occupation}). It then treats the limits of the superfluid ground state, order parameter, and density in Proposition~\ref{item:model-coherent-limit} and Proposition~\ref{item:model-boundary-limit}. It ends with the critical exponent (see \proofref{proof:ground-critical-exponent}).
+        Section~\ref{sec:ground-nonlinear-minimizer} combines these results to prove Theorem~\ref{item:ground-uniqueness}, \ref{item:ground-self-consistency}, and~\ref{item:ground-iterations}, together with the phase criterion and strict positivity of the superfluid minimizer in Theorem~\ref{item:ground-phase-transition}. Finally, Section~\ref{sec:ground-phase-properties} begins with the occupation-tail bound $C_{U,\mu}^n/(n!)^3$ (see \proofref{proof:ground-occupation}). It then treats the ground-state, order-parameter, density and condensate-fraction limits in Proposition~\ref{prop:superfluid-ground-limits}, including the low- and large-density limits and the criterion for complete condensation. It ends with the critical exponent (see \proofref{proof:ground-critical-exponent}).
 
         Perturbation theory at $\alpha = 0$ identifies the local stability threshold of the Mott state, but does not by itself determine the global minimizer. The strict decrease of $\chi_0(\alpha)=m_0(\alpha)/\alpha$ implies that there is at most one positive self-consistent solution and, for $\mu\notin\mbN$, makes the local condition $m_0'(0)\leq1$ an exact characterization of the Mott phase; see Lemma~\ref{lem:ground-phase-criterion}. For $\mu\in\mbN$, the positive-source response has a nonzero limit at zero and the ground state is superfluid for every finite $U>0$. This gives a rigorous determination of the entire zero-temperature mean-field phase diagram, including its boundary.
         
@@ -229,6 +233,8 @@
         \emph{Infinite-range hopping.} Bru and Dorlas \cite{BD03} derive an exact variational formula for the pressure of the infinite-range-hopping Bose--Hubbard model. Their uniqueness argument for the positive finite-temperature solution assumes concavity of the source response; here, at zero temperature, the weaker strict decrease of $m_0(\alpha)/\alpha$ suffices.
 
         \emph{Rigorous lattice phase transitions.} Aizenman et al.\ \cite{AizenmanEtAl2004} prove condensation and a Mott regime for a hard-core lattice gas with a periodic potential; Fernández et al.\ \cite{FernandezFrohlichUeltschi2006} locate Mott and non-Mott regions perturbatively in a related hard-core model. These results concern spatially correlated lattice systems, whereas we analyze the one-site variational problem.
+
+        \emph{Bose--Einstein condensation.} Penrose and Onsager characterize condensation by a macroscopic eigenvalue of the one-particle density matrix \cite{PenroseOnsager1956}. It was observed in trapped rubidium and sodium gases in 1995 \cite{AndersonEtAl1995,DavisEtAl1995}. Lieb and Seiringer prove complete ground-state condensation for a trapped dilute gas in the Gross--Pitaevskii limit \cite{LiebSeiringer2002}. For the three-dimensional continuum hard-sphere gas at sufficiently small fixed density and fixed exclusion distance, recent preprints by OpenAI establish a positive thermodynamic constant-mode fraction in every ground state \cite[Theorem~1.1]{OpenAIHardSpheresGround2026} and in the canonical Gibbs state at some positive temperature independent of the volume \cite[Theorem~1.1]{OpenAIHardSpheresThermal2026}.
 
 \subsection{Context}
 
@@ -303,7 +309,7 @@
             \label{fig:condensate-fraction}
         \end{minipage}
     \end{figure}
-    The condensate fraction shown in Figure~\ref{fig:condensate-fraction} converges to in some limits of Proposition~\ref{prop:superfluid-ground-limits} below. For $\alpha\in\mbC$, define the coherent state
+    The condensate fraction shown in Figure~\ref{fig:condensate-fraction} converges to $1$ in some limits of Proposition~\ref{prop:superfluid-ground-limits} below. For $\alpha\in\mbC$, define the coherent state
     \begin{align}\label{eq:coh-state}
         &\varphi_{coh}(\alpha)\coloneq e^{-\abs{\alpha}^2/2}
             e^{\alpha a^*}\ket0.
@@ -318,7 +324,7 @@
             = e^{-|\Lambda|\abs{\alpha}^2/2} e^{\alpha\sqrt{|\Lambda|}\,a^*(c)} \ket{0}^{\otimes\abs{\Lambda}}.
     \end{align}
 
-    \begin{proposition}[Superfluid ground state limits]\label{prop:superfluid-ground-limits}
+    \begin{proposition}[Ground-state limits]\label{prop:superfluid-ground-limits}
         \leavevmode
     \thmit{
     \item\label{item:model-coherent-limit} \textbf{Coherent state limit.} Let $\rho>0$. Then
@@ -326,31 +332,34 @@
             \prth{\varphi_0, \alpha_0, \rho_0, \frac{\alpha_0^2}{\rho_0}} \cvgto_{\substack{U\downarrow0\\ \mu = -\frac1U+\rho}} \left(\varphi_{coh}(\sqrt{\rho}), \sqrt{\rho}, \rho, 1\right).
         \end{align*}
     \item\label{item:model-boundary-limit} \textbf{Mott state limit.}
-        Let $\mu \in \mbR$, with $U_c$ as in Theorem~\ref{item:ground-phase-transition}. Then
+        Let $\mu>0$, with $U_c$ as in Theorem~\ref{item:ground-phase-transition}. Approaching from the superfluid side,
         \begin{align*}
             \prth{\varphi_0, \alpha_0, \rho_0, \frac{\alpha_0^2}{\rho_0}} \cvgto_{\frac1U\downarrow\frac1{U_c}}
             \begin{cases}
-                \left(\ket{\ceil{\mu}_+},0,\ceil{\mu}_+,0\right),&\mu\notin\mbN,\\[1mm]
+                \left(\ket{\ceil{\mu}},0,\ceil{\mu},0\right),&\mu\notin\mbN,\\[1mm]
                 \left(\dfrac{\ket{\mu}+\ket{\mu+1}}{\sqrt2},
                   \dfrac{\sqrt{\mu+1}}2,\mu+\dfrac12, \dfrac{\mu+1}{4\mu + 2}\right),&\mu\in\mbN.
             \end{cases}
         \end{align*}
-    \item \textbf{Low density limit.}
+    \item\label{item:model-low-density-limit} \textbf{Low density limit.}
         Let $U > 0$,
         \begin{align*}
             \left(\varphi_0,\alpha_0,\rho_0,\frac{\alpha_0^2}{\rho_0}\right)\xrightarrow[\mu\downarrow-1/U]{}\bigl(\lvert0\rangle,0,0,1\bigr).
         \end{align*}
-    \item \textbf{Large density limit.}
+    \item\label{item:model-large-density-limit} \textbf{Large density limit.}
         Along every path such that \(\mu+1/U\to+\infty\),
         \begin{align*}
-            \rho_0\sim\mu+\frac1U, \qquad
-            \varphi_0\rightharpoonup0\quad\text{weakly in }\ell^2, \qquad
-            \frac{\alpha_0^2}{\rho_0}\longrightarrow1 \quad\Longleftrightarrow\quad \frac{U}{\mu+1/U}\longrightarrow0.
+            &\rho_0\sim\mu+\frac1U, \qquad
+            \varphi_0\rightharpoonup0\quad\text{weakly in }\ell^2,\\
+            &\frac{\alpha_0^2}{\rho_0}\longrightarrow1 \quad\Longleftrightarrow\quad \frac{U}{\mu+1/U}\longrightarrow0.
         \end{align*}
     }
     \end{proposition}
 
-    See \proofref{proof:model-coherent-limit} and \proofref{proof:model-boundary-limit}.
+    See \proofref{proof:model-coherent-limit}, \proofref{proof:model-boundary-limit}, \proofref{proof:model-low-density-limit} and \proofref{proof:model-large-density-limit}.
+
+    For $\mu\to\infty$, Proposition~\ref{item:model-large-density-limit} identifies $\mu/U\to\infty$ as the criterion for complete condensation, whereas the Mott lobes lie at $1/U=\mathcal O(1/\mu)$ by \eqref{eq:lobes}. Eventual superfluidity alone is a weaker condition.
+
 
     Theorem~\ref{item:ground-critical-exponent} gives the critical exponent
     of $\alpha_0$ at strict crossings of the phase boundary,
