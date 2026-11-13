@@ -217,6 +217,18 @@
         Section~\ref{sec:ground-nonlinear-minimizer} combines these results to prove Theorem~\ref{item:ground-uniqueness}, \ref{item:ground-self-consistency}, and~\ref{item:ground-iterations}, together with the phase criterion and strict positivity of the superfluid minimizer in Theorem~\ref{item:ground-phase-transition}. Finally, Section~\ref{sec:ground-phase-properties} begins with the occupation-tail bound $C_{U,\mu}^n/(n!)^3$ (see \proofref{proof:ground-occupation}). It then treats the limits of the superfluid ground state, order parameter, and density in Proposition~\ref{item:model-coherent-limit} and Proposition~\ref{item:model-boundary-limit}. It ends with the critical exponent (see \proofref{proof:ground-critical-exponent}).
 
         Perturbation theory at $\alpha = 0$ identifies the local stability threshold of the Mott state, but does not by itself determine the global minimizer. The strict decrease of $\chi_0(\alpha)=m_0(\alpha)/\alpha$ implies that there is at most one positive self-consistent solution and, for $\mu\notin\mbN$, makes the local condition $m_0'(0)\leq1$ an exact characterization of the Mott phase; see Lemma~\ref{lem:ground-phase-criterion}. For $\mu\in\mbN$, the positive-source response has a nonzero limit at zero and the ground state is superfluid for every finite $U>0$. This gives a rigorous determination of the entire zero-temperature mean-field phase diagram, including its boundary.
+        
+\paragraph{Literature review.}
+
+        \emph{Mean-field phase diagram.} Fisher et al.\ \cite{PhysRevB.40.546}, Rokhsar and Kotliar \cite{Rokhsar_Kotliar_1991}, and van Oosten et al.\ \cite{vanOosten2001} develop the mean-field and Gutzwiller descriptions of the Mott--superfluid transition. We establish global uniqueness of the minimizer of the corresponding one-site functional and justify its phase boundary.
+
+        \emph{Optical-lattice realization.} Jaksch et al.\ \cite{Jaksch1998} connect ultracold atoms in optical lattices to a tunable Bose--Hubbard Hamiltonian, and Greiner et al.\ \cite{Greiner2002} observe the superfluid--Mott-insulator transition.
+
+        \emph{Lattice effects and fluctuations.} Strong-coupling expansions \cite{FreericksMonien1996}, the review \cite{Krutitsky2016}, and the recent strong-coupling random-phase approximation \cite{DupuisBhatejaRancon2025} study lattice phase diagrams, excitations, and critical behavior. Our theorem concerns the static one-site functional; it does not identify the exact phase boundary at fixed finite lattice dimension.
+
+        \emph{Infinite-range hopping.} Bru and Dorlas \cite{BD03} derive an exact variational formula for the pressure of the infinite-range-hopping Bose--Hubbard model. Their uniqueness argument for the positive finite-temperature solution assumes concavity of the source response; here, at zero temperature, the weaker strict decrease of $m_0(\alpha)/\alpha$ suffices.
+
+        \emph{Rigorous lattice phase transitions.} Aizenman et al.\ \cite{AizenmanEtAl2004} prove condensation and a Mott regime for a hard-core lattice gas with a periodic potential; Fernández et al.\ \cite{FernandezFrohlichUeltschi2006} locate Mott and non-Mott regions perturbatively in a related hard-core model. These results concern spatially correlated lattice systems, whereas we analyze the one-site variational problem.
 
 \subsection{Context}
 
@@ -387,16 +399,3 @@
             \label{fig:response-energy}
         \end{minipage}
     \end{figure}
-
-\paragraph{Literature review.}
-
-        \emph{Mean-field phase diagram.} Fisher et al.\ \cite{PhysRevB.40.546}, Rokhsar and Kotliar \cite{Rokhsar_Kotliar_1991}, and van Oosten et al.\ \cite{vanOosten2001} develop the mean-field and Gutzwiller descriptions of the Mott--superfluid transition. We establish global uniqueness of the minimizer of the corresponding one-site functional and justify its phase boundary.
-
-        \emph{Optical-lattice realization.} Jaksch et al.\ \cite{Jaksch1998} connect ultracold atoms in optical lattices to a tunable Bose--Hubbard Hamiltonian, and Greiner et al.\ \cite{Greiner2002} observe the superfluid--Mott-insulator transition.
-
-        \emph{Lattice effects and fluctuations.} Strong-coupling expansions \cite{FreericksMonien1996}, the review \cite{Krutitsky2016}, and the recent strong-coupling random-phase approximation \cite{DupuisBhatejaRancon2025} study lattice phase diagrams, excitations, and critical behavior. Our theorem concerns the static one-site functional; it does not identify the exact phase boundary at fixed finite lattice dimension.
-
-        \emph{Infinite-range hopping.} Bru and Dorlas \cite{BD03} derive an exact variational formula for the pressure of the infinite-range-hopping Bose--Hubbard model. Their uniqueness argument for the positive finite-temperature solution assumes concavity of the source response; here, at zero temperature, the weaker strict decrease of $m_0(\alpha)/\alpha$ suffices.
-
-        \emph{Rigorous lattice phase transitions.} Aizenman et al.\ \cite{AizenmanEtAl2004} prove condensation and a Mott regime for a hard-core lattice gas with a periodic potential; Fernández et al.\ \cite{FernandezFrohlichUeltschi2006} locate Mott and non-Mott regions perturbatively in a related hard-core model. These results concern spatially correlated lattice systems, whereas we analyze the one-site variational problem.
-
