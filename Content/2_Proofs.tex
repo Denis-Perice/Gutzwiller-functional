@@ -95,7 +95,7 @@
     \end{align}
     with $\widetilde{\varphi}_{-1}\coloneq0$. If a coefficient vanishes, the nonnegative terms on the right force each neighboring coefficient to vanish and induction contradicts normalization. Thus $\abs{\widetilde{\varphi}} > 0$.
 
-    \eqref{eq:EL-ground-state} also proves that every ground state occupation coefficient is determined by the vacuum ($n=0$) coefficient. The ground eigenspace is therefore one-dimensional, and $\abs{\widetilde{\varphi}}$ is its unique normalized strictly positive eigenvector.
+    \eqref{eq:EL-ground-state} also proves that every ground state occupation coefficient is determined from the vacuum ($n=0$) coefficient. The ground eigenspace is therefore one-dimensional, and $\abs{\widetilde{\varphi}}$ is its unique normalized strictly positive eigenvector.
 
 \subProof{Proof of Proposition~\ref{item:ground-linear-regularity}.}
 
@@ -139,7 +139,15 @@
             \inf_{\varphi\in\mcD}\scp{\varphi}{\widetilde{h}(\alpha)\varphi}\right)
             =\inf_{\alpha\geq0}e_0(\alpha).
         \end{align*}
-        The lower bound \eqref{eq:lower-bound-h} implies that $e_0(\alpha)$ is bounded below on $[0,\infty)$, since its $\alpha^2$ term dominates the negative $\alpha^{4/3}$ term. Thus the common infimum is finite. The vacuum trial state gives an upper bound of zero.
+        The lower bound \eqref{eq:lower-bound-h} gives
+        \begin{align}\label{eq:ground-coercivity}
+            e_0(\alpha)
+            \geq\alpha^2-U\left(\mu+\frac12\right)_+^2
+                -3\left(\frac{\alpha^4}{4U}\right)^{1/3}
+            \cvgto_{\alpha\to\infty}\infty.
+        \end{align}
+        The right-hand side of \eqref{eq:ground-coercivity} is bounded below
+        on $[0,\infty)$, so the common infimum is finite. The vacuum trial state gives an upper bound of zero.
 
         If $\alpha_0$ minimizes $e_0$ and $\widetilde{\varphi}$ is a normalized ground state of $\widetilde{h}(\alpha_0)$, then \eqref{eq:ground-square} gives
         \begin{align*}
@@ -159,7 +167,7 @@
 
 \subsection{Perturbation theory at \texorpdfstring{$\alpha = 0$}{}}\label{sec:ground-zero-response}
 
-    The second-order calculation below gives the linear response entering the usual mean-field Mott boundary; see \cite[Appendix~A]{PhysRevB.40.546}. Its global phase interpretation is established in Section~\ref{sec:ground-nonlinear-minimizer}.
+    The zero-source response determines the local stability of the Mott state in the mean-field phase diagram of Fisher et al.\ \cite{PhysRevB.40.546}. For the particle and hole contributions, the fourth-order coefficient, and the splitting at a degenerate occupation, see \cite[Section~III, Eqs.~(26)--(29), (32), and (33)]{vanOosten2001}. Section~\ref{sec:ground-nonlinear-minimizer} proves that the local stability criterion gives the global phase boundary.
 
 \begin{lem}[Response at zero]\label{lem:ground-zero-response}
     Suppose first that $\mu\notin\mbN$, so that $V$ has the unique minimizing integer $\ceil{\mu}_+$. Extend $m_0$ to zero by $m_0(0)\coloneq0$. Then
@@ -187,15 +195,30 @@
 \end{lem}
 
 \begin{proof}
+    The atomic differences are
+    \begin{align*}
+        V(k+1)-V(k)=U(k-\mu),\qquad k\in\mbN.
+    \end{align*}
+    Thus the atomic ground space is $\operatorname{span}\{\ket{\ceil{\mu}_+}\}$
+    for $\mu\notin\mbN$, and $\operatorname{span}\{\ket\mu,\ket{\mu+1}\}$
+    for $\mu\in\mbN$. In either case it is separated from the remaining spectrum
+    by a positive gap. The common-domain analytic family from
+    Proposition~\ref{item:ground-linear-regularity} has an analytic Riesz
+    projection onto this isolated cluster near zero; see
+    \cite[Chapter~VII, \S1.3, Theorem~1.7]{KatoPerturbation}.
+    The contour resolvent is analytic from $\ell^2$ into the common graph
+    domain $\mcD(\mcN^2)$, so the projection and its finite-dimensional
+    reduction are analytic in that graph norm as well.
+
 \subProof{Simple atomic ground state.}
 
-    Suppose $\mu\notin\mbN$ and put $n\coloneq\ceil{\mu}_+$. When $n=0$, there is no lower occupation and $d_-$ is not defined. Throughout this proof, all terms involving it are omitted. Since $V(k+1)-V(k)=U(k-\mu)$ for $k\in\mbN$, the neighboring gaps are
+    Suppose $\mu\notin\mbN$ and put $n\coloneq\ceil{\mu}_+$. When $n=0$, there is no lower occupation and $d_-$ is not defined. Throughout this proof, all terms involving it are omitted. The neighboring gaps are
     \begin{align}\label{eq:ground-atomic-gaps}
         &d_+\coloneq V(n+1)-V(n)=U(n-\mu)>0,\notag\\
         &d_-\coloneq V(n-1)-V(n)=U(\mu-n+1)>0
           \qquad(n\geq1).
     \end{align}
-    The atomic eigenvalue $V(n)$ is isolated and simple. As in the argument for item~\ref{item:ground-linear-regularity} (see \proofref{proof:ground-linear}), the common-domain analytic family has an analytic eigenprojection near zero by \cite[Chapter~VII, \S1.3, Theorem~1.7]{KatoPerturbation}. For real $\alpha$ near zero, choose a normalized real-analytic eigenvector with $\widetilde{\varphi}_0(0)\coloneq\ket n$ and $\braket{n|\widetilde{\varphi}_0'(0)}=0$. The first-order eigenvalue shift vanishes because $\braket{n|\Phi|n}=0$. Differentiating the eigenvalue equation therefore gives
+    The rank-one projection gives, for real $\alpha$ near zero, a normalized real-analytic eigenvector with $\widetilde{\varphi}_0(0)\coloneq\ket n$ and $\braket{n|\widetilde{\varphi}_0'(0)}=0$. The first-order eigenvalue shift vanishes because $\braket{n|\Phi|n}=0$. Differentiating the eigenvalue equation therefore gives
     \begin{align*}
         \widetilde{\varphi}_0'(0)
         =\sum_{\substack{j\in\mbN\\j\neq n}}
@@ -205,24 +228,34 @@
     \begin{align*}
         \Phi\ket n=\sqrt{n+1}\ket{n+1}+\sqrt n\ket{n-1},
     \end{align*}
-    with the lower-occupation term omitted when $n=0$. Using \eqref{eq:ground-atomic-gaps}, the second-order formula reads
-    \begin{align*}
-        -\frac{\widetilde{e}_0^{\,\prime\prime}(0)}2
+    with the lower-occupation term omitted when $n=0$. Using \eqref{eq:ground-atomic-gaps} and the Hellmann--Feynman identity
+    \eqref{eq:ground-hellmann-feynman}, extended to zero by analyticity, the second-order formula reads
+    \begin{align}\label{eq:ground-susceptibility-sum}
+        m_0'(0)=-\frac{\widetilde{e}_0^{\,\prime\prime}(0)}2
         =\scp{\Phi\ket n}{\widetilde{\varphi}_0'(0)}
         =\frac{n+1}{d_+}+\frac n{d_-}.
-    \end{align*}
-    For $\mu<0$, this is $1/d_+=-1/(U\mu)$. For $\mu>0$, combining the two fractions using \eqref{eq:ground-atomic-gaps} gives $(\mu+1)/(U(n-\mu)(\mu-n+1))$. The Hellmann--Feynman identity \eqref{eq:ground-hellmann-feynman}, extended to zero by analyticity, proves \eqref{eq:ground-zero-response}. Moreover,
+    \end{align}
+    For $\mu<0$, this is $1/d_+=-1/(U\mu)$. For $\mu>0$, combining the two fractions using \eqref{eq:ground-atomic-gaps} gives $(\mu+1)/(U(n-\mu)(\mu-n+1))$. This proves \eqref{eq:ground-zero-response}. Moreover,
     $\widetilde{h}(-\alpha)=e^{i\pi\mcN}\widetilde{h}(\alpha)e^{-i\pi\mcN}$,
     so the analytic ground energy is even near zero. Its Taylor expansion and \eqref{eq:ground-hellmann-feynman} give \eqref{eq:ground-zero-expansion}.
 
 \subProof{Degenerate atomic ground state.}
 
-    If $\mu\in\mbN$, the difference $V(k+1)-V(k)=U(k-\mu)$ shows that the atomic ground eigenspace is $\operatorname{span}\{\ket{\mu},\ket{\mu+1}\}$, separated from the remaining spectrum by a positive gap. Its analytic spectral projection follows from \cite[Chapter~VII, \S1.3, Theorem~1.7]{KatoPerturbation}. The first-order splitting is determined by the compression of $-\Phi$ to this space, obtained by applying $-\Phi$ and then projecting orthogonally back onto the atomic ground space. In the basis $(\ket\mu,\ket{\mu+1})$, its matrix is
+    If $\mu\in\mbN$, the rank-two projection reduces the first-order
+    splitting to the compression of $-\Phi$ to the atomic ground space. In the basis $(\ket\mu,\ket{\mu+1})$, its matrix is
     \begin{align*}
         -\sqrt{\mu+1}
         \begin{pmatrix}0&1\\1&0\end{pmatrix}.
     \end{align*}
     Its eigenvalues are $\pm\sqrt{\mu+1}$, with lower eigenvector $(\ket{\mu}+\ket{\mu+1})/\sqrt2$. The reduction process and self-adjoint analyticity give two analytic branches with these first derivatives; see \cite[Chapter~II, \S2.3, Eq.~(2.38), and Chapter~VII, \S3.1, pp.~386--387]{KatoPerturbation}. Their difference is $2\sqrt{\mu+1}\,\alpha+\mathcal O(\alpha^2)>0$ for sufficiently small $\alpha>0$. The branch with derivative $-\sqrt{\mu+1}$ is therefore the ground energy on that side. The Hellmann--Feynman identity \eqref{eq:ground-hellmann-feynman} gives \eqref{eq:ground-degenerate-expansion} as $\alpha\downarrow0$, specifying the right-hand limit of $m_0(\alpha)$ at the degenerate point.
+    The corresponding analytic eigenvector branch converges in the graph norm
+    of $\mcN^2$ to the lower eigenvector of the splitting matrix.
+    Choosing its sign by positivity for $\alpha>0$ gives, at fixed $U>0$ and $\mu\in\mbN$,
+    \begin{align}\label{eq:ground-degenerate-vector-limit}
+        \widetilde{\varphi}_0(\alpha)\cvgto_{\alpha\downarrow0}
+        \frac{\ket\mu+\ket{\mu+1}}{\sqrt2}
+        \quad\text{in the graph norm of }\mcN^2.
+    \end{align}
 \end{proof}
 
 \begin{lem}[Fourth-order response at zero]\label{lem:ground-fourth-order}
@@ -248,13 +281,13 @@
 
 \subProof{Fourth-order coefficient.}
 
-    Put $n\coloneq\ceil{\mu}_+$ and use the gaps \eqref{eq:ground-atomic-gaps}. When $n=0$, every term involving $d_-$ or a negative occupation is omitted without evaluating its denominator. The atomic eigenvalue $V(n)$ is isolated and simple. Define the atomic reduced inverse by
+    Put $n\coloneq\ceil{\mu}_+$ and use the gaps \eqref{eq:ground-atomic-gaps}. When $n=0$, every term involving $d_-$ or a negative occupation is omitted without evaluating its denominator. Define the atomic reduced inverse by
     \begin{align*}
         &Q\coloneq1-\ketbra n,\qquad
         R_0\coloneq Q
         \left(\left.(V(\mcN)-V(n))\right|_{Q\ell^2}\right)^{-1}Q.
     \end{align*}
-    Analytic perturbation theory, as in Lemma~\ref{lem:ground-zero-response}, gives a ground vector $u(\alpha)$ analytic in $\mcD(\mcN^2)$ and normalized by $\braket{n|u(\alpha)}=1$. Write
+    The rank-one projection constructed in the proof of Lemma~\ref{lem:ground-zero-response} gives a ground vector $u(\alpha)$ analytic in $\mcD(\mcN^2)$ and normalized by $\braket{n|u(\alpha)}=1$. Write
     \begin{align*}
         &u(\alpha)=\ket n+\alpha u_1+\alpha^2u_2+\alpha^3u_3
                      +\mathcal O(\alpha^4),
@@ -281,14 +314,13 @@
                         {R_0Q\Phi R_0\Phi\ket n}.
     \end{align*}
 
-    By \eqref{eq:ground-atomic-gaps},
+    The action of $\Phi$ and \eqref{eq:ground-atomic-gaps} give
     \begin{align*}
-        &m_0'(0)=\frac{n+1}{d_+}+\frac n{d_-},\\
-        &Q\Phi R_0\Phi\ket n
+        Q\Phi R_0\Phi\ket n
           =\frac{\sqrt{(n+1)(n+2)}}{d_+}\ket{n+2}
            +\frac{\sqrt{n(n-1)}}{d_-}\ket{n-2}.
     \end{align*}
-    The last summand is omitted when $n<2$. For the existing second neighbors, $V(n\pm2)-V(n)=2d_\pm+U$, so the preceding identities give
+    The last summand is omitted when $n<2$. For the existing second neighbors, $V(n\pm2)-V(n)=2d_\pm+U$, so these identities and \eqref{eq:ground-susceptibility-sum} give
     \begin{align}\label{eq:ground-quartic-coefficient}
         b={}&\left(\frac{n+1}{d_+}+\frac n{d_-}\right)
               \left(\frac{n+1}{d_+^2}+\frac n{d_-^2}\right)\notag\\
@@ -521,53 +553,74 @@
     \end{align*}
     Continuity at zero, supplied by Proposition~\ref{item:ground-linear-regularity}, extends convexity to $[0,\infty)$. Equality in a convexity inequality between two distinct points would force $F$ to be affine on the interval between them, contradicting $F''>0$ in its positive interior. Thus \eqref{eq:ground-ratio-decrease} implies all the conclusions of the lemma.
 
-\subProof{Longitudinal response.}
-
-    By Proposition~\ref{item:ground-linear-regularity}, the positive normalized vector $\widetilde{\varphi}_0(\alpha)$ is locally real analytic in the graph norm of $\mcN^2$ for $\alpha>0$. Proposition~\ref{item:ground-linear-response} gives its Hellmann--Feynman identity. Differentiation yields
-    \begin{align}\label{eq:ground-radial-response}
-        &\widetilde{e}_0^{\,\prime}(\alpha)=-2m_0(\alpha),\notag\\
-        &m_0'(\alpha)=
-        \scp{\Phi\widetilde{\varphi}_0(\alpha)}{R_\alpha \Phi\widetilde{\varphi}_0(\alpha)}.
-    \end{align}
-    Indeed, since the chosen vector is real, normalization gives
-    $\scp{\widetilde{\varphi}_0(\alpha)}{\widetilde{\varphi}_0'(\alpha)}=0$.
-    Differentiating the eigenvalue equation and projecting onto the orthogonal complement therefore yields
-    $\widetilde{\varphi}_0'(\alpha)=R_\alpha \Phi\widetilde{\varphi}_0(\alpha)$, which proves \eqref{eq:ground-radial-response}.
-
-\subProof{Transverse response and comparison.}
+\subProof{Directional reduced-resolvent formula.}
 
     Put $W\coloneq i(a^*-a)$ and consider
     \begin{align*}
-        &\widehat{h}(x,y)\coloneq V(\mcN)-x\Phi-yW
-        =V(\mcN)-(x+iy)a^*-(x-iy)a,\\
-        &\widehat{e}_0(x,y)\coloneq\inf\sigma(\widehat{h}(x,y)),
-        \qquad x,y\in\mbR.
+        &\widehat h(x,y)\coloneq V(\mcN)-x\Phi-yW
+           =V(\mcN)-(x+iy)a^*-(x-iy)a,\\
+        &\widehat e_0(x,y)\coloneq\inf\sigma(\widehat h(x,y)),
+          \qquad x,y\in\mbR.
     \end{align*}
-    The gauge action \eqref{eq:model-gauge-action} gives the unitary equivalence implying that
-    $\widehat{e}_0(x,y)=\widetilde{e}_0(\sqrt{x^2+y^2})$.
-    For $\alpha>0$, the first $y$-derivative of $\sqrt{\alpha^2+y^2}$ at zero is zero and the second is $1/\alpha$. Differentiating the radial identity and using \eqref{eq:ground-hellmann-feynman} therefore gives
+    Both $\Phi$ and $W$ have relative bound zero with respect to $\mcN^2$
+    by the creation and annihilation bounds in \eqref{eq:ground-relative-field}.
+    Near $(\alpha,0)$, $\alpha>0$, this common-domain family has a simple
+    isolated ground eigenvalue by Proposition~\ref{item:ground-linear-positivity}.
+    Its analytic eigenprojection therefore gives normalized local eigenvectors
+    analytic in the graph norm of $\mcN^2$; see
+    \cite[Chapter~VII, \S1.3, Theorem~1.7]{KatoPerturbation}.
+
+    For $Z\in\{\Phi,W\}$, let $\psi_Z(t)$ and $\varepsilon_Z(t)$ be
+    the normalized ground vector and energy of $\widetilde h(\alpha)-tZ$,
+    with $\psi_Z(0)=\widetilde\varphi_0(\alpha)$.
+    Choose its phase so that
+    $\scp{\widetilde\varphi_0(\alpha)}{\psi_Z(t)}$ is real and positive.
+    Normalization gives
+    $\scp{\widetilde\varphi_0(\alpha)}{\psi_Z'(0)}=0$.
+    Differentiating the eigenvalue equation, projecting onto the orthogonal
+    complement, and differentiating the Hellmann--Feynman identity yield
+    \begin{align}\label{eq:ground-directional-response}
+        &\psi_Z'(0)=R_\alpha Z\widetilde\varphi_0(\alpha),\notag\\
+        &\varepsilon_Z'(t)=-\scp{\psi_Z(t)}{Z\psi_Z(t)},\notag\\
+        &\varepsilon_Z''(0)
+          =-2\Re\scp{\psi_Z'(0)}{Z\widetilde\varphi_0(\alpha)}
+          =-2\scp{Z\widetilde\varphi_0(\alpha)}
+                    {R_\alpha Z\widetilde\varphi_0(\alpha)}.
+    \end{align}
+    These differentiations are valid because $Z$ is continuous from the
+    common graph domain into $\ell^2$.
+
+\subProof{Longitudinal and transverse responses.}
+
+    With $Z=\Phi$, \eqref{eq:ground-directional-response}
+    and \eqref{eq:ground-hellmann-feynman} give
+    \begin{align}\label{eq:ground-radial-response}
+        m_0'(\alpha)
+        =\scp{\Phi\widetilde\varphi_0(\alpha)}
+              {R_\alpha\Phi\widetilde\varphi_0(\alpha)}.
+    \end{align}
+    The gauge action \eqref{eq:model-gauge-action} gives
+    $\widehat e_0(x,y)=\widetilde e_0(\sqrt{x^2+y^2})$.
+    The radial chain rule gives, near $y=0$,
+    \begin{align*}
+        \partial_y^2\widehat e_0(\alpha,y)
+        =\widetilde{e}_0^{\,\prime\prime}(\sqrt{\alpha^2+y^2})
+            \frac{y^2}{\alpha^2+y^2}
+          +\widetilde{e}_0^{\,\prime}(\sqrt{\alpha^2+y^2})
+            \frac{\alpha^2}{(\alpha^2+y^2)^{3/2}}.
+    \end{align*}
+    Setting $y=0$ and using \eqref{eq:ground-hellmann-feynman} yields
     \begin{align}\label{eq:ground-phase-chain-rule}
-        \partial_y^2\widehat{e}_0(\alpha,0)
+        \partial_y^2\widehat e_0(\alpha,0)
         =\frac{\widetilde{e}_0^{\,\prime}(\alpha)}{\alpha}
         =-\frac{2m_0(\alpha)}{\alpha}.
     \end{align}
-
-    For the spectral calculation, $W$ has relative bound zero with respect to $\mcN^2$ by the same creation and annihilation bounds as in \eqref{eq:ground-relative-field}. The family $\widehat h(\alpha,y)$ therefore has the common operator domain $\mcD(\mcN^2)$, with a simple isolated ground eigenvalue near $y=0$. Its analytic eigenprojection gives a normalized local ground vector $\psi(y)$, real analytic for real $y$ in the graph norm of $\mcN^2$, with $\psi(0)=\widetilde{\varphi}_0(\alpha)$; see \cite[Chapter~VII, \S1.3, Theorem~1.7]{KatoPerturbation}. Choose its phase so that $\scp{\widetilde{\varphi}_0(\alpha)}{\psi(y)}$ is real and positive near zero. Normalization then gives $\scp{\widetilde{\varphi}_0(\alpha)}{\psi'(0)}=0$. Since $W$ is continuous from this graph norm to $\ell^2$, we may differentiate the eigenvalue equation and the Hellmann--Feynman identity
-    \begin{align*}
-        \partial_y\widehat{e}_0(\alpha,y)
-        =-\scp{\psi(y)}{W\psi(y)}.
-    \end{align*}
-    The ground vector at $y=0$ is real, so its expectation of $W=i(a^*-a)$ is zero. Projecting the differentiated eigenvalue equation onto its orthogonal complement therefore gives
-    \begin{align*}
-        &\psi'(0)=R_\alpha W\widetilde{\varphi}_0(\alpha),\\
-        &\partial_y^2\widehat{e}_0(\alpha,0)
-        =-2\Re\scp{\psi'(0)}{W\widetilde{\varphi}_0(\alpha)}
-        =-2\scp{W\widetilde{\varphi}_0(\alpha)}{R_\alpha W\widetilde{\varphi}_0(\alpha)}.
-    \end{align*}
-    Comparing with \eqref{eq:ground-phase-chain-rule} gives
+    With $Z=W$, \eqref{eq:ground-directional-response} identifies
+    the left-hand side of \eqref{eq:ground-phase-chain-rule}, giving
     \begin{align}\label{eq:ground-phase-response}
         \frac{m_0(\alpha)}{\alpha}
-        =\scp{W\widetilde{\varphi}_0(\alpha)}{R_\alpha W\widetilde{\varphi}_0(\alpha)}.
+        =\scp{W\widetilde\varphi_0(\alpha)}
+              {R_\alpha W\widetilde\varphi_0(\alpha)}.
     \end{align}
     The longitudinal and transverse susceptibilities, normalized as the responses of the real and imaginary parts of $\scp{\psi}{a\psi}$ to the source components $x$ and $y$, are therefore
     \begin{align*}
@@ -612,13 +665,6 @@
     \begin{align}\label{eq:ground-energy-derivative}
         e_0'(\alpha)=2\bigl(\alpha-m_0(\alpha)\bigr)
         =2\alpha\left(1-\frac{m_0(\alpha)}{\alpha}\right).
-    \end{align}
-    The lower bound \eqref{eq:lower-bound-h} gives
-    \begin{align}\label{eq:ground-coercivity}
-        e_0(\alpha)
-        \geq\alpha^2-U\left(\mu+\frac12\right)_+^2
-            -3\left(\frac{\alpha^4}{4U}\right)^{1/3}
-        \cvgto_{\alpha\to\infty}\infty.
     \end{align}
     By \eqref{eq:ground-coercivity} and the continuity established in Proposition~\ref{item:ground-linear-regularity}, $e_0$ attains a global minimum on $[0,\infty)$. Equation~\eqref{eq:ground-ratio-decrease} shows that $m_0(\alpha)/\alpha$ has strictly negative derivative. In the non-degenerate case, \eqref{eq:ground-zero-expansion} gives
     \begin{align*}
@@ -699,9 +745,9 @@
         T_m\coloneq\braket{\varphi_0,\mathds{1}_{\mcN\geq m}\varphi_0},
         \qquad m\in\mbN.
     \end{align*}
-    In the Mott phase, $\varphi_0=\ket{\ceil{\mu}_+}$, so $T_n=0$ for $n>\ceil{\mu}_+$. For $0\leq n\leq\ceil{\mu}_+$, the bound $n!\leq(1+\ceil{\mu}_+)^n$ gives the asserted estimate with $C_{U,\mu}\coloneq(1+\ceil{\mu}_+)^3$.
-
-    In the superfluid phase, $\alpha_0>0$ and $\varphi_0>0$ by Theorem~\ref{item:ground-uniqueness} and~\ref{item:ground-phase-transition} (see \proofref{proof:ground-main}). Since $V(n)$ grows quadratically whereas the source term grows as $\sqrt n$, there is a finite integer $M\geq1$ such that
+    Assume $\alpha_0>0$. Theorem~\ref{item:ground-self-consistency} and
+    Proposition~\ref{item:ground-linear-positivity} give
+    $\varphi_0=\widetilde\varphi_0(\alpha_0)>0$. Since $V(n)$ grows quadratically whereas the source term grows as $\sqrt n$, there is a finite integer $M\geq1$ such that
     \begin{align}\label{eq:ground-tail-threshold}
         V(n)-\widetilde e_0(\alpha_0)
         -\alpha_0(\sqrt n+\sqrt{n+1})
@@ -750,26 +796,6 @@
 \paragraph{Coherent-state limit}
 
     \begin{proof}[Proof of Proposition~\ref{item:model-coherent-limit}]\prooflabel{proof:model-coherent-limit}{Proposition~\ref*{item:model-coherent-limit}}
-\subProof{Compactness under a uniform number-moment bound.}
-
-        We first give an argument also used in the boundary limit. Let $(v_j)_{j\geq1}\subset\mcD$ satisfy $\norm{\mcN v_j}_{\ell^2}\leq B<\infty$ for all $j$. Then
-        \begin{align}\label{eq:ground-moment-tail}
-            \norm{\mathds{1}_{\mcN>M}v_j}_{\ell^2}^2
-            \leq\frac{B^2}{(M+1)^2},\qquad M\in\mbN.
-        \end{align}
-        The bounded finite-dimensional projections and \eqref{eq:ground-moment-tail} give a subsequence converging strongly in $\ell^2$ to a normalized vector $\psi$. Fatou's lemma gives $\psi\in\mcD$ and $\norm{\mcN\psi}_{\ell^2}\leq B$. Along this subsequence,
-        \begin{align}\label{eq:ground-moment-interpolation}
-            \norm{a(v_j-\psi)}_{\ell^2}^2
-            \leq\norm{v_j-\psi}_{\ell^2}\,\norm{\mcN(v_j-\psi)}_{\ell^2}
-            \leq2B\norm{v_j-\psi}_{\ell^2}\cvgto_{j\to\infty}0.
-        \end{align}
-        Consequently,
-        \begin{align}\label{eq:ground-moment-observables}
-            &\rho_{v_j}=\norm{av_j}_{\ell^2}^2\cvgto_{j\to\infty}\rho_\psi,\notag\\
-            &\alpha_{v_j}=\scp{v_j}{av_j}\cvgto_{j\to\infty}\alpha_\psi.
-        \end{align}
-        If every $v_j$ is nonnegative, so is $\psi$.
-
 \subProof{Coherent trial comparison.}
 
         Fix $\rho>0$. Throughout, $E_0$ and its normalized nonnegative minimizer
@@ -787,25 +813,7 @@
               =D_\varphi+\frac U2\norm{\mcN\varphi}_{\ell^2}^2
                -U\left(\rho+\frac12\right)\rho_\varphi.
         \end{align}
-        The coherent state \eqref{eq:coh-state} has the expansion
-        \begin{align*}
-            \varphi_{coh}(\alpha)
-              =e^{-\abs{\alpha}^2/2}
-                 \sum_{n\in\mbN}\frac{\alpha^n}{\sqrt{n!}}\ket n
-        \end{align*}
-        The series has norm one. Its factorially decaying coefficients give
-        $\varphi_{coh}(\alpha)\in\mcD(\mcN)$ and, by termwise summation,
-        \begin{align*}
-            &a\varphi_{coh}(\alpha)
-               =\alpha\varphi_{coh}(\alpha),\qquad
-             \rho_{\varphi_{coh}(\alpha)}=\abs{\alpha}^2,\\
-            &\norm{\mcN\varphi_{coh}(\alpha)}_{\ell^2}^2
-               =e^{-\abs{\alpha}^2}
-                  \sum_{n\in\mbN}\frac{n^2\abs{\alpha}^{2n}}{n!}
-               =\abs{\alpha}^4+\abs{\alpha}^2.
-        \end{align*}
-        Here the last identity follows by writing $n^2=n(n-1)+n$
-        and shifting the two sums. Using \eqref{eq:model-coherent-energy} gives
+        By \eqref{eq:model-coherent-moments} and \eqref{eq:model-coherent-energy},
         $D_{\varphi_{coh}(\sqrt{\rho})}=0$ and
         $E_0(\varphi_{coh}(\sqrt{\rho}))=-U\rho^2/2$.
         Minimality yields
@@ -837,6 +845,26 @@
               \leq U\left(\frac{\rho}{2}+\frac18\right).
         \end{align}
 
+\subProof{Compactness under a uniform number-moment bound.}
+
+        The following compactness argument will also be used in the boundary limit. Let $(v_j)_{j\geq1}\subset\mcD$ satisfy $\norm{\mcN v_j}_{\ell^2}\leq B<\infty$ for all $j$. Then
+        \begin{align}\label{eq:ground-moment-tail}
+            \norm{\mathds{1}_{\mcN>M}v_j}_{\ell^2}^2
+            \leq\frac{B^2}{(M+1)^2},\qquad M\in\mbN.
+        \end{align}
+        The bounded finite-dimensional projections and \eqref{eq:ground-moment-tail} give a subsequence converging strongly in $\ell^2$ to a normalized vector $\psi$. Fatou's lemma gives $\psi\in\mcD$ and $\norm{\mcN\psi}_{\ell^2}\leq B$. Along this subsequence,
+        \begin{align}\label{eq:ground-moment-interpolation}
+            \norm{a(v_j-\psi)}_{\ell^2}^2
+            \leq\norm{v_j-\psi}_{\ell^2}\,\norm{\mcN(v_j-\psi)}_{\ell^2}
+            \leq2B\norm{v_j-\psi}_{\ell^2}\cvgto_{j\to\infty}0.
+        \end{align}
+        Consequently,
+        \begin{align}\label{eq:ground-moment-observables}
+            &\rho_{v_j}=\norm{av_j}_{\ell^2}^2\cvgto_{j\to\infty}\rho_\psi,\notag\\
+            &\alpha_{v_j}=\scp{v_j}{av_j}\cvgto_{j\to\infty}\alpha_\psi.
+        \end{align}
+        If every $v_j$ is nonnegative, so is $\psi$.
+
 \subProof{Identification of the limit.}
 
         By \eqref{eq:model-coherent-bounds}, the compactness argument \eqref{eq:ground-moment-tail} applies with $B=2\rho+1$. Thus from any sequence $U_j\downarrow0$ we can extract a subsequence such that $\varphi_0(U_j)\to\psi$ in $\ell^2$, where $\psi\in\mcD$ is nonnegative. Equations~\eqref{eq:ground-moment-interpolation} and~\eqref{eq:ground-moment-observables} give convergence of the annihilated vectors, densities and order parameters.
@@ -848,7 +876,7 @@
               =\alpha_\psi\braket{n|\psi},\qquad n\in\mbN.
         \end{align*}
         This recurrence and normalization determine
-        $\psi=\varphi_{coh}(\alpha_\psi)$. In particular,
+        $\psi=\varphi_{coh}(\alpha_\psi)$. By \eqref{eq:model-coherent-moments},
         $\rho_\psi=\alpha_\psi^2$ and
         $\norm{\mcN\psi}_{\ell^2}^2=\rho_\psi^2+\rho_\psi$.
 
@@ -873,114 +901,123 @@
         $\rho_0\to\rho$ and $\alpha_0\to\sqrt\rho$.
         Since $\rho>0$, the density is positive for all sufficiently small $U>0$, and division gives $\alpha_0^2/\rho_0\to1$.
         
-\subProof{Finite-product coherent identity.}
-
-        The product-state identity \eqref{eq:coh-product} follows from \eqref{eq:coh-state} by multiplying the norm-convergent coherent-state series. Creation
-        operators at distinct sites commute, and
-        \begin{align*}
-            \sum_{x\in\Lambda}a_x^*=\sqrt{|\Lambda|}\,a^*(c).
-        \end{align*}
-        Hence
-        \begin{align*}
-            \left(\varphi_{coh}(\alpha)\right)^{\otimes|\Lambda|}
-              &=e^{-|\Lambda|\abs{\alpha}^2/2}
-                 \prod_{x\in\Lambda}e^{\alpha a_x^*}
-                     \ket0^{\otimes|\Lambda|}\\
-              &=e^{-|\Lambda|\abs{\alpha}^2/2}
-                 e^{\alpha\sqrt{|\Lambda|}\,a^*(c)}
-                     \ket0^{\otimes|\Lambda|}.
-        \end{align*}
     \end{proof}
 
 \paragraph{Limits at the phase boundary}
 
 \begin{proof}[Proof of Proposition~\ref{item:model-boundary-limit}]\prooflabel{proof:model-boundary-limit}{Proposition~\ref*{item:model-boundary-limit}}
-\subProof{Compactness and the limiting variational problem.}
 
-    Fix $\mu>0$ and define the interaction-independent potential
+\subProof{Joint approach to a non-degenerate boundary.}
+
+    Let $\mu_*\in\mbR\setminus\mbN$ and $U_*\coloneq U_c(\mu_*)<\infty$.
+    Consider parameters $(U,\mu)\to(U_*,\mu_*)$ on the superfluid side,
+    with $\mu$ in the same component of $\mbR\setminus\mbN$ as $\mu_*$.
+    Put $b\coloneq\mu+1/U>0$. Substituting $\rho=b$ in
+    \eqref{eq:model-coherent-bounds} gives a uniform bound on
+    $\norm{\mcN\varphi_0}_{\ell^2}$.
+
+    Along any sequence $(U_j,\mu_j)$ of these parameters, the compactness
+    argument \eqref{eq:ground-moment-tail} gives a subsequence
+    $\varphi_j\coloneq\varphi_0(U_j,\mu_j)\to\psi$ in $\ell^2$,
+    for a normalized nonnegative $\psi\in\mcD$.
+    Equations~\eqref{eq:ground-moment-interpolation} and~\eqref{eq:ground-moment-observables}
+    give $\alpha_{\varphi_j}\to\alpha_\psi$ and $\rho_{\varphi_j}\to\rho_\psi$.
+    Define $W_*(n)\coloneq\frac12n(n-1-2\mu_*)$. The changing chemical
+    potential contributes exactly
     \begin{align*}
-        W(n)\coloneq\frac{V(n)}U=\frac12n(n-1-2\mu),\qquad n\in\mbN.
+        \frac{E_0^{(U_j,\mu_j)}(\varphi_j)}{U_j}
+        =\braket{\varphi_j,W_*(\mcN)\varphi_j}
+           -\frac{\alpha_{\varphi_j}^2}{U_j}
+           -(\mu_j-\mu_*)\rho_{\varphi_j},
+        \qquad(\mu_j-\mu_*)\rho_{\varphi_j}\cvgto_{j\to\infty}0,
     \end{align*}
-    Throughout this proof, $\varphi_0(U)$ denotes the nonnegative minimizer
-    at $(U,\mu)$. The vacuum trial state and
-    $\alpha_0^2\leq\rho_{\varphi_0}$ give
-    \begin{align*}
-        0\geq\frac{E_0(\varphi_0)}U
-        \geq\frac12\norm{\mcN\varphi_0}_{\ell^2}^2
-           -\left(\mu+\frac12+\frac1U\right)\rho_{\varphi_0}.
-    \end{align*}
-    Since $\rho_{\varphi_0}\leq\norm{\mcN\varphi_0}_{\ell^2}$, it follows that
-    \begin{align}\label{eq:ground-boundary-moment}
-        \norm{\mcN\varphi_0}_{\ell^2}
-        \leq2\left(\mu+\frac12+\frac1U\right)_+.
-    \end{align}
-    This bound is uniform as $1/U\downarrow1/U_c$, including $U_c=\infty$.
-    Given a sequence $1/U_j\downarrow1/U_c$, write $\varphi_j\coloneq\varphi_0(U_j)$. The uniform bound \eqref{eq:ground-boundary-moment} lets us apply the compactness argument \eqref{eq:ground-moment-tail}. After extraction, $\varphi_j\to\psi$ in $\ell^2$ for a normalized nonnegative $\psi\in\mcD$. Equations~\eqref{eq:ground-moment-interpolation} and~\eqref{eq:ground-moment-observables} give $\alpha_{\varphi_j}\to\alpha_\psi$ and $\rho_{\varphi_j}\to\rho_\psi$.
-    Since $W$ is bounded below, lower semicontinuity and minimality
-    give, for every $\eta\in\mcD$,
+    where the superscript specifies the parameters of the functional.
+    Lower semicontinuity of the form of the bounded-below operator
+    $W_*(\mcN)$ and minimality therefore give, for every $\eta\in\mcD$,
     \begin{align}\label{eq:ground-boundary-variational}
-        \braket{\psi,W(\mcN)\psi}-\frac{\alpha_\psi^2}{U_c}
-        &\leq\liminf_{j\to\infty}\frac{E_0(\varphi_j)}{U_j}\notag\\
-        &\leq\braket{\eta,W(\mcN)\eta}
-                   -\frac{\abs{\alpha_\eta}^2}{U_c}.
+        \braket{\psi,W_*(\mcN)\psi}-\frac{\alpha_\psi^2}{U_*}
+        &\leq\liminf_{j\to\infty}
+           \frac{E_0^{(U_j,\mu_j)}(\varphi_j)}{U_j}\notag\\
+        &\leq\braket{\eta,W_*(\mcN)\eta}
+           -\frac{\abs{\alpha_\eta}^2}{U_*}.
     \end{align}
-\subProof{Finite critical interaction.}
+    By \eqref{eq:ground-boundary-variational}, $\psi$ is the nonnegative minimizer at $(U_*,\mu_*)$.
+    The uniqueness and phase classification in
+    Theorem~\ref{item:ground-uniqueness} and~\ref{item:ground-phase-transition}
+    identify it as $\ket{\ceil{\mu_*}_+}$.
+    Every sequence has a subsequence with this same limit, so
+    \begin{align}\label{eq:model-joint-boundary-limit}
+        (\varphi_0,\alpha_0,\rho_0)
+        \cvgto_{\substack{(U,\mu)\to(U_c(\mu_*),\mu_*)\\1/U>1/U_c(\mu)}}
+        \bigl(\ket{\ceil{\mu_*}_+},0,\ceil{\mu_*}_+\bigr),
+        \qquad \mu_*\notin\mbN.
+    \end{align}
+    If $\mu_*>0$, the limiting density is positive and hence
+    $\alpha_0^2/\rho_0\to0$. This proves the noninteger positive case
+    at fixed $\mu=\mu_*$.
 
-    If $\mu\notin\mbN$, then $U_c<\infty$ and $\psi$ is therefore
-    the nonnegative minimizer at $(U_c,\mu)$ by \eqref{eq:ground-boundary-variational}. Lemmas~\ref{lem:ground-phase-criterion} and~\ref{lem:ground-reduction} give
-    $\psi=\ket{\ceil{\mu}}$, $\alpha_\psi=0$, and
-    $\rho_\psi=\ceil{\mu}$. Since the limiting density $\ceil{\mu}$ is positive, \eqref{eq:ground-moment-observables} gives $\alpha_0^2/\rho_0\to0$.
+\subProof{Vacuum boundary.}
+
+    For $\mu_*<0$, \eqref{eq:model-joint-boundary-limit} gives convergence
+    to the vacuum. To determine the fraction, substitute $\rho=b$
+    in \eqref{eq:model-coherent-comparison} and write
+    $\norm{\mcN\varphi_0}_{\ell^2}^2
+      =\rho_0+\braket{\varphi_0,\mcN(\mcN-1)\varphi_0}$.
+    Since the factorial moment is nonnegative,
+    \begin{align*}
+        0\leq D_{\varphi_0}\leq Ub\rho_0-\frac U2b^2.
+    \end{align*}
+    For $b>0$ this forces $\rho_0>0$, and division gives
+    \begin{align}\label{eq:model-vacuum-depletion}
+        0\leq1-\frac{\alpha_0^2}{\rho_0}
+        =\frac{D_{\varphi_0}}{\rho_0}\leq Ub.
+    \end{align}
+    In particular, $b\downarrow0$ and $U\to U_*\in(0,\infty)$
+    imply $\mu\to-1/U_*<0$, so \eqref{eq:model-joint-boundary-limit}
+    and \eqref{eq:model-vacuum-depletion} prove
+    \begin{align}\label{eq:model-joint-vacuum-limit}
+        \left(\varphi_0,\alpha_0,\rho_0,\frac{\alpha_0^2}{\rho_0}\right)
+        \cvgto_{\substack{b\downarrow0\\U\to U_*\in(0,\infty)}}
+        (\ket0,0,0,1).
+    \end{align}
+    At fixed $\mu<0$, the approach $1/U\downarrow-\mu$
+    has $U\uparrow-1/\mu$ and $b\downarrow0$, proving the asserted limit.
 
 \subProof{Degenerate atomic limit.}
 
-    If $\mu\in\mbN\setminus\{0\}$, then $1/U_c=0$ and \eqref{eq:ground-boundary-variational}
-    implies that $\psi$ is supported on $\{\mu,\mu+1\}$.
-    To determine its two coefficients, use the trial state
+    Fix $\mu\in\mbN$. The moment bound \eqref{eq:model-coherent-bounds},
+    with $\rho=\mu+1/U$, bounds $\norm{\mcN\varphi_0}_{\ell^2}$
+    and hence $\alpha_0^2\leq\rho_0$ uniformly as $U\to\infty$.
+    Since $1/U_c=0$, the phase classification in
+    Theorem~\ref{item:ground-phase-transition} gives $\alpha_0>0$.
+    Theorem~\ref{item:ground-self-consistency} gives
+    $\varphi_0=\widetilde\varphi_0(\alpha_0)$, so $\varphi_0$ is the
+    normalized positive ground vector of
     \begin{align*}
-        \eta\coloneq\frac{\ket{\mu}+\ket{\mu+1}}{\sqrt2}.
+        \frac1U\widetilde h(\alpha_0)
+        =\frac12\mcN(\mcN-1-2\mu)-\frac{\alpha_0}{U}\Phi.
     \end{align*}
-    Since $W(\mu)=W(\mu+1)=\min_{n\in\mbN}W(n)$,
-    minimality gives
+    This is the linear problem at interaction $1$ and source
+    $\alpha_0/U\to0^+$. The split-eigenvector limit
+    \eqref{eq:ground-degenerate-vector-limit} at interaction $1$ therefore gives
     \begin{align*}
-        0\leq U\braket{\varphi_0,(W(\mcN)-W(\mu))\varphi_0}
-        \leq\alpha_0^2-\frac{\mu+1}{4}.
+        \varphi_0\cvgto_{U\to\infty}
+        \frac{\ket\mu+\ket{\mu+1}}{\sqrt2}
+        \quad\text{in the graph norm of }\mcN^2.
     \end{align*}
-    Thus $\alpha_\psi^2\geq(\mu+1)/4$.
-    Write $c\coloneq\braket{\mu|\psi}$ and
-    $d\coloneq\braket{\mu+1|\psi}$. These coefficients are nonnegative,
-    $c^2+d^2=1$, and
-    \begin{align*}
-        \alpha_\psi^2=(\mu+1)c^2d^2\leq\frac{\mu+1}{4}.
-    \end{align*}
-    Equality forces $c=d=1/\sqrt2$, and hence
-    \begin{align*}
-        \rho_\psi=\mu c^2+(\mu+1)d^2=\mu+\frac12.
-    \end{align*}
-    The limiting density $\mu+1/2$ is positive, so \eqref{eq:ground-moment-observables} gives
+    Consequently,
+    $\alpha_0\to\sqrt{\mu+1}/2$, $\rho_0\to\mu+1/2$, and
     \begin{align*}
         \frac{\alpha_0^2}{\rho_0}
-        \cvgto_{\frac1U\downarrow0}
-        \frac{(\mu+1)/4}{\mu+1/2}
-        =\frac{\mu+1}{4\mu+2}.
+        \cvgto_{U\to\infty}\frac{\mu+1}{4\mu+2}.
     \end{align*}
-    This proves all four stated integer limits.
-    In either case every convergent subsequence has the same limit.
-    Precompactness and convergence of the order parameters and densities
-    therefore give the asserted limits for the whole family.
+    This includes the fraction $1/2$ at $\mu=0$.
 \end{proof}
 
 \paragraph{Low-density limit}
 
 \begin{proof}[Proof of Proposition~\ref{item:model-low-density-limit}]\prooflabel{proof:model-low-density-limit}{Proposition~\ref*{item:model-low-density-limit}}
-    Fix $U>0$ and put $b\coloneq\mu+1/U\downarrow0$. Substituting $\rho=b>0$ in the pointwise comparison \eqref{eq:model-coherent-comparison} gives
-    \begin{align}\label{eq:model-vacuum-comparison}
-        D_{\varphi_0}+\frac U2\braket{\varphi_0,\mcN(\mcN-1)\varphi_0}
-        \leq Ub\rho_0-\frac U2b^2.
-    \end{align}
-    Its nonnegative left-hand side implies $\rho_0>0$, so division yields
-    $0\leq1-\alpha_0^2/\rho_0=D_{\varphi_0}/\rho_0\leq Ub\to0$.
-
-    The moment bound \eqref{eq:model-coherent-bounds}, with $\rho=b$, gives $\norm{\mcN\varphi_0}_{\ell^2}\leq2b+1$. Thus \eqref{eq:ground-moment-tail}--\eqref{eq:ground-moment-observables} give convergent subsequences with normalized nonnegative limits $\psi\in\mcD$ and converging densities and order parameters. By \eqref{eq:model-vacuum-comparison} and lower semicontinuity, $D_\psi=0$ and $\braket{\psi,\mcN(\mcN-1)\psi}=0$. Hence $\psi=c_0\ket0+c_1\ket1$, where $c_0,c_1\geq0$ and $c_0^2+c_1^2=1$. Since $D_\psi=c_1^2-c_0^2c_1^2=c_1^4$, necessarily $\psi=\ket0$. Every subsequential limit is therefore the vacuum, proving all the asserted limits.
+    At fixed $U>0$, the approach $\mu\downarrow-1/U$ has $b=\mu+1/U\downarrow0$. Apply the joint limit \eqref{eq:model-joint-vacuum-limit} with $U_*=U$.
 \end{proof}
 
 \paragraph{Large-density limit}
@@ -1063,7 +1100,13 @@
         \left.\widetilde{e}_0^{(4)}(0)\right|_{(U,\mu)=(U_c,\mu_c)}
         =24\left.b\right|_{(U,\mu)=(U_c,\mu_c)}>0.
     \end{align*}
-    Write $U_c(\mu)$ for the critical interaction near $\mu_c$, with $U_c=U_c(\mu_c)$. Lemma~\ref{lem:ground-phase-criterion} makes the superfluid condition equivalent to $r>0$ in this neighborhood. We shall prove the common superfluid-side asymptotic
+    Write $U_c(\mu)$ for the critical interaction near $\mu_c$, with $U_c=U_c(\mu_c)$.
+    Formula~\eqref{eq:ground-zero-response} and \eqref{eq:lobes} give
+    \begin{align}\label{eq:ground-critical-distance}
+        r=U_c(\mu)\left(\frac1U-\frac1{U_c(\mu)}\right).
+    \end{align}
+    Thus $r>0$ is precisely the superfluid condition.
+    We shall prove the common superfluid-side asymptotic
     \begin{align}\label{eq:ground-critical-asymptotic}
         \alpha_0^2\underset{\substack{(U,\mu)\to(U_c,\mu_c)\\r>0}}{\sim}
         \frac{r}{2b}
@@ -1072,12 +1115,8 @@
 
 \subProof{Horizontal approach and transverse crossings.}
 
-    At fixed $\mu=\mu_c$, formula~\eqref{eq:ground-zero-response} and the
-    definition of $U_c$ give exactly
-    \begin{align*}
-        r=\frac{U_c}{U}-1
-          =U_c\left(\frac1U-\frac1{U_c}\right).
-    \end{align*}
+    At fixed $\mu=\mu_c$, \eqref{eq:ground-critical-distance} gives
+    $r=U_c(1/U-1/U_c)$.
     At fixed $\mu=\mu_c$, the superfluid side is $1/U>1/U_c$.
     Substitution in \eqref{eq:ground-critical-asymptotic}, the definition of $b$, and its continuity give
     \begin{align*}
@@ -1098,7 +1137,7 @@
     A crossing with nonzero normal velocity is therefore equivalent to $\delta'(0)\neq0$.
     Reversing $t$ if necessary gives
     $\delta'(0)>0$ and places the superfluid side at $t>0$.
-    Formula~\eqref{eq:ground-zero-response}, valid also at the vacuum
+    Equation~\eqref{eq:ground-critical-distance}, valid also at the vacuum
     boundary, gives
     \begin{align*}
         r=U_c(\mu(t))\delta(t)
@@ -1113,8 +1152,11 @@
 
 \subProof{Vanishing order parameter and uniform expansion.}
 
-    For each sufficiently small fixed $\varepsilon>0$, \eqref{eq:ground-ratio-decrease} and the zero-source limit \eqref{eq:ground-zero-expansion} give $m_0(\varepsilon)/\varepsilon<1$ at $(U_c,\mu_c)$. Joint parameter continuity from Lemma~\ref{lem:ground-fourth-order} preserves this inequality nearby.
-    On the superfluid side, Lemma~\ref{lem:ground-phase-criterion} gives $\alpha_0>0$ and $m_0(\alpha_0)/\alpha_0=1$. Equation~\eqref{eq:ground-ratio-decrease} therefore forces $0<\alpha_0<\varepsilon$ nearby. Since $\varepsilon$ is arbitrary, $\alpha_0\to0$ as $(U,\mu)\to(U_c,\mu_c)$ through the superfluid region.
+    Equation~\eqref{eq:model-joint-boundary-limit} gives $\alpha_0\to0$
+    as $(U,\mu)\to(U_c,\mu_c)$ through the superfluid region.
+    Theorem~\ref{item:ground-self-consistency} gives
+    $m_0(\alpha_0)=\alpha_0$, and Theorem~\ref{item:ground-phase-transition}
+    gives $\alpha_0>0$ there.
 
     Choose a compact parameter neighborhood of $(U_c,\mu_c)$ contained in $\{U>0,\ \mu\notin\mbN\}$. The locally uniform response expansion \eqref{eq:ground-fourth-expansion}, evaluated at the fixed point and divided by $\alpha_0>0$, gives
     \begin{align*}
