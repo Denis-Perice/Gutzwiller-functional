@@ -8,6 +8,9 @@
 *.fls
 *.fdb_latexmk
 *.synctex.gz
+*.synctex
+*.synctex(busy)
+*.synctex.gz(busy)
 *.bbl
 *.blg
 *.bcf
@@ -15,6 +18,33 @@
 
 # Generated output
 /build/
+/TEX/build/
 
 # Local editor settings
 .vscode/
+
+# Generated outputs and caches
+/NUMERICS/figures/
+/NUMERICS/.matplotlib/
+/NUMERICS/verification/
+/NUMERICS/**/__pycache__/
+/NUMERICS/**/*.py[cod]
+/NUMERICS/**/.pytest_cache/
+/NUMERICS/**/.mypy_cache/
+/NUMERICS/**/.ruff_cache/
+
+# Local Python environments and dependencies
+/.venv/
+/NUMERICS/.venv/
+/NUMERICS/venv/
+/NUMERICS/env/
+/NUMERICS/.deps/
+
+# Editor and operating-system files
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
