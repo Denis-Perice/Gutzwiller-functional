@@ -1,15 +1,22 @@
 """Focused checks for the V(n)=U/2*n*(n-1-2*mu) convention.
 
-Run from NUMERICS with: python -B -m unittest -v test_ground_state.py
+From NUMERICS: python -B -m unittest discover -s tests -v.
 No random samples, production grids, figures, or output files are generated.
 """
 
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 
 import ground_state as gs
-from settings import Accuracy
+from settings import Accuracy, density_levels
+
+
+class ContourAccuracy(Accuracy):
+    cutoff = property(lambda self: 8)
+    tolerance = property(lambda self: 1e-8)
+    contour_points = property(lambda self: 6)
 
 
 class GroundStateConventionTests(unittest.TestCase):
@@ -150,6 +157,95 @@ class GroundStateConventionTests(unittest.TestCase):
         for name, first, second in zip(("alpha", "density", "energy"), normal, larger):
             with self.subTest(quantity=name):
                 np.testing.assert_allclose(first, second, rtol=1e-8, atol=1e-8)
+
+
+class DensityContourTests(unittest.TestCase):
+    accuracy = ContourAccuracy(.1)
+
+    def assert_visible_density_curves(self, curves, lower, upper, xmax, cutoff=None):
+        xx, mm, levels = [], [], []
+        for level, x, mu in curves:
+            self.assertGreater(level, 0)
+            self.assertEqual(level * 4, round(level * 4))
+            self.assertGreaterEqual(x.size, 2)
+            self.assertTrue(np.all(np.diff(x) > 0))
+            self.assertTrue(np.all((x >= 0) & (x <= xmax)))
+            self.assertTrue(np.all((mu >= lower) & (mu <= upper)))
+            positive = x > 0
+            xx.extend(x[positive])
+            mm.extend(mu[positive])
+            levels.extend(np.full(np.count_nonzero(positive), level))
+        if xx:
+            rho = gs.equilibrium(xx, mm, cutoff, accuracy=self.accuracy)[1]
+            np.testing.assert_allclose(rho, levels, atol=2e-5, rtol=0)
+
+    def test_quarter_candidates_extend_with_viewport(self):
+        candidates = np.asarray(density_levels(.5, 4.5))
+        np.testing.assert_array_equal(candidates * 4, np.arange(1, candidates.size + 1))
+        self.assertGreater(candidates.max(), 4)
+        self.assertEqual(density_levels(.2, -1.), ())
+
+    @patch.multiple(gs, MUMIN=-.4, MUMAX=4.5)
+    def test_extended_quarter_curves_and_analytic_endpoints(self):
+        curves = gs.density_contours(.5, accuracy=self.accuracy)
+        self.assertTrue(any(level > 4 for level, _, _ in curves))
+        self.assert_visible_density_curves(curves, -.4, 4.5, .5)
+        for level in (.25, .5, .75, 1.25):
+            curve = next(item for item in curves if item[0] == level)
+            self.assertEqual(curve[1][0], 0.)
+            self.assertEqual(curve[2][0], np.floor(level))
+        for level in (1., 2., 3., 4.):
+            curve = next(item for item in curves if item[0] == level)
+            tip = 1 / (2*level + 1 + 2*np.sqrt(level*(level+1)))
+            self.assertEqual(curve[1][0], tip)
+            self.assertEqual(curve[2][0], np.sqrt(level*(level+1)) - 1)
+
+    @patch.multiple(gs, MUMIN=2.2, MUMAX=2.8)
+    def test_cropped_window_solves_only_inside_viewport(self):
+        solve = gs.equilibrium
+
+        def checked(x, mu, *args, **kwargs):
+            self.assertTrue(np.all((np.asarray(mu) >= 2.2) & (np.asarray(mu) <= 2.8)))
+            return solve(x, mu, *args, **kwargs)
+
+        with patch.object(gs, "equilibrium", side_effect=checked):
+            curves = gs.density_contours(.3, cutoff=4, accuracy=self.accuracy)
+        self.assertTrue(curves)
+        self.assert_visible_density_curves(curves, 2.2, 2.8, .3, cutoff=4)
+
+    @patch.multiple(gs, MUMIN=2.463, MUMAX=2.47)
+    def test_visible_segments_can_leave_and_reenter_window(self):
+        curves = gs.density_contours(.3, cutoff=4, accuracy=self.accuracy)
+        target = [item for item in curves if item[0] == 3.]
+        self.assertEqual(len(target), 2)
+        self.assertLess(target[0][1][-1], target[1][1][0])
+        self.assert_visible_density_curves(target, 2.463, 2.47, .3, cutoff=4)
+        self.assertTrue(any(np.any(mu == 2.463) for _, _, mu in target))
+        self.assertTrue(any(np.any(mu == 2.47) for _, _, mu in target))
+
+    @patch.multiple(gs, MUMIN=.9, MUMAX=.901)
+    def test_thin_window_crossed_between_both_invisible_samples(self):
+        class SparseAccuracy(ContourAccuracy):
+            contour_points = property(lambda self: 2)
+        curves = gs.density_contours(.3, accuracy=SparseAccuracy(.1))
+        target = [item for item in curves if item[0] == 1.25]
+        self.assertTrue(target)
+        self.assert_visible_density_curves(target, .9, .901, .3)
+        np.testing.assert_allclose(np.sort(target[0][2][[0, -1]]), [.9, .901], atol=0, rtol=0)
+        self.assertGreater(target[0][1][0], .001)
+        self.assertLess(target[0][1][-1], .3)
+
+    @patch.multiple(gs, MUMIN=-2., MUMAX=-1.)
+    def test_wholly_vacuum_window_needs_no_equilibrium(self):
+        with patch.object(gs, "equilibrium", side_effect=AssertionError("vacuum needs no solves")):
+            self.assertEqual(gs.density_contours(.2, accuracy=self.accuracy), [])
+
+    @patch.multiple(gs, MUMIN=-.2, MUMAX=1.8)
+    def test_small_xmax_skips_integer_curves_before_their_tips(self):
+        curves = gs.density_contours(.01, cutoff=3, accuracy=self.accuracy)
+        self.assertTrue(curves)
+        self.assertTrue(all(not level.is_integer() for level, _, _ in curves))
+        self.assert_visible_density_curves(curves, -.2, 1.8, .01, cutoff=3)
 
 
 if __name__ == "__main__":

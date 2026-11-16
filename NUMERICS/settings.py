@@ -4,13 +4,32 @@ from dataclasses import dataclass
 import math
 from numbers import Real
 
-
-XMAX, MUMIN, MUMAX = 0.325, -0.4, 3.0
+XMAX = 0.5 #1/U
+MUMAX = 4.5
+MUMIN = -XMAX - .2
 HORIZONTAL_XMAX = 1.5
 SAMPLE_X = (0.025, 0.10, 0.16, 0.175, 0.25, 0.325)
 SAMPLE_MU = 0.5
 ALPHA_MAX = 1.5
-DENSITY_LEVELS = tuple(i / 10 for i in range(1, 40))
+
+def density_levels(xmax=None, mu_max=None):
+    """Quarter-density candidates using the finite-basis vacuum-trial bound.
+
+    E<=0, alpha**2<=rho and <N**2>>=rho**2 imply rho<=2*(mu+x)+1.
+    When mu+x<=0 the equilibrium state is vacuum.
+    """
+    xmax = XMAX if xmax is None else float(xmax)
+    mu_max = MUMAX if mu_max is None else float(mu_max)
+    if not (math.isfinite(xmax) and xmax > 0 and math.isfinite(mu_max)):
+        raise ValueError("xmax must be finite and positive, and mu_max finite.")
+    b = mu_max + xmax
+    if b <= 0:
+        return ()
+    upper = 2 * b + 1
+    return tuple(i / 4 for i in range(1, math.floor(4 * upper) + 1))
+
+
+DENSITY_LEVELS = density_levels()
 
 
 @dataclass(frozen=True)
@@ -55,6 +74,10 @@ class Accuracy:
         return self.count(900, 40) + 1
 
     @property
+    def viewer_source_points(self):
+        return self.count(120, 24) + 1
+
+    @property
     def horizontal_points(self):
         return self.count(1300, 64) + 1
 
@@ -84,6 +107,7 @@ class Accuracy:
             "phase_grid": list(self.phase_grid),
             "density_points": self.contour_points,
             "source_points": self.source_points,
+            "viewer_source_points": self.viewer_source_points,
             "horizontal_base_points": self.horizontal_points,
             "onset_points": self.onset_points,
             "onset_offset": self.onset_offset,
@@ -99,7 +123,7 @@ def run_metadata(accuracy, selected):
         "coordinates": {"x": "1/U", "vertical": "mu"},
         **accuracy.as_dict(),
         "phase_x_range": [0, XMAX], "phase_mu_range": [MUMIN, MUMAX],
-        "density_levels": DENSITY_LEVELS, "source_alpha_range": [0, ALPHA_MAX],
+        "density_levels": density_levels(), "source_alpha_range": [0, ALPHA_MAX],
         "sample_mu": SAMPLE_MU, "sample_x": SAMPLE_X,
         "horizontal_x_range": [0, HORIZONTAL_XMAX],
         "horizontal_density": "rho(alpha0)=<N>; atomic limit rho=1 at x=0",

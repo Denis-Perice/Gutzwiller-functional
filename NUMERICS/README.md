@@ -4,7 +4,7 @@ The manuscript and numerical code share the repository
 [Denis-Perice/MF-GF-functional](https://github.com/Denis-Perice/MF-GF-functional).
 The manuscript is in [../TEX/](../TEX/) and this README is in NUMERICS/.
 
-Numerical ground states and five figures for the bosonic model with hopping
+Numerical ground states, six figures, and an interactive viewer for the bosonic model with hopping
 coefficient one:
 
 ```text
@@ -38,22 +38,33 @@ calculations, then run:
 
 ```sh
 python -B main.py --figure 3
+python -B main.py --figure 6
 python -B main.py
+python -B main.py --explore
 ```
 
-These commands generate Figure 3 and all five figures, respectively, using
-the precision and selection configured in `main()`. The optional
-`--figure` argument overrides the selection in `main()` and accepts `1`,
-`2`, `3`, `4`, `5`, or `all`. Computations display tqdm progress bars.
+`--figure 3` generates the horizontal observables; `--figure 6` generates
+the density map. With no arguments, the selection configured in `main()`
+is used (`all` generates all six figures). `--figure` accepts `1` through
+`6`, or `all`. Computations display tqdm progress bars.
+
+`--explore` opens a separate Matplotlib window in the dark page theme
+instead of saving PDFs. Labels and ticks use the dark theme's `myFont`
+colour, and plotted series use its pastel curve colours.
+For PyCharm, set `interactive = True` in `main()` and run `main.py`.
+Keep `precision` there as the single accuracy control. The viewer uses
+Matplotlib's TkAgg backend and Python's `tkinter`; PDF generation uses Agg.
 
 Each selected figure is rendered twice from the same computed data.
 The light version uses the filename listed below and the dark version adds
 `_dark` before `.pdf`, for example `phase_diagram_dark.pdf`.
 Both have transparent backgrounds. Default labels and ticks use black on a light
-page and `#CCEFFA` on a dark page. MI labels stay dark on the white lobes.
+page and `#E1F0F5` on a dark page. MI labels stay dark on the white lobes.
 The default output folder is `figures/`. Its `run_settings.json` records the
 latest run's model, parameters, precision, grids, cutoff, and tolerances.
-Computations are deterministic and use no random sampling or input data.
+Computations are deterministic and use no random sampling. Matching saved
+numerical datasets are loaded from `solved-ground-states/`; a first run or
+changed numerical settings computes and saves the missing datasets.
 Times New Roman is used when available, otherwise the bundled STIX font.
 Matplotlib's cache is stored in `.matplotlib/`.
 
@@ -71,9 +82,11 @@ its standalone exports remain in `TEX/Media/`.
 | --- | --- |
 | `main.py` | Editable run choices, command-line selection, computation, and output orchestration. |
 | `settings.py` | Physical parameter ranges, sample points, accuracy formulas, and run metadata. |
-| `ground_state.py` | Hamiltonian, observables, equilibrium solver, boundaries, and numerical figure data. |
+| `ground_state.py` | Hamiltonian, observables, equilibrium solver, boundaries, and cached numerical datasets. |
+| `state_cache.py` | Keyed NPZ arrays, JSON manifests, validation, and atomic cache writes. |
 | `figures.py` | Plot appearance, rendering from supplied data, and figure saving. |
-| `test_ground_state.py` | Focused checks using the standard-library `unittest` runner. |
+| `explorer.py` | Mouse interaction and panels drawn entirely from precomputed arrays. |
+| `tests/` | Solver, persistence, and headless hover checks using `unittest`. |
 | `requirements.txt` | Runtime dependencies. |
 
 The data functions `phase_data`, `response_data`, and `horizontal_data` live
@@ -82,8 +95,8 @@ results and computed boundaries to the plotting functions in `figures.py`,
 which return Matplotlib figures. `save_themes` draws and saves both versions.
 The `run_metadata` helper in `settings.py` records the chosen parameters.
 The root [../.gitignore](../.gitignore) allows generated figures without a
-filename whitelist. It excludes run_settings.json, caches, environments,
-verification outputs, and local editor settings.
+filename whitelist and excludes Python caches, environments, verification
+outputs, and local editor settings.
 
 ## One precision control
 
@@ -96,7 +109,8 @@ computation. `settings.py` defines no default precision; `Accuracy` derives:
 - bisection tolerances and iteration counts;
 - phase, response, horizontal-line, and density-contour sample counts;
 - sampling near the transition and analytic contour endpoints;
-- analytic boundary resolution.
+- analytic boundary resolution;
+- source sampling for the hover viewer (`max(24, ceil(120*precision))+1`).
 
 At precision one, the cutoff is 20 and the requested bisection tolerance is
 `1e-11`. The phase grid has 351 rows in `mu` and 181 columns in `x`; each
@@ -108,6 +122,83 @@ The tolerance controls bisection interval widths, not the total error from
 basis truncation, diagonalization, or interpolation. Check convergence by
 increasing precision. The optional API `cutoff` override supports direct
 basis-convergence checks.
+
+## Saved ground states and the hover viewer
+
+`main.py` uses `solved-ground-states/` beside the source files.
+The location is derived from `main.py`, so moving or cloning the project
+does not require changing an absolute path. Its `last_run.json` contains
+only the latest run's parameter values. Uniform grids are described by
+`start`, `end`, `step`, and `count` rather than full coordinate arrays.
+Paths, checksums, solver identity, and explanatory text belong in the
+dataset manifests instead of this parameter summary.
+
+The cache keeps only the latest run. Its data directories and files have
+readable names, with matching JSON manifests. Matching uses the complete
+metadata, so a readable name cannot cause reuse of incompatible data.
+A successful save with new run parameters replaces the previous saved
+run. Failed computation or validation leaves the previous save available.
+Datasets belonging to the same run are retained together, so drawing
+another figure does not discard already computed data. Replacement commits
+per dataset: successfully saved states remain cached if later preparation
+of optional source-response curves fails.
+
+JSON manifests record grids, cutoff, precision, tolerances, solver identity,
+array shapes,
+and checksums; compressed NPZ files store lossless numeric arrays without
+pickle. Identical valid settings reload the arrays without equilibrium
+solves or diagonalization. Changes to solver code, physical parameters,
+effective accuracy, or NumPy version require new data and replace the
+previous run after a successful save. Incomplete or corrupt entries warn
+and are recomputed;
+arrays and manifests are published atomically, with the manifest last.
+The contour, horizontal-observable, and sample-response datasets are also
+cached, so unchanged full figure runs reuse those computations.
+
+At every phase-grid cell the cache stores `x=1/U`, `mu`, `alpha0`, `rho0`,
+`m0=<a>`, the reduced ground energy, condensate fraction, and the normalized
+nonnegative number-basis vector `psi[..., n]`, for `0<=n<=cutoff`.
+MI and vacuum vectors are canonical number states.
+
+Starting the viewer also prepares source-response and energy curves for
+every cell. This first preparation costs more than a static phase map.
+It reuses already saved equilibrium vectors and is saved separately, so
+subsequent viewer starts can reload both. At precision one the viewer
+uses 121 source samples per cell, on a range containing every computed
+fixed point. This sampling follows the same `precision` control.
+
+Hover over the condensate-fraction map to update:
+
+- a histogram of the nonnegative amplitudes `<n|phi0>` versus occupation
+  `n`, alongside analytic MI and coherent-state references;
+- density, order parameter, condensate fraction, and `m0(alpha0)`;
+- numeric ground energies `e0` and `e0/U`;
+- `m0(alpha)` with the identity line and its fixed point;
+- `e0(alpha)-e0(0)` with its minimum.
+
+The amplitude histogram shows amplitudes, not occupation probabilities.
+The MI reference is drawn with scatter dots and the SF reference with crosses.
+The MI reference is the unit delta at `n_min=max(0, ceil(mu))`, obtained
+analytically from the on-site potential. At nonnegative integer `mu` there
+are two minimizing occupations; this reference chooses the lower one.
+The SF reference is the coherent state of density `rho0`, with amplitudes
+`exp(-rho0/2) rho0^(n/2) / sqrt(n!)`. For `rho0=0` it is the vacuum.
+Only coefficients within the displayed basis are shown, without
+renormalizing the truncated coherent reference. Neither reference invokes
+the solver.
+
+The displayed `U` and `mu` are those of the nearest saved grid-cell centre,
+including at the plot edges. No interpolation between physical states
+or new solve is performed during hover. Increasing `precision` makes
+spatial updates finer. The viewer reuses its plot artists and supports
+blitting for responsive updates. The `x=0` axis is only a limiting axis;
+the first saved column has `x>0`, so the viewer always reports finite `U`.
+In vacuum the condensate fraction is labelled undefined. At integer
+nonnegative `mu`, the viewer's source curve uses the right limit
+`m0(0+)=sqrt(mu+1)/2`; the low-level `response()` convention is unchanged.
+
+The [Matplotlib event-handling documentation](https://matplotlib.org/stable/users/event_handling.html)
+describes the mouse callbacks used by the viewer.
 
 ## Numerical method and API
 
@@ -127,7 +218,8 @@ e0(alpha) = alpha^2 + lambda_min(h(alpha))
 ```
 
 `equilibrium` returns the order parameter `alpha0`, density `rho0`, and
-reduced energy `e0(alpha0)`. It selects `alpha0=0` when the zero-source
+reduced energy `e0(alpha0)`. With `return_state=True`, a fourth result is
+the normalized nonnegative number-basis vector. It selects `alpha0=0` when the zero-source
 susceptibility is at most one within tolerance; otherwise it bisects
 `m(alpha0)=alpha0`. These are finite-basis numerical approximations.
 
@@ -164,6 +256,12 @@ returns `m`, `rho`, and `e0` at a prescribed source;
 `zero_source_susceptibility(x, mu)` gives the analytic atomic response.
 State routines accept scalar or broadcast NumPy inputs. Use `progress=True`
 for API progress bars; this does not change numerical results.
+`phase_data(accuracy=accuracy, cache_dir=path, include_responses=True)`
+loads or computes the complete viewer dataset. `phase_data`,
+`density_contours`, `horizontal_data`, and `response_data` accept an
+optional `cache_dir`; `None` keeps library calls uncached and writes
+nothing. Direct `equilibrium`, `ground_state`, and `response` calls remain
+uncached numerical primitives.
 
 ## Figures
 
@@ -171,17 +269,25 @@ MI means Mott insulator and SF means superfluid.
 
 | Figure | Light PDF in `figures/` | Contents |
 | --- | --- | --- |
-| 1 | `phase_diagram.pdf` | Order parameter, boundaries, and locally shaded grey density contours every 0.1. |
+| 1 | `phase_diagram.pdf` | Order parameter, boundaries, and locally shaded grey density contours every 0.25 over the selected range. |
 | 2 | `condensate_fraction.pdf` | Condensate fraction; the undefined vacuum fraction is grey. |
 | 3 | `horizontal_observables.pdf` | Order parameter, condensate fraction, density `rho0`, and energy `e0(alpha0)/U` in a separate panel, with labels beside the curves. |
 | 4 | `phase_samples.pdf` | Boundaries and six numbered sample points. |
 | 5 | `response_energy.pdf` | Response `m0(alpha)` and shifted reduced energy for six points, identity line `m0=alpha`, and minima. |
+| 6 | `density.pdf` | Ground-state density `rho0` over the phase diagram, with lobe boundaries and a density colour scale. |
 
-Phase diagrams span `0<=x<=0.325` and `-0.4<=mu<=3`. “Lobe boundary”
-marks the Mott-lobe boundaries. In Figure 1, “Density level curves” marks
-the contours of constant ground-state density. Integer-density
-contours start at their Mott tips; noninteger contours start at `x=0`,
-`mu=floor(rho0)`.
+Phase-diagram limits follow `XMAX`, `MUMIN`, and `MUMAX` in `settings.py`.
+“Lobe boundary” marks every Mott lobe whose occupation interval
+`(n-1, n)` overlaps the displayed `mu` range, including partially visible
+lobes at its edges. This selection is shared by the PDF figures and the
+explorer; MI labels follow the visible range. In Figure 1, “Density level curves” marks
+the contours of constant ground-state density. Positive levels are
+multiples of `1/4` and follow the selected phase-diagram range.
+Before clipping to the viewport, integer-density SF contours start at their
+Mott tips; noninteger contours start at `x=0`, `mu=floor(rho0)`.
+Curves that do not enter the viewport are omitted, and curves entering
+through its top or bottom stop at that boundary. Density labels on the
+right axis remain spaced by `0.5` and mark only curves reaching that axis.
 
 In Figure 1 the contour darkness varies from 0.8 on white to 0.2 on black
 on the colormap's perceptual lightness scale. Set `DENSITY_SHARPNESS` in
@@ -210,9 +316,15 @@ to `mu=1/2`.
 ## Representative checks
 
 ```sh
-python -B -m unittest -v test_ground_state.py
+python -B -m unittest discover -s tests -v
 ```
 
+All test files are in `tests/`. Run discovery from `NUMERICS/`.
 Tests cover the potential and Hamiltonian, broadcasting, phases, atomic
 degeneracies, susceptibilities, analytic boundaries, precision, and cutoff
-convergence through `x=3`. They produce no figures or full phase grids.
+convergence through `x=3`. Small-grid checks cover lossless cache reuse,
+invalidation, corruption, interrupted writes, response upgrades, and hover
+updates with solver calls disabled. The viewer tests are headless.
+They do not generate production figures or full phase grids. Cache-test
+temporary files are cleaned up; in the research workspace they are placed
+under `AGENTS/`.
