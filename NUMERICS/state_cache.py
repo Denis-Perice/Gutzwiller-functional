@@ -75,6 +75,26 @@ def response_metadata(metadata, alpha0):
     }}
 
 
+def load_phase_run(cache_dir, accuracy):
+    """Read a complete matching viewer run, returning None on any cache miss.
+
+    This probe never computes, writes, or relies on the parameter-only summary.
+    States and response arrays are both checked against their exact manifests.
+    """
+    if cache_dir is None:
+        return None
+    parameters = run_metadata(accuracy, [])
+    rows, columns = accuracy.phase_grid
+    metadata = phase_metadata(accuracy,
+                              np.linspace(*parameters["phase_x_range"], columns + 1),
+                              np.linspace(*parameters["phase_mu_range"], rows + 1))
+    states = load(cache_dir, metadata, "states")
+    if states is None:
+        return None
+    responses = load(cache_dir, response_metadata(metadata, states["alpha0"]), "responses")
+    return None if responses is None else {**states, **responses}
+
+
 def _paths(cache_dir, metadata, kind):
     if kind not in ("states", "responses", "density_contours", "horizontal_data", "response_data"):
         raise ValueError("Unknown cache entry kind.")

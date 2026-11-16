@@ -37,23 +37,32 @@ Use `0.2` for a quick check, `1.0` for reference accuracy, or `2.0` for finer
 calculations, then run:
 
 ```sh
-python -B main.py --figure 3
-python -B main.py --figure 6
-python -B main.py
+python -B main.py --no-explore --figure 3
+python -B main.py --no-explore --figure 6
+python -B main.py --no-explore
 python -B main.py --explore
 ```
 
-`--figure 3` generates the horizontal observables; `--figure 6` generates
-the density map. With no arguments, the selection configured in `main()`
-is used (`all` generates all six figures). `--figure` accepts `1` through
-`6`, or `all`. Computations display tqdm progress bars.
+`--no-explore --figure 3` generates the horizontal observables;
+`--no-explore --figure 6` generates the density map. `--figure` accepts
+`1` through `6`, or `all`, and selects the PDFs to write. With no
+arguments, `main()` supplies the figure selection and interactive mode.
+Computations display tqdm progress bars.
 
-`--explore` opens a separate Matplotlib window in the dark page theme
-instead of saving PDFs. Labels and ticks use the dark theme's `myFont`
-colour, and plotted series use its pastel curve colours.
-For PyCharm, set `interactive = True` in `main()` and run `main.py`.
-Keep `precision` there as the single accuracy control. The viewer uses
-Matplotlib's TkAgg backend and Python's `tkinter`; PDF generation uses Agg.
+Both modes use the same run preparation: phase-grid ground states and the
+source-response lookup are computed or loaded, then the selected light
+and dark PDFs are generated. Only interactive mode subsequently opens
+the explorer. With a complete matching cache, interactive mode opens
+directly without solver calls or PDF regeneration. Missing, stale,
+incomplete, or corrupt data takes the common run path; valid components
+already saved for the same run are reused.
+
+For PyCharm, choose `interactive = True` or `False` in `main()` and run
+`main.py`. `--explore` and `--no-explore` override that choice. Keep
+`precision` there as the single accuracy control. The explorer uses the
+dark page theme, its `myFont` label/tick colour and pastel curve colours.
+Its separate window uses Matplotlib's TkAgg backend and Python's `tkinter`;
+PDF generation uses Agg.
 
 Each selected figure is rendered twice from the same computed data.
 The light version uses the filename listed below and the dark version adds
@@ -83,7 +92,7 @@ its standalone exports remain in `TEX/Media/`.
 | `main.py` | Editable run choices, command-line selection, computation, and output orchestration. |
 | `settings.py` | Physical parameter ranges, sample points, accuracy formulas, and run metadata. |
 | `ground_state.py` | Hamiltonian, observables, equilibrium solver, boundaries, and cached numerical datasets. |
-| `state_cache.py` | Keyed NPZ arrays, JSON manifests, validation, and atomic cache writes. |
+| `state_cache.py` | Validated latest-run cache, read-only viewer lookup, and atomic replacement. |
 | `figures.py` | Plot appearance, rendering from supplied data, and figure saving. |
 | `explorer.py` | Mouse interaction and panels drawn entirely from precomputed arrays. |
 | `tests/` | Solver, persistence, and headless hover checks using `unittest`. |
@@ -160,18 +169,23 @@ At every phase-grid cell the cache stores `x=1/U`, `mu`, `alpha0`, `rho0`,
 nonnegative number-basis vector `psi[..., n]`, for `0<=n<=cutoff`.
 MI and vacuum vectors are canonical number states.
 
-Starting the viewer also prepares source-response and energy curves for
-every cell. This first preparation costs more than a static phase map.
-It reuses already saved equilibrium vectors and is saved separately, so
-subsequent viewer starts can reload both. At precision one the viewer
-uses 121 source samples per cell, on a range containing every computed
-fixed point. This sampling follows the same `precision` control.
+The common run also prepares source-response and energy curves for every
+cell, in both modes. This first preparation costs more than a static phase
+map and is performed once for a given run. The curves are saved separately
+from equilibrium vectors, allowing either valid component to be reused.
+A completed noninteractive run therefore already contains everything the
+explorer needs. Its read-only cache check validates the actual data and
+manifests rather than relying only on `last_run.json`.
+
+At precision one the viewer uses 121 source samples per cell, on a range
+containing every computed fixed point. This sampling follows the same
+`precision` control.
 
 Hover over the condensate-fraction map to update:
 
 - a histogram of the nonnegative amplitudes `<n|phi0>` versus occupation
   `n`, alongside analytic MI and coherent-state references;
-- density, order parameter, condensate fraction, and `m0(alpha0)`;
+- density, order parameter, and condensate fraction;
 - numeric ground energies `e0` and `e0/U`;
 - `m0(alpha)` with the identity line and its fixed point;
 - `e0(alpha)-e0(0)` with its minimum.
@@ -324,7 +338,10 @@ Tests cover the potential and Hamiltonian, broadcasting, phases, atomic
 degeneracies, susceptibilities, analytic boundaries, precision, and cutoff
 convergence through `x=3`. Small-grid checks cover lossless cache reuse,
 invalidation, corruption, interrupted writes, response upgrades, and hover
-updates with solver calls disabled. The viewer tests are headless.
+updates with solver calls disabled. Pipeline checks verify that a warm
+interactive launch uses no solver and that a cold launch follows the same
+run path as noninteractive mode before opening the window. The viewer
+tests are headless.
 They do not generate production figures or full phase grids. Cache-test
 temporary files are cleaned up; in the research workspace they are placed
 under `AGENTS/`.

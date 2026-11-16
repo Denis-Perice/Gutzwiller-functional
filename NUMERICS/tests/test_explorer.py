@@ -64,6 +64,8 @@ class ExplorerTests(unittest.TestCase):
         np.testing.assert_array_equal(self.viewer.energy_line.get_ydata(), energy-energy[0])
         np.testing.assert_allclose(self.viewer.response_point.get_xdata(), [self.data["alpha0"][row, column]])
         self.assertIn(f"U = {1/x:.6g}", self.viewer.header.get_text())
+        self.assertEqual(self.viewer.observable_names, ["rho0", "alpha0", "condensate_fraction"])
+        self.assertEqual(len(self.viewer.bars), 3)
         for name, bar in zip(self.viewer.observable_names, self.viewer.bars):
             self.assertAlmostEqual(bar.get_height(), self.data[name][row, column])
 

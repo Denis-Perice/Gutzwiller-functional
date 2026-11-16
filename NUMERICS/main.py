@@ -12,31 +12,36 @@ os.environ.setdefault("MKL_NUM_THREADS", "1")
 
 from ground_state import boundary, density_contours, horizontal_data, phase_data, response_data
 from settings import Accuracy, run_metadata
+from state_cache import load_phase_run
 
 
 def generate_figures(accuracy, selected, output, cache_dir=None):
-    """Reuse numerical datasets and draw each selected figure in both themes."""
+    """Prepare the complete viewer run, save selected PDFs, and return phase data."""
+    import matplotlib
+    matplotlib.use("Agg")
     import figures as plots
 
     selected = set(selected)
     if not selected or not selected <= {1, 2, 3, 4, 5, 6}:
         raise ValueError("Select one or more figure numbers from 1 to 6.")
     output = Path(output)
+    output.mkdir(parents=True, exist_ok=True)
+    print("Loading or computing the saved phase diagram and source lookup...", flush=True)
+    phase = phase_data(accuracy=accuracy, progress=True, cache_dir=cache_dir,
+                       include_responses=True)
     boundaries = ([boundary(n, accuracy=accuracy) for n in plots.lobe_occupations()]
                   if selected & {1, 2, 4, 6} else ())
     if selected & {1, 2, 6}:
-        print("Loading or computing the saved phase diagram...", flush=True)
-        data = phase_data(accuracy=accuracy, progress=True, cache_dir=cache_dir)
         if 1 in selected:
             contours = density_contours(accuracy=accuracy, progress=True, cache_dir=cache_dir)
             plots.save_themes(output / "phase_diagram.pdf", plots.phase_figure,
-                              data["alpha0"], contours, boundaries=boundaries)
+                              phase["alpha0"], contours, boundaries=boundaries)
         if 2 in selected:
             plots.save_themes(output / "condensate_fraction.pdf", plots.phase_figure,
-                              data["condensate_fraction"], condensate=True, boundaries=boundaries)
+                              phase["condensate_fraction"], condensate=True, boundaries=boundaries)
         if 6 in selected:
             plots.save_themes(output / "density.pdf", plots.phase_figure,
-                              data["rho0"], density=True, boundaries=boundaries)
+                              phase["rho0"], density=True, boundaries=boundaries)
     if 3 in selected:
         data = horizontal_data(accuracy=accuracy, progress=True, cache_dir=cache_dir)
         plots.save_themes(output / "horizontal_observables.pdf", plots.horizontal_figure, data)
@@ -50,12 +55,21 @@ def generate_figures(accuracy, selected, output, cache_dir=None):
     metadata["cache_directory"] = str(Path(cache_dir).resolve()) if cache_dir is not None else None
     (output / "run_settings.json").write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
     print(f"Saved light and dark PDFs and run_settings.json in {output}")
+    return phase
 
 
-def run_explorer(accuracy, cache_dir):
-    """Prepare lookup data, then open a native interactive Matplotlib window."""
-    data = phase_data(accuracy=accuracy, progress=True, cache_dir=cache_dir,
-                      include_responses=True)
+def run_explorer(accuracy, cache_dir, selected=None, output=None):
+    """Open a matching saved run, or prepare it through the common PDF pipeline."""
+    data = load_phase_run(cache_dir, accuracy)
+    if data is None:
+        data = generate_figures(accuracy, {1, 2, 3, 4, 5, 6} if selected is None else selected,
+                                ROOT / "figures" if output is None else output, cache_dir=cache_dir)
+    open_explorer(accuracy, data)
+    return data
+
+
+def open_explorer(accuracy, data):
+    """Open the native window using supplied arrays, without loading or solving."""
     import matplotlib
     matplotlib.use("TkAgg")
     import matplotlib.pyplot as plt
@@ -70,7 +84,7 @@ def run_explorer(accuracy, cache_dir):
 def main():
     precision = 1  # <1 for quick checks; >1 for finer calculations.
     figure = "all"  # "all" or a number from "1" to "6".
-    interactive = False  # True opens the hover viewer instead of saving PDFs.
+    interactive = True  # True opens the viewer after preparing any missing run.
     output = ROOT / "figures"
     cache = ROOT / "solved-ground-states"
 
@@ -78,15 +92,15 @@ def main():
     parser.add_argument("--figure", choices=["all", "1", "2", "3", "4", "5", "6"], default=figure,
                         help="1: order parameter; 2: condensate fraction; 3: horizontal observables; "
                              "4: sample points; 5: response and energy; 6: density; all: all six.")
-    parser.add_argument("--explore", action="store_true", default=interactive,
-                        help="Open the cached condensate-fraction map and hover panels.")
+    parser.add_argument("--explore", action=argparse.BooleanOptionalAction, default=interactive,
+                        help="Open the cached hover viewer; --no-explore saves the selected PDFs only.")
     args = parser.parse_args()
     accuracy = Accuracy(precision)
+    selected = {1, 2, 3, 4, 5, 6} if args.figure == "all" else {int(args.figure)}
     if args.explore:
-        run_explorer(accuracy, cache)
+        run_explorer(accuracy, cache, selected=selected, output=output)
     else:
         os.environ.setdefault("MPLBACKEND", "Agg")
-        selected = {1, 2, 3, 4, 5, 6} if args.figure == "all" else {int(args.figure)}
         generate_figures(accuracy, selected, output, cache_dir=cache)
 
 

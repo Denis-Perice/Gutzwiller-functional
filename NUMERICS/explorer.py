@@ -75,16 +75,17 @@ class PhaseExplorer:
         self.state_ax.legend(loc="upper right", frameon=False, fontsize=9)
         self.state_ax.xaxis.set_major_locator(MaxNLocator(integer=True))
 
-        values = ["rho0", "alpha0", "condensate_fraction", "m0"]
+        values = ["rho0", "alpha0", "condensate_fraction"]
         self.observable_names = values
         self.observable_max = max(float(np.nanmax(data[name])) for name in values)
-        labels = [r"$\rho_0$", r"$\alpha_0$", r"$\alpha_0^2/\rho_0$", r"$m_0(\alpha_0)$"]
-        self.bars = self.observables_ax.bar(np.arange(4), np.zeros(4), color=DARK_COLOURS[:4])
-        self.observables_ax.set(xticks=np.arange(4), xticklabels=labels,
+        labels = [r"$\rho_0$", r"$\alpha_0$", r"$\alpha_0^2/\rho_0$"]
+        self.bars = self.observables_ax.bar(np.arange(len(values)), np.zeros(len(values)),
+                                             color=DARK_COLOURS[:len(values)])
+        self.observables_ax.set(xticks=np.arange(len(values)), xticklabels=labels,
                                 ylim=(0, max(1., 1.45*self.observable_max)),
                                 title="Local observables")
         self.value_labels = [self.observables_ax.text(i, 0, "", ha="center", fontsize=10)
-                             for i in range(4)]
+                             for i in range(len(values))]
         self.energy_text = self.observables_ax.text(.03, .98, "", va="top",
                                                     transform=self.observables_ax.transAxes)
 
