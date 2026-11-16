@@ -24,7 +24,6 @@
 .vscode/
 
 # Generated outputs and caches
-/NUMERICS/figures/
 /NUMERICS/.matplotlib/
 /NUMERICS/verification/
 /NUMERICS/**/__pycache__/

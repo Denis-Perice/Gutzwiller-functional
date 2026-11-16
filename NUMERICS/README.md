@@ -1,5 +1,9 @@
 # Mean-field ground states
 
+The manuscript and numerical code share the repository
+[Denis-Perice/MF-GF-functional](https://github.com/Denis-Perice/MF-GF-functional).
+The manuscript is in [../TEX/](../TEX/) and this README is in NUMERICS/.
+
 Numerical ground states and five figures for the bosonic model with hopping
 coefficient one:
 
@@ -14,15 +18,15 @@ and `mu`.
 
 ## Installation and use
 
-Requires Python 3.10+, NumPy, Matplotlib, and tqdm. From this directory,
-in your Python environment:
+Requires Python 3.10+, NumPy, Matplotlib, and tqdm. From the repository root,
+run `cd NUMERICS`, then use your Python environment:
 
 ```sh
 python -m pip install -r requirements.txt
 ```
 
 Set `precision`, the figure selection, and the output folder at the start
-of `main()` in `main.py`. The initial precision and selection are:
+of `main()` in `main.py`. For example, select a finer run with:
 
 ```python
 precision = 2  # <1 for quick checks; >1 for finer calculations.
@@ -38,7 +42,7 @@ python -B main.py
 ```
 
 These commands generate Figure 3 and all five figures, respectively, using
-the chosen precision and the initial selection above. The optional
+the precision and selection configured in `main()`. The optional
 `--figure` argument overrides the selection in `main()` and accepts `1`,
 `2`, `3`, `4`, `5`, or `all`. Computations display tqdm progress bars.
 
@@ -52,6 +56,14 @@ latest run's model, parameters, precision, grids, cutoff, and tolerances.
 Computations are deterministic and use no random sampling or input data.
 Times New Roman is used when available, otherwise the bundled STIX font.
 Matplotlib's cache is stored in `.matplotlib/`.
+
+The paper reads these PDFs directly from `../NUMERICS/figures/`, relative to
+`TEX/`. Compile `MF-GF-functional.tex` from `TEX/`. Regenerating figures in the
+default output folder updates the images used by the next LaTeX compilation.
+Generated figures in this folder are available for version control in every
+format, including new filenames and subfolders. Commit new or updated figures
+with the manuscript so a fresh clone has the required images. The dependency graph is drawn inline in LaTeX;
+its standalone exports remain in `TEX/Media/`.
 
 ## Code organization
 
@@ -69,7 +81,9 @@ in `ground_state.py`, independently of Matplotlib. `main.py` passes their
 results and computed boundaries to the plotting functions in `figures.py`,
 which return Matplotlib figures. `save_themes` draws and saves both versions.
 The `run_metadata` helper in `settings.py` records the chosen parameters.
-`.gitignore` excludes outputs, caches, environments, and local editor settings.
+The root [../.gitignore](../.gitignore) allows generated figures without a
+filename whitelist. It excludes run_settings.json, caches, environments,
+verification outputs, and local editor settings.
 
 ## One precision control
 
