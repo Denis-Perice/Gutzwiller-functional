@@ -48,7 +48,7 @@ def generate_figures(accuracy, selected, output):
 
 
 def main():
-    precision = 0.1  # <1 for quick checks; >1 for finer calculations.
+    precision = 1  # <1 for quick checks; >1 for finer calculations.
     figure = "all"  # "all", "1", "2", "3", "4", or "5".
     output = ROOT / "figures"
 

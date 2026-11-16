@@ -4,21 +4,21 @@
     "x": "1/U",
     "vertical": "mu"
   },
-  "precision": 0.1,
-  "cutoff": 12,
-  "tolerance": 9.999999999999996e-10,
-  "bisection_steps": 34,
+  "precision": 1,
+  "cutoff": 20,
+  "tolerance": 1e-11,
+  "bisection_steps": 41,
   "phase_grid": [
-    40,
-    24
+    351,
+    181
   ],
-  "density_points": 11,
-  "source_points": 91,
-  "horizontal_base_points": 131,
-  "onset_points": 12,
-  "onset_offset": 1e-06,
-  "boundary_points": 101,
-  "contour_offset": 0.001,
+  "density_points": 101,
+  "source_points": 901,
+  "horizontal_base_points": 1301,
+  "onset_points": 80,
+  "onset_offset": 1e-07,
+  "boundary_points": 1001,
+  "contour_offset": 0.0001,
   "phase_x_range": [
     0,
     0.325
