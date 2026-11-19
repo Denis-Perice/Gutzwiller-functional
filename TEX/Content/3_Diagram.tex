@@ -61,7 +61,7 @@
 \paragraph{Coherent-state limit}
 
     \begin{proof}[Proof of Proposition~\ref{item:model-coherent-limit}]\prooflabel{proof:model-coherent-limit}{Proposition~\ref*{item:model-coherent-limit}}
-\subProof{Coherent trial comparison.}
+\subProof{coherent trial comparison.}
 
         Fix $\rho>0$. Throughout, $E_0$ and its normalized nonnegative minimizer
         $\varphi_0$ are evaluated at $(U,-1/U+\rho)$. When needed, we write
@@ -110,7 +110,7 @@
               \leq U\left(\frac{\rho}{2}+\frac18\right).
         \end{align}
 
-\subProof{Compactness under a uniform number-moment bound.}
+\subProof{compactness under a uniform number-moment bound.}
 
         The following compactness argument will also be used in the boundary limit. Let $(v_j)_{j\geq1}\subset\mcD$ satisfy $\norm{\mcN v_j}_{\ell^2}\leq B<\infty$ for all $j$. Then
         \begin{align}\label{eq:ground-moment-tail}
@@ -130,7 +130,7 @@
         \end{align}
         If every $v_j$ is nonnegative, so is $\psi$.
 
-\subProof{Identification of the limit.}
+\subProof{identification of the limit.}
 
         By \eqref{eq:model-coherent-bounds}, the compactness argument \eqref{eq:ground-moment-tail} applies with $B=2\rho+1$. Thus from any sequence $U_j\downarrow0$ we can extract a subsequence such that $\varphi_0(U_j)\to\psi$ in $\ell^2$, where $\psi\in\mcD$ is nonnegative. Equations~\eqref{eq:ground-moment-interpolation} and~\eqref{eq:ground-moment-observables} give convergence of the annihilated vectors, densities and order parameters.
         The second estimate in \eqref{eq:model-coherent-bounds} implies
@@ -172,7 +172,7 @@
 
 \begin{proof}[Proof of Proposition~\ref{item:model-boundary-limit}]\prooflabel{proof:model-boundary-limit}{Proposition~\ref*{item:model-boundary-limit}}
 
-\subProof{Joint approach to a non-degenerate boundary.}
+\subProof{joint approach to a non-degenerate boundary.}
 
     Let $\mu_*\in\mbR\setminus\mbN$ and $U_*\coloneq U_c(\mu_*)<\infty$.
     Consider parameters $(U,\mu)\to(U_*,\mu_*)$ on the superfluid side,
@@ -221,7 +221,7 @@
     $\alpha_0^2/\rho_0\to0$. This proves the non-integer positive case
     at fixed $\mu=\mu_*$.
 
-\subProof{Vacuum boundary.}
+\subProof{vacuum boundary.}
 
     For $\mu_*<0$, \eqref{eq:model-joint-boundary-limit} gives convergence
     to the vacuum. To determine the fraction, substitute $\rho=b$
@@ -248,7 +248,7 @@
     At fixed $\mu<0$, the approach $1/U\downarrow-\mu$
     has $U\uparrow-1/\mu$ and $b\downarrow0$, proving the asserted limit.
 
-\subProof{Degenerate atomic limit.}
+\subProof{degenerate atomic limit.}
 
     Fix $\mu\in\mbN$. The moment bound \eqref{eq:model-coherent-bounds},
     with $\rho=\mu+1/U$, bounds $\norm{\mcN\varphi_0}_{\ell^2}$
@@ -290,7 +290,7 @@
 \begin{proof}[Proof of Proposition~\ref{item:model-large-density-limit}]\prooflabel{proof:model-large-density-limit}{Proposition~\ref*{item:model-large-density-limit}}
     Put $b\coloneq\mu+1/U\to\infty$, $t\coloneq b+1/2$, and $\sigma\coloneq\norm{(\mcN-\rho_0)\varphi_0}_{\ell^2}$.
 
-\subProof{Density and weak convergence.}
+\subProof{density and weak convergence.}
     Substituting $\rho=b$ in \eqref{eq:model-coherent-comparison} and using $\norm{\mcN\varphi_0}_{\ell^2}^2=\rho_0^2+\sigma^2$ gives
     \begin{align}\label{eq:model-large-density-comparison}
         (\rho_0-b)^2+\sigma^2+\frac{2D_{\varphi_0}}U\leq\rho_0.
@@ -303,7 +303,7 @@
     \end{align*}
     Normalization and density of finite sums of number states give $\varphi_0\rightharpoonup0$.
 
-\subProof{Sufficiency for complete condensation.}
+\subProof{sufficiency for complete condensation.}
     Suppose $U/t\to0$. By \eqref{eq:model-functional} and \eqref{eq:model-coherent-defect}, $\varphi_0$ minimizes
     \begin{align}\label{eq:model-large-density-shift}
         E_0(\varphi)+\frac U2t^2
@@ -326,7 +326,7 @@
     \end{align*}
     Sending $L\to\infty$ gives $D_{\varphi_0}/t\to0$. Since $\rho_0/t\to1$ by \eqref{eq:model-large-density-comparison}, this proves $\alpha_0^2/\rho_0\to1$, and in particular eventual superfluidity.
 
-\subProof{Necessity and lobe scaling.}
+\subProof{necessity and lobe scaling.}
     Suppose $\alpha_0^2/\rho_0\to1$ and take a subsequence with $U/t\geq c>0$. Testing \eqref{eq:model-large-density-shift} with $\ket m$, $m=\floor{t+1/2}$, gives
     \begin{align}\label{eq:model-large-density-variance}
         \sigma^2\leq\norm{(\mcN-t)\varphi_0}_{\ell^2}^2
@@ -378,7 +378,7 @@
         =\frac{m_0'(0)-1}{2b}.
     \end{align}
 
-\subProof{Horizontal approach and transverse crossings.}
+\subProof{horizontal approach and transverse crossings.}
 
     At fixed $\mu=\mu_c$, \eqref{eq:ground-critical-distance} gives
     $r=U_c(1/U-1/U_c)$.
@@ -415,7 +415,7 @@
     \end{align*}
     proving the exponent $1/2$ along every crossing with nonzero normal velocity.
 
-\subProof{Vanishing order parameter and uniform expansion.}
+\subProof{vanishing order parameter and uniform expansion.}
 
     Equation~\eqref{eq:model-joint-boundary-limit} gives $\alpha_0\to0$
     as $(U,\mu)\to(U_c,\mu_c)$ through the superfluid region.

@@ -28,7 +28,7 @@
 \end{proposition}
 
 \begin{proof}\prooflabel{proof:ground-linear}{Proposition~\ref*{prop:ground-linear}}
-\subProof{Proof of Proposition~\ref{item:ground-linear-operator}.}
+\subProof{proof of Proposition~\ref{item:ground-linear-operator}.}
 
     Let $\varepsilon>0$ and $u\in\mcD(\mcN^2)$, Cauchy–Schwarz' and Young's inequalities give
     \begin{align}
@@ -78,7 +78,7 @@
     \end{align*}
     \eqref{eq:upper-bound-e} is obtained by combining this with the vacuum trial state.
  
-\subProof{Proof of Proposition~\ref{item:ground-linear-positivity}.}
+\subProof{proof of Proposition~\ref{item:ground-linear-positivity}.}
 
     For $\alpha>0$, let $\widetilde{\varphi}$ be a normalized ground eigenvector of $\widetilde{h}(\alpha)$ and write
     \begin{align*}
@@ -104,11 +104,11 @@
 
     \eqref{eq:EL-ground-state} also proves that every ground state occupation coefficient is determined from the vacuum ($n=0$) coefficient. The ground eigenspace is therefore one-dimensional, and $\abs{\widetilde{\varphi}}$ is its unique normalized strictly positive eigenvector.
 
-\subProof{Proof of Proposition~\ref{item:ground-linear-regularity}.}
+\subProof{proof of Proposition~\ref{item:ground-linear-regularity}.}
 
     For each $z\in\mbC$, the bounds \eqref{eq:ground-relative-number} and \eqref{eq:ground-relative-field} imply that the complex continuation $\widetilde{h}(z)\coloneq V(\mcN)-z\Phi$ is closed on $\mcD(\mcN^2)$ by \cite[Chapter~IV, Theorem~1.1]{KatoPerturbation}. For each $u\in\mcD(\mcN^2)$, the map $z\mapsto\widetilde{h}(z)u$ is affine and therefore entire as an $\ell^2$-valued map. Thus the operator family $(\widetilde{h}(z))_{z\in\mbC}$ is analytic of type (A) in the sense of \cite[Chapter~VII, \S2.1]{KatoPerturbation}. Analytic perturbation theory for isolated eigenvalues gives the asserted analyticity and continuity, including continuity at a possibly degenerate ground eigenvalue at $\alpha = 0$; see \cite[Chapter~VII, \S\S1--3]{KatoPerturbation}.
 
-\subProof{Proof of Proposition~\ref{item:ground-linear-response}.}
+\subProof{proof of Proposition~\ref{item:ground-linear-response}.}
 
     For $\alpha>0$, differentiating its eigenvalue equation and using normalization gives the Hellmann--Feynman identity
     \begin{align*}
@@ -217,7 +217,7 @@
     domain $\mcD(\mcN^2)$, so the projection and its finite-dimensional
     reduction are analytic in that graph norm as well.
 
-\subProof{Simple atomic ground state.}
+\subProof{simple atomic ground state.}
 
     Suppose $\mu\notin\mbN$ and put $n\coloneq\ceil{\mu}_+$. When $n=0$, there is no lower occupation and $d_-$ is not defined. Throughout this proof, all terms involving it are omitted. The neighboring gaps are
     \begin{align}\label{eq:ground-atomic-gaps}
@@ -246,7 +246,7 @@
     $\widetilde{h}(-\alpha)=e^{i\pi\mcN}\widetilde{h}(\alpha)e^{-i\pi\mcN}$,
     so the analytic ground energy is even near zero. Its Taylor expansion and \eqref{eq:ground-hellmann-feynman} give \eqref{eq:ground-zero-expansion}.
 
-\subProof{Degenerate atomic ground state.}
+\subProof{degenerate atomic ground state.}
 
     If $\mu\in\mbN$, the rank-two projection reduces the first-order
     splitting to the compression of $-\Phi$ to the atomic ground space. In the basis $(\ket\mu,\ket{\mu+1})$, its matrix is
@@ -278,7 +278,7 @@
 \end{lem}
 
 \begin{proof}
-\subProof{Consequence of a positive fourth-order coefficient.}
+\subProof{consequence of a positive fourth-order coefficient.}
 
     The even analytic energy from Lemma~\ref{lem:ground-zero-response} has a Taylor expansion through order four. By \eqref{eq:ground-hellmann-feynman}, differentiation gives the response expansion in \eqref{eq:ground-fourth-expansion} and
     \begin{align*}
@@ -286,7 +286,7 @@
     \end{align*}
     Thus $b>0$ implies the asserted strict concavity near zero. We now prove this positivity and the uniform remainder bounds.
 
-\subProof{Fourth-order coefficient.}
+\subProof{fourth-order coefficient.}
 
     Put $n\coloneq\ceil{\mu}_+$ and use the gaps \eqref{eq:ground-atomic-gaps}. When $n=0$, every term involving $d_-$ or a negative occupation is omitted without evaluating its denominator. Define the atomic reduced inverse by
     \begin{align*}
@@ -346,7 +346,7 @@
     \end{align*}
     In particular, for the vacuum this is $b=U/(d_+^3(2d_++U))>0$.
 
-\subProof{Uniform Taylor remainders.}
+\subProof{uniform Taylor remainders.}
 
     Near each $(U,\mu)$ with $U>0$ and $\mu\notin\mbN$, the minimizing occupation $n$ is constant and the gaps in \eqref{eq:ground-atomic-gaps} stay positive. Moreover,
     \begin{align*}
@@ -416,7 +416,7 @@
     \end{align}
     once \eqref{eq:ground-centered-correlation} is proved. This is \eqref{eq:ground-resolvent-negative}.
 
-\subProof{Rotation and form core.}
+\subProof{rotation and form core.}
 
     The operators $b,c$ satisfy the two-mode canonical commutation relations and share the vacuum $\Omega\coloneq\ket{0}\otimes\ket{0}$. Their occupation basis is
     \begin{align*}
@@ -476,7 +476,7 @@
     \end{align*}
     Applying the finite-sum inequality to $P_Lu$ and passing to the limit proves \eqref{eq:ground-modulus-form} on $\mcD(S)$.
 
-\subProof{Positivity preservation.}
+\subProof{positivity preservation.}
 
     By \eqref{eq:ground-modulus-form},
     $0\leq\norm{\mathbb K^{1/2}\abs{\Psi}}_{\ell^2\otimes\ell^2}^2\leq\norm{\mathbb K^{1/2}\Psi}_{\ell^2\otimes\ell^2}^2=0$,
@@ -493,7 +493,7 @@
     \end{align*}
     Indeed, $(1+tr/j)^{-j}\cvgto_{j\to\infty}e^{-tr}$ for every $r\geq0$, and these functions are bounded by one. Dominated convergence with respect to the spectral measure of each vector proves convergence in the strong operator topology. Each resolvent power preserves coefficientwise positivity, and the cone of nonnegative vectors is norm closed. Thus the semigroup preserves positivity as well.
 
-\subProof{Centered identity and strict overlap at finite time.}
+\subProof{centered identity and strict overlap at finite time.}
 
     Since $\Psi\in\mcD(S)$, both $c\Psi$ and $c^*\Psi$ are square integrable; they are nonnegative in the rotated occupation basis. The tensor product factorization of the semigroup and $e^{-t(\widetilde h-\widetilde e_0)}\varphi=\varphi$ give the same-copy and mixed terms
     \begin{align*}
@@ -542,7 +542,7 @@
 \end{lem}
 
 \begin{proof}\prooflabel{proof:ground-strict-convexity}{Lemma~\ref*{lem:ground-strict-convexity}}
-\subProof{Signed response formula and convexity.}
+\subProof{signed response formula and convexity.}
 
     We shall establish, for $\alpha>0$,
     \begin{align}\label{eq:ground-ratio-decrease}
@@ -560,7 +560,7 @@
     \end{align*}
     Continuity at zero, supplied by Proposition~\ref{item:ground-linear-regularity}, extends convexity to $[0,\infty)$. Equality in a convexity inequality between two distinct points would force $F$ to be affine on the interval between them, contradicting $F''>0$ in its positive interior. Thus \eqref{eq:ground-ratio-decrease} implies all the conclusions of the lemma.
 
-\subProof{Directional reduced-resolvent formula.}
+\subProof{directional reduced-resolvent formula.}
 
     Put $W\coloneq i(a^*-a)$ and consider
     \begin{align*}
@@ -597,7 +597,7 @@
     These differentiations are valid because $Z$ is continuous from the
     common graph domain into $\ell^2$.
 
-\subProof{Longitudinal and transverse responses.}
+\subProof{longitudinal and transverse responses.}
 
     With $Z=\Phi$, \eqref{eq:ground-directional-response}
     and \eqref{eq:ground-hellmann-feynman} give
@@ -689,7 +689,7 @@
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:ground-uniqueness}, items~\ref{item:ground-uniqueness}--\ref{item:ground-iterations}]\prooflabel{proof:ground-main}{Theorem~\ref*{item:ground-uniqueness}--\ref*{item:ground-iterations}}
-\subProof{Proof of Theorem~\ref{item:ground-uniqueness}.}
+\subProof{proof of Theorem~\ref{item:ground-uniqueness}.}
 
     Lemma~\ref{lem:ground-phase-criterion} gives a unique minimizing order parameter $\alpha_0\geq0$.
 
@@ -699,11 +699,11 @@
 
     Let $\varphi$ be any complex nonlinear minimizer. By the gauge invariance \eqref{eq:model-gauge-action}, choose $\theta\in\mbR$ so that $\psi\coloneq e^{-i\theta\mcN}\varphi$ has $\alpha_\psi\geq0$. Lemma~\ref{lem:ground-reduction} implies that $\alpha_\psi$ minimizes $e_0$ and that $\psi$ is a ground state of $\widetilde{h}(\alpha_\psi)$. By uniqueness of the minimizing order parameter, $\alpha_\psi=\alpha_0$. The simplicity established above gives $\psi=e^{i\gamma}\varphi_0$ for some $\gamma\in\mbR$, proving \eqref{eq:ground-minimizer-orbit}. Conversely, every vector in that orbit is a minimizer by gauge and global-phase invariance. Since $\varphi_0$ is positive when $\alpha_0>0$ and a number vector when $\alpha_0=0$, it is the only normalized nonnegative vector in the orbit.
 
-\subProof{Proof of Theorem~\ref{item:ground-self-consistency}.}
+\subProof{proof of Theorem~\ref{item:ground-self-consistency}.}
 
     The minimizer identified above satisfies $\varphi_0=\widetilde{\varphi}_0(\alpha_0)$ and $\alpha_{\varphi_0}=\alpha_0$. Lemma~\ref{lem:ground-reduction} gives $E_0(\varphi_0)=e_0(\alpha_0)$, and the definition of $m_0$ gives $m_0(\alpha_0)=\alpha_0$. Strict convexity of $s\mapsto e_0(\sqrt s)$, including at $s=0$, is Lemma~\ref{lem:ground-strict-convexity}.
 
-\subProof{Proof of Theorem~\ref{item:ground-phase-transition}.}
+\subProof{proof of Theorem~\ref{item:ground-phase-transition}.}
 
     We prove the phase criterion here. For the occupation bound, see \proofref{proof:ground-occupation}.
 
@@ -729,7 +729,7 @@
     Thus $1/U\leq1/U_c$ is precisely the condition $\alpha_0=0$,
     including the phase boundary. The Mott and superfluid states have the positivity properties established in the uniqueness argument.
 
-\subProof{Proof of Theorem~\ref{item:ground-iterations}.}
+\subProof{proof of Theorem~\ref{item:ground-iterations}.}
 
     Equation~\eqref{eq:ground-radial-response} gives $m_0'(\alpha)\geq0$, and Proposition~\ref{item:ground-linear-response} gives $m_0(\alpha)>0$ for every $\alpha>0$. If $\alpha_0>0$, \eqref{eq:ground-ratio-decrease} and $m_0(\alpha_0)=\alpha_0$ imply
     \begin{align*}

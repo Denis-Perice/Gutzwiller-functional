@@ -34,12 +34,9 @@
 \newcommand{\defit}[1]{\begin{enumerate}[label={(\alph*)}, ref={\thedefinition\alph*}]{#1}\end{enumerate}}
 \newcount\subProofStep
 \AddToHook{env/proof/begin}{\subProofStep=0\relax}
-\ExplSyntaxOn
-\cs_new_protected:Npn \subProofInitial { \peek_catcode:NT A { \MakeLowercase } }
-\ExplSyntaxOff
 \newcommand{\subProof}[1]{%
     \advance\subProofStep by 1\relax
-    \vspace{0.2cm}\noindent\textit{\uline{Step~\the\subProofStep: \subProofInitial #1}}\vspace{0.2cm}}
+    \vspace{0.2cm}\noindent\textit{\uline{Step~\the\subProofStep: #1}}\vspace{0.2cm}}
 
 \newcommand{\D}{\mathcal{D}}
 \newcommand{\R}{\mathbb{R}}
