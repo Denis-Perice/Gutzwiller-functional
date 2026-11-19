@@ -375,11 +375,13 @@
             \pgfmathsetmacro{\coherentangle}{-atan((12.8/3.45)/(21.4/.5))}
             \newcommand{\atomicpath}[2]{
                 \coordinate (atomic-end) at (axis cs:0,#1);
-                \draw[patharrow,myPink] ([xshift=\pathlength]atomic-end) coordinate (atomic-start) -- (atomic-end);
-                \draw[limit arrow,myPink] ([xshift=14mm]atomic-start)
-                    node[right] {$\rho$} -- ++(180:\limitlength)
-                    node[left] {$#2$}
-                    node[midway,above,font=\small] {\hyperref[item:model-boundary-limit]{(b)}};
+                \draw[patharrow,myPink] ([xshift=\pathlength]atomic-end) -- (atomic-end)
+                    node[midway,above,inner sep=1pt,font=\small] {\hyperref[item:model-boundary-limit]{(b)}}
+                    node[midway,above=4mm,inner sep=0pt] {%
+                        \begin{tikzpicture}
+                            \draw[limit arrow,myPink] (0,0) node[right] {$\rho$}
+                                -- ++(180:\limitlength) node[left] {$#2$};
+                        \end{tikzpicture}};
             }
             \path[use as bounding box] (0,0) rectangle (24,15);
             \begin{axis}[at={(1.5cm,1.4cm)},anchor=south west,width=21.4cm,height=12.8cm,scale only axis,
@@ -392,13 +394,12 @@
              clip=true,clip mode=individual,every axis plot/.append style={line width=1pt}]
             \addplot[fill=myFont!10!myPage,draw=none] coordinates {(0,-.65) (.5,-.65) (.5,-.5) (0,0)} \closedcycle;
             \foreach \n in {1,2,3}{
-             \addplot[domain=0:1,samples=201,fill=myPurple!20!myPage,draw=myFont!85!myPage] ({x*(1-x)/(\n+x)},{\n-1+x}) \closedcycle;
+             \addplot[domain=0:1,samples=201,fill=none,draw=myFont!85!myPage] ({x*(1-x)/(\n+x)},{\n-1+x}) \closedcycle;
             }
             \draw[myFont!85!myPage,line width=1.2pt] (axis cs:0,0) -- (axis cs:.5,-.5);
             \node[font=\Large] at (axis cs:.065,.52) {$\ket1$};
             \node[font=\Large] at (axis cs:.038,1.5) {$\ket2$};
             \node[font=\Large] at (axis cs:.026,2.5) {$\ket3$};
-            \node[font=\large] at (axis cs:.10,.24) {Mott};
             
             \node[font=\LARGE] at (axis cs:.14,-.51) {Vacuum};
             \node[font=\large,rotate=-5,anchor=north] at (axis cs:.37,-.41) {$\mu=-1/U$};
@@ -409,24 +410,30 @@
             \coordinate (vacuum-end) at (axis cs:.20,-.20);
             \draw[patharrow,myRed] ([yshift=\pathlength]vacuum-end) -- (vacuum-end)
                 node[midway,right,font=\small] {\hyperref[item:model-low-density-limit]{(c)}}
-                coordinate[midway] (vacuum-mid);
-            \draw[limit arrow,myRed] ([xshift=-5mm,yshift=3.25mm]vacuum-mid)
-                node[above] {$\dfrac{\alpha_0^2}{\rho_0}$} -- ++(-90:\limitlength) node[below] {$1$};
+                node[midway,left=2mm,inner sep=0pt] {%
+                    \begin{tikzpicture}
+                        \draw[limit arrow,myRed] (0,0) node[above] {$\dfrac{\alpha_0^2}{\rho_0}$}
+                            -- ++(-90:\limitlength) node[below] {$1$};
+                    \end{tikzpicture}};
             % In these axis units the line of slope -1 makes this angle on the page.
             \draw[patharrow,myGreen] (axis cs:.32,-.18) -- ++(\coherentangle:\pathlength)
-                node[midway,above,font=\small] {\hyperref[item:model-coherent-limit]{(a)}};
-            \draw[limit arrow,myGreen] (axis cs:.355,.20) node[left] (coherent-source) {$\varphi_0$}
-                -- ++(0:\limitlength) node[right] (coherent-target) {$\varphi_{\mathrm{coh}}(\sqrt\rho)$};
-            \path (coherent-source.west) -- (coherent-target.east) coordinate[midway] (coherent-center);
-            \node[myGreen,font=\Large] at ([yshift=-7mm]coherent-center) {$\mu=\rho-1/U$};
+                node[midway,above,font=\small] (coherent-item) {\hyperref[item:model-coherent-limit]{(a)}};
+            \node[above=1mm,inner sep=0pt,align=center,myGreen,font=\Large] at (coherent-item.north)
+                {\begin{tikzpicture}
+                     \draw[limit arrow,myGreen] (0,0) node[left] {$\varphi_0$}
+                         -- ++(0:\limitlength) node[right] {$\varphi_{\mathrm{coh}}(\sqrt\rho)$};
+                 \end{tikzpicture}\\[2pt]$\mu=\rho-1/U$};
             % Three large-density paths with a common origin.
             \coordinate (density-origin) at (axis cs:.30,1.55);
-            \draw[patharrow,myYellow] (density-origin) -- ++(90:\pathlength)
-                node[above,font=\small] {\hyperref[item:model-large-density-limit]{(d)}};
-            \draw[patharrow,myYellow] (density-origin) -- ++(45:\pathlength) coordinate (density-diagonal-tip);
+            \draw[patharrow,myYellow] (density-origin) -- ++(90:\pathlength);
+            \draw[patharrow,myYellow] (density-origin) -- ++(45:\pathlength)
+                node[midway,above=2mm,inner sep=1pt,font=\small] {\hyperref[item:model-large-density-limit]{(d)}}
+                node[midway,above=8mm,inner sep=0pt] {%
+                    \begin{tikzpicture}
+                        \draw[limit arrow,myYellow] (0,0) node[left] {$\rho$}
+                            -- ++(0:\limitlength) node[right] {$\infty$};
+                    \end{tikzpicture}};
             \draw[patharrow,myYellow] (density-origin) -- ++(-3:\pathlength);
-            \draw[limit arrow,myYellow] ([xshift=5mm,yshift=4mm]density-diagonal-tip) node[left] {$\rho$}
-                -- ++(0:\limitlength) node[right] {$\infty$};
             \end{axis}
             \end{tikzpicture}
         }
