@@ -358,9 +358,63 @@
     }
     \end{proposition}
 
-    See \proofref{proof:model-coherent-limit}, \proofref{proof:model-boundary-limit}, \proofref{proof:model-low-density-limit} and \proofref{proof:model-large-density-limit}.
+    See \proofref{proof:model-coherent-limit}, \proofref{proof:model-boundary-limit}, \proofref{proof:model-low-density-limit} and \proofref{proof:model-large-density-limit}. For $\mu\to\infty$, Proposition~\ref{item:model-large-density-limit} identifies $\mu/U\to\infty$ as the criterion for complete condensation, whereas the Mott lobes lie at $1/U=\mathcal O(1/\mu)$ by \eqref{eq:lobes}. Eventual superfluidity alone is a weaker condition.
 
-    For $\mu\to\infty$, Proposition~\ref{item:model-large-density-limit} identifies $\mu/U\to\infty$ as the criterion for complete condensation, whereas the Mott lobes lie at $1/U=\mathcal O(1/\mu)$ by \eqref{eq:lobes}. Eventual superfluidity alone is a weaker condition.
+    \begin{figure}[H]
+        \centering
+        \resizebox{12cm}{!}{%
+            \begin{tikzpicture}[x=1cm,y=1cm,text=myFont,
+                patharrow/.style={-{Stealth[length=3.5mm,width=2.5mm]},line width=1.8pt}]
+            \path[use as bounding box] (0,0) rectangle (24,15);
+            \begin{axis}[at={(1.5cm,1.4cm)},anchor=south west,width=21.4cm,height=12.8cm,scale only axis,
+             xmin=0,xmax=.5,ymin=-.65,ymax=2.8,
+             xlabel={$1/U$},ylabel={$\mu$},
+             xtick={0,.1,.2,.3,.4,.5},ytick={0,1,2},
+             axis background/.style={fill=none},axis line style={myFont!65!myPage},tick style={myFont!65!myPage},
+             tick label style={font=\large,text=myFont},label style={font=\Large,text=myFont},
+             grid=major,grid style={color=myFont!15!myPage},
+             clip=true,clip mode=individual,every axis plot/.append style={line width=1pt}]
+            \addplot[fill=myFont!10!myPage,draw=none] coordinates {(0,-.65) (.5,-.65) (.5,-.5) (0,0)} \closedcycle;
+            \foreach \n in {1,2,3}{
+             \addplot[domain=0:1,samples=201,fill=myPurple!20!myPage,draw=myFont!85!myPage] ({x*(1-x)/(\n+x)},{\n-1+x}) \closedcycle;
+            }
+            \draw[myFont!85!myPage,line width=1.2pt] (axis cs:0,0) -- (axis cs:.5,-.5);
+            \node[font=\Large] at (axis cs:.065,.52) {$\ket1$};
+            \node[font=\Large] at (axis cs:.038,1.5) {$\ket2$};
+            \node[font=\Large] at (axis cs:.026,2.5) {$\ket3$};
+            \node[font=\large] at (axis cs:.073,.24) {Mott};
+            
+            \node[font=\LARGE] at (axis cs:.14,-.51) {Vacuum};
+            \node[font=\large,rotate=-5,anchor=north] at (axis cs:.37,-.41) {$\mu=-1/U$};
+            % Density limits along the two degenerate atomic occupations.
+            \node[myPurple,font=\Large,anchor=west] at (axis cs:.10,1)
+             {$\frac32\ \longleftarrow\ \rho_0$\enspace{\small Prop.~\ref{item:model-boundary-limit}}};
+            \node[myPurple,font=\Large,anchor=west] at (axis cs:.10,0)
+             {$\frac12\ \longleftarrow\ \rho_0$\enspace{\small Prop.~\ref{item:model-boundary-limit}}};
+            % Vertical limit at left; trajectory arrow at right spans the entire stack.
+            \node[myRed,font=\Large,inner sep=0pt,anchor=south] (fraction-limit) at (axis cs:.275,.09)
+             {$\dfrac{\alpha_0^2}{\rho_0}$};
+            \draw[myRed,-{Stealth[length=2mm,width=1.4mm]},line width=1.1pt]
+                (axis cs:.275,.05) -- (axis cs:.275,-.12);
+            \node[myRed,font=\Large,inner sep=0pt,anchor=north] (fraction-one) at (axis cs:.275,-.16) {$1$\enspace{\small Prop.~\ref{item:model-low-density-limit}}};
+            \coordinate (red-guide) at (axis cs:.30,0);
+            \draw[patharrow,myRed] (red-guide |- fraction-limit.north) -- (red-guide |- fraction-one.south);
+            % Coherent limit: illustrative fixed rho=.14, continued towards infinity.
+            \draw[patharrow,myGreen] (axis cs:.32,-.18) -- (axis cs:.48,-.34);
+            \node[myGreen,font=\Large,anchor=south west,align=left] at (axis cs:.33,-.13)
+             {$\varphi_0\to\varphi_{\mathrm{coh}}(\sqrt\rho)$\\[5pt]
+              $\mu=\rho-1/U$\enspace{\small Prop.~\ref{item:model-coherent-limit}}};
+            % Three yellow arrows of equal physical length, from a common origin.
+            \coordinate (density-origin) at (axis cs:.30,1.65);
+            \draw[patharrow,myYellow] (density-origin) -- (axis cs:0.30000000,2.70117188);
+            \draw[patharrow,myYellow] (density-origin) -- (axis cs:0.36443263,2.39329076);
+            \draw[patharrow,myYellow] (density-origin) -- (axis cs:0.39099662,1.59498591);
+            \node[myYellow,font=\LARGE,anchor=north east] at (axis cs:.29,1.60)
+             {$\rho\to\infty$\enspace{\small Prop.~\ref{item:model-large-density-limit}}};
+            \end{axis}
+            \end{tikzpicture}
+        }
+    \end{figure}
 
 
     Theorem~\ref{item:ground-critical-exponent} gives the critical exponent
