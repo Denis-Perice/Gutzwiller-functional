@@ -1,0 +1,432 @@
+\section{Phase diagram properties}\label{sec:ground-phase-properties}
+
+\subsection{Occupation decay}
+
+\begin{proof}[Proof of Theorem~\ref{item:ground-phase-transition}]\prooflabel{proof:ground-occupation}{Theorem~\ref*{item:ground-phase-transition}}
+    We prove the occupation bound. The phase criterion was established in Section~\ref{sec:ground-nonlinear-minimizer}.
+    For the normalized nonnegative minimizer $\varphi_0$, set
+    \begin{align*}
+        T_m\coloneq\braket{\varphi_0,\mathds{1}_{\mcN\geq m}\varphi_0},
+        \qquad m\in\mbN.
+    \end{align*}
+    Assume $\alpha_0>0$. Theorem~\ref{item:ground-self-consistency} and
+    Proposition~\ref{item:ground-linear-positivity} give
+    $\varphi_0=\widetilde\varphi_0(\alpha_0)>0$. Since $V(n)$ grows quadratically whereas the source term grows as $\sqrt n$, there is a finite integer $M\geq1$ such that
+    \begin{align}\label{eq:ground-tail-threshold}
+        V(n)-\widetilde e_0(\alpha_0)
+        -\alpha_0(\sqrt n+\sqrt{n+1})
+        \geq\frac U4n^2,\qquad n\geq M+1.
+    \end{align}
+    Fix such an $M$ and set
+    \begin{align*}
+        C_{U,\mu}\coloneq\max\left\{1,\frac{16\alpha_0^2}{U^2},M^3\right\}.
+    \end{align*}
+    These choices depend only on the fixed parameters $(U,\mu)$. We shall prove
+    \begin{align}\label{eq:ground-tail-recurrence}
+        T_{m+1}\leq\frac{C_{U,\mu}}{(m+1)^3}T_m,\qquad m\in\mbN.
+    \end{align}
+    Iterating \eqref{eq:ground-tail-recurrence} from $T_0=1$ yields
+    \begin{align*}
+        T_n\leq\prod_{m=0}^{n-1}\frac{C_{U,\mu}}{(m+1)^3}
+        =\frac{C_{U,\mu}^n}{(n!)^3},\qquad n\geq1.
+    \end{align*}
+    For $n=0$, equality holds by normalization.
+
+    To prove \eqref{eq:ground-tail-recurrence}, first note that $2|xy|\leq|x|^2+|y|^2$ gives
+    \begin{align*}
+        \abs{\braket{u,\Phi u}}
+        \leq\sum_{n\in\mbN}(\sqrt n+\sqrt{n+1})\abs{\braket{n|u}}^2,
+        \qquad u\in\mcD(\mcN).
+    \end{align*}
+    For $m\geq M$, use the occupation cutoff
+    $w_m\coloneq\mathds{1}_{\mcN\geq m+1}\varphi_0$.
+    Proposition~\ref{item:ground-linear-operator} gives $\varphi_0\in\mcD(\mcN^2)$, and this cutoff preserves that domain. The preceding form bound, \eqref{eq:ground-tail-threshold} and the ground-state equation imply
+    \begin{align*}
+        \frac U4(m+1)^2\norm{w_m}_{\ell^2}^2
+        &\leq\braket{w_m,(\widetilde h(\alpha_0)-\widetilde e_0(\alpha_0))w_m}\\
+        &=-\braket{w_m,(\widetilde h(\alpha_0)-\widetilde e_0(\alpha_0))(\varphi_0-w_m)}\\
+        &=\alpha_0\sqrt{m+1}\,\braket{m|\varphi_0}\braket{m+1|\varphi_0}\\
+        &\leq\alpha_0\sqrt{m+1}\,\braket{m|\varphi_0}\norm{w_m}_{\ell^2}.
+    \end{align*}
+    The only hopping edge between the two occupation ranges is $m\leftrightarrow m+1$, which gives the positive boundary term above. Strict positivity of $\varphi_0$ gives $\norm{w_m}_{\ell^2}>0$. Dividing by this norm and squaring yields
+    \begin{align*}
+        T_{m+1}=\norm{w_m}_{\ell^2}^2
+        \leq\frac{16\alpha_0^2}{U^2(m+1)^3}\abs{\braket{m|\varphi_0}}^2
+        \leq\frac{C_{U,\mu}}{(m+1)^3}T_m.
+    \end{align*}
+    This proves \eqref{eq:ground-tail-recurrence} for $m\geq M$. For $0\leq m<M$, it follows from $T_{m+1}\leq T_m$ and $C_{U,\mu}/(m+1)^3\geq1$.
+\end{proof}
+
+\subsection{Phase diagram limits}
+\paragraph{Coherent-state limit}
+
+    \begin{proof}[Proof of Proposition~\ref{item:model-coherent-limit}]\prooflabel{proof:model-coherent-limit}{Proposition~\ref*{item:model-coherent-limit}}
+\subProof{Coherent trial comparison.}
+
+        Fix $\rho>0$. Throughout, $E_0$ and its normalized nonnegative minimizer
+        $\varphi_0$ are evaluated at $(U,-1/U+\rho)$. When needed, we write
+        $\varphi_0(U),\rho_0(U),\alpha_0(U)$ to display this dependence.
+
+        For $\varphi\in\mcD$, set
+        \begin{align}\label{eq:model-coherent-defect}
+            D_\varphi\coloneq\rho_\varphi-\abs{\alpha_\varphi}^2
+              =\norm{(a-\alpha_\varphi)\varphi}_{\ell^2}^2\geq0.
+        \end{align}
+        Substitution of $\mu=-1/U+\rho$ into \eqref{eq:model-functional} gives
+        \begin{align}\label{eq:model-coherent-energy}
+            E_0(\varphi)
+              =D_\varphi+\frac U2\norm{\mcN\varphi}_{\ell^2}^2
+               -U\left(\rho+\frac12\right)\rho_\varphi.
+        \end{align}
+        By \eqref{eq:model-coherent-moments} and \eqref{eq:model-coherent-energy},
+        $D_{\varphi_{coh}(\sqrt{\rho})}=0$ and
+        $E_0(\varphi_{coh}(\sqrt{\rho}))=-U\rho^2/2$.
+        Minimality yields
+        \begin{align}\label{eq:model-coherent-comparison}
+            \frac{D_{\varphi_0}}{U}
+              +\frac12\norm{\mcN\varphi_0}_{\ell^2}^2
+              -\left(\rho+\frac12\right)\rho_0
+            \leq-\frac{\rho^2}{2}.
+        \end{align}
+
+        Since $D_{\varphi_0}\geq0$ and
+        $\rho_0\leq\norm{\mcN\varphi_0}_{\ell^2}$ by Cauchy--Schwarz,
+        \begin{align*}
+            \norm{\mcN\varphi_0}_{\ell^2}^2
+              \leq(2\rho+1)\rho_0-\rho^2
+              \leq(2\rho+1)\norm{\mcN\varphi_0}_{\ell^2}.
+        \end{align*}
+        Also $\norm{\mcN\varphi_0}_{\ell^2}^2\geq\rho_0^2$, so completing the square
+        in \eqref{eq:model-coherent-comparison} gives
+        \begin{align*}
+            \frac{D_{\varphi_0}}{U}
+              +\frac12\left(\rho_0-\rho-\frac12\right)^2
+            \leq\frac{\rho}{2}+\frac18.
+        \end{align*}
+        Consequently, uniformly in $U>0$,
+        \begin{align}\label{eq:model-coherent-bounds}
+            &\norm{\mcN\varphi_0}_{\ell^2}\leq2\rho+1,\notag\\
+            &0\leq D_{\varphi_0}
+              \leq U\left(\frac{\rho}{2}+\frac18\right).
+        \end{align}
+
+\subProof{Compactness under a uniform number-moment bound.}
+
+        The following compactness argument will also be used in the boundary limit. Let $(v_j)_{j\geq1}\subset\mcD$ satisfy $\norm{\mcN v_j}_{\ell^2}\leq B<\infty$ for all $j$. Then
+        \begin{align}\label{eq:ground-moment-tail}
+            \norm{\mathds{1}_{\mcN>M}v_j}_{\ell^2}^2
+            \leq\frac{B^2}{(M+1)^2},\qquad M\in\mbN.
+        \end{align}
+        The bounded finite-dimensional projections and \eqref{eq:ground-moment-tail} give a subsequence converging strongly in $\ell^2$ to a normalized vector $\psi$. Fatou's lemma gives $\psi\in\mcD$ and $\norm{\mcN\psi}_{\ell^2}\leq B$. Along this subsequence,
+        \begin{align}\label{eq:ground-moment-interpolation}
+            \norm{a(v_j-\psi)}_{\ell^2}^2
+            \leq\norm{v_j-\psi}_{\ell^2}\,\norm{\mcN(v_j-\psi)}_{\ell^2}
+            \leq2B\norm{v_j-\psi}_{\ell^2}\cvgto_{j\to\infty}0.
+        \end{align}
+        Consequently,
+        \begin{align}\label{eq:ground-moment-observables}
+            &\rho_{v_j}=\norm{av_j}_{\ell^2}^2\cvgto_{j\to\infty}\rho_\psi,\notag\\
+            &\alpha_{v_j}=\scp{v_j}{av_j}\cvgto_{j\to\infty}\alpha_\psi.
+        \end{align}
+        If every $v_j$ is nonnegative, so is $\psi$.
+
+\subProof{Identification of the limit.}
+
+        By \eqref{eq:model-coherent-bounds}, the compactness argument \eqref{eq:ground-moment-tail} applies with $B=2\rho+1$. Thus from any sequence $U_j\downarrow0$ we can extract a subsequence such that $\varphi_0(U_j)\to\psi$ in $\ell^2$, where $\psi\in\mcD$ is nonnegative. Equations~\eqref{eq:ground-moment-interpolation} and~\eqref{eq:ground-moment-observables} give convergence of the annihilated vectors, densities and order parameters.
+        The second estimate in \eqref{eq:model-coherent-bounds} implies
+        $D_\psi=0$, hence $a\psi=\alpha_\psi\psi$. Nonnegativity gives
+        $\alpha_\psi\geq0$. In the occupation basis,
+        \begin{align*}
+            \sqrt{n+1}\,\braket{n+1|\psi}
+              =\alpha_\psi\braket{n|\psi},\qquad n\in\mbN.
+        \end{align*}
+        This recurrence and normalization determine
+        $\psi=\varphi_{coh}(\alpha_\psi)$. By \eqref{eq:model-coherent-moments},
+        $\rho_\psi=\alpha_\psi^2$ and
+        $\norm{\mcN\psi}_{\ell^2}^2=\rho_\psi^2+\rho_\psi$.
+
+        Dropping the nonnegative term $D_{\varphi_0}/U$ in
+        \eqref{eq:model-coherent-comparison}, using the convergence of the
+        densities, and applying lower semicontinuity gives
+        \begin{align*}
+            \frac12(\rho_\psi-\rho)^2-\frac{\rho^2}{2}
+              &=\frac12\norm{\mcN\psi}_{\ell^2}^2
+                  -\left(\rho+\frac12\right)\rho_\psi\\
+              &\leq\liminf_{j\to\infty}
+                 \left[
+                   \frac12\norm{\mcN\varphi_0(U_j)}_{\ell^2}^2
+                   -\left(\rho+\frac12\right)\rho_0(U_j)
+                 \right]
+              \leq-\frac{\rho^2}{2}.
+        \end{align*}
+        Thus $\rho_\psi=\rho$, $\alpha_\psi=\sqrt\rho$, and
+        $\psi=\varphi_{coh}(\sqrt{\rho})$. Every sequence tending
+        to zero has a subsequence with this same limit, so the whole family
+        converges in $\ell^2$. Equation~\eqref{eq:ground-moment-interpolation} gives
+        $\rho_0\to\rho$ and $\alpha_0\to\sqrt\rho$.
+        Since $\rho>0$, the density is positive for all sufficiently small $U>0$, and division gives $\alpha_0^2/\rho_0\to1$.
+        
+    \end{proof}
+
+\paragraph{Limits at the phase boundary}
+
+\begin{proof}[Proof of Proposition~\ref{item:model-boundary-limit}]\prooflabel{proof:model-boundary-limit}{Proposition~\ref*{item:model-boundary-limit}}
+
+\subProof{Joint approach to a non-degenerate boundary.}
+
+    Let $\mu_*\in\mbR\setminus\mbN$ and $U_*\coloneq U_c(\mu_*)<\infty$.
+    Consider parameters $(U,\mu)\to(U_*,\mu_*)$ on the superfluid side,
+    with $\mu$ in the same component of $\mbR\setminus\mbN$ as $\mu_*$.
+    Put $b\coloneq\mu+1/U>0$. Substituting $\rho=b$ in
+    \eqref{eq:model-coherent-bounds} gives a uniform bound on
+    $\norm{\mcN\varphi_0}_{\ell^2}$.
+
+    Along any sequence $(U_j,\mu_j)$ of these parameters, the compactness
+    argument \eqref{eq:ground-moment-tail} gives a subsequence
+    $\varphi_j\coloneq\varphi_0(U_j,\mu_j)\to\psi$ in $\ell^2$,
+    for a normalized nonnegative $\psi\in\mcD$.
+    Equations~\eqref{eq:ground-moment-interpolation} and~\eqref{eq:ground-moment-observables}
+    give $\alpha_{\varphi_j}\to\alpha_\psi$ and $\rho_{\varphi_j}\to\rho_\psi$.
+    Define $W_*(n)\coloneq\frac12n(n-1-2\mu_*)$. The changing chemical
+    potential contributes exactly
+    \begin{align*}
+        \frac{E_0^{(U_j,\mu_j)}(\varphi_j)}{U_j}
+        =\braket{\varphi_j,W_*(\mcN)\varphi_j}
+           -\frac{\alpha_{\varphi_j}^2}{U_j}
+           -(\mu_j-\mu_*)\rho_{\varphi_j},
+        \qquad(\mu_j-\mu_*)\rho_{\varphi_j}\cvgto_{j\to\infty}0,
+    \end{align*}
+    where the superscript specifies the parameters of the functional.
+    Lower semicontinuity of the form of the bounded-below operator
+    $W_*(\mcN)$ and minimality therefore give, for every $\eta\in\mcD$,
+    \begin{align}\label{eq:ground-boundary-variational}
+        \braket{\psi,W_*(\mcN)\psi}-\frac{\alpha_\psi^2}{U_*}
+        &\leq\liminf_{j\to\infty}
+           \frac{E_0^{(U_j,\mu_j)}(\varphi_j)}{U_j}\notag\\
+        &\leq\braket{\eta,W_*(\mcN)\eta}
+           -\frac{\abs{\alpha_\eta}^2}{U_*}.
+    \end{align}
+    By \eqref{eq:ground-boundary-variational}, $\psi$ is the nonnegative minimizer at $(U_*,\mu_*)$.
+    The uniqueness and phase classification in
+    Theorem~\ref{item:ground-uniqueness} and~\ref{item:ground-phase-transition}
+    identify it as $\ket{\ceil{\mu_*}_+}$.
+    Every sequence has a subsequence with this same limit, so
+    \begin{align}\label{eq:model-joint-boundary-limit}
+        (\varphi_0,\alpha_0,\rho_0)
+        \cvgto_{\substack{(U,\mu)\to(U_c(\mu_*),\mu_*)\\1/U>1/U_c(\mu)}}
+        \bigl(\ket{\ceil{\mu_*}_+},0,\ceil{\mu_*}_+\bigr),
+        \qquad \mu_*\notin\mbN.
+    \end{align}
+    If $\mu_*>0$, the limiting density is positive and hence
+    $\alpha_0^2/\rho_0\to0$. This proves the non-integer positive case
+    at fixed $\mu=\mu_*$.
+
+\subProof{Vacuum boundary.}
+
+    For $\mu_*<0$, \eqref{eq:model-joint-boundary-limit} gives convergence
+    to the vacuum. To determine the fraction, substitute $\rho=b$
+    in \eqref{eq:model-coherent-comparison} and write
+    $\norm{\mcN\varphi_0}_{\ell^2}^2
+      =\rho_0+\braket{\varphi_0,\mcN(\mcN-1)\varphi_0}$.
+    Since the factorial moment is nonnegative,
+    \begin{align*}
+        0\leq D_{\varphi_0}\leq Ub\rho_0-\frac U2b^2.
+    \end{align*}
+    For $b>0$ this forces $\rho_0>0$, and division gives
+    \begin{align}\label{eq:model-vacuum-depletion}
+        0\leq1-\frac{\alpha_0^2}{\rho_0}
+        =\frac{D_{\varphi_0}}{\rho_0}\leq Ub.
+    \end{align}
+    In particular, $b\downarrow0$ and $U\to U_*\in(0,\infty)$
+    imply $\mu\to-1/U_*<0$, so \eqref{eq:model-joint-boundary-limit}
+    and \eqref{eq:model-vacuum-depletion} prove
+    \begin{align}\label{eq:model-joint-vacuum-limit}
+        \left(\varphi_0,\alpha_0,\rho_0,\frac{\alpha_0^2}{\rho_0}\right)
+        \cvgto_{\substack{b\downarrow0\\U\to U_*\in(0,\infty)}}
+        (\ket0,0,0,1).
+    \end{align}
+    At fixed $\mu<0$, the approach $1/U\downarrow-\mu$
+    has $U\uparrow-1/\mu$ and $b\downarrow0$, proving the asserted limit.
+
+\subProof{Degenerate atomic limit.}
+
+    Fix $\mu\in\mbN$. The moment bound \eqref{eq:model-coherent-bounds},
+    with $\rho=\mu+1/U$, bounds $\norm{\mcN\varphi_0}_{\ell^2}$
+    and hence $\alpha_0^2\leq\rho_0$ uniformly as $U\to\infty$.
+    Since $1/U_c=0$, the phase classification in
+    Theorem~\ref{item:ground-phase-transition} gives $\alpha_0>0$.
+    Theorem~\ref{item:ground-self-consistency} gives
+    $\varphi_0=\widetilde\varphi_0(\alpha_0)$, so $\varphi_0$ is the
+    normalized positive ground vector of
+    \begin{align*}
+        \frac1U\widetilde h(\alpha_0)
+        =\frac12\mcN(\mcN-1-2\mu)-\frac{\alpha_0}{U}\Phi.
+    \end{align*}
+    This is the linear problem at interaction $1$ and source
+    $\alpha_0/U\to0^+$. The split-eigenvector limit
+    \eqref{eq:ground-degenerate-vector-limit} at interaction $1$ therefore gives
+    \begin{align*}
+        \varphi_0\cvgto_{U\to\infty}
+        \frac{\ket\mu+\ket{\mu+1}}{\sqrt2}
+        \quad\text{in the graph norm of }\mcN^2.
+    \end{align*}
+    Consequently,
+    $\alpha_0\to\sqrt{\mu+1}/2$, $\rho_0\to\mu+1/2$, and
+    \begin{align*}
+        \frac{\alpha_0^2}{\rho_0}
+        \cvgto_{U\to\infty}\frac{\mu+1}{4\mu+2}.
+    \end{align*}
+    This includes the fraction $1/2$ at $\mu=0$.
+\end{proof}
+
+\paragraph{Low-density limit}
+
+\begin{proof}[Proof of Proposition~\ref{item:model-low-density-limit}]\prooflabel{proof:model-low-density-limit}{Proposition~\ref*{item:model-low-density-limit}}
+    At fixed $U>0$, the approach $\mu\downarrow-1/U$ has $b=\mu+1/U\downarrow0$. Apply the joint limit \eqref{eq:model-joint-vacuum-limit} with $U_*=U$.
+\end{proof}
+
+\paragraph{Large-density limit}
+
+\begin{proof}[Proof of Proposition~\ref{item:model-large-density-limit}]\prooflabel{proof:model-large-density-limit}{Proposition~\ref*{item:model-large-density-limit}}
+    Put $b\coloneq\mu+1/U\to\infty$, $t\coloneq b+1/2$, and $\sigma\coloneq\norm{(\mcN-\rho_0)\varphi_0}_{\ell^2}$.
+
+\subProof{Density and weak convergence.}
+    Substituting $\rho=b$ in \eqref{eq:model-coherent-comparison} and using $\norm{\mcN\varphi_0}_{\ell^2}^2=\rho_0^2+\sigma^2$ gives
+    \begin{align}\label{eq:model-large-density-comparison}
+        (\rho_0-b)^2+\sigma^2+\frac{2D_{\varphi_0}}U\leq\rho_0.
+    \end{align}
+    For $b>0$, this inequality gives $\rho_0>0$. Also $|\rho_0-b|\leq\sqrt{\rho_0}\leq\sqrt b+1$, so $\rho_0\sim b\sim t$. For fixed $K\in\mbN$ and $\rho_0>K$, \eqref{eq:model-large-density-comparison} yields
+    \begin{align*}
+        \norm{\mathds{1}_{\mcN\leq K}\varphi_0}_{\ell^2}^2
+        \leq\frac{\sigma^2}{(\rho_0-K)^2}
+        \leq\frac{\rho_0}{(\rho_0-K)^2}\cvgto_{b\to\infty}0.
+    \end{align*}
+    Normalization and density of finite sums of number states give $\varphi_0\rightharpoonup0$.
+
+\subProof{Sufficiency for complete condensation.}
+    Suppose $U/t\to0$. By \eqref{eq:model-functional} and \eqref{eq:model-coherent-defect}, $\varphi_0$ minimizes
+    \begin{align}\label{eq:model-large-density-shift}
+        E_0(\varphi)+\frac U2t^2
+        =D_\varphi+\frac U2\norm{(\mcN-t)\varphi}_{\ell^2}^2,
+        \qquad \varphi\in\mcD.
+    \end{align}
+    Fix an integer $L\geq1$ and put $m\coloneq\floor{t+1/2}$. Eventually $m\geq L$, and the normalized packet $\eta_L\coloneq(2L+1)^{-1/2}\sum_{n=m-L}^{m+L}\ket n$ satisfies
+    \begin{align}\label{eq:model-large-density-packet}
+        &\rho_{\eta_L}=m,\qquad
+        \alpha_{\eta_L}=\frac{\sum_{n=m-L+1}^{m+L}\sqrt n}{2L+1},\qquad
+        \frac{\alpha_{\eta_L}^2}t\cvgto_{b\to\infty}\left(\frac{2L}{2L+1}\right)^2,\notag\\
+        &\norm{(\mcN-t)\eta_L}_{\ell^2}^2
+        =\frac{L(L+1)}3+(m-t)^2\leq(L+1)^2.
+    \end{align}
+    By \eqref{eq:model-coherent-defect}, \eqref{eq:model-large-density-packet} and $m/t\to1$, minimality in \eqref{eq:model-large-density-shift} gives
+    \begin{align*}
+        0\leq\limsup_{b\to\infty}\frac{D_{\varphi_0}}t
+        \leq\lim_{b\to\infty}\left(\frac{D_{\eta_L}}t+\frac{U(L+1)^2}{2t}\right)
+        =1-\left(\frac{2L}{2L+1}\right)^2.
+    \end{align*}
+    Sending $L\to\infty$ gives $D_{\varphi_0}/t\to0$. Since $\rho_0/t\to1$ by \eqref{eq:model-large-density-comparison}, this proves $\alpha_0^2/\rho_0\to1$, and in particular eventual superfluidity.
+
+\subProof{Necessity and lobe scaling.}
+    Suppose $\alpha_0^2/\rho_0\to1$ and take a subsequence with $U/t\geq c>0$. Testing \eqref{eq:model-large-density-shift} with $\ket m$, $m=\floor{t+1/2}$, gives
+    \begin{align}\label{eq:model-large-density-variance}
+        \sigma^2\leq\norm{(\mcN-t)\varphi_0}_{\ell^2}^2
+        \leq\frac{2m}U+\frac14\leq\frac3c+\frac14,\qquad t\geq1.
+    \end{align}
+    Finite occupation cutoffs converge in the graph norm of $\mcN$, hence also after applying $a,a^*$. The identity $[\mcN,a]=-a$ on finite sums therefore gives, as a form identity for $\varphi_0\in\mcD$,
+    \begin{align}\label{eq:model-large-density-commutator}
+        -\alpha_0
+        =\scp{(\mcN-\rho_0)\varphi_0}{(a-\alpha_0)\varphi_0}
+          -\scp{(a^*-\alpha_0)\varphi_0}{(\mcN-\rho_0)\varphi_0}.
+    \end{align}
+    The two centered source norms are $\sqrt{D_{\varphi_0}}$ and $\sqrt{D_{\varphi_0}+1}$. Cauchy--Schwarz in \eqref{eq:model-large-density-commutator} and \eqref{eq:model-large-density-variance} yield
+    \begin{align*}
+        \frac{\alpha_0}{\sqrt{\rho_0}}
+        \leq\sqrt{\frac3c+\frac14}
+        \left(\sqrt{\frac{D_{\varphi_0}}{\rho_0}}
+            +\sqrt{\frac{D_{\varphi_0}+1}{\rho_0}}\right)
+        \cvgto_{b\to\infty}0.
+    \end{align*}
+    Here $\rho_0\to\infty$ by \eqref{eq:model-large-density-comparison}, while $D_{\varphi_0}/\rho_0\to0$ by assumption. This contradicts $\alpha_0/\sqrt{\rho_0}\to1$. Thus $U/t\to0$, equivalently $U/b\to0$.
+
+    For $\mu\to\infty$, the identity $U/(\mu+1/U)=1/(\mu/U+1/U^2)$ shows that the criterion is $\mu/U\to\infty$: on any subsequence where $\mu/U$ is bounded, $U\to\infty$ and the denominator stays bounded. By \eqref{eq:lobes}, Mott lobes satisfy $1/U\leq1/(4\ceil\mu)$. Thus $U=\mu\to\infty$ is superfluid but fails the complete-condensation criterion.
+\end{proof}
+
+\subsection{Critical exponent}
+
+\begin{proof}[Proof of Theorem~\ref{item:ground-critical-exponent}]\prooflabel{proof:ground-critical-exponent}{Theorem~\ref*{item:ground-critical-exponent}}
+    Fix $\mu_c\in\mbR\setminus\mbN$ and let $U_c\in(0,\infty)$ be the critical value defined in Theorem~\ref{item:ground-phase-transition}.
+    Formula~\eqref{eq:ground-zero-response} gives $m_0'(0)=1$ at $(U_c,\mu_c)$.
+    For parameters near this point, set
+    \begin{align*}
+        &r\coloneq m_0'(0)-1,\qquad b\coloneq\frac{\widetilde{e}_0^{(4)}(0)}{24}>0.
+    \end{align*}
+    Lemma~\ref{lem:ground-fourth-order} gives the continuity of $b$ and, in particular,
+    \begin{align*}
+        \left.\widetilde{e}_0^{(4)}(0)\right|_{(U,\mu)=(U_c,\mu_c)}
+        =24\left.b\right|_{(U,\mu)=(U_c,\mu_c)}>0.
+    \end{align*}
+    Write $U_c(\mu)$ for the critical interaction near $\mu_c$, with $U_c=U_c(\mu_c)$.
+    Formula~\eqref{eq:ground-zero-response} and \eqref{eq:lobes} give
+    \begin{align}\label{eq:ground-critical-distance}
+        r=U_c(\mu)\left(\frac1U-\frac1{U_c(\mu)}\right).
+    \end{align}
+    Thus $r>0$ is precisely the superfluid condition.
+    We shall prove the common superfluid-side asymptotic
+    \begin{align}\label{eq:ground-critical-asymptotic}
+        \alpha_0^2\underset{\substack{(U,\mu)\to(U_c,\mu_c)\\r>0}}{\sim}
+        \frac{r}{2b}
+        =\frac{m_0'(0)-1}{2b}.
+    \end{align}
+
+\subProof{Horizontal approach and transverse crossings.}
+
+    At fixed $\mu=\mu_c$, \eqref{eq:ground-critical-distance} gives
+    $r=U_c(1/U-1/U_c)$.
+    At fixed $\mu=\mu_c$, the superfluid side is $1/U>1/U_c$.
+    Substitution in \eqref{eq:ground-critical-asymptotic}, the definition of $b$, and its continuity give
+    \begin{align*}
+        \alpha_0\underset{1/U\downarrow1/U_c}{\sim}
+        \left(\frac{12U_c}
+            {\left.\widetilde{e}_0^{(4)}(0)\right|_{U=U_c}}\right)^{1/2}
+        \left(\frac1U-\frac1{U_c}\right)^{1/2},
+    \end{align*}
+    as asserted.
+
+    Finally, let $t\mapsto(U(t),\mu(t))$ be a $C^1$ path through
+    $(U_c,\mu_c)$ at $t=0$. The function $U_c(\mu)$ is smooth near $\mu_c$ by \eqref{eq:lobes}.
+    Define
+    \begin{align*}
+        \delta(t)\coloneq\frac1{U(t)}-\frac1{U_c(\mu(t))}.
+    \end{align*}
+    In the phase-diagram coordinates $(1/U,\mu)$, the boundary is the smooth graph $1/U=1/U_c(\mu)$.
+    A crossing with nonzero normal velocity is therefore equivalent to $\delta'(0)\neq0$.
+    Reversing $t$ if necessary gives
+    $\delta'(0)>0$ and places the superfluid side at $t>0$.
+    Equation~\eqref{eq:ground-critical-distance}, valid also at the vacuum
+    boundary, gives
+    \begin{align*}
+        r=U_c(\mu(t))\delta(t)
+            \underset{t\downarrow0}{\sim}U_c\delta'(0)t.
+    \end{align*}
+    Equation~\eqref{eq:ground-critical-asymptotic} and continuity of $b$ yield
+    \begin{align*}
+        \frac{\alpha_0^2}{t}\cvgto_{t\downarrow0}
+        \left.\frac{U_c\delta'(0)}{2b}\right|_{(U,\mu)=(U_c,\mu_c)}>0,
+    \end{align*}
+    proving the exponent $1/2$ along every crossing with nonzero normal velocity.
+
+\subProof{Vanishing order parameter and uniform expansion.}
+
+    Equation~\eqref{eq:model-joint-boundary-limit} gives $\alpha_0\to0$
+    as $(U,\mu)\to(U_c,\mu_c)$ through the superfluid region.
+    Theorem~\ref{item:ground-self-consistency} gives
+    $m_0(\alpha_0)=\alpha_0$, and Theorem~\ref{item:ground-phase-transition}
+    gives $\alpha_0>0$ there.
+
+    Choose a compact parameter neighborhood of $(U_c,\mu_c)$ contained in $\{U>0,\ \mu\notin\mbN\}$. The locally uniform response expansion \eqref{eq:ground-fourth-expansion}, evaluated at the fixed point and divided by $\alpha_0>0$, gives
+    \begin{align*}
+        r=2b\alpha_0^2+\mathcal O(\alpha_0^4),
+        \qquad (U,\mu)\to(U_c,\mu_c),\quad r>0.
+    \end{align*}
+    The remainder constant is uniform on this neighborhood. By positivity and continuity of $b$ from Lemma~\ref{lem:ground-fourth-order}, it is bounded away from zero there after shrinking the neighborhood. Dividing the preceding equality by $2b\alpha_0^2$ proves \eqref{eq:ground-critical-asymptotic}.
+\end{proof}
