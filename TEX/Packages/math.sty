@@ -32,7 +32,14 @@
 \newcommand{\remit}[1]{\begin{enumerate}[label={(\alph*)}, ref={\theremark\alph*}]{#1}\end{enumerate}}
 \newcommand{\corit}[1]{\begin{enumerate}[label={(\alph*)}, ref={\thecor\alph*}]{#1}\end{enumerate}}
 \newcommand{\defit}[1]{\begin{enumerate}[label={(\alph*)}, ref={\thedefinition\alph*}]{#1}\end{enumerate}}
-\newcommand{\subProof}[1]{\vspace{0.2cm}\noindent\textbf{$\bullet$ #1}\vspace{0.2cm}}
+\newcount\subProofStep
+\AddToHook{env/proof/begin}{\subProofStep=0\relax}
+\ExplSyntaxOn
+\cs_new_protected:Npn \subProofInitial { \peek_catcode:NT A { \MakeLowercase } }
+\ExplSyntaxOff
+\newcommand{\subProof}[1]{%
+    \advance\subProofStep by 1\relax
+    \vspace{0.2cm}\noindent\textit{\uline{Step~\the\subProofStep: \subProofInitial #1}}\vspace{0.2cm}}
 
 \newcommand{\D}{\mathcal{D}}
 \newcommand{\R}{\mathbb{R}}
