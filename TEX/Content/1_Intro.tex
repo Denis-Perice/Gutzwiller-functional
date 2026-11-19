@@ -50,6 +50,21 @@
     For $\varphi\in\mcD$, the expectation of $h(\varphi)$ is understood as a quadratic form on $\mcD(\mcN)$.
 
     We call this the Gutzwiller functional, referring to Gutzwiller's variational ansatz for interacting electrons \cite{Gutzwiller1963} and its application to lattice bosons by Rokhsar and Kotliar \cite{Rokhsar_Kotliar_1991}. Gutzwiller variational states are lattice-site-factorized, this makes the Bose--Hubbard model reduce to the one-site approximation that we study in this paper.
+    
+    To compare conventions with \cite{Dynamics_2025,GS_2026,PhysRevB.40.546}, choose a hopping coefficient $J>0$ and define
+    \begin{align}
+        U_{\mathrm{BH}}\coloneq JU,
+        \qquad
+        \mu_{\mathrm{BH}}\coloneq J(1+U\mu). \label{eq:mu-U-choice}
+    \end{align}
+    Then the same variational problem, before division by $J$, is
+    \begin{align*}
+        J E_0(\varphi)
+        =&-J\abs{\alpha_\varphi}^2
+        +(J-\mu_{\mathrm{BH}})\rho_\varphi
+        +\frac{U_{\mathrm{BH}}}{2}
+        \braket{\varphi,\mcN(\mcN-1)\varphi}.
+    \end{align*}
 
 \paragraph{Gauge rotations.}
 
@@ -277,20 +292,6 @@
         \frac{\scp{\Psi_\Lambda}{a^*(c)a(c)\Psi_\Lambda}}{\abs{\Lambda} \rho_0}
             = \frac{1}{\abs{\Lambda}} + \prth{1 - \frac{1}{\abs{\Lambda}}} \frac{\abs{\alpha_0}^2}{\rho_0}
             \cvgto_{\abs{\Lambda}\to\infty}  \frac{\abs{\alpha_0}^2}{\rho_0}.
-    \end{align*}
-    To compare the following phase diagram with the unscaled conventions of \cite{Dynamics_2025,GS_2026}, choose a hopping coefficient $J>0$ and define
-    \begin{align}
-        U_{\mathrm{BH}}\coloneq JU,
-        \qquad
-        \mu_{\mathrm{BH}}\coloneq J(1+U\mu). \label{eq:mu-U-choice}
-    \end{align}
-    Then the same variational problem, before division by $J$, is
-    \begin{align*}
-        J E_0(\varphi)
-        =&-J\abs{\alpha_\varphi}^2
-        +(J-\mu_{\mathrm{BH}})\rho_\varphi
-        +\frac{U_{\mathrm{BH}}}{2}
-        \braket{\varphi,\mcN(\mcN-1)\varphi}.
     \end{align*}
     \begin{figure}[H]
         \centering
