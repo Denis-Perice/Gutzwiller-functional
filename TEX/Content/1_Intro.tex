@@ -49,7 +49,7 @@
     \end{align}
     For $\varphi\in\mcD$, the expectation of $h(\varphi)$ is understood as a quadratic form on $\mcD(\mcN)$.
 
-    We call this the Gutzwiller--Fisher functional, referring to Gutzwiller's variational ansatz for interacting electrons \cite{Gutzwiller1963}, its application to lattice bosons by Rokhsar and Kotliar \cite{Rokhsar_Kotliar_1991}, and to the mean-field analysis of the Mott--superfluid transition by Fisher, Weichman, Grinstein, and Fisher \cite{PhysRevB.40.546}. For the Gutzwiller variational states that are lattice-site-factorized, the Bose--Hubbard model reduces to the one-site approximation that we study in this paper.
+    We call this the Gutzwiller functional, referring to Gutzwiller's variational ansatz for interacting electrons \cite{Gutzwiller1963} and its application to lattice bosons by Rokhsar and Kotliar \cite{Rokhsar_Kotliar_1991}. Gutzwiller variational states are lattice-site-factorized, this makes the Bose--Hubbard model reduce to the one-site approximation that we study in this paper.
 
 \paragraph{Gauge rotations.}
 
@@ -325,6 +325,8 @@
             = e^{-|\Lambda|\abs{\alpha}^2/2} e^{\alpha\sqrt{|\Lambda|}\,a^*(c)} \ket{0}^{\otimes\abs{\Lambda}}.
     \end{align}
 
+    Figure~\ref{fig:ground-state-limits} illustrates the limiting regimes in Proposition~\ref{prop:superfluid-ground-limits}.
+
     \begin{proposition}[Ground-state limits]\label{prop:superfluid-ground-limits}
         \leavevmode
     \thmit{
@@ -364,7 +366,20 @@
         \centering
         \resizebox{12cm}{!}{%
             \begin{tikzpicture}[x=1cm,y=1cm,text=myFont,
-                patharrow/.style={-{Stealth[length=3.5mm,width=2.5mm]},line width=1.8pt}]
+                patharrow/.style={-{Stealth[length=3.5mm,width=2.5mm]},line width=1.8pt},
+                limit arrow/.style={-{Stealth[length=2mm,width=1.4mm]},line width=1.1pt,
+                    every node/.append style={font=\Large}}]
+            \def\pathlength{3.9cm}
+            \def\limitlength{6.5mm}
+            \pgfmathsetmacro{\coherentangle}{-atan((12.8/3.45)/(21.4/.5))}
+            \newcommand{\atomicpath}[2]{
+                \coordinate (atomic-end) at (axis cs:0,#1);
+                \draw[patharrow,myPink] ([xshift=\pathlength]atomic-end) coordinate (atomic-start) -- (atomic-end);
+                \draw[limit arrow,myPink] ([xshift=14mm]atomic-start)
+                    node[right] {$\rho$} -- ++(180:\limitlength)
+                    node[left] {$#2$}
+                    node[midway,above,font=\small] {\hyperref[item:model-boundary-limit]{(b)}};
+            }
             \path[use as bounding box] (0,0) rectangle (24,15);
             \begin{axis}[at={(1.5cm,1.4cm)},anchor=south west,width=21.4cm,height=12.8cm,scale only axis,
              xmin=0,xmax=.5,ymin=-.65,ymax=2.8,
@@ -382,38 +397,40 @@
             \node[font=\Large] at (axis cs:.065,.52) {$\ket1$};
             \node[font=\Large] at (axis cs:.038,1.5) {$\ket2$};
             \node[font=\Large] at (axis cs:.026,2.5) {$\ket3$};
-            \node[font=\large] at (axis cs:.073,.24) {Mott};
+            \node[font=\large] at (axis cs:.10,.24) {Mott};
             
             \node[font=\LARGE] at (axis cs:.14,-.51) {Vacuum};
             \node[font=\large,rotate=-5,anchor=north] at (axis cs:.37,-.41) {$\mu=-1/U$};
-            % Density limits along the two degenerate atomic occupations.
-            \node[myPurple,font=\Large,anchor=west] at (axis cs:.10,1)
-             {$\frac32\ \longleftarrow\ \rho_0$\enspace{\small Prop.~\ref{item:model-boundary-limit}}};
-            \node[myPurple,font=\Large,anchor=west] at (axis cs:.10,0)
-             {$\frac12\ \longleftarrow\ \rho_0$\enspace{\small Prop.~\ref{item:model-boundary-limit}}};
-            % Vertical limit at left; trajectory arrow at right spans the entire stack.
-            \node[myRed,font=\Large,inner sep=0pt,anchor=south] (fraction-limit) at (axis cs:.275,.09)
-             {$\dfrac{\alpha_0^2}{\rho_0}$};
-            \draw[myRed,-{Stealth[length=2mm,width=1.4mm]},line width=1.1pt]
-                (axis cs:.275,.05) -- (axis cs:.275,-.12);
-            \node[myRed,font=\Large,inner sep=0pt,anchor=north] (fraction-one) at (axis cs:.275,-.16) {$1$\enspace{\small Prop.~\ref{item:model-low-density-limit}}};
-            \coordinate (red-guide) at (axis cs:.30,0);
-            \draw[patharrow,myRed] (red-guide |- fraction-limit.north) -- (red-guide |- fraction-one.south);
-            % Coherent limit: illustrative fixed rho=.14, continued towards infinity.
-            \draw[patharrow,myGreen] (axis cs:.32,-.18) -- (axis cs:.48,-.34);
-            \node[myGreen,font=\Large,anchor=south west,align=left] at (axis cs:.33,-.13)
-             {$\varphi_0\to\varphi_{\mathrm{coh}}(\sqrt\rho)$\\[5pt]
-              $\mu=\rho-1/U$\enspace{\small Prop.~\ref{item:model-coherent-limit}}};
-            % Three yellow arrows of equal physical length, from a common origin.
-            \coordinate (density-origin) at (axis cs:.30,1.65);
-            \draw[patharrow,myYellow] (density-origin) -- (axis cs:0.30000000,2.70117188);
-            \draw[patharrow,myYellow] (density-origin) -- (axis cs:0.36443263,2.39329076);
-            \draw[patharrow,myYellow] (density-origin) -- (axis cs:0.39099662,1.59498591);
-            \node[myYellow,font=\LARGE,anchor=north east] at (axis cs:.29,1.60)
-             {$\rho\to\infty$\enspace{\small Prop.~\ref{item:model-large-density-limit}}};
+            % Leftward paths to the atomic limit at the two degeneracies.
+            \atomicpath{0}{\frac12}
+            \atomicpath{1}{\frac32}
+            % Downward path to the vacuum boundary at fixed 1/U.
+            \coordinate (vacuum-end) at (axis cs:.20,-.20);
+            \draw[patharrow,myRed] ([yshift=\pathlength]vacuum-end) -- (vacuum-end)
+                node[midway,right,font=\small] {\hyperref[item:model-low-density-limit]{(c)}}
+                coordinate[midway] (vacuum-mid);
+            \draw[limit arrow,myRed] ([xshift=-5mm,yshift=3.25mm]vacuum-mid)
+                node[above] {$\dfrac{\alpha_0^2}{\rho_0}$} -- ++(-90:\limitlength) node[below] {$1$};
+            % In these axis units the line of slope -1 makes this angle on the page.
+            \draw[patharrow,myGreen] (axis cs:.32,-.18) -- ++(\coherentangle:\pathlength)
+                node[midway,above,font=\small] {\hyperref[item:model-coherent-limit]{(a)}};
+            \draw[limit arrow,myGreen] (axis cs:.355,.20) node[left] (coherent-source) {$\varphi_0$}
+                -- ++(0:\limitlength) node[right] (coherent-target) {$\varphi_{\mathrm{coh}}(\sqrt\rho)$};
+            \path (coherent-source.west) -- (coherent-target.east) coordinate[midway] (coherent-center);
+            \node[myGreen,font=\Large] at ([yshift=-7mm]coherent-center) {$\mu=\rho-1/U$};
+            % Three large-density paths with a common origin.
+            \coordinate (density-origin) at (axis cs:.30,1.55);
+            \draw[patharrow,myYellow] (density-origin) -- ++(90:\pathlength)
+                node[above,font=\small] {\hyperref[item:model-large-density-limit]{(d)}};
+            \draw[patharrow,myYellow] (density-origin) -- ++(45:\pathlength) coordinate (density-diagonal-tip);
+            \draw[patharrow,myYellow] (density-origin) -- ++(-3:\pathlength);
+            \draw[limit arrow,myYellow] ([xshift=5mm,yshift=4mm]density-diagonal-tip) node[left] {$\rho$}
+                -- ++(0:\limitlength) node[right] {$\infty$};
             \end{axis}
             \end{tikzpicture}
         }
+        \caption{Arrows indicate the parameter paths of Proposition~\ref{prop:superfluid-ground-limits}.}
+        \label{fig:ground-state-limits}
     \end{figure}
 
 
