@@ -109,7 +109,7 @@ class PhaseExplorer:
             low, high = min(low, float(shifted.min())), max(high, float(shifted.max()))
         padding = .06*max(high-low, .1)
         self.energy_ax.set(ylim=(low-padding, high+padding), xlabel=r"$\alpha$",
-                           ylabel=r"$e_0(\alpha)-e_0(0)$", title="Reduced energy and minimum")
+                           ylabel=r"$\widetilde{E}_0(\alpha)-\widetilde{E}_0(0)$", title="Reduced energy and minimum")
         self.energy_point, = self.energy_ax.plot([], [], "o", color=DARK_COLOURS[4])
         self.energy_vertical = self.energy_ax.axvline(0, color=DARK_COLOURS[4], linewidth=2, alpha=.55)
         for ax in (self.state_ax, self.observables_ax, self.response_ax, self.energy_ax):

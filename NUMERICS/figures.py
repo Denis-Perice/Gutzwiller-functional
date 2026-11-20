@@ -312,7 +312,7 @@ def response_figure(data):
 
     label_x = 0.1934111657303371
     ax.text(label_x, response_y(0.75), r"$m_0(\alpha)$", ha="center", fontsize=16)
-    energy_label = ax.text(label_x, energy_y(0.5), r"$e_0(\alpha)-e_0(0)$",
+    energy_label = ax.text(label_x, energy_y(0.5), r"$\widetilde{E}_0(\alpha)-\widetilde{E}_0(0)$",
                            ha="center", fontsize=15)
     fig.canvas.draw()
     label_box = energy_label.get_window_extent().expanded(1.06, 1.35)
@@ -376,7 +376,7 @@ def horizontal_figure(data):
     energy_ax.plot(x, data["energy_over_U"], color=colours[3], linewidth=1.7)
     energy_ax.set_yscale("linear")
     energy_ax.set_ylim(1.2 * np.min(data["energy_over_U"]), 0)
-    energy_ax.annotate(r"$e_0(\alpha_0)/U$", (.8, np.interp(.8, x, data["energy_over_U"])),
+    energy_ax.annotate(r"$\widetilde{E}_0(\alpha_0)/U$", (.8, np.interp(.8, x, data["energy_over_U"])),
                        (0, 12), textcoords="offset points", color=colours[3],
                        fontsize=14, ha="center")
     ax.set(xlim=(0, HORIZONTAL_XMAX), ylim=(0, 1.10*max(

@@ -87,7 +87,7 @@
 
     To analyze the self-consistency of the order parameter, let $\Phi\coloneq a+a^*$. For $\alpha\geq0$, define the linearized mean-field Hamiltonian
     \begin{align}
-        \widetilde{h}(\alpha) \coloneq V(\mcN)-\alpha \Phi,
+        \widetilde{h}(\alpha) \coloneq V(\mcN)-\alpha\Phi+\alpha^2,
         \qquad \mcD\prth{\widetilde{h}(\alpha)}\coloneq\mcD(\mcN^2).
     \end{align}
     Its quadratic form domain is $\mcD(\mcN)$.
@@ -104,13 +104,11 @@
     Let $\varphi \in \mcD$ be such that $\alpha_\varphi\geq0$. Then \eqref{eq:model-functional} becomes
     \begin{align}
         E_0(\varphi) \label{eq:energy-split}
-        =\braket{\varphi, \widetilde{h}(\alpha_\varphi)\varphi} + \alpha_\varphi^2.
+        =\braket{\varphi, \widetilde{h}(\alpha_\varphi)\varphi}.
     \end{align}
-    We denote the linear ground-state energy and the reduced energy by
+    The scalar energy is
     \begin{align}
-        \widetilde{e}_0(\alpha)\coloneq \inf\sigma\prth{\widetilde{h}(\alpha)},
-        \qquad
-        e_0(\alpha)\coloneq\alpha^2+\widetilde{e}_0(\alpha),
+        \widetilde{E}_0(\alpha)\coloneq\inf\sigma\prth{\widetilde{h}(\alpha)},
         \qquad \alpha\geq0.
     \end{align}
 
@@ -124,9 +122,9 @@
                 e^{i\gamma}e^{i\theta\mcN}\varphi_0,
                 \qquad \gamma,\theta\in\mbR.
             \end{align}
-        \item\label{item:ground-self-consistency} \textbf{Self-consistency.} $s\mapsto e_0(\sqrt{s})$ is strictly convex on $[0,\infty)$, and $\alpha_0 \coloneq \braket{\varphi_0, a \varphi_0} \ge 0$ is the unique minimizer of $e_0$ and satisfies
+        \item\label{item:ground-self-consistency} \textbf{Self-consistency.} $s\mapsto \widetilde{E}_0(\sqrt{s})$ is strictly convex on $[0,\infty)$, and $\alpha_0 \coloneq \braket{\varphi_0, a \varphi_0} \ge 0$ is the unique minimizer of $\widetilde{E}_0$ and satisfies
             \begin{align}
-                E_0(\varphi_0)= e_0(\alpha_0),\qquad \varphi_0 = \widetilde{\varphi}_0(\alpha_0), \qquad m_0(\alpha_0) = \alpha_0.
+                E_0(\varphi_0)= \widetilde{E}_0(\alpha_0),\qquad \varphi_0 = \widetilde{\varphi}_0(\alpha_0), \qquad m_0(\alpha_0) = \alpha_0.
             \end{align}
         \item\label{item:ground-phase-transition} \textbf{Phase transition.} Define
             \begin{align}\label{eq:lobes}
@@ -155,7 +153,7 @@
             \begin{align*}
                 \alpha_0\underset{\frac{1}{U}\downarrow \frac{1}{U_c}}{\sim}
                 \left(\frac{12U_c}
-                    {\left.\widetilde{e}_0^{(4)}(0)\right|_{U=U_c}}\right)^{1/2}\left(\frac1U-\frac1{U_c}\right)^{1/2},\qquad \text{ with } \left.\widetilde{e}_0^{(4)}(0)\right|_{U=U_c} > 0.
+                    {\left.\widetilde{E}_0^{(4)}(0)\right|_{U=U_c}}\right)^{1/2}\left(\frac1U-\frac1{U_c}\right)^{1/2},\qquad \text{ with } \left.\widetilde{E}_0^{(4)}(0)\right|_{U=U_c} > 0.
             \end{align*}
             The critical exponent remains $1/2$ along every $C^1$ path crossing the phase boundary with a nonzero normal velocity.
         }
@@ -232,7 +230,7 @@
         \label{fig:section2-dependencies}
     \end{figure}
 
-    We first establish existence, positivity, and simplicity of the linear ground state for positive sources, then reduce the nonlinear variational problem to the scalar energy $e_0$. Section~\ref{sec:ground-zero-response} computes the response at zero, including the degenerate case, and the fourth-order expansion in the non-degenerate case. The main step is Section~\ref{sec:ground-correlation}: positivity on a doubled Fock space gives a strict correlation inequality, and comparison of longitudinal and transverse responses yields the strict decrease of $m_0(\alpha)/\alpha$ and strict convexity of $s\mapsto e_0(\sqrt{s})$.
+    We first establish existence, positivity, and simplicity of the linear ground state for positive sources, then reduce the nonlinear variational problem to the scalar energy $\widetilde{E}_0$. Section~\ref{sec:ground-zero-response} computes the response at zero, including the degenerate case, and the fourth-order expansion in the non-degenerate case. The main step is Section~\ref{sec:ground-correlation}: positivity on a doubled Fock space gives a strict correlation inequality, and comparison of longitudinal and transverse responses yields the strict decrease of $m_0(\alpha)/\alpha$ and strict convexity of $s\mapsto \widetilde{E}_0(\sqrt{s})$.
 
         Section~\ref{sec:ground-nonlinear-minimizer} combines these results to prove Theorem~\ref{item:ground-uniqueness}, \ref{item:ground-self-consistency}, and~\ref{item:ground-iterations}, together with the phase criterion and strict positivity of the superfluid minimizer in Theorem~\ref{item:ground-phase-transition}. Section~\ref{ssec:occupation-decay} proves the occupation-tail bound $C_{U,\mu}^n/(n!)^3$ (see \proofref{proof:ground-occupation}). Section~\ref{ssec:phase-diagram-limits} treats the ground-state, order-parameter, density and condensate-fraction limits in Proposition~\ref{prop:superfluid-ground-limits}, including the low- and large-density limits and the criterion for complete condensation. Section~\ref{ssec:critical-exponent} establishes the critical exponent (see \proofref{proof:ground-critical-exponent}).
 
@@ -495,7 +493,7 @@
             \centering
             \includegraphics[width=\linewidth,height=0.8\textheight,keepaspectratio]{../NUMERICS/figures/response_energy\figurethemesuffix.pdf}
             \captionsetup{justification=raggedright}
-            \caption{Response $m_0(\alpha)$ (top) and shifted reduced energy $e_0(\alpha)-e_0(0)$ (bottom) for points $1$--$6$ of Figure~\ref{fig:phase-samples}. The dashed line is $m_0=\alpha$; dots mark minimizing fixed points and energy minima, linked by vertical guides.}
+            \caption{Response $m_0(\alpha)$ (top) and shifted reduced energy $\widetilde{E}_0(\alpha)-\widetilde{E}_0(0)$ (bottom) for points $1$--$6$ of Figure~\ref{fig:phase-samples}. The dashed line is $m_0=\alpha$; dots mark minimizing fixed points and energy minima, linked by vertical guides.}
             \label{fig:response-energy}
         \end{minipage}
     \end{figure}
