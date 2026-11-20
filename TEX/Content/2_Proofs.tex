@@ -124,7 +124,7 @@
 
     \begin{lem}[Reduction to the scalar energy]\label{lem:ground-reduction}
         With the notation from Section~\ref{ssec:model},
-        \begin{align}
+        \begin{align}\label{eq:scalar-reduction}
             \inf_{\varphi\in\mcD}E_0(\varphi)
             =\inf_{\alpha\geq0}\widetilde{E}_0(\alpha)>-\infty.
         \end{align}
@@ -139,29 +139,29 @@
                     -\alpha\bigl(\alpha_\varphi+\overline{\alpha_\varphi}\bigr)
                 =\alpha^2+E_0(\varphi)+\abs{\alpha_\varphi}^2
                     -\alpha\bigl(\alpha_\varphi+\overline{\alpha_\varphi}\bigr)\notag\\
-                &=E_0(\varphi)+\abs{\alpha-\alpha_\varphi}^2.\label{eq:ground-square}
+                &=E_0(\varphi)+\abs{\alpha-\alpha_\varphi}^2
+                \ge E_0(\varphi).\label{eq:ground-square}
         \end{align}
-        If $\alpha=\alpha_\varphi$, this recovers \eqref{eq:energy-split}.
-        The right-hand side of \eqref{eq:ground-square} is bounded below by $\inf_{\varphi\in\mcD}E_0(\varphi)$. Conversely, the gauge action $\varphi\mapsto e^{i\theta\mcN}\varphi$ in \eqref{eq:model-gauge-action} preserves $\mcD$ and $E_0$ and can make the order parameter nonnegative. For the rotated vector, taking $\alpha$ equal to its order parameter in \eqref{eq:ground-square} makes the square vanish. Taking both infima and using the form variational principle for $\widetilde{h}(\alpha)$, whose spectral and form-domain properties were proved in Proposition~\ref{item:ground-linear-operator}, yields
+        If $\alpha=\alpha_\varphi$, this recovers \eqref{eq:energy-split}. Minimizing over $\mcD$ and using the variational inequality for $\widetilde{h}(\alpha)$,
         \begin{align*}
-            \inf_{\varphi\in\mcD}E_0(\varphi)
-            =\inf_{\alpha\geq0}\inf_{\varphi\in\mcD}\scp{\varphi}{\widetilde{h}(\alpha)\varphi}
-            =\inf_{\alpha\geq0}\widetilde{E}_0(\alpha).
+            &\widetilde{E}_0(\alpha) = \inf_{\varphi\in\mcD} \scp{\varphi}{\widetilde{h}(\alpha)\varphi} \ge \inf_{\varphi\in\mcD}E_0(\varphi), \\
+            &\widetilde{E}_0(\alpha) \le \scp{\varphi}{\widetilde{h}(\alpha)\varphi} = E_0(\varphi)+\abs{\alpha-\alpha_\varphi}^2.
         \end{align*}
-        The lower bound \eqref{eq:lower-bound-h} gives
+        Then minimizing over $\alpha \ge 0$ yields \eqref{eq:scalar-reduction}. By \eqref{eq:lower-bound-h}, the common infimum is finite:
         \begin{align}\label{eq:ground-coercivity}
             \widetilde{E}_0(\alpha)
             \geq\alpha^2-U\left(\mu+\frac12\right)_+^2
                 -3\left(\frac{\alpha^4}{4U}\right)^{1/3}
             \cvgto_{\alpha\to\infty}\infty.
         \end{align}
-        The right-hand side of \eqref{eq:ground-coercivity} is bounded below
-        on $[0,\infty)$, so the common infimum is finite. The vacuum trial state gives an upper bound of zero.
 
+        \todo{}
+        
         If $\alpha_0$ minimizes $\widetilde{E}_0$ and $\widetilde{\varphi}$ is a normalized ground state of $\widetilde{h}(\alpha_0)$, then \eqref{eq:ground-square} gives
         \begin{align*}
             \widetilde{E}_0(\alpha_0)
-            =E_0(\widetilde{\varphi})+\abs{\alpha_0-\alpha_{\widetilde{\varphi}}}^2
+            = \braket{\widetilde{\varphi}, \widetilde{h}(\alpha_0)\widetilde{\varphi}}
+            = E_0(\widetilde{\varphi})+\abs{\alpha_0-\alpha_{\widetilde{\varphi}}}^2
             \geq \widetilde{E}_0(\alpha_0)+\abs{\alpha_0-\alpha_{\widetilde{\varphi}}}^2.
         \end{align*}
         Thus $\alpha_{\widetilde{\varphi}}=\alpha_0$ and $E_0(\widetilde{\varphi})=\widetilde{E}_0(\alpha_0)$. Conversely, let $\widetilde{\varphi}$ minimize $E_0$ with $\alpha_{\widetilde{\varphi}}\geq0$. Taking $\alpha\coloneq\alpha_{\widetilde{\varphi}}$ in \eqref{eq:ground-square} gives
