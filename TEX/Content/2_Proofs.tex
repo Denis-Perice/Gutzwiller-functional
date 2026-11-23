@@ -184,16 +184,14 @@
     \begin{lem}[Response at zero]\label{lem:ground-zero-response}
         If $\mu \notin \mbN$, then
         \begin{align}
-            &m_0'(0)= \frac{U_c}{U} \label{eq:ground-zero-response}\\
-            & \widetilde{E}_0(\alpha) ={\alpha \to 0} V(\ceil{\mu}_+)+(1-m_0'(0))\alpha^2+\mathcal O(\alpha^4) \label{eq:ground-zero-expansion}
+            &m(\alpha) \underset{\alpha\to0}{=} \frac{U_c}{U}\alpha + \mathcal O(\alpha^2) \label{eq:ground-zero-response}\\
+            & \widetilde{E}_0(\alpha) \underset{\alpha\to0}{=} V(\ceil{\mu}_+)+(1-m_0'(0))\alpha^2+\mathcal O(\alpha^4) \label{eq:ground-zero-expansion}
         \end{align}
         If instead $\mu\in\mbN$, then
-        \begin{align}\label{eq:ground-degenerate-expansion}
-            &\widetilde{E}_0(\alpha)=V(\mu)-\sqrt{\mu+1}\,\alpha+\mathcal O(\alpha^2),\notag\\
-            &m_0(\alpha)=\frac{\sqrt{\mu+1}}2+\mathcal O(\alpha),
-            \qquad \alpha\downarrow0.
+        \begin{align}
+            &m_0(\alpha) \underset{\alpha\to0}{=}\frac{\sqrt{\mu+1}}2+\mathcal O(\alpha),\notag\\
+            &\widetilde{E}_0(\alpha) \underset{\alpha\to0}{=} V(\mu)-\sqrt{\mu+1}\,\alpha+\mathcal O(\alpha^2). \label{eq:ground-degenerate-expansion}
         \end{align}
-        The derivative formula \eqref{eq:ground-zero-response} applies only in the non-degenerate case.
     \end{lem}
 
 \begin{proof}
@@ -364,19 +362,18 @@
     The inverse is taken on the orthogonal complement of the ground state.
 
     Ginibre's framework \cite{Ginibre1970} relates correlation inequalities to positivity on a doubled space. In Miyao's quantum formulation, the one-site ground-state case of his Bose--Hubbard inequality gives the non-strict form of the bound below \cite[Theorem~6.3 and Remark~6.4]{MiyaoGriffiths}. We prove strictness for $U>0$ and $\alpha>0$ and use it in Lemma~\ref{lem:ground-strict-convexity} to show that the susceptibility is strictly decreasing.
-
-\begin{proposition}[A strict ground-state correlation inequality]\label{prop:ground-correlation}
-    For every $\alpha>0$ and every finite $t\geq0$,
-    \begin{align}\label{eq:ground-correlation}
-        C_\alpha(t)\coloneq
-        \scp{a^*\widetilde{\varphi}_0(\alpha)}{e^{-t(\widetilde{h}(\alpha)-\widetilde{E}_0(\alpha))}a\widetilde{\varphi}_0(\alpha)}
-        <m_0(\alpha)^2.
-    \end{align}
-    Consequently,
-    \begin{align}\label{eq:ground-resolvent-negative}
-        \scp{a^*\widetilde{\varphi}_0(\alpha)}{R_\alpha a\widetilde{\varphi}_0(\alpha)}<0.
-    \end{align}
-\end{proposition}
+    \begin{proposition}[A strict ground-state correlation inequality]\label{prop:ground-correlation}
+        For every $\alpha>0$ and every finite $t\geq0$,
+        \begin{align}\label{eq:ground-correlation}
+            C_\alpha(t)\coloneq
+            \scp{a^*\widetilde{\varphi}_0(\alpha)}{e^{-t(\widetilde{h}(\alpha)-\widetilde{E}_0(\alpha))}a\widetilde{\varphi}_0(\alpha)}
+            <m_0(\alpha)^2.
+        \end{align}
+        Consequently,
+        \begin{align}\label{eq:ground-resolvent-negative}
+            \scp{a^*\widetilde{\varphi}_0(\alpha)}{R_\alpha a\widetilde{\varphi}_0(\alpha)}<0.
+        \end{align}
+    \end{proposition}
 \begin{proof}
     By Proposition~\ref{item:ground-linear-operator} and~\ref{item:ground-linear-positivity}, the ground eigenvalue is simple and isolated, so $R_\alpha$ is well-defined and bounded. Fix $\alpha>0$ and write $\widetilde{h}\coloneq \widetilde{h}(\alpha)$, $\widetilde{E}_0\coloneq \widetilde{E}_0(\alpha)$, $\varphi\coloneq\widetilde{\varphi}_0(\alpha)$, and $m_0\coloneq m_0(\alpha)$. On $\ell^2\otimes\ell^2$, introduce
     \begin{align*}
