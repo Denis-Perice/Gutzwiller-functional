@@ -360,15 +360,8 @@
 \begin{proof}[Proof of Theorem~\ref{item:ground-critical-exponent}]\prooflabel{proof:ground-critical-exponent}{Theorem~\ref*{item:ground-critical-exponent}}
     Fix $\mu_c\in\mbR\setminus\mbN$ and let $U_c\in(0,\infty)$ be the critical value defined in Theorem~\ref{item:ground-phase-transition}.
     Formula~\eqref{eq:ground-zero-response} gives $m_0'(0)=1$ at $(U_c,\mu_c)$.
-    For parameters near this point, set
-    \begin{align*}
-        &r\coloneq m_0'(0)-1,\qquad b\coloneq\frac{\widetilde{E}_0^{(4)}(0)}{24}>0.
-    \end{align*}
-    Lemma~\ref{lem:ground-fourth-order} gives the continuity of $b$ and, in particular,
-    \begin{align*}
-        \left.\widetilde{E}_0^{(4)}(0)\right|_{(U,\mu)=(U_c,\mu_c)}
-        =24\left.b\right|_{(U,\mu)=(U_c,\mu_c)}>0.
-    \end{align*}
+    For parameters near this point, set $r\coloneq m_0'(0)-1$.
+    By Lemma~\ref{lem:ground-fourth-order}, $\widetilde{E}_0^{(4)}(0)$ is continuous and strictly positive near $(U_c,\mu_c)$.
     Write $U_c(\mu)$ for the critical interaction near $\mu_c$, with $U_c=U_c(\mu_c)$.
     Formula~\eqref{eq:ground-zero-response} and \eqref{eq:lobes} give
     \begin{align}\label{eq:ground-critical-distance}
@@ -378,8 +371,7 @@
     We shall prove the common superfluid-side asymptotic
     \begin{align}\label{eq:ground-critical-asymptotic}
         \alpha_0^2\asympsim{\substack{(U,\mu)\to(U_c,\mu_c)\\r>0}}
-        \frac{r}{2b}
-        =\frac{m_0'(0)-1}{2b}.
+        \frac{12r}{\widetilde{E}_0^{(4)}(0)}.
     \end{align}
 
 \subProof{horizontal approach and transverse crossings.}
@@ -387,7 +379,7 @@
     At fixed $\mu=\mu_c$, \eqref{eq:ground-critical-distance} gives
     $r=U_c(1/U-1/U_c)$.
     At fixed $\mu=\mu_c$, the superfluid side is $1/U>1/U_c$.
-    Substitution in \eqref{eq:ground-critical-asymptotic}, the definition of $b$, and its continuity give
+    Substitution in \eqref{eq:ground-critical-asymptotic} and continuity of $\widetilde{E}_0^{(4)}(0)$ give
     \begin{align*}
         \alpha_0\asympsim{1/U\downarrow1/U_c}
         \left(\frac{12U_c}
@@ -412,10 +404,10 @@
         r=U_c(\mu(t))\delta(t)
             \asympsim{t\downarrow0}U_c\delta'(0)t.
     \end{align*}
-    Equation~\eqref{eq:ground-critical-asymptotic} and continuity of $b$ yield
+    Equation~\eqref{eq:ground-critical-asymptotic} and continuity of $\widetilde{E}_0^{(4)}(0)$ yield
     \begin{align*}
         \frac{\alpha_0^2}{t}\cvgto_{t\downarrow0}
-        \left.\frac{U_c\delta'(0)}{2b}\right|_{(U,\mu)=(U_c,\mu_c)}>0,
+        \frac{12U_c\delta'(0)}{\left.\widetilde{E}_0^{(4)}(0)\right|_{(U,\mu)=(U_c,\mu_c)}} > 0,
     \end{align*}
     proving the exponent $1/2$ along every crossing with nonzero normal velocity.
 
@@ -430,7 +422,7 @@
     Choose a compact parameter neighborhood of $(U_c,\mu_c)$ contained in $\{U>0,\ \mu\notin\mbN\}$. The locally uniform response expansion \eqref{eq:ground-fourth-expansion}, evaluated at the fixed point and divided by $\alpha_0>0$, gives
     \begin{align*}
         r\asympeq{\substack{(U,\mu)\to(U_c,\mu_c)\\r>0}}
-        2b\alpha_0^2+\mathcal O(\alpha_0^4).
+        \frac{\widetilde{E}_0^{(4)}(0)}{12}\alpha_0^2+\mathcal O(\alpha_0^4).
     \end{align*}
-    The remainder constant is uniform on this neighborhood. By positivity and continuity of $b$ from Lemma~\ref{lem:ground-fourth-order}, it is bounded away from zero there after shrinking the neighborhood. Dividing the preceding equality by $2b\alpha_0^2$ proves \eqref{eq:ground-critical-asymptotic}.
+    The remainder is uniform on this neighborhood. Since $\widetilde{E}_0^{(4)}(0)$ is bounded away from zero there, division by $\widetilde{E}_0^{(4)}(0)\alpha_0^2/12$ proves \eqref{eq:ground-critical-asymptotic}.
 \end{proof}
