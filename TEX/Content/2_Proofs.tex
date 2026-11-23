@@ -181,7 +181,7 @@
 
     \unchecked{The response at $\alpha = 0$ determines the local stability of the Mott state in the mean-field phase diagram of Fisher et al.\ \cite{PhysRevB.40.546}. For the particle and hole contributions, the fourth-order coefficient, and the splitting at a degenerate occupation, see \cite[Section~III, Eqs.~(26)--(29), (32), and (33)]{vanOosten2001}. Section~\ref{sec:ground-nonlinear-minimizer} proves that the local stability criterion gives the global phase boundary.}
 
-    \begin{lem}[Response at zero]\label{lem:ground-zero-response}
+    \begin{lem}[Response at $\alpha = 0$]\label{lem:ground-zero-response}
         If $\mu \notin \mbN$, then
         \begin{align}
             &m_0(\alpha) \asympeq{\alpha\to0} \frac{U_c}{U}\alpha + \mathcal O(\alpha^2) \label{eq:ground-zero-response}\\
@@ -195,24 +195,14 @@
     \end{lem}
 
 \begin{proof}
-    The atomic differences are
+    From \eqref{eq:convention}, $V$ has a positive gap, a degenerate ground state if and only if $\mu \notin \mbN$, and
     \begin{align*}
-        V(k+1)-V(k)=U(k-\mu),\qquad k\in\mbN.
+        V(n+1)-V(n)=U(n-\mu),\qquad n\in\mbN.
     \end{align*}
-    Thus the atomic ground space is $\operatorname{span}\{\ket{\ceil{\mu}_+}\}$
-    for $\mu\notin\mbN$, and $\operatorname{span}\{\ket\mu,\ket{\mu+1}\}$
-    for $\mu\in\mbN$. In either case it is separated from the remaining spectrum
-    by a positive gap. The common-domain analytic family from
-    Proposition~\ref{item:ground-linear-regularity} has an analytic Riesz
-    projection onto this isolated cluster near zero; see
-    \cite[Chapter~VII, \S1.3, Theorem~1.7]{KatoPerturbation}.
-    The contour resolvent is analytic from $\ell^2$ into the common graph
-    domain $\mcD(\mcN^2)$, so the projection and its finite-dimensional
-    reduction are analytic in that graph norm as well.
 
-\subProof{simple atomic ground state.}
+\subProof{$\mu\notin\mbN$.}
 
-    Suppose $\mu\notin\mbN$ and put $n\coloneq\ceil{\mu}_+$. When $n=0$, there is no lower occupation and $d_-$ is not defined. Throughout this proof, all terms involving it are omitted. The neighboring gaps are
+    Suppose  and put $n\coloneq\ceil{\mu}_+$. When $n=0$, there is no lower occupation and $d_-$ is not defined. Throughout this proof, all terms involving it are omitted. The neighboring gaps are
     \begin{align}\label{eq:ground-atomic-gaps}
         &d_+\coloneq V(n+1)-V(n)=U(n-\mu)>0,\notag\\
         &d_-\coloneq V(n-1)-V(n)=U(\mu-n+1)>0
@@ -239,9 +229,9 @@
     $\widetilde{h}(-\alpha)=e^{i\pi\mcN}\widetilde{h}(\alpha)e^{-i\pi\mcN}$,
     so the analytic ground energy is even near zero. Its Taylor expansion and \eqref{eq:ground-hellmann-feynman} give \eqref{eq:ground-zero-expansion}.
 
-\subProof{degenerate atomic ground state.}
+\subProof{$\mu\in\mbN$.}
 
-    If $\mu\in\mbN$, the rank-two projection reduces the first-order
+    If , the rank-two projection reduces the first-order
     splitting to the compression of $-\Phi$ to the atomic ground space. In the basis $(\ket\mu,\ket{\mu+1})$, its matrix is
     \begin{align*}
         -\sqrt{\mu+1}
