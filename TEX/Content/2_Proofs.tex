@@ -240,20 +240,19 @@
 
 \subProof{$\mu\in\mbN$.}
 
-    The rank-two projection reduces the first-order
-    splitting to the compression of $-\Phi$ to the atomic ground space. In the basis $(\ket\mu,\ket{\mu+1})$, its matrix is
+    In the ground-basis $(\ket\mu,\ket{\mu+1})$ of $V$,
     \begin{align*}
-        -\sqrt{\mu+1}
+        \Phi_{\mid \text{span}(\ket\mu,\ket{\mu+1})} = -\sqrt{\mu+1}
         \begin{pmatrix}0&1\\1&0\end{pmatrix}.
     \end{align*}
-    Its eigenvalues are $\pm\sqrt{\mu+1}$, with lower eigenvector $(\ket{\mu}+\ket{\mu+1})/\sqrt2$. The reduction process and self-adjoint analyticity give two analytic branches with these first derivatives; see \cite[Chapter~II, \S2.3, Eq.~(2.38), and Chapter~VII, \S3.1, pp.~386--387]{KatoPerturbation}. The two branches coincide at zero, so the branch with derivative $-\sqrt{\mu+1}$ lies below the other for sufficiently small $\alpha>0$ and gives the ground energy there. The Hellmann--Feynman identity \eqref{eq:ground-hellmann-feynman} gives \eqref{eq:ground-degenerate-expansion} as $\alpha\downarrow0$, specifying the right-hand limit of $m_0(\alpha)$ at the degenerate point.
+    Its eigenvalues are $\pm\sqrt{\mu+1}$, with eigenvectors $(\ket{\mu}\mp\ket{\mu+1})/\sqrt2$. The reduction process and self-adjoint analyticity give two analytic branches with these first derivatives; see \cite[Chapter~II, \S2.3, Eq.~(2.38), and Chapter~VII, \S3.1, pp.~386--387]{KatoPerturbation}. The two branches coincide at zero, so the branch with derivative $-\sqrt{\mu+1}$ lies below the other for sufficiently small $\alpha>0$ and gives the ground energy there. The Hellmann--Feynman identity \eqref{eq:ground-hellmann-feynman} gives \eqref{eq:ground-degenerate-expansion} as $\alpha\downarrow0$, specifying the right-hand limit of $m_0(\alpha)$ at the degenerate point.
     The corresponding analytic eigenvector branch converges in the graph norm
     of $\mcN^2$ to the lower eigenvector of the splitting matrix.
     Choosing its sign by positivity for $\alpha>0$ gives, at fixed $U>0$ and $\mu\in\mbN$,
     \begin{align}\label{eq:ground-degenerate-vector-limit}
         \widetilde{\varphi}_0(\alpha)\cvgto_{\alpha\downarrow0}
         \frac{\ket\mu+\ket{\mu+1}}{\sqrt2}
-        \quad\text{in the graph norm of }\mcN^2.
+        \quad\text{on} (\mcD{\mcN^2}, \norm{\mcN^2 \dot}_{\ell^2}).
     \end{align}
 \end{proof}
 
