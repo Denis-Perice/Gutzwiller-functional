@@ -189,8 +189,8 @@
         \end{align}
         If instead $\mu\in\mbN$, then
         \begin{align}
-            &m_0(\alpha) \asympeq{\alpha\downarrow0}\frac{\sqrt{\mu+1}}2+\mathcal O(\alpha),\notag\\
-            &\widetilde{E}_0(\alpha) \asympeq{\alpha\downarrow0} V(\mu)-\sqrt{\mu+1}\,\alpha+\mathcal O(\alpha^2). \label{eq:ground-degenerate-expansion}
+            &m_0(\alpha) \asympeq{\alpha\to0}\frac{\sqrt{\mu+1}}2+\mathcal O(\alpha),\notag\\
+            &\widetilde{E}_0(\alpha) \asympeq{\alpha\to0} V(\mu)-\sqrt{\mu+1}\,\alpha+\mathcal O(\alpha^2). \label{eq:ground-degenerate-expansion}
         \end{align}
     \end{lem}
 
@@ -240,20 +240,18 @@
 
 \subProof{$\mu\in\mbN$.}
 
-    In the ground-basis $(\ket\mu,\ket{\mu+1})$ of $V$,
-    \begin{align*}
+    In the ground-state basis $(\ket\mu,\ket{\mu+1})$ of $V(\mcN)$,
+    \begin{align}\label{eq:ground-matrix}
         \Phi_{\mid \text{span}(\ket\mu,\ket{\mu+1})} = -\sqrt{\mu+1}
         \begin{pmatrix}0&1\\1&0\end{pmatrix}.
-    \end{align*}
-    Its eigenvalues are $\pm\sqrt{\mu+1}$, with eigenvectors $(\ket{\mu}\mp\ket{\mu+1})/\sqrt2$. The reduction process and self-adjoint analyticity give two analytic branches with these first derivatives; see \cite[Chapter~II, \S2.3, Eq.~(2.38), and Chapter~VII, \S3.1, pp.~386--387]{KatoPerturbation}. The two branches coincide at zero, so the branch with derivative $-\sqrt{\mu+1}$ lies below the other for sufficiently small $\alpha>0$ and gives the ground energy there. The Hellmann--Feynman identity \eqref{eq:ground-hellmann-feynman} gives \eqref{eq:ground-degenerate-expansion} as $\alpha\downarrow0$, specifying the right-hand limit of $m_0(\alpha)$ at the degenerate point.
-    The corresponding analytic eigenvector branch converges in the graph norm
-    of $\mcN^2$ to the lower eigenvector of the splitting matrix.
-    Choosing its sign by positivity for $\alpha>0$ gives, at fixed $U>0$ and $\mu\in\mbN$,
-    \begin{align}\label{eq:ground-degenerate-vector-limit}
-        \widetilde{\varphi}_0(\alpha)\cvgto_{\alpha\downarrow0}
-        \frac{\ket\mu+\ket{\mu+1}}{\sqrt2}
-        \quad\text{on} (\mcD{\mcN^2}, \norm{\mcN^2 \dot}_{\ell^2}).
     \end{align}
+    The eigenvalues are $\pm\sqrt{\mu+1}$, with eigenvectors $(\ket{\mu}\mp\ket{\mu+1})/\sqrt2$. Analytic perturbation theory selects the ground-state of \eqref{eq:ground-matrix} as $\alpha \to 0$ \cite[Chapter~II, \S2.3, Eq.~(2.38), and Chapter~VII, \S3.1]{KatoPerturbation}, so
+    \begin{align}\label{eq:ground-degenerate-vector-limit}
+        \widetilde{\varphi}_0(\alpha)\cvgto_{\alpha\to0}
+        \frac{\ket\mu+\ket{\mu+1}}{\sqrt2}
+        \quad\text{in }\prth{\mcD(\mcN^2),\norm{(1+\mcN^2)\cdot}_{\ell^2}}.
+    \end{align}
+    The corresponding first-order energy shift $-\sqrt{\mu+1}$ and \eqref{eq:ground-hellmann-feynman} give \eqref{eq:ground-degenerate-expansion}.
 \end{proof}
 
 \begin{lem}[Fourth-order response at $\alpha=0$]\label{lem:ground-fourth-order}
@@ -665,11 +663,11 @@
 \begin{proof}
     By \eqref{eq:ground-coercivity} and the continuity established in Proposition~\ref{item:ground-linear-regularity}, $\widetilde{E}_0$ attains a global minimum on $[0,\infty)$. Equation~\eqref{eq:ground-ratio-decrease} shows that $m_0(\alpha)/\alpha$ has strictly negative derivative. In the non-degenerate case, \eqref{eq:ground-zero-expansion} gives
     \begin{align*}
-        \frac{m_0(\alpha)}{\alpha}\cvgto_{\alpha\downarrow0}m_0'(0).
+        \frac{m_0(\alpha)}{\alpha}\cvgto_{\alpha\to0}m_0'(0).
     \end{align*}
     If $m_0'(0)\leq1$, \eqref{eq:ground-ratio-decrease} implies $m_0(\alpha)/\alpha<m_0'(0)\leq1$ for every $\alpha>0$. This includes the equality case $m_0'(0)=1$. By \eqref{eq:ground-hellmann-feynman}, $\widetilde{E}_0$ is strictly increasing and its unique minimum is at zero.
 
-    If $m_0'(0)>1$, \eqref{eq:ground-zero-expansion} and \eqref{eq:ground-hellmann-feynman} give $\widetilde{E}_0'(\alpha)<0$ for all sufficiently small $\alpha>0$. The same conclusion holds in the degenerate case, where \eqref{eq:ground-degenerate-expansion} gives $m_0(\alpha)/\alpha\cvgto_{\alpha\downarrow0}\infty$. Every global minimizer is therefore positive and satisfies $m_0(\alpha_0)=\alpha_0$ by \eqref{eq:ground-hellmann-feynman}. Equation~\eqref{eq:ground-ratio-decrease} makes this positive fixed point unique and gives its strict crossing slope,
+    If $m_0'(0)>1$, \eqref{eq:ground-zero-expansion} and \eqref{eq:ground-hellmann-feynman} give $\widetilde{E}_0'(\alpha)<0$ for all sufficiently small $\alpha>0$. The same conclusion holds in the degenerate case, where \eqref{eq:ground-degenerate-expansion} gives $m_0(\alpha)/\alpha\cvgto_{\alpha\to0}\infty$. Every global minimizer is therefore positive and satisfies $m_0(\alpha_0)=\alpha_0$ by \eqref{eq:ground-hellmann-feynman}. Equation~\eqref{eq:ground-ratio-decrease} makes this positive fixed point unique and gives its strict crossing slope,
     \begin{align*}
         m_0'(\alpha_0)-1
         =\alpha_0\left.\frac{\mathrm{d}}{\mathrm{d}\alpha}
