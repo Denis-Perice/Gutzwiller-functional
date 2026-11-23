@@ -2,7 +2,7 @@
 
 \subsection{Linearization}
 
-    Proposition~\ref{prop:ground-linear} establishes the spectral properties of $\widetilde{h}(\alpha)$, including simplicity and positivity of its ground state for $\alpha>0$, and relates $\widetilde{E}_0'(\alpha)$ to the induced order parameter $m_0(\alpha)$. The operator analysis uses Kato's perturbation theory~\cite[Chapters~IV--VII]{KatoPerturbation}. Lemma~\ref{lem:ground-reduction} then reduces the nonlinear minimization of $E_0$ to minimizing $\widetilde{E}_0(\alpha)$ over $\alpha\geq0$ and identifies the corresponding minimizers.
+    Proposition~\ref{prop:ground-linear} establishes the spectral properties of $\widetilde{h}(\alpha)$ using Kato's perturbation theory~\cite{KatoPerturbation}. Lemma~\ref{lem:ground-reduction} then reduces the nonlinear minimization of $E_0$ to minimizing $\widetilde{E}_0$ and identifies the corresponding minimizers.
 
 \begin{proposition}[The linear ground state]\label{prop:ground-linear}
     Let $\alpha\geq0$.
@@ -181,29 +181,20 @@
 
     \unchecked{The response at $\alpha = 0$ determines the local stability of the Mott state in the mean-field phase diagram of Fisher et al.\ \cite{PhysRevB.40.546}. For the particle and hole contributions, the fourth-order coefficient, and the splitting at a degenerate occupation, see \cite[Section~III, Eqs.~(26)--(29), (32), and (33)]{vanOosten2001}. Section~\ref{sec:ground-nonlinear-minimizer} proves that the local stability criterion gives the global phase boundary.}
 
-\begin{lem}[Response at zero]\label{lem:ground-zero-response}
-    Suppose first that $\mu\notin\mbN$, so that $V$ has the unique minimizing integer $\ceil{\mu}_+$. Extend $m_0$ to zero by $m_0(0)\coloneq0$. Then
-    \begin{align}\label{eq:ground-zero-response}
-        m_0'(0)=
-        \begin{cases}
-            \displaystyle-\frac1{U\mu},&\mu<0,\\[2mm]
-            \displaystyle\frac{\mu+1}
-            {U(\ceil{\mu}_+-\mu)(\mu-\ceil{\mu}_++1)},&\mu>0,
-        \end{cases}
-    \end{align}
-    and, as $\alpha\to0$,
-    \begin{align}\label{eq:ground-zero-expansion}
-        &\widetilde{E}_0(\alpha)=V(\ceil{\mu}_+)+(1-m_0'(0))\alpha^2+\mathcal O(\alpha^4),\notag\\
-        &m_0(\alpha)=m_0'(0)\alpha+\mathcal O(\alpha^3).
-    \end{align}
-    If instead $\mu\in\mbN$, then $V$ has the two minimizing integers $\mu,\mu+1$, and
-    \begin{align}\label{eq:ground-degenerate-expansion}
-        &\widetilde{E}_0(\alpha)=V(\mu)-\sqrt{\mu+1}\,\alpha+\mathcal O(\alpha^2),\notag\\
-        &m_0(\alpha)=\frac{\sqrt{\mu+1}}2+\mathcal O(\alpha),
-        \qquad \alpha\downarrow0.
-    \end{align}
-    The derivative formula \eqref{eq:ground-zero-response} applies only in the non-degenerate case.
-\end{lem}
+    \begin{lem}[Response at zero]\label{lem:ground-zero-response}
+        If $\mu \notin \mbN$, then
+        \begin{align}
+            &m_0'(0)= \frac{U_c}{U} \label{eq:ground-zero-response}\\
+            & \widetilde{E}_0(\alpha) ={\alpha \to 0} V(\ceil{\mu}_+)+(1-m_0'(0))\alpha^2+\mathcal O(\alpha^4) \label{eq:ground-zero-expansion}
+        \end{align}
+        If instead $\mu\in\mbN$, then
+        \begin{align}\label{eq:ground-degenerate-expansion}
+            &\widetilde{E}_0(\alpha)=V(\mu)-\sqrt{\mu+1}\,\alpha+\mathcal O(\alpha^2),\notag\\
+            &m_0(\alpha)=\frac{\sqrt{\mu+1}}2+\mathcal O(\alpha),
+            \qquad \alpha\downarrow0.
+        \end{align}
+        The derivative formula \eqref{eq:ground-zero-response} applies only in the non-degenerate case.
+    \end{lem}
 
 \begin{proof}
     The atomic differences are
