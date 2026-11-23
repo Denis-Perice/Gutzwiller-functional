@@ -2,7 +2,7 @@
 
 \subsection{Linearization}
 
-    Proposition~\ref{prop:ground-linear} establishes the spectral properties of $\widetilde{h}(\alpha)$ using Kato's perturbation theory~\cite{KatoPerturbation}. Lemma~\ref{lem:ground-reduction} then reduces the nonlinear minimization of $E_0$ to minimizing $\widetilde{E}_0$ and identifies the corresponding minimizers.
+    Proposition~\ref{prop:ground-linear} establishes the spectral properties of $\widetilde{h}(\alpha)$ using Kato's perturbation theory~\cite{KatoPerturbation}. Lemma~\ref{lem:ground-reduction} then reduces the nonlinear minimization of $E_0$ to minimizing $\widetilde{E}_0$ and identifies the corresponding minimizers. \todo{fix hbox too wide}
 
 \begin{proposition}[The linear ground state]\label{prop:ground-linear}
     Let $\alpha\geq0$.
@@ -196,42 +196,44 @@
 
 \begin{proof}
     From \eqref{eq:convention}, $V$ has a positive gap, a degenerate ground state if and only if $\mu \notin \mbN$, and
-    \begin{align*}
+    \begin{align}\label{eq:ground-atomic-gaps}
         V(n+1)-V(n)=U(n-\mu),\qquad n\in\mbN.
-    \end{align*}
+    \end{align}
 
 \subProof{$\mu\notin\mbN$.}
 
-    Suppose  and put $n\coloneq\ceil{\mu}_+$. When $n=0$, there is no lower occupation and $d_-$ is not defined. Throughout this proof, all terms involving it are omitted. The neighboring gaps are
-    \begin{align}\label{eq:ground-atomic-gaps}
-        &d_+\coloneq V(n+1)-V(n)=U(n-\mu)>0,\notag\\
-        &d_-\coloneq V(n-1)-V(n)=U(\mu-n+1)>0
-          \qquad(n\geq1).
-    \end{align}
-    The rank-one projection gives, for real $\alpha$ near zero, a normalized real-analytic eigenvector with $\widetilde{\varphi}_0(0)\coloneq\ket n$ and $\braket{n|\widetilde{\varphi}_0'(0)}=0$. The first-order eigenvalue shift vanishes because $\braket{n|\Phi|n}=0$. Differentiating the eigenvalue equation therefore gives
+    Second order perturbation theory gives \todo{cite coresponding ref in Kato's book}
     \begin{align*}
-        \widetilde{\varphi}_0'(0)
-        =\sum_{\substack{j\in\mbN\\j\neq n}}
-        \frac{\braket{j|\Phi|n}}{V(j)-V(n)}\ket j.
+        \widetilde{E}_0(\alpha) \asympeq{\alpha\to0} V(\ceil{\mu}_+) +\alpha^2 -\alpha^2\sum_{n\in\mbN \setminus\sett{\ceil{\mu}_+}}\frac{\abs{\braket{n|\Phi|\ceil{\mu}_+}}^2}{V(n)-V(\ceil{\mu}_+)} +\mathcal O(\alpha^4).
     \end{align*}
-    The action of the source operator is
-    \begin{align*}
-        \Phi\ket n=\sqrt{n+1}\ket{n+1}+\sqrt n\ket{n-1},
-    \end{align*}
-    with the lower-occupation term omitted when $n=0$. Using \eqref{eq:ground-atomic-gaps} and the Hellmann--Feynman identity
-    \eqref{eq:ground-hellmann-feynman}, extended to zero by analyticity, the second-order formula reads
+    Differentiating \eqref{eq:ground-hellmann-feynman},
     \begin{align}\label{eq:ground-susceptibility-sum}
-        m_0'(0)=1-\frac{\widetilde{E}_0^{\,\prime\prime}(0)}2
-        =\scp{\Phi\ket n}{\widetilde{\varphi}_0'(0)}
-        =\frac{n+1}{d_+}+\frac n{d_-}.
+        m_0'(0)
+        &=1-\frac{\widetilde{E}_0^{\,\prime\prime}(0)}2
+        =\sum_{n\in\mbN \setminus\sett{\ceil{\mu}_+}}
+        \frac{|\braket{n|\Phi|\ceil{\mu}_+}|^2}{V(n)-V(\ceil{\mu}_+)}.
     \end{align}
-    For $\mu<0$, this is $1/d_+=-1/(U\mu)$. For $\mu>0$, combining the two fractions using \eqref{eq:ground-atomic-gaps} gives $(\mu+1)/(U(n-\mu)(\mu-n+1))$. This proves \eqref{eq:ground-zero-response}. Moreover,
-    $\widetilde{h}(-\alpha)=e^{i\pi\mcN}\widetilde{h}(\alpha)e^{-i\pi\mcN}$,
-    so the analytic ground energy is even near zero. Its Taylor expansion and \eqref{eq:ground-hellmann-feynman} give \eqref{eq:ground-zero-expansion}.
+    For $\mu<0$, only $n=1$ contributes and with \eqref{eq:ground-atomic-gaps} and \eqref{eq:lobes},
+    \begin{align*}
+        m_0'(0) = \frac{1}{V(1)-V(0)} = -\frac{1}{U\mu} = \frac{U_c}{U}.
+    \end{align*}
+    For $\mu>0,\ n\in \ceil{\mu}_+\pm1$ contribute: \todo{develop the following colmputation}
+    \begin{align*}
+        m_0'(0)
+        =\frac{\ceil{\mu}_++1}{V(\ceil{\mu}_++1)-V(\ceil{\mu}_+)}
+           +\frac{\ceil{\mu}_+}{V(\ceil{\mu}_+-1)-V(\ceil{\mu}_+)}
+        =\frac{\mu+1}{U(\ceil{\mu}_+-\mu)(\mu-\ceil{\mu}_++1)}
+        = \frac{U_c}{U}.
+    \end{align*}
+    Analyticity of $m_0$ and $m_0(0)=0$ now give \eqref{eq:ground-zero-response}. The identity
+    \begin{align*}
+        \widetilde{h}(-\alpha)=e^{i\pi\mcN}\widetilde{h}(\alpha)e^{-i\pi\mcN}
+    \end{align*}
+    makes the analytic ground energy even near zero. Its Taylor expansion, with the second derivative given by \eqref{eq:ground-susceptibility-sum}, yields \eqref{eq:ground-zero-expansion}.
 
 \subProof{$\mu\in\mbN$.}
 
-    If , the rank-two projection reduces the first-order
+    The rank-two projection reduces the first-order
     splitting to the compression of $-\Phi$ to the atomic ground space. In the basis $(\ket\mu,\ket{\mu+1})$, its matrix is
     \begin{align*}
         -\sqrt{\mu+1}
@@ -271,7 +273,7 @@
 
 \subProof{fourth-order coefficient.}
 
-    Put $n\coloneq\ceil{\mu}_+$ and use the gaps \eqref{eq:ground-atomic-gaps}. When $n=0$, every term involving $d_-$ or a negative occupation is omitted without evaluating its denominator. Define the atomic reduced inverse by
+    Put $n\coloneq\ceil{\mu}_+$ and set $d_+\coloneq V(n+1)-V(n)$ and, for $n\geq1$, $d_-\coloneq V(n-1)-V(n)$. These gaps are positive by \eqref{eq:ground-atomic-gaps}. When $n=0$, every term involving $d_-$ or a negative occupation is omitted without evaluating its denominator. Define the atomic reduced inverse by
     \begin{align*}
         &Q\coloneq1-\ketbra n,\qquad
         R_0\coloneq Q
