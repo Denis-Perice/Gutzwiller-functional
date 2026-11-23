@@ -189,7 +189,7 @@
         \end{align}
         If instead $\mu\in\mbN$, then
         \begin{align}
-            &m_0(\alpha) \asympeq{\alpha\to0}\frac{\sqrt{\mu+1}}2+\mathcal O(\alpha),\notag\\
+            &m_0(\alpha) \asympeq{\alpha\to0}\frac{\sqrt{\mu+1}}2+\mathcal O(\alpha),\label{eq:ground-degenerate-response}\\
             &\widetilde{E}_0(\alpha) \asympeq{\alpha\to0} V(\mu)-\sqrt{\mu+1}\,\alpha+\mathcal O(\alpha^2). \label{eq:ground-degenerate-expansion}
         \end{align}
     \end{lem}
@@ -246,12 +246,24 @@
         \begin{pmatrix}0&1\\1&0\end{pmatrix}.
     \end{align}
     The eigenvalues are $\pm\sqrt{\mu+1}$, with eigenvectors $(\ket{\mu}\mp\ket{\mu+1})/\sqrt2$. Analytic perturbation theory selects the ground-state of \eqref{eq:ground-matrix} as $\alpha \to 0$ \cite[Chapter~II, \S2.3, Eq.~(2.38), and Chapter~VII, \S3.1]{KatoPerturbation}, so
-    \begin{align}\label{eq:ground-degenerate-vector-limit}
+    \begin{align*}
         \widetilde{\varphi}_0(\alpha)\cvgto_{\alpha\to0}
         \frac{\ket\mu+\ket{\mu+1}}{\sqrt2}
         \quad\text{in }\prth{\mcD(\mcN^2),\norm{(1+\mcN^2)\cdot}_{\ell^2}}.
-    \end{align}
-    The corresponding first-order energy shift $-\sqrt{\mu+1}$ and \eqref{eq:ground-hellmann-feynman} give \eqref{eq:ground-degenerate-expansion}.
+    \end{align*}
+    \eqref{eq:ground-degenerate-response} follows by analyticity:
+    \begin{align*}
+        m_0(\alpha)
+        \asympeq{\alpha\to0}
+        \tfrac12\braket{\mu\mid a\mid\mu+1}+\mathcal O(\alpha)
+        \asympeq{\alpha\to0}\frac{\sqrt{\mu+1}}2+\mathcal O(\alpha).
+    \end{align*}
+    \eqref{eq:ground-degenerate-expansion} is proved by integrating \eqref{eq:ground-hellmann-feynman} and using \eqref{eq:ground-degenerate-response}
+    \begin{align*}
+        \widetilde{E}_0(\alpha)
+        =V(\mu) + 2\int_0^\alpha (s-m_0(s))\,\mathrm{d}s
+        \asympeq{\alpha\to0}V(\mu) -\sqrt{\mu+1}\,\alpha+\mathcal O(\alpha^2).
+    \end{align*}
 \end{proof}
 
 \begin{lem}[Fourth-order response at $\alpha=0$]\label{lem:ground-fourth-order}
@@ -667,7 +679,7 @@
     \end{align*}
     If $m_0'(0)\leq1$, \eqref{eq:ground-ratio-decrease} implies $m_0(\alpha)/\alpha<m_0'(0)\leq1$ for every $\alpha>0$. This includes the equality case $m_0'(0)=1$. By \eqref{eq:ground-hellmann-feynman}, $\widetilde{E}_0$ is strictly increasing and its unique minimum is at zero.
 
-    If $m_0'(0)>1$, \eqref{eq:ground-zero-expansion} and \eqref{eq:ground-hellmann-feynman} give $\widetilde{E}_0'(\alpha)<0$ for all sufficiently small $\alpha>0$. The same conclusion holds in the degenerate case, where \eqref{eq:ground-degenerate-expansion} gives $m_0(\alpha)/\alpha\cvgto_{\alpha\to0}\infty$. Every global minimizer is therefore positive and satisfies $m_0(\alpha_0)=\alpha_0$ by \eqref{eq:ground-hellmann-feynman}. Equation~\eqref{eq:ground-ratio-decrease} makes this positive fixed point unique and gives its strict crossing slope,
+    If $m_0'(0)>1$, \eqref{eq:ground-zero-expansion} and \eqref{eq:ground-hellmann-feynman} give $\widetilde{E}_0'(\alpha)<0$ for all sufficiently small $\alpha>0$. The same conclusion holds in the degenerate case, where \eqref{eq:ground-degenerate-response} gives $m_0(\alpha)/\alpha\cvgto_{\alpha\to0}\infty$. Every global minimizer is therefore positive and satisfies $m_0(\alpha_0)=\alpha_0$ by \eqref{eq:ground-hellmann-feynman}. Equation~\eqref{eq:ground-ratio-decrease} makes this positive fixed point unique and gives its strict crossing slope,
     \begin{align*}
         m_0'(\alpha_0)-1
         =\alpha_0\left.\frac{\mathrm{d}}{\mathrm{d}\alpha}
