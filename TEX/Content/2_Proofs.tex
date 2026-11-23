@@ -2,6 +2,8 @@
 
 \subsection{Linearization}
 
+    Proposition~\ref{prop:ground-linear} establishes the spectral properties of $\widetilde{h}(\alpha)$, including simplicity and positivity of its ground state for $\alpha>0$, and relates $\widetilde{E}_0'(\alpha)$ to the induced order parameter $m_0(\alpha)$. The operator analysis uses Kato's perturbation theory~\cite[Chapters~IV--VII]{KatoPerturbation}. Lemma~\ref{lem:ground-reduction} then reduces the nonlinear minimization of $E_0$ to minimizing $\widetilde{E}_0(\alpha)$ over $\alpha\geq0$ and identifies the corresponding minimizers.
+
 \begin{proposition}[The linear ground state]\label{prop:ground-linear}
     Let $\alpha\geq0$.
 \thmit{
@@ -128,7 +130,7 @@
             \inf_{\varphi\in\mcD}E_0(\varphi)
             =\inf_{\alpha\geq0}\widetilde{E}_0(\alpha)>-\infty.
         \end{align}
-        If $\alpha_0$ minimizes $\widetilde{E}_0$, every normalized ground state $\widetilde{\varphi}$ of $\widetilde{h}(\alpha_0)$ minimizes $E_0$ and satisfies $\alpha_{\widetilde{\varphi}}=\alpha_0$. Conversely, if $\varphi$ minimizes $E_0$ and $\alpha_{\varphi}\geq0$, then $\alpha_{\varphi}$ minimizes $\widetilde{E}_0$ and $\varphi$ is a ground state of $\widetilde{h}(\alpha_{\varphi})$.
+        If $\alpha_0$ minimizes $\widetilde{E}_0$, every normalized ground state $\widetilde{\varphi}$ of $\widetilde{h}(\alpha_0)$ minimizes $E_0$ and satisfies $\alpha_{\widetilde{\varphi}}=\alpha_0$. Conversely, if $\varphi$ minimizes $E_0$ and $\alpha_\varphi\geq0$, then $\alpha_\varphi$ minimizes $\widetilde{E}_0$ and $\varphi$ is a ground state of $\widetilde{h}(\alpha_\varphi)$.
     \end{lem}
 
     \begin{proof}
@@ -154,29 +156,30 @@
                 -3\left(\frac{\alpha^4}{4U}\right)^{1/3}
             \cvgto_{\alpha\to\infty}\infty.
         \end{align}
-
-        \todo{}
-        
-        If $\alpha_0$ minimizes $\widetilde{E}_0$ and $\widetilde{\varphi}$ is a normalized ground state of $\widetilde{h}(\alpha_0)$, then \eqref{eq:ground-square} gives
+        If $\alpha_0$ minimizes $\widetilde{E}_0$ and $\widetilde{\varphi}$ is a normalized ground state of $\widetilde{h}(\alpha_0)$, then \eqref{eq:ground-square} and \eqref{eq:scalar-reduction} gives
         \begin{align*}
             \widetilde{E}_0(\alpha_0)
-            = \braket{\widetilde{\varphi}, \widetilde{h}(\alpha_0)\widetilde{\varphi}}
-            = E_0(\widetilde{\varphi})+\abs{\alpha_0-\alpha_{\widetilde{\varphi}}}^2
-            \geq \widetilde{E}_0(\alpha_0)+\abs{\alpha_0-\alpha_{\widetilde{\varphi}}}^2.
+                = \braket{\widetilde{\varphi}, \widetilde{h}(\alpha_0)\widetilde{\varphi}}
+                = E_0(\widetilde{\varphi})+\abs{\alpha_0-\alpha_{\widetilde{\varphi}}}^2 
+                \geq \inf_{\varphi\in\mathcal D}E_0(\varphi)+\abs{\alpha_0-\alpha_{\widetilde{\varphi}}}^2
+                = \widetilde{E}_0(\alpha_0)+\abs{\alpha_0-\alpha_{\widetilde{\varphi}}}^2.
         \end{align*}
-        Thus $\alpha_{\widetilde{\varphi}}=\alpha_0$ and $E_0(\widetilde{\varphi})=\widetilde{E}_0(\alpha_0)$. Conversely, let $\widetilde{\varphi}$ minimize $E_0$ with $\alpha_{\widetilde{\varphi}}\geq0$. Taking $\alpha\coloneq\alpha_{\widetilde{\varphi}}$ in \eqref{eq:ground-square} gives
+        Thus $\alpha_{\widetilde{\varphi}}=\alpha_0$ and $E_0(\widetilde{\varphi})=\widetilde{E}_0(\alpha_0)$.
+        
+        Conversely, let $\varphi \in \mcD$ minimize $E_0$ with $\alpha_\varphi\geq0$. With \eqref{eq:energy-split} and \eqref{eq:scalar-reduction},
         \begin{align*}
             \inf_{\alpha\geq0}\widetilde{E}_0(\alpha)
-            \leq \widetilde{E}_0(\alpha_{\widetilde{\varphi}})
-            \leq E_0(\widetilde{\varphi})
+            \leq \widetilde{E}_0(\alpha_\varphi)
+            \leq \braket{\varphi, \widetilde{h}(\alpha_\varphi) \varphi}
+            = E_0(\varphi)
             =\inf_{\alpha\geq0}\widetilde{E}_0(\alpha).
         \end{align*}
-        Equality proves that $\alpha_{\widetilde{\varphi}}$ minimizes $\widetilde{E}_0$ and that $\widetilde{\varphi}$ attains the ground energy in the form variational principle for $\widetilde{h}(\alpha_{\widetilde{\varphi}})$. Hence $\widetilde{\varphi}$ is a ground eigenvector and belongs to $\mcD(\mcN^2)$.
+        Equality proves that $\alpha_\varphi$ minimizes $\widetilde{E}_0$ and that $\widetilde{E}_0(\alpha_\varphi) = \braket{\varphi, \widetilde{h}(\alpha_\varphi) \varphi}$.
     \end{proof}
 
 \subsection{Perturbation theory at \texorpdfstring{$\alpha = 0$}{}}\label{sec:ground-zero-response}
 
-    The zero-source response determines the local stability of the Mott state in the mean-field phase diagram of Fisher et al.\ \cite{PhysRevB.40.546}. For the particle and hole contributions, the fourth-order coefficient, and the splitting at a degenerate occupation, see \cite[Section~III, Eqs.~(26)--(29), (32), and (33)]{vanOosten2001}. Section~\ref{sec:ground-nonlinear-minimizer} proves that the local stability criterion gives the global phase boundary.
+    \unchecked{The response at $\alpha = 0$ determines the local stability of the Mott state in the mean-field phase diagram of Fisher et al.\ \cite{PhysRevB.40.546}. For the particle and hole contributions, the fourth-order coefficient, and the splitting at a degenerate occupation, see \cite[Section~III, Eqs.~(26)--(29), (32), and (33)]{vanOosten2001}. Section~\ref{sec:ground-nonlinear-minimizer} proves that the local stability criterion gives the global phase boundary.}
 
 \begin{lem}[Response at zero]\label{lem:ground-zero-response}
     Suppose first that $\mu\notin\mbN$, so that $V$ has the unique minimizing integer $\ceil{\mu}_+$. Extend $m_0$ to zero by $m_0(0)\coloneq0$. Then
