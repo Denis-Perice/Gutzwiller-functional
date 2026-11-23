@@ -151,7 +151,7 @@
         \item\label{item:ground-critical-exponent} \textbf{Critical exponent.}
             If $\mu \notin \mbN$, then
             \begin{align*}
-                \alpha_0\underset{\frac{1}{U}\downarrow \frac{1}{U_c}}{\sim}
+                \alpha_0\asympsim{\frac{1}{U}\downarrow \frac{1}{U_c}}
                 \left(\frac{12U_c}
                     {\left.\widetilde{E}_0^{(4)}(0)\right|_{U=U_c}}\right)^{1/2}\left(\frac1U-\frac1{U_c}\right)^{1/2},\qquad \text{ with } \left.\widetilde{E}_0^{(4)}(0)\right|_{U=U_c} > 0.
             \end{align*}
@@ -352,14 +352,18 @@
     \item\label{item:model-large-density-limit} \textbf{Large density limit.}
         Along every path such that \(\mu+1/U\to+\infty\),
         \begin{align*}
-            \rho_0\sim\mu+\frac1U, \qquad
+            \rho_0\asympsim{\mu+1/U\to\infty}\mu+\frac1U, \qquad
             \varphi_0\rightharpoonup0\quad\text{weakly in }\ell^2, \qquad
             \frac{\alpha_0^2}{\rho_0}\longrightarrow1 \quad\Longleftrightarrow\quad \frac{U}{\mu+1/U}\longrightarrow0.
         \end{align*}
     }
     \end{proposition}
 
-    See \proofref{proof:model-coherent-limit}, \proofref{proof:model-boundary-limit}, \proofref{proof:model-low-density-limit} and \proofref{proof:model-large-density-limit}. For $\mu\to\infty$, Proposition~\ref{item:model-large-density-limit} identifies $\mu/U\to\infty$ as the criterion for complete condensation, whereas the Mott lobes lie at $1/U=\mathcal O(1/\mu)$ by \eqref{eq:lobes}. Eventual superfluidity alone is a weaker condition.
+    See \proofref{proof:model-coherent-limit}, \proofref{proof:model-boundary-limit}, \proofref{proof:model-low-density-limit} and \proofref{proof:model-large-density-limit}. For $\mu\to\infty$, Proposition~\ref{item:model-large-density-limit} identifies $\mu/U\to\infty$ as the criterion for complete condensation, whereas, by \eqref{eq:lobes}, the Mott lobes lie at
+    \begin{align*}
+        \frac{1}{U} \asympeq{\mu\to\infty}\mathcal O\prth{\frac{1}{\mu}}.
+    \end{align*}
+    Eventual superfluidity alone is a weaker condition.
 
     \begin{figure}[H]
         \centering

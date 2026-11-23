@@ -295,7 +295,11 @@
     \begin{align}\label{eq:model-large-density-comparison}
         (\rho_0-b)^2+\sigma^2+\frac{2D_{\varphi_0}}U\leq\rho_0.
     \end{align}
-    For $b>0$, this inequality gives $\rho_0>0$. Also $|\rho_0-b|\leq\sqrt{\rho_0}\leq\sqrt b+1$, so $\rho_0\sim b\sim t$. For fixed $K\in\mbN$ and $\rho_0>K$, \eqref{eq:model-large-density-comparison} yields
+    For $b>0$, this inequality gives $\rho_0>0$. Also $|\rho_0-b|\leq\sqrt{\rho_0}\leq\sqrt b+1$, so
+    \begin{align*}
+        \rho_0\asympsim{b\to\infty} b,\qquad b\asympsim{b\to\infty} t.
+    \end{align*}
+    For fixed $K\in\mbN$ and $\rho_0>K$, \eqref{eq:model-large-density-comparison} yields
     \begin{align*}
         \norm{\mathds{1}_{\mcN\leq K}\varphi_0}_{\ell^2}^2
         \leq\frac{\sigma^2}{(\rho_0-K)^2}
@@ -373,7 +377,7 @@
     Thus $r>0$ is precisely the superfluid condition.
     We shall prove the common superfluid-side asymptotic
     \begin{align}\label{eq:ground-critical-asymptotic}
-        \alpha_0^2\underset{\substack{(U,\mu)\to(U_c,\mu_c)\\r>0}}{\sim}
+        \alpha_0^2\asympsim{\substack{(U,\mu)\to(U_c,\mu_c)\\r>0}}
         \frac{r}{2b}
         =\frac{m_0'(0)-1}{2b}.
     \end{align}
@@ -385,7 +389,7 @@
     At fixed $\mu=\mu_c$, the superfluid side is $1/U>1/U_c$.
     Substitution in \eqref{eq:ground-critical-asymptotic}, the definition of $b$, and its continuity give
     \begin{align*}
-        \alpha_0\underset{1/U\downarrow1/U_c}{\sim}
+        \alpha_0\asympsim{1/U\downarrow1/U_c}
         \left(\frac{12U_c}
             {\left.\widetilde{E}_0^{(4)}(0)\right|_{U=U_c}}\right)^{1/2}
         \left(\frac1U-\frac1{U_c}\right)^{1/2},
@@ -406,7 +410,7 @@
     boundary, gives
     \begin{align*}
         r=U_c(\mu(t))\delta(t)
-            \underset{t\downarrow0}{\sim}U_c\delta'(0)t.
+            \asympsim{t\downarrow0}U_c\delta'(0)t.
     \end{align*}
     Equation~\eqref{eq:ground-critical-asymptotic} and continuity of $b$ yield
     \begin{align*}
@@ -425,8 +429,8 @@
 
     Choose a compact parameter neighborhood of $(U_c,\mu_c)$ contained in $\{U>0,\ \mu\notin\mbN\}$. The locally uniform response expansion \eqref{eq:ground-fourth-expansion}, evaluated at the fixed point and divided by $\alpha_0>0$, gives
     \begin{align*}
-        r=2b\alpha_0^2+\mathcal O(\alpha_0^4),
-        \qquad (U,\mu)\to(U_c,\mu_c),\quad r>0.
+        r\asympeq{\substack{(U,\mu)\to(U_c,\mu_c)\\r>0}}
+        2b\alpha_0^2+\mathcal O(\alpha_0^4).
     \end{align*}
     The remainder constant is uniform on this neighborhood. By positivity and continuity of $b$ from Lemma~\ref{lem:ground-fourth-order}, it is bounded away from zero there after shrinking the neighborhood. Dividing the preceding equality by $2b\alpha_0^2$ proves \eqref{eq:ground-critical-asymptotic}.
 \end{proof}

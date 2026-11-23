@@ -184,13 +184,13 @@
     \begin{lem}[Response at zero]\label{lem:ground-zero-response}
         If $\mu \notin \mbN$, then
         \begin{align}
-            &m(\alpha) \underset{\alpha\to0}{=} \frac{U_c}{U}\alpha + \mathcal O(\alpha^2) \label{eq:ground-zero-response}\\
-            & \widetilde{E}_0(\alpha) \underset{\alpha\to0}{=} V(\ceil{\mu}_+)+(1-m_0'(0))\alpha^2+\mathcal O(\alpha^4) \label{eq:ground-zero-expansion}
+            &m_0(\alpha) \asympeq{\alpha\to0} \frac{U_c}{U}\alpha + \mathcal O(\alpha^2) \label{eq:ground-zero-response}\\
+            &\widetilde{E}_0(\alpha) \asympeq{\alpha\to0} V(\ceil{\mu}_+)+(1-m_0'(0))\alpha^2+\mathcal O(\alpha^4) \label{eq:ground-zero-expansion}
         \end{align}
         If instead $\mu\in\mbN$, then
         \begin{align}
-            &m_0(\alpha) \underset{\alpha\to0}{=}\frac{\sqrt{\mu+1}}2+\mathcal O(\alpha),\notag\\
-            &\widetilde{E}_0(\alpha) \underset{\alpha\to0}{=} V(\mu)-\sqrt{\mu+1}\,\alpha+\mathcal O(\alpha^2). \label{eq:ground-degenerate-expansion}
+            &m_0(\alpha) \asympeq{\alpha\downarrow0}\frac{\sqrt{\mu+1}}2+\mathcal O(\alpha),\notag\\
+            &\widetilde{E}_0(\alpha) \asympeq{\alpha\downarrow0} V(\mu)-\sqrt{\mu+1}\,\alpha+\mathcal O(\alpha^2). \label{eq:ground-degenerate-expansion}
         \end{align}
     \end{lem}
 
@@ -247,7 +247,7 @@
         -\sqrt{\mu+1}
         \begin{pmatrix}0&1\\1&0\end{pmatrix}.
     \end{align*}
-    Its eigenvalues are $\pm\sqrt{\mu+1}$, with lower eigenvector $(\ket{\mu}+\ket{\mu+1})/\sqrt2$. The reduction process and self-adjoint analyticity give two analytic branches with these first derivatives; see \cite[Chapter~II, \S2.3, Eq.~(2.38), and Chapter~VII, \S3.1, pp.~386--387]{KatoPerturbation}. Their difference is $2\sqrt{\mu+1}\,\alpha+\mathcal O(\alpha^2)>0$ for sufficiently small $\alpha>0$. The branch with derivative $-\sqrt{\mu+1}$ is therefore the ground energy on that side. The Hellmann--Feynman identity \eqref{eq:ground-hellmann-feynman} gives \eqref{eq:ground-degenerate-expansion} as $\alpha\downarrow0$, specifying the right-hand limit of $m_0(\alpha)$ at the degenerate point.
+    Its eigenvalues are $\pm\sqrt{\mu+1}$, with lower eigenvector $(\ket{\mu}+\ket{\mu+1})/\sqrt2$. The reduction process and self-adjoint analyticity give two analytic branches with these first derivatives; see \cite[Chapter~II, \S2.3, Eq.~(2.38), and Chapter~VII, \S3.1, pp.~386--387]{KatoPerturbation}. The two branches coincide at zero, so the branch with derivative $-\sqrt{\mu+1}$ lies below the other for sufficiently small $\alpha>0$ and gives the ground energy there. The Hellmann--Feynman identity \eqref{eq:ground-hellmann-feynman} gives \eqref{eq:ground-degenerate-expansion} as $\alpha\downarrow0$, specifying the right-hand limit of $m_0(\alpha)$ at the degenerate point.
     The corresponding analytic eigenvector branch converges in the graph norm
     of $\mcN^2$ to the lower eigenvector of the splitting matrix.
     Choosing its sign by positivity for $\alpha>0$ gives, at fixed $U>0$ and $\mu\in\mbN$,
@@ -259,12 +259,12 @@
 \end{proof}
 
 \begin{lem}[Fourth-order response at zero]\label{lem:ground-fourth-order}
-    If $\mu\notin\mbN$, then, as $\alpha\to0$,
+    If $\mu\notin\mbN$, then
     \begin{align}\label{eq:ground-fourth-expansion}
         &b\coloneq\frac{\widetilde{E}_0^{(4)}(0)}{24}>0,\notag\\
-        &\widetilde{E}_0(\alpha)=V(\ceil{\mu}_+)+(1-m_0'(0))\alpha^2+b\alpha^4
+        &\widetilde{E}_0(\alpha)\asympeq{\alpha\to0}V(\ceil{\mu}_+)+(1-m_0'(0))\alpha^2+b\alpha^4
             +\mathcal O(\alpha^6),\notag\\
-        &m_0(\alpha)=m_0'(0)\alpha-2b\alpha^3+\mathcal O(\alpha^5).
+        &m_0(\alpha)\asympeq{\alpha\to0}m_0'(0)\alpha-2b\alpha^3+\mathcal O(\alpha^5).
     \end{align}
     In particular, $m_0''(\alpha)<0$ for all sufficiently small $\alpha>0$ in the non-degenerate case.
     The coefficients are real analytic on $\{(U,\mu):U>0,\ \mu\notin\mbN\}$. For every compact subset $K$ of this set, there exist $r_K,C_K>0$ such that the energy remainder and its first three $\alpha$-derivatives are bounded by $C_K|\alpha|^{6-j}$, $0\leq j\leq3$, uniformly for $(U,\mu)\in K$ and $|\alpha|<r_K$. The corresponding bounds for the response remainder are $C_K|\alpha|^{5-j}$, $0\leq j\leq2$.
@@ -275,7 +275,7 @@
 
     The even analytic energy from Lemma~\ref{lem:ground-zero-response} has a Taylor expansion through order four. By \eqref{eq:ground-hellmann-feynman}, differentiation gives the response expansion in \eqref{eq:ground-fourth-expansion} and
     \begin{align*}
-        m_0''(\alpha)=-12b\alpha+\mathcal O(\alpha^3).
+        m_0''(\alpha)\asympeq{\alpha\to0}-12b\alpha+\mathcal O(\alpha^3).
     \end{align*}
     Thus $b>0$ implies the asserted strict concavity near zero. We now prove this positivity and the uniform remainder bounds.
 
@@ -289,10 +289,10 @@
     \end{align*}
     The rank-one projection constructed in the proof of Lemma~\ref{lem:ground-zero-response} gives a ground vector $u(\alpha)$ analytic in $\mcD(\mcN^2)$ and normalized by $\braket{n|u(\alpha)}=1$. Write
     \begin{align*}
-        &u(\alpha)=\ket n+\alpha u_1+\alpha^2u_2+\alpha^3u_3
+        &u(\alpha)\asympeq{\alpha\to0}\ket n+\alpha u_1+\alpha^2u_2+\alpha^3u_3
                      +\mathcal O(\alpha^4),
           \qquad u_j\in Q\ell^2,\\
-        &\widetilde{E}_0(\alpha)=V(n)+(1-m_0'(0))\alpha^2+b\alpha^4
+        &\widetilde{E}_0(\alpha)\asympeq{\alpha\to0}V(n)+(1-m_0'(0))\alpha^2+b\alpha^4
                      +\mathcal O(\alpha^6).
     \end{align*}
     The energy expansion is even by number-gauge symmetry. Subtracting the scalar term from the eigenvalue equation gives
