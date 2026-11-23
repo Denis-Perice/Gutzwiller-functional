@@ -21,7 +21,13 @@
             + \mu U^{1/3}\alpha^{2/3}}_+.
     \end{align}
     \item\label{item:ground-linear-positivity} If $\alpha>0$, then $\widetilde{E}_0(\alpha)$ is simple and has a unique normalized eigenvector $\widetilde{\varphi}_0(\alpha)>0$.
-    \item\label{item:ground-linear-regularity} $\widetilde{E}_0$ is real analytic on $(0,\infty)$ and continuous at $\alpha = 0$. The map $\alpha\mapsto\widetilde{\varphi}_0(\alpha)$ is real analytic on $(0,\infty)$ in the graph norm of $\mcN^2$.
+    \item\label{item:ground-linear-regularity} $\widetilde{E}_0$ is real analytic on $(0,\infty)$, continuous at $\alpha = 0$, and the following map is real analytic
+    \begin{align*}
+        \begin{array}{rcl}
+            (0,\infty)&\to&\prth{\mcD(\mcN^2),\ \norm{(1+\mcN^2)\bullet}_{\ell^2}}\\
+            \alpha&\mapsto&\widetilde{\varphi}_0(\alpha)
+        \end{array}.
+    \end{align*}
     \item\label{item:ground-linear-response} If $\alpha>0$, then
     \begin{align}\label{eq:ground-hellmann-feynman}
         \widetilde{E}_0^{\,\prime}(\alpha)=2\bigl(\alpha-m_0(\alpha)\bigr), \qquad m_0(\alpha) > 0.
@@ -61,7 +67,7 @@
     \end{align*}
     Inserting these estimates in \eqref{eq:lower-bound-start} proves \eqref{eq:lower-bound-h}.
 
-    After adding a sufficiently large multiple of $\norm{u}_{\ell^2}^2$, the form norm is equivalent to the graph norm of $\mcN$. The compact embedding $\mcD(\mcN)\hookrightarrow\ell^2$ gives compact resolvent and hence a ground eigenvector.
+    After adding a sufficiently large multiple of $\norm{u}_{\ell^2}^2$, the form norm is equivalent to $\norm{(1+\mcN)\bullet}_{\ell^2}$ on $\mcD(\mcN)$. The compact embedding $\mcD(\mcN)\hookrightarrow\ell^2$ gives compact resolvent and hence a ground eigenvector.
 
     For the upper bound, we use the coherent trial state \eqref{eq:coh-state}. Using $\mcN(\mcN - 1)=(a^*)^2a^2$ gives
     \begin{align}\label{eq:model-coherent-moments}
@@ -249,7 +255,7 @@
     \begin{align*}
         \widetilde{\varphi}_0(\alpha)\cvgto_{\alpha\to0}
         \frac{\ket\mu+\ket{\mu+1}}{\sqrt2}
-        \quad\text{in }\prth{\mcD(\mcN^2),\norm{(1+\mcN^2)\cdot}_{\ell^2}}.
+        \quad\text{in }\prth{\mcD(\mcN^2),\ \norm{(1+\mcN^2)\bullet}_{\ell^2}}.
     \end{align*}
     \eqref{eq:ground-degenerate-response} follows by analyticity:
     \begin{align*}
@@ -295,7 +301,7 @@
         R_0\coloneq Q
         \left(\left.(V(\mcN)-V(n))\right|_{Q\ell^2}\right)^{-1}Q.
     \end{align*}
-    The rank-one projection constructed in the proof of Lemma~\ref{lem:ground-zero-response} gives a ground vector $u(\alpha)$ analytic in $\mcD(\mcN^2)$ and normalized by $\braket{n|u(\alpha)}=1$. Write
+    The rank-one projection constructed in the proof of Lemma~\ref{lem:ground-zero-response} gives a ground vector $u(\alpha)$ analytic with values in $\prth{\mcD(\mcN^2),\ \norm{(1+\mcN^2)\bullet}_{\ell^2}}$ and normalized by $\braket{n|u(\alpha)}=1$. Write
     \begin{align*}
         &u(\alpha)\asympeq{\alpha\to0}\ket n+\alpha u_1+\alpha^2u_2+\alpha^3u_3
                      +\mathcal O(\alpha^4),
@@ -471,7 +477,7 @@
     \end{align}
     where the squared norms are the quadratic form of $\mathbb K$. For the extension to $\mcD(S)$, use the total-occupation cutoffs
     $P_L\coloneq\mathds{1}_{\{S\leq L\}}$, $L\in\mbN$.
-    They have finite-dimensional range and $P_Lu\to u$ in the graph norm of $S$ for $u\in\mcD(S)$. All terms in \eqref{eq:ground-rotated-hamiltonian-zero}, viewed as quadratic forms, are continuous in this norm. In particular, the pair-transfer form obeys
+    They have finite-dimensional range and $P_Lu\to u$ in $\prth{\mcD(S),\norm{(1+S)\bullet}_{\ell^2\otimes\ell^2}}$. All terms in \eqref{eq:ground-rotated-hamiltonian-zero}, viewed as quadratic forms, are continuous in this norm. In particular, the pair-transfer form obeys
     \begin{align*}
         \abs{\scp{b^2u}{c^2u}}\leq\norm{Su}_{\ell^2\otimes\ell^2}^2.
     \end{align*}
@@ -574,7 +580,7 @@
     Near $(\alpha,0)$, $\alpha>0$, this common-domain family has a simple
     isolated ground eigenvalue by Proposition~\ref{item:ground-linear-positivity}.
     Its analytic eigenprojection therefore gives normalized local eigenvectors
-    analytic in the graph norm of $\mcN^2$; see
+    analytic with values in $\prth{\mcD(\mcN^2),\ \norm{(1+\mcN^2)\bullet}_{\ell^2}}$; see
     \cite[Chapter~VII, \S1.3, Theorem~1.7]{KatoPerturbation}.
 
     For $Z\in\{\Phi,W\}$, let $\psi_Z(t)$ and $\varepsilon_Z(t)$ be
