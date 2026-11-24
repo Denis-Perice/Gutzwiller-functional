@@ -23,7 +23,7 @@ from settings import Accuracy
 class TinyAccuracy(Accuracy):
     @property
     def phase_grid(self):
-        return 7, 4
+        return 13, 4
 
     @property
     def viewer_source_points(self):
@@ -55,7 +55,7 @@ class ExplorerTests(unittest.TestCase):
         self.assertEqual(self.viewer.selected_index, (row, column))
         np.testing.assert_array_equal([bar.get_height() for bar in self.viewer.state_bars],
                                       self.data["psi"][row, column])
-        mi, coherent = reference_amplitudes(mu, self.data["rho0"][row, column],
+        mi, coherent = reference_amplitudes(x, mu, self.data["rho0"][row, column],
                                              self.accuracy.cutoff)
         np.testing.assert_array_equal(self.viewer.mi_points.get_offsets()[:, 1], mi)
         np.testing.assert_array_equal(self.viewer.sf_points.get_offsets()[:, 1], coherent)
@@ -63,7 +63,7 @@ class ExplorerTests(unittest.TestCase):
         energy = self.data["source_energy"][row, column]
         np.testing.assert_array_equal(self.viewer.energy_line.get_ydata(), energy-energy[0])
         np.testing.assert_allclose(self.viewer.response_point.get_xdata(), [self.data["alpha0"][row, column]])
-        self.assertIn(f"U = {1/x:.6g}", self.viewer.header.get_text())
+        self.assertIn(f"J = {x:.6g}", self.viewer.header.get_text())
         self.assertEqual(self.viewer.observable_names, ["rho0", "alpha0", "condensate_fraction"])
         self.assertEqual(len(self.viewer.bars), 3)
         for name, bar in zip(self.viewer.observable_names, self.viewer.bars):
@@ -97,17 +97,17 @@ class ExplorerTests(unittest.TestCase):
 
     def test_analytic_references_have_the_requested_occupation_and_density(self):
         for mu, occupation in ((-.4, 0), (.4, 1), (1., 1), (1.2, 2), (3., 3)):
-            mi, _ = reference_amplitudes(mu, 2.25, 40)
+            mi, _ = reference_amplitudes(.25, mu+.25, 2.25, 40)
             expected = np.zeros(41)
             expected[occupation] = 1.
             np.testing.assert_array_equal(mi, expected)
-        _, coherent = reference_amplitudes(.5, 2.25, 40)
+        _, coherent = reference_amplitudes(.25, .5, 2.25, 40)
         self.assertTrue(np.all(coherent >= 0))
         self.assertAlmostEqual(np.sum(coherent**2), 1., places=13)
         self.assertAlmostEqual(np.sum(np.arange(41)*coherent**2), 2.25, places=13)
         self.assertAlmostEqual(coherent[0], np.exp(-2.25/2), places=15)
         # Do not renormalize the reference after clipping it to the display basis.
-        _, clipped = reference_amplitudes(.5, 2.25, 2)
+        _, clipped = reference_amplitudes(.25, .5, 2.25, 2)
         np.testing.assert_array_equal(clipped, coherent[:3])
         self.assertLess(np.sum(clipped**2), 1.)
 

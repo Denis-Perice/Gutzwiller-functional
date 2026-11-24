@@ -10,15 +10,15 @@
     \item\label{item:ground-linear-operator} $\widetilde{h}(\alpha)$ is self-adjoint on $\mcD(\mcN^2)$ and has compact resolvent, with quadratic form domain $\mcD(\mcN)$. In the sense of quadratic forms,
     \begin{align}\label{eq:lower-bound-h}
         \widetilde{h}(\alpha)\geq
-        \alpha^2-U\left(\mu+\frac12\right)_+^2
-        -3\left(\frac{\alpha^4}{4U}\right)^{1/3}.
+        J\alpha^2-\left(\mu-J+\frac12\right)_+^2
+        -3\left(\frac{(J\alpha)^4}{4}\right)^{1/3}.
     \end{align}
     Its ground-state energy satisfies
     \begin{align}\label{eq:upper-bound-e}
         \widetilde{E}_0(\alpha)
-        \leq\alpha^2-\prth{\,
-            \frac32U^{-1/3}\alpha^{4/3}
-            + \mu U^{1/3}\alpha^{2/3}}_+.
+        \leq J\alpha^2-\prth{\,
+            \frac32(J\alpha)^{4/3}
+            + (\mu-J)(J\alpha)^{2/3}}_+.
     \end{align}
     \item\label{item:ground-linear-positivity} If $\alpha>0$, then $\widetilde{E}_0(\alpha)$ is simple and has a unique normalized eigenvector $\widetilde{\varphi}_0(\alpha)>0$.
     \item\label{item:ground-linear-regularity} $\widetilde{E}_0$ is real analytic on $(0,\infty)$, continuous at $\alpha = 0$, and the following map is real analytic
@@ -30,7 +30,7 @@
     \end{align*}
     \item\label{item:ground-linear-response} If $\alpha>0$, then
     \begin{align}\label{eq:ground-hellmann-feynman}
-        \widetilde{E}_0^{\,\prime}(\alpha)=2\bigl(\alpha-m_0(\alpha)\bigr), \qquad m_0(\alpha) > 0.
+        \widetilde{E}_0^{\,\prime}(\alpha)=2J\bigl(\alpha-m_0(\alpha)\bigr), \qquad m_0(\alpha) > 0.
     \end{align}
     }
 \end{proposition}
@@ -47,23 +47,23 @@
         \leq2\norm{(\mcN+1)^{1/2}u}_{\ell^2}
         \leq2\norm{\mcN u}_{\ell^2}+2\norm{u}_{\ell^2}.\label{eq:ground-relative-field}
     \end{align}
-    Thus both $\mcN$ and $\Phi$ have relative bound zero with respect to $\frac U2\mcN^2$. Self-adjointness on $\mcD(\mcN^2)$ follows from the self-adjointness of $\mcN^2$ and the Kato--Rellich theorem \cite[Chapter~V, Theorem~4.3]{KatoPerturbation}. Similarly, the form domain is the one of $\mcN^2$, i.e. $\mcD(\mcN)$.
+    Thus both $\mcN$ and $\Phi$ have relative bound zero with respect to $\mcN^2$. Self-adjointness on $\mcD(\mcN^2)$ follows from the self-adjointness of $\mcN^2$ and the Kato--Rellich theorem \cite[Chapter~V, Theorem~4.3]{KatoPerturbation}. Similarly, the form domain is the one of $\mcN^2$, i.e. $\mcD(\mcN)$.
 
     For $\varphi\in\mcD$, the inequalities $\norm{\mcN\varphi}_{\ell^2}^2\geq\rho_\varphi^2$ and $\abs{\alpha_\varphi}\leq\sqrt{\rho_\varphi}$ give
     \begin{align}\label{eq:lower-bound-start}
         \scp{\varphi}{\widetilde{h}(\alpha)\varphi}
-        \geq\alpha^2+\frac U2\rho_\varphi^2
-            -U\left(\mu+\frac12\right)\rho_\varphi
-            -2\alpha\sqrt{\rho_\varphi}.
+        \geq J\alpha^2+\frac12\rho_\varphi^2
+            -\left(\mu-J+\frac12\right)\rho_\varphi
+            -2J\alpha\sqrt{\rho_\varphi}.
     \end{align}
     Young's inequality yields
     \begin{align*}
-        &U\left(\mu+\frac12\right)\rho_\varphi
-        \leq\frac U4\rho_\varphi^2
-            +U\left(\mu+\frac12\right)_+^2,\\
-        &2\alpha\sqrt{\rho_\varphi}
-        \leq\frac U4\rho_\varphi^2
-            +3\left(\frac{\alpha^4}{4U}\right)^{1/3}.
+        &\left(\mu-J+\frac12\right)\rho_\varphi
+        \leq\frac14\rho_\varphi^2
+            +\left(\mu-J+\frac12\right)_+^2,\\
+        &2J\alpha\sqrt{\rho_\varphi}
+            \leq \frac{(\sqrt{\rho_\varphi})^4}{4}+\frac34(2J\alpha)^{4/3}
+            = \frac14\rho_\varphi^2 +3\left(\frac{(J\alpha)^4}{4}\right)^{1/3}.
     \end{align*}
     Inserting these estimates in \eqref{eq:lower-bound-start} proves \eqref{eq:lower-bound-h}.
 
@@ -75,15 +75,15 @@
             = \braket{a^2\varphi_{coh}(\alpha), a^2\varphi_{coh}(\alpha)} 
             = \alpha^4.
     \end{align}
-    Taking $\beta\coloneq(\alpha/U)^{1/3}$,
+    Taking $\beta\coloneq(J\alpha)^{1/3}$,
     \begin{align*}
         \widetilde{E}_0(\alpha)
-        \leq \braket{\varphi_{coh}(\beta), \widetilde{h}(\alpha) \varphi_{coh}(\beta)}
-        =\alpha^2+\frac U2\beta^4-U\mu\beta^2-2\alpha\beta
-        =\alpha^2-\frac32U^{-1/3}\alpha^{4/3}
-            -\mu U^{1/3}\alpha^{2/3}.
+        &\leq \braket{\varphi_{coh}(\beta), \widetilde{h}(\alpha) \varphi_{coh}(\beta)}\\
+        &=J\alpha^2+\frac12\beta^4-(\mu-J)\beta^2-2J\alpha\beta
+        =J\alpha^2-\frac32(J\alpha)^{4/3}
+            -(\mu-J)(J\alpha)^{2/3}.
     \end{align*}
-    The vacuum trial state gives the upper bound $\alpha^2$, yielding \eqref{eq:upper-bound-e}.
+    The vacuum trial state gives the upper bound $J\alpha^2$, yielding \eqref{eq:upper-bound-e}.
  
 \subProof{proof of Proposition~\ref{item:ground-linear-positivity}.}
 
@@ -95,16 +95,16 @@
     Consider $\abs{\widetilde{\varphi}}\coloneq\sum\limits_{n\geq0}\abs{\widetilde{\varphi}_n}\ket{n} \in \mcD(\mcN^2)$, also normalized. We obtain
     \begin{align*}
         \scp{\widetilde{\varphi}}{\widetilde{h}(\alpha)\widetilde{\varphi}}
-        &=\alpha^2+\sum_{n\geq0}V(n)\abs{\widetilde{\varphi}_n}^2
-          -2\alpha\sum_{n\geq0}\sqrt{n+1}\,\Re\bigl(\overline{\widetilde{\varphi}_n}\,\widetilde{\varphi}_{n+1}\bigr)\\
-        &\geq\alpha^2+\sum_{n\geq0}V(n)\abs{\widetilde{\varphi}_n}^2
-          -2\alpha\sum_{n\geq0}\sqrt{n+1}\,\abs{\widetilde{\varphi}_n}\abs{\widetilde{\varphi}_{n+1}}
+        &=J\alpha^2+\sum_{n\geq0}V(n)\abs{\widetilde{\varphi}_n}^2
+          -2J\alpha\sum_{n\geq0}\sqrt{n+1}\,\Re\bigl(\overline{\widetilde{\varphi}_n}\,\widetilde{\varphi}_{n+1}\bigr)\\
+        &\geq J\alpha^2+\sum_{n\geq0}V(n)\abs{\widetilde{\varphi}_n}^2
+          -2J\alpha\sum_{n\geq0}\sqrt{n+1}\,\abs{\widetilde{\varphi}_n}\abs{\widetilde{\varphi}_{n+1}}
         =\scp{\abs{\widetilde{\varphi}}}{\widetilde{h}(\alpha)\abs{\widetilde{\varphi}}}.
     \end{align*}
     So $\abs{\widetilde{\varphi}}$ is a ground eigenvector. Its eigenvalue equation reads
     \begin{align} \label{eq:EL-ground-state}
-        \bigl(V(n)+\alpha^2-\widetilde{E}_0(\alpha)\bigr)\abs{\widetilde{\varphi}_n}
-        =\alpha\bigl(\sqrt{n}\,\abs{\widetilde{\varphi}_{n-1}}+\sqrt{n+1}\,\abs{\widetilde{\varphi}_{n+1}}\bigr),
+        \bigl(V(n)+J\alpha^2-\widetilde{E}_0(\alpha)\bigr)\abs{\widetilde{\varphi}_n}
+        =J\alpha\bigl(\sqrt{n}\,\abs{\widetilde{\varphi}_{n-1}}+\sqrt{n+1}\,\abs{\widetilde{\varphi}_{n+1}}\bigr),
         \qquad n\geq0,
     \end{align}
     with $\widetilde{\varphi}_{-1}\coloneq0$. If a coefficient vanishes, the nonnegative terms on the right force each neighboring coefficient to vanish and induction contradicts normalization. Thus $\abs{\widetilde{\varphi}} > 0$.
@@ -115,7 +115,7 @@
 
     For each $z\in\mbC$, the bounds \eqref{eq:ground-relative-number} and \eqref{eq:ground-relative-field} imply that the complex continuation
     \begin{align*}
-        \widetilde{h}(z)\coloneq V(\mcN)-z\Phi+z^2
+        \widetilde{h}(z)\coloneq V(\mcN)-Jz\Phi+Jz^2
     \end{align*}
     is closed on $\mcD(\mcN^2)$ by \cite[Chapter~IV, Theorem~1.1]{KatoPerturbation}. For each $u\in\mcD(\mcN^2)$, the map $z\mapsto\widetilde{h}(z)u$ is polynomial and therefore entire as an $\ell^2$-valued map. Thus the operator family $(\widetilde{h}(z))_{z\in\mbC}$ is analytic of type (A) in the sense of \cite[Chapter~VII, \S2.1]{KatoPerturbation}. Analytic perturbation theory for isolated eigenvalues gives the asserted analyticity and continuity, including continuity at a possibly degenerate ground eigenvalue at $\alpha = 0$; see \cite[Chapter~VII, \S\S1--3]{KatoPerturbation}.
 
@@ -124,8 +124,8 @@
     For $\alpha>0$, differentiating its eigenvalue equation and using normalization gives the Hellmann--Feynman identity
     \begin{align*}
         \widetilde{E}_0^{\,\prime}(\alpha)
-        =\scp{\widetilde{\varphi}_0(\alpha)}{(2\alpha-\Phi)\widetilde{\varphi}_0(\alpha)}
-        =2\bigl(\alpha-m_0(\alpha)\bigr).
+        =J\scp{\widetilde{\varphi}_0(\alpha)}{(2\alpha-\Phi)\widetilde{\varphi}_0(\alpha)}
+        =2J\bigl(\alpha-m_0(\alpha)\bigr).
     \end{align*}
     The last equality uses that $\widetilde{\varphi}_0(\alpha)$ has real coefficients; their strict positivity also gives $m_0(\alpha)>0$.
 \end{proof}
@@ -143,32 +143,32 @@
         Let $\varphi\in\mcD$ and $\alpha\geq0$. By \eqref{eq:model-functional},
         \begin{align}
             \scp{\varphi}{\widetilde{h}(\alpha)\varphi}
-                &=\alpha^2+\scp{\varphi}{V(\mcN)\varphi}
-                    -\alpha\bigl(\alpha_\varphi+\overline{\alpha_\varphi}\bigr)
-                =\alpha^2+E_0(\varphi)+\abs{\alpha_\varphi}^2
-                    -\alpha\bigl(\alpha_\varphi+\overline{\alpha_\varphi}\bigr)\notag\\
-                &=E_0(\varphi)+\abs{\alpha-\alpha_\varphi}^2
+                &=J\alpha^2+\scp{\varphi}{V(\mcN)\varphi}
+                    -J\alpha\bigl(\alpha_\varphi+\overline{\alpha_\varphi}\bigr)
+                =J\alpha^2+E_0(\varphi)+J\abs{\alpha_\varphi}^2
+                    -J\alpha\bigl(\alpha_\varphi+\overline{\alpha_\varphi}\bigr)\notag\\
+                &=E_0(\varphi)+J\abs{\alpha-\alpha_\varphi}^2
                 \ge E_0(\varphi).\label{eq:ground-square}
         \end{align}
         If $\alpha=\alpha_\varphi$, this recovers \eqref{eq:energy-split}. Minimizing over $\mcD$ and using the variational inequality for $\widetilde{h}(\alpha)$,
         \begin{align*}
             &\widetilde{E}_0(\alpha) = \inf_{\varphi\in\mcD} \scp{\varphi}{\widetilde{h}(\alpha)\varphi} \ge \inf_{\varphi\in\mcD}E_0(\varphi), \\
-            &\widetilde{E}_0(\alpha) \le \scp{\varphi}{\widetilde{h}(\alpha)\varphi} = E_0(\varphi)+\abs{\alpha-\alpha_\varphi}^2.
+            &\widetilde{E}_0(\alpha) \le \scp{\varphi}{\widetilde{h}(\alpha)\varphi} = E_0(\varphi)+J\abs{\alpha-\alpha_\varphi}^2.
         \end{align*}
         Then minimizing over $\alpha \ge 0$ yields \eqref{eq:scalar-reduction}. By \eqref{eq:lower-bound-h}, the common infimum is finite:
         \begin{align}\label{eq:ground-coercivity}
             \widetilde{E}_0(\alpha)
-            \geq\alpha^2-U\left(\mu+\frac12\right)_+^2
-                -3\left(\frac{\alpha^4}{4U}\right)^{1/3}
+            \geq J\alpha^2-\left(\mu-J+\frac12\right)_+^2
+                -3\left(\frac{(J\alpha)^4}{4}\right)^{1/3}
             \cvgto_{\alpha\to\infty}\infty.
         \end{align}
         If $\alpha_0$ minimizes $\widetilde{E}_0$ and $\widetilde{\varphi}$ is a normalized ground state of $\widetilde{h}(\alpha_0)$, then \eqref{eq:ground-square} and \eqref{eq:scalar-reduction} gives
         \begin{align*}
             \widetilde{E}_0(\alpha_0)
                 = \braket{\widetilde{\varphi}, \widetilde{h}(\alpha_0)\widetilde{\varphi}}
-                = E_0(\widetilde{\varphi})+\abs{\alpha_0-\alpha_{\widetilde{\varphi}}}^2 
-                \geq \inf_{\varphi\in\mathcal D}E_0(\varphi)+\abs{\alpha_0-\alpha_{\widetilde{\varphi}}}^2
-                = \widetilde{E}_0(\alpha_0)+\abs{\alpha_0-\alpha_{\widetilde{\varphi}}}^2.
+                = E_0(\widetilde{\varphi})+J\abs{\alpha_0-\alpha_{\widetilde{\varphi}}}^2 
+                \geq \inf_{\varphi\in\mathcal D}E_0(\varphi)+J\abs{\alpha_0-\alpha_{\widetilde{\varphi}}}^2
+                = \widetilde{E}_0(\alpha_0)+J\abs{\alpha_0-\alpha_{\widetilde{\varphi}}}^2.
         \end{align*}
         Thus $\alpha_{\widetilde{\varphi}}=\alpha_0$ and $E_0(\widetilde{\varphi})=\widetilde{E}_0(\alpha_0)$.
         
@@ -188,55 +188,53 @@
     \unchecked{The response at $\alpha = 0$ determines the local stability of the Mott state in the mean-field phase diagram of Fisher et al.\ \cite{PhysRevB.40.546}. For the particle and hole contributions, the fourth-order coefficient, and the splitting at a degenerate occupation, see \cite[Section~III, Eqs.~(26)--(29), (32), and (33)]{vanOosten2001}. Section~\ref{sec:ground-nonlinear-minimizer} proves that the local stability criterion gives the global phase boundary.}
 
     \begin{lem}[Response at $\alpha = 0$]\label{lem:ground-zero-response}
-        If $\mu \notin \mbN$, then
+        If $\mu-J \notin \mbN$, then
         \begin{align}
-            &m_0(\alpha) \asympeq{\alpha\to0} \frac{U_c}{U}\alpha + \mathcal O(\alpha^2) \label{eq:ground-zero-response}\\
-            &\widetilde{E}_0(\alpha) \asympeq{\alpha\to0} V(\ceil{\mu}_+)+(1-m_0'(0))\alpha^2+\mathcal O(\alpha^4) \label{eq:ground-zero-expansion}
+            &m_0(\alpha) \asympeq{\alpha\to0} J\alpha
+              \sum_{\substack{n\in\mbN\\|n-n_0|=1}}
+              \frac{\abs{\braket{n|\Phi|n_0}}^2}{V(n)-V(n_0)}
+              +\mathcal O(\alpha^2), \label{eq:ground-zero-response}\\
+            &\widetilde{E}_0(\alpha) \asympeq{\alpha\to0} V(n_0)+J(1-m_0'(0))\alpha^2+\mathcal O(\alpha^4) \label{eq:ground-zero-expansion}
         \end{align}
-        If instead $\mu\in\mbN$, then
+        If instead $\mu-J\in\mbN$, then
         \begin{align}
-            &m_0(\alpha) \asympeq{\alpha\to0}\frac{\sqrt{\mu+1}}2+\mathcal O(\alpha),\label{eq:ground-degenerate-response}\\
-            &\widetilde{E}_0(\alpha) \asympeq{\alpha\to0} V(\mu)-\sqrt{\mu+1}\,\alpha+\mathcal O(\alpha^2). \label{eq:ground-degenerate-expansion}
+            &m_0(\alpha) \asympeq{\alpha\to0}\frac{\sqrt{n_0+1}}2+\mathcal O(\alpha),\label{eq:ground-degenerate-response}\\
+            &\widetilde{E}_0(\alpha) \asympeq{\alpha\to0} V(n_0)-J\sqrt{n_0+1}\,\alpha+\mathcal O(\alpha^2). \label{eq:ground-degenerate-expansion}
         \end{align}
     \end{lem}
 
 \begin{proof}
-    From \eqref{eq:convention}, $V$ has a positive gap, a degenerate ground state if and only if $\mu \notin \mbN$, and
+    From \eqref{eq:convention}, $V$ has a positive gap, a degenerate ground state if and only if $\mu-J \in \mbN$, and
     \begin{align}\label{eq:ground-atomic-gaps}
-        V(n+1)-V(n)=U(n-\mu),\qquad n\in\mbN.
+        V(n+1)-V(n)=n+J-\mu,\qquad n\in\mbN.
     \end{align}
 
-\subProof{$\mu\notin\mbN$.}
+\subProof{$\mu-J\notin\mbN$.}
 
     Second order perturbation theory \cite[Chapter~VII, \S1.5, and Chapter~II, \S2.2, Eq.~(2.33)]{KatoPerturbation} gives
     \begin{align*}
-        \widetilde{E}_0(\alpha) \asympeq{\alpha\to0} V(\ceil{\mu}_+) +\alpha^2 -\alpha^2\sum_{n\in\mbN \setminus\sett{\ceil{\mu}_+}}\frac{\abs{\braket{n|\Phi|\ceil{\mu}_+}}^2}{V(n)-V(\ceil{\mu}_+)} +\mathcal O(\alpha^4).
+        \widetilde{E}_0(\alpha) \asympeq{\alpha\to0} V(n_0) +J\alpha^2 -J^2\alpha^2\sum_{n\in\mbN \setminus\sett{n_0}}\frac{\abs{\braket{n|\Phi|n_0}}^2}{V(n)-V(n_0)} +\mathcal O(\alpha^4).
     \end{align*}
     Differentiating \eqref{eq:ground-hellmann-feynman},
     \begin{align}\label{eq:ground-susceptibility-sum}
         m_0'(0)
-        &=1-\frac{\widetilde{E}_0^{\,\prime\prime}(0)}2
-        =\sum_{n\in\mbN \setminus\sett{\ceil{\mu}_+}}
-        \frac{|\braket{n|\Phi|\ceil{\mu}_+}|^2}{V(n)-V(\ceil{\mu}_+)}.
+        &=1-\frac{\widetilde{E}_0^{\,\prime\prime}(0)}{2J}
+        =J\sum_{n\in\mbN \setminus\sett{n_0}}
+        \frac{|\braket{n|\Phi|n_0}|^2}{V(n)-V(n_0)}.
     \end{align}
-    For $\mu<0$, only $n=1$ contributes and with \eqref{eq:ground-atomic-gaps} and \eqref{eq:lobes},
+    For $\mu<J,\ n_0 = 1$, and only $n=1$ contributes and with \eqref{eq:ground-atomic-gaps},
     \begin{align*}
-        m_0'(0) = \frac{1}{V(1)-V(0)} = -\frac{1}{U\mu} = \frac{U_c}{U}.
+        m_0'(0) = \frac{J}{V(1)-V(0)} = \frac{J}{J-\mu}.
     \end{align*}
-    For $\mu>0,\ n\in \ceil{\mu}\pm1$ contribute:
+    For $\mu>J$, the occupations $n=n_0\pm1$ contribute. By \eqref{eq:ground-atomic-gaps},
     \begin{align*}
         m_0'(0)
-        &=\frac{\ceil{\mu}+1}{V(\ceil{\mu}+1)-V(\ceil{\mu})}
-          +\frac{\ceil{\mu}}{V(\ceil{\mu}-1)-V(\ceil{\mu})}
-        =\frac{\ceil{\mu}+1}{U(\ceil{\mu}-\mu)}
-          +\frac{\ceil{\mu}}{U(\mu-\ceil{\mu}+1)}\\
-        &=\frac{(\ceil{\mu}+1)(\mu-\ceil{\mu}+1)
-                  +\ceil{\mu}(\ceil{\mu}-\mu)}
-                 {U(\ceil{\mu}-\mu)(\mu-\ceil{\mu}+1)}
-        =\frac{\mu+1}{U(\ceil{\mu}-\mu)(\mu-\ceil{\mu}+1)} \\
-        &= \frac{\ceil{\mu} + \mu - \floor{\mu}}{U\prth{1-(\mu-\floor{\mu})}(\mu - \floor{\mu})}
-        = \frac{1}{U\mcL_{\ceil{\mu}}(\mu-\floor{\mu})}
-        =\frac{U_c}{U}.
+        &=\frac{J(n_0+1)}{V(n_0+1)-V(n_0)}
+          +\frac{Jn_0}{V(n_0-1)-V(n_0)}
+        =\frac{J(n_0+1)}{n_0+J-\mu}
+          +\frac{Jn_0}{\mu-J-n_0+1} \\
+         &=\frac{J(\mu-J+1)}{(n_0+J-\mu)(\mu-J-n_0+1)}
+         = \frac{J}{J_c(\mu-J)}.
     \end{align*}
     Analyticity of $m_0$ and $m_0(0)=0$ now give \eqref{eq:ground-zero-response}. The identity
     \begin{align*}
@@ -244,87 +242,87 @@
     \end{align*}
     makes the analytic ground energy even near zero. Its Taylor expansion, with the second derivative given by \eqref{eq:ground-susceptibility-sum}, yields \eqref{eq:ground-zero-expansion}.
 
-\subProof{$\mu\in\mbN$.}
+\subProof{$\mu-J\in\mbN$.}
 
-    In the ground-state basis $(\ket\mu,\ket{\mu+1})$ of $V(\mcN)$,
+    In the ground-state basis $(\ket{n_0},\ket{n_0+1})$ of $V(\mcN)$,
     \begin{align}\label{eq:ground-matrix}
-        \Phi_{\mid \text{span}(\ket\mu,\ket{\mu+1})} = -\sqrt{\mu+1}
+        (\braket{k|-J\Phi|\ell})_{k,\ell\in\{n_0,n_0+1\}} = -J\sqrt{n_0+1}
         \begin{pmatrix}0&1\\1&0\end{pmatrix}.
     \end{align}
-    The eigenvalues are $\pm\sqrt{\mu+1}$, with eigenvectors $(\ket{\mu}\mp\ket{\mu+1})/\sqrt2$. Analytic perturbation theory selects the ground-state of \eqref{eq:ground-matrix} as $\alpha \to 0$ \cite[Chapter~II, \S2.3, Eq.~(2.38), and Chapter~VII, \S3.1]{KatoPerturbation}, so
+    The eigenvalues are $\pm J\sqrt{n_0+1}$, with eigenvectors $(\ket{n_0}\mp\ket{n_0+1})/\sqrt2$. Analytic perturbation theory selects the ground-state of \eqref{eq:ground-matrix} as $\alpha \to 0$ \cite[Chapter~II, \S2.3, Eq.~(2.38), and Chapter~VII, \S3.1]{KatoPerturbation}, so
     \begin{align}\label{eq:ground-degenerate-vector-limit}
         \widetilde{\varphi}_0(\alpha)\cvgto_{\alpha\to0}
-        \frac{\ket\mu+\ket{\mu+1}}{\sqrt2}
+        \frac{\ket{n_0}+\ket{n_0+1}}{\sqrt2}
         \quad\text{in }\prth{\mcD(\mcN^2),\ \norm{(1+\mcN^2)\bullet}_{\ell^2}}.
     \end{align}
     \eqref{eq:ground-degenerate-response} follows by analyticity:
     \begin{align*}
         m_0(\alpha)
         \asympeq{\alpha\to0}
-        \tfrac12\braket{\mu\mid a\mid\mu+1}+\mathcal O(\alpha)
-        \asympeq{\alpha\to0}\frac{\sqrt{\mu+1}}2+\mathcal O(\alpha).
+        \tfrac12\braket{n_0\mid a\mid n_0+1}+\mathcal O(\alpha)
+        \asympeq{\alpha\to0}\frac{\sqrt{n_0+1}}2+\mathcal O(\alpha).
     \end{align*}
     \eqref{eq:ground-degenerate-expansion} is proved by integrating \eqref{eq:ground-hellmann-feynman} and using \eqref{eq:ground-degenerate-response}
     \begin{align*}
         \widetilde{E}_0(\alpha)
-        =V(\mu) + 2\int_0^\alpha (s-m_0(s))\,\mathrm{d}s
-        \asympeq{\alpha\to0}V(\mu) -\sqrt{\mu+1}\,\alpha+\mathcal O(\alpha^2).
+        =V(n_0) + 2J\int_0^\alpha (s-m_0(s))\,\mathrm{d}s
+        \asympeq{\alpha\to0}V(n_0) -J\sqrt{n_0+1}\,\alpha+\mathcal O(\alpha^2).
     \end{align*}
 \end{proof}
 
 \begin{lem}[Fourth-order response at $\alpha=0$]\label{lem:ground-fourth-order}
-    If $\mu\notin\mbN$, then $\widetilde{E}_0^{(4)}(0)>0$ and
+    If $\mu-J\notin\mbN$, then $\widetilde{E}_0^{(4)}(0)>0$ and
     \begin{align}\label{eq:ground-fourth-expansion}
-        &\widetilde{E}_0(\alpha)\asympeq{\alpha\to0}V(\ceil{\mu}_+)+(1-m_0'(0))\alpha^2
+        &\widetilde{E}_0(\alpha)\asympeq{\alpha\to0}V(n_0)+J(1-m_0'(0))\alpha^2
             +\frac{\widetilde{E}_0^{(4)}(0)}{24}\alpha^4+\mathcal O(\alpha^6),\notag\\
         &m_0(\alpha)\asympeq{\alpha\to0}m_0'(0)\alpha
-            -\frac{\widetilde{E}_0^{(4)}(0)}{12}\alpha^3+\mathcal O(\alpha^5).
+            -\frac{\widetilde{E}_0^{(4)}(0)}{12J}\alpha^3+\mathcal O(\alpha^5).
     \end{align}
     In particular, $m_0''(\alpha)<0$ for all sufficiently small $\alpha>0$ in the non-degenerate case.
-    The coefficients are real analytic on $\{(U,\mu):U>0,\ \mu\notin\mbN\}$. For every compact subset $K$ of this set, there exist $r_K,C_K>0$ such that the energy remainder and its first three $\alpha$-derivatives are bounded by $C_K|\alpha|^{6-j}$, $0\leq j\leq3$, uniformly for $(U,\mu)\in K$ and $|\alpha|<r_K$. The corresponding bounds for the response remainder are $C_K|\alpha|^{5-j}$, $0\leq j\leq2$.
+    The coefficients are real analytic on $\{(J,\mu):J>0,\ \mu-J\notin\mbN\}$. For every compact subset $K$ of this set, there exist $r_K,C_K>0$ such that the energy remainder and its first three $\alpha$-derivatives are bounded by $C_K|\alpha|^{6-j}$, $0\leq j\leq3$, uniformly for $(J,\mu)\in K$ and $|\alpha|<r_K$. The corresponding bounds for the response remainder are $C_K|\alpha|^{5-j}$, $0\leq j\leq2$.
 \end{lem}
 
 \begin{proof}
 \subProof{fourth-order perturbation theory.}
 
-    For each $n\in\mbN$, consider the parameters for which $\ket n$ is the simple ground state of $V(\mcN)$. The scalar shift $\alpha^2$ contributes only at second order. Since $\Phi$ changes occupation by one, the only four-step paths from $n$ back to $n$ that avoid $n$ at the intermediate steps are $n\to n\pm1\to n\pm2\to n\pm1\to n$, with all occupations nonnegative. Fourth-order perturbation theory \cite[Chapter~II, \S2.2, Eq.~(2.33)]{KatoPerturbation} thus gives
+    For each $n\in\mbN$, consider the parameters for which $\ket n$ is the simple ground state of $V(\mcN)$. The scalar shift $J\alpha^2$ contributes only at second order. Since $\Phi$ changes occupation by one, the only four-step paths from $n$ back to $n$ that avoid $n$ at the intermediate steps are $n\to n\pm1\to n\pm2\to n\pm1\to n$, with all occupations nonnegative. Fourth-order perturbation theory \cite[Chapter~II, \S2.2, Eq.~(2.33)]{KatoPerturbation} thus gives
     \begin{align}\label{eq:ground-quartic-coefficient}
-        \frac{\widetilde{E}_0^{(4)}(0)}{24}
+        \frac{\widetilde{E}_0^{(4)}(0)}{24J^4}
         ={}&\left(\frac{n+1}{V(n+1)-V(n)}+\frac{n}{V(n-1)-V(n)}\right)\notag\\
         &{}\times\left(\frac{n+1}{[V(n+1)-V(n)]^2}+\frac{n}{[V(n-1)-V(n)]^2}\right)\notag\\
         &-\frac{(n+1)(n+2)}{[V(n+1)-V(n)]^2[V(n+2)-V(n)]}\notag\\
         &-\frac{n(n-1)}{[V(n-1)-V(n)]^2[V(n-2)-V(n)]},
     \end{align}
-    where terms involving a negative occupation are omitted. The first factor is $m_0'(0)$ by \eqref{eq:ground-susceptibility-sum}. This is also the coefficient in \cite[Section~III.B, Eq.~(32)]{vanOosten2001} in the convention \eqref{eq:convention}.
+    where terms involving a negative occupation are omitted. The first factor is $m_0'(0)/J$ by \eqref{eq:ground-susceptibility-sum}. This is also the coefficient in \cite[Section~III.B, Eq.~(32)]{vanOosten2001} in the convention \eqref{eq:convention}.
 
-    For $\mu<0$, only the occupations $1$ and $2$ contribute to \eqref{eq:ground-quartic-coefficient} above the vacuum. By \eqref{eq:ground-atomic-gaps},
+    For $\mu<J$, only the occupations $1$ and $2$ contribute to \eqref{eq:ground-quartic-coefficient} above the vacuum. By \eqref{eq:ground-atomic-gaps},
     \begin{align*}
-        \frac{\widetilde{E}_0^{(4)}(0)}{24}
+        \frac{\widetilde{E}_0^{(4)}(0)}{24J^4}
         &=\frac{1}{[V(1)-V(0)]^3}
           -\frac{2}{[V(1)-V(0)]^2[V(2)-V(0)]}\\
-        &=\frac{1}{U^3(-\mu)^3(1-2\mu)}>0.
+        &=\frac{1}{(J-\mu)^3[1+2(J-\mu)]}>0.
     \end{align*}
-    For $\mu>0$, take the integer $n$ such that $n-1<\mu<n$. Expanding the product in \eqref{eq:ground-quartic-coefficient} and using \eqref{eq:ground-atomic-gaps} gives
+    For $\mu>J$ the minimizing occupation $n=n_0$ satisfies $n-1<\mu-J<n$. Expanding the product in \eqref{eq:ground-quartic-coefficient} and using \eqref{eq:ground-atomic-gaps} gives
     \begin{align*}
-        U^3\frac{\widetilde{E}_0^{(4)}(0)}{24}
-        ={}&\frac{(n+1)[n(n-\mu)+n+1]}{(n-\mu)^3[2(n-\mu)+1]}\\
-        &+\frac{n[(n+1)(\mu-n+1)+n]}{(\mu-n+1)^3[2(\mu-n+1)+1]}\\
-        &+\frac{n(n+1)}{(n-\mu)^2(\mu-n+1)^2}>0.
+        \frac{\widetilde{E}_0^{(4)}(0)}{24J^4}
+        ={}&\frac{(n+1)[n(n+J-\mu)+n+1]}{(n+J-\mu)^3[2(n+J-\mu)+1]}\\
+        &+\frac{n[(n+1)(\mu-J-n+1)+n]}{(\mu-J-n+1)^3[2(\mu-J-n+1)+1]}\\
+        &+\frac{n(n+1)}{(n+J-\mu)^2(\mu-J-n+1)^2}>0.
     \end{align*}
 
 \subProof{Taylor expansions and uniform remainders.}
 
     The ground energy is even and analytic at $\alpha=0$ by Lemma~\ref{lem:ground-zero-response}. Its quadratic term is given by \eqref{eq:ground-zero-expansion}. Taylor expansion and the Hellmann--Feynman identity \eqref{eq:ground-hellmann-feynman} give \eqref{eq:ground-fourth-expansion} and
     \begin{align*}
-        m_0''(\alpha)\asympeq{\alpha\to0}-\frac{\widetilde{E}_0^{(4)}(0)}{2}\alpha+\mathcal O(\alpha^3).
+        m_0''(\alpha)\asympeq{\alpha\to0}-\frac{\widetilde{E}_0^{(4)}(0)}{2J}\alpha+\mathcal O(\alpha^3).
     \end{align*}
     The fourth derivative is positive, so $m_0''(\alpha)<0$ for all sufficiently small $\alpha>0$.
 
-    Near each $(U,\mu)$ with $U>0$ and $\mu\notin\mbN$, the atomic ground energy $V(\ceil{\mu}_+)$ remains isolated by \eqref{eq:ground-atomic-gaps}. The family
+    Near each $(J,\mu)$ with $J>0$ and $\mu-J\notin\mbN$, the atomic ground energy $V(n_0)$ remains isolated by \eqref{eq:ground-atomic-gaps}. The family
     \begin{align*}
-        \widetilde h(\alpha)=\frac U2\mcN^2-U\left(\mu+\frac12\right)\mcN-\alpha\Phi+\alpha^2
+        \widetilde h(\alpha)=\frac12\mcN^2-\left(\mu-J+\frac12\right)\mcN-J\alpha\Phi+J\alpha^2
     \end{align*}
-    is jointly analytic in $(U,\mu,\alpha)$ from the common graph domain $\mcD(\mcN^2)$ to $\ell^2$. The relative bounds \eqref{eq:ground-relative-number} and \eqref{eq:ground-relative-field} give a locally uniform Neumann expansion of the resolvent on a contour enclosing only $V(\ceil{\mu}_+)$. The corresponding rank-one Riesz projection and its eigenvalue are jointly analytic \cite[Chapter~VII, \S1.3, Theorem~1.7]{KatoPerturbation}. A finite cover of $K$ gives a common complex $\alpha$-disc on which the ground energies are uniformly bounded. Cauchy's estimates on a smaller disc bound the Taylor tail starting at order six and its first three derivatives as claimed. Equation~\eqref{eq:ground-hellmann-feynman} gives the bounds for the response.
+    is jointly analytic in $(J,\mu,\alpha)$ from the common graph domain $\mcD(\mcN^2)$ to $\ell^2$. The relative bounds \eqref{eq:ground-relative-number} and \eqref{eq:ground-relative-field} give a locally uniform Neumann expansion of the resolvent on a contour enclosing only $V(n_0)$. The corresponding rank-one Riesz projection and its eigenvalue are jointly analytic \cite[Chapter~VII, \S1.3, Theorem~1.7]{KatoPerturbation}. A finite cover of $K$ gives a common complex $\alpha$-disc on which the ground energies are uniformly bounded. Cauchy's estimates on a smaller disc bound the Taylor tail starting at order six and its first three derivatives as claimed. Equation~\eqref{eq:ground-hellmann-feynman} gives the bounds for the response.
 \end{proof}
 
 \subsection{Strict monotonicity of the susceptibility}\label{sec:ground-correlation}
@@ -338,7 +336,7 @@
     \end{align*}
     The inverse is taken on the orthogonal complement of the ground state.
 
-    Ginibre's framework \cite{Ginibre1970} relates correlation inequalities to positivity on a doubled space. In Miyao's quantum formulation, the one-site ground-state case of his Bose--Hubbard inequality gives the non-strict form of the bound below \cite[Theorem~6.3 and Remark~6.4]{MiyaoGriffiths}. We prove strictness for $U>0$ and $\alpha>0$ and use it in Lemma~\ref{lem:ground-strict-convexity} to show that the susceptibility is strictly decreasing.
+    Ginibre's framework \cite{Ginibre1970} relates correlation inequalities to positivity on a doubled space. In Miyao's quantum formulation, the one-site ground-state case of his Bose--Hubbard inequality gives the non-strict form of the bound below \cite[Theorem~6.3 and Remark~6.4]{MiyaoGriffiths}. We prove strictness for $J>0$ and $\alpha>0$ and use it in Lemma~\ref{lem:ground-strict-convexity} to show that the susceptibility is strictly decreasing.
     \begin{proposition}[A strict ground-state correlation inequality]\label{prop:ground-correlation}
         For every $\alpha>0$ and every finite $t\geq0$,
         \begin{align}\label{eq:ground-correlation}
@@ -420,12 +418,12 @@
     \end{align*}
     Finally, $\mcN_1+\mcN_2=S$ and
     $a_1+a_1^*+a_2+a_2^*=\sqrt2(b+b^*)$. Substituting these identities into
-    $\mathbb H=V(\mcN_1)+V(\mcN_2)-\alpha(a_1+a_1^*+a_2+a_2^*)+2\alpha^2$ gives
+    $\mathbb H=V(\mcN_1)+V(\mcN_2)-J\alpha(a_1+a_1^*+a_2+a_2^*)+2J\alpha^2$ gives
     \begin{align}\label{eq:ground-rotated-hamiltonian-zero}
         \mathbb H={}&
-        \frac U4\bigl(N_b(N_b-1)+N_c(N_c-1)+4N_bN_c\bigr)-U\mu S\notag\\
-        &-\frac U4\bigl((b^*)^2c^2+(c^*)^2b^2\bigr)
-        -\sqrt2\,\alpha(b+b^*)+2\alpha^2.
+        \frac14\bigl(N_b(N_b-1)+N_c(N_c-1)+4N_bN_c\bigr)+(J-\mu)S\notag\\
+        &-\frac14\bigl((b^*)^2c^2+(c^*)^2b^2\bigr)
+        -\sqrt2\,J\alpha(b+b^*)+2J\alpha^2.
     \end{align}
     In particular, all off-diagonal matrix elements are nonpositive.
 
@@ -486,7 +484,7 @@
         (0,0)\longleftrightarrow(1,0)
         \longleftrightarrow(2,0)\longleftrightarrow(0,2).
     \end{align*}
-    As $\Psi_{0,0}=\abs{\braket{0|\varphi}}^2>0$ and $U,\alpha>0$, this implies $\Psi_{0,2}>0$. The two nonnegative vectors $c^*\Psi$ and $c\Psi$ therefore have a common strictly positive coefficient at $e\coloneq\ket{0,1}_{b,c}$:
+    As $\Psi_{0,0}=\abs{\braket{0|\varphi}}^2>0$ and $J,\alpha>0$, this implies $\Psi_{0,2}>0$. The two nonnegative vectors $c^*\Psi$ and $c\Psi$ therefore have a common strictly positive coefficient at $e\coloneq\ket{0,1}_{b,c}$:
     \begin{align*}
         (c^*\Psi)_{0,1}=\Psi_{0,0},
         \qquad
@@ -517,14 +515,14 @@
     We shall establish, for $\alpha>0$,
     \begin{align}\label{eq:ground-ratio-decrease}
         \frac{\mathrm{d}}{\mathrm{d}\alpha}\left(\frac{m_0(\alpha)}{\alpha}\right)
-        =\frac4\alpha
+        =\frac{4J}{\alpha}
           \scp{a^*\widetilde{\varphi}_0(\alpha)}{R_\alpha a\widetilde{\varphi}_0(\alpha)}
         <0.
     \end{align}
     Its strict sign follows from \eqref{eq:ground-resolvent-negative} in Proposition~\ref{prop:ground-correlation}. The Hellmann--Feynman identity from Proposition~\ref{item:ground-linear-response} and \eqref{eq:ground-ratio-decrease} give, for $s>0$,
     \begin{align*}
-        &F'(s)=1-\frac{m_0(\sqrt{s})}{\sqrt{s}},\\
-        &F''(s)=-\frac1{2\sqrt{s}}
+        &F'(s)=J-J\frac{m_0(\sqrt{s})}{\sqrt{s}},\\
+        &F''(s)=-\frac{J}{2\sqrt{s}}
         \left.\frac{\mathrm{d}}{\mathrm{d}\alpha}\left(\frac{m_0(\alpha)}{\alpha}\right)
         \right|_{\alpha=\sqrt{s}}>0.
     \end{align*}
@@ -534,7 +532,7 @@
 
     Put $W\coloneq i(a^*-a)$ and consider
     \begin{align*}
-        &\widehat h(x,y)\coloneq V(\mcN)-x\Phi-yW+(x^2+y^2),\\
+        &\widehat h(x,y)\coloneq V(\mcN)-Jx\Phi-JyW+J(x^2+y^2),\\
         &\widehat{E}_0(x,y)\coloneq\inf\sigma(\widehat h(x,y)),
           \qquad x,y\in\mbR.
     \end{align*}
@@ -569,15 +567,15 @@
 \subProof{longitudinal and transverse responses.}
 
     The scalar term in $\widehat h$ gives
-    $\widehat h(\alpha+t,0)=\widetilde h(\alpha)-t\Phi+(2\alpha t+t^2)$
-    and $\widehat h(\alpha,t)=\widetilde h(\alpha)-tW+t^2$.
-    Thus $\partial_x^2\widehat{E}_0(\alpha,0)=\varepsilon_\Phi''(0)+2$
-    and $\partial_y^2\widehat{E}_0(\alpha,0)=\varepsilon_W''(0)+2$.
+    $\widehat h(\alpha+t,0)=\widetilde h(\alpha)-Jt\Phi+J(2\alpha t+t^2)$
+    and $\widehat h(\alpha,t)=\widetilde h(\alpha)-JtW+Jt^2$.
+    Thus $\partial_x^2\widehat{E}_0(\alpha,0)=J^2\varepsilon_\Phi''(0)+2J$
+    and $\partial_y^2\widehat{E}_0(\alpha,0)=J^2\varepsilon_W''(0)+2J$.
     With $Z=\Phi$, \eqref{eq:ground-directional-response}
     and the derivative of \eqref{eq:ground-hellmann-feynman} give
     \begin{align}\label{eq:ground-radial-response}
         m_0'(\alpha)
-        =\scp{\Phi\widetilde\varphi_0(\alpha)}
+        =J\scp{\Phi\widetilde\varphi_0(\alpha)}
               {R_\alpha\Phi\widetilde\varphi_0(\alpha)}.
     \end{align}
     The gauge action \eqref{eq:model-gauge-action} gives
@@ -594,28 +592,28 @@
     \begin{align}\label{eq:ground-phase-chain-rule}
         \partial_y^2\widehat{E}_0(\alpha,0)
         =\frac{\widetilde{E}_0^{\,\prime}(\alpha)}{\alpha}
-        =2-\frac{2m_0(\alpha)}{\alpha}.
+        =2J-\frac{2Jm_0(\alpha)}{\alpha}.
     \end{align}
-    With $Z=W$, substituting $\varepsilon_W''(0)+2$ from
+    With $Z=W$, substituting $J^2\varepsilon_W''(0)+2J$ from
     \eqref{eq:ground-directional-response} into \eqref{eq:ground-phase-chain-rule} gives
     \begin{align}\label{eq:ground-phase-response}
         \frac{m_0(\alpha)}{\alpha}
-        =\scp{W\widetilde\varphi_0(\alpha)}
+        =J\scp{W\widetilde\varphi_0(\alpha)}
               {R_\alpha W\widetilde\varphi_0(\alpha)}.
     \end{align}
     The longitudinal and transverse susceptibilities, normalized as the responses of the real and imaginary parts of $\scp{\psi}{a\psi}$ to the source components $x$ and $y$, are therefore
     \begin{align*}
-        &\chi_{0,\parallel}(\alpha)\coloneq1-\frac12\partial_x^2\widehat{E}_0(\alpha,0)=m_0'(\alpha),\\
-        &\chi_{0,\perp}(\alpha)\coloneq1-\frac12\partial_y^2\widehat{E}_0(\alpha,0)=\frac{m_0(\alpha)}{\alpha}=\chi_0(\alpha).
+        &\chi_{0,\parallel}(\alpha)\coloneq1-\frac1{2J}\partial_x^2\widehat{E}_0(\alpha,0)=m_0'(\alpha),\\
+        &\chi_{0,\perp}(\alpha)\coloneq1-\frac1{2J}\partial_y^2\widehat{E}_0(\alpha,0)=\frac{m_0(\alpha)}{\alpha}=\chi_0(\alpha).
     \end{align*}
-    Indeed, for $(x,y)$ in a neighborhood of $(\alpha,0)$ with $\alpha>0$, where the ground eigenvalue is simple, let $\psi$ be a normalized ground state of $\widehat{h}(x,y)$. The Hellmann--Feynman formula gives $\Re\scp{\psi}{a\psi}=x-\partial_x\widehat{E}_0/2$ and $\Im\scp{\psi}{a\psi}=y-\partial_y\widehat{E}_0/2$. Expanding $\Phi$ and $W$ in \eqref{eq:ground-radial-response} and \eqref{eq:ground-phase-response} gives
+    Indeed, for $(x,y)$ in a neighborhood of $(\alpha,0)$ with $\alpha>0$, where the ground eigenvalue is simple, let $\psi$ be a normalized ground state of $\widehat{h}(x,y)$. The Hellmann--Feynman formula gives $\Re\scp{\psi}{a\psi}=x-\partial_x\widehat{E}_0/(2J)$ and $\Im\scp{\psi}{a\psi}=y-\partial_y\widehat{E}_0/(2J)$. Expanding $\Phi$ and $W$ in \eqref{eq:ground-radial-response} and \eqref{eq:ground-phase-response} gives
     \begin{align*}
         m_0'(\alpha)-\frac{m_0(\alpha)}{\alpha}
-        &=\scp{\Phi\widetilde{\varphi}_0(\alpha)}{R_\alpha\Phi\widetilde{\varphi}_0(\alpha)}
-          -\scp{W\widetilde{\varphi}_0(\alpha)}{R_\alpha W\widetilde{\varphi}_0(\alpha)}\\
-        &=2\scp{a^*\widetilde{\varphi}_0(\alpha)}{R_\alpha a\widetilde{\varphi}_0(\alpha)}
-          +2\scp{a\widetilde{\varphi}_0(\alpha)}{R_\alpha a^*\widetilde{\varphi}_0(\alpha)}\\
-        &=4\scp{a^*\widetilde{\varphi}_0(\alpha)}{R_\alpha a\widetilde{\varphi}_0(\alpha)}.
+        &=J\scp{\Phi\widetilde{\varphi}_0(\alpha)}{R_\alpha\Phi\widetilde{\varphi}_0(\alpha)}
+          -J\scp{W\widetilde{\varphi}_0(\alpha)}{R_\alpha W\widetilde{\varphi}_0(\alpha)}\\
+        &=2J\scp{a^*\widetilde{\varphi}_0(\alpha)}{R_\alpha a\widetilde{\varphi}_0(\alpha)}
+          +2J\scp{a\widetilde{\varphi}_0(\alpha)}{R_\alpha a^*\widetilde{\varphi}_0(\alpha)}\\
+        &=4J\scp{a^*\widetilde{\varphi}_0(\alpha)}{R_\alpha a\widetilde{\varphi}_0(\alpha)}.
     \end{align*}
     The two cross terms coincide because $R_\alpha$ is self-adjoint and real in the number basis and $\widetilde{\varphi}_0(\alpha)$ has real coefficients. Dividing by $\alpha>0$ and using \eqref{eq:ground-resolvent-negative} proves \eqref{eq:ground-ratio-decrease}. In terms of the susceptibilities, this is
     \begin{align*}
@@ -654,7 +652,7 @@
         =\alpha_0\left.\frac{\mathrm{d}}{\mathrm{d}\alpha}
           \left(\frac{m_0(\alpha)}{\alpha}\right)\right|_{\alpha=\alpha_0}<0.
     \end{align*}
-    Thus the graph of $m_0$ crosses the identity line from above with slope less than one. By \eqref{eq:ground-hellmann-feynman}, the energy decreases before this intersection and increases afterwards. The intersection is therefore its unique global minimum, with $\widetilde{E}_0''(\alpha_0)=2(1-m_0'(\alpha_0))>0$.
+    Thus the graph of $m_0$ crosses the identity line from above with slope less than one. By \eqref{eq:ground-hellmann-feynman}, the energy decreases before this intersection and increases afterwards. The intersection is therefore its unique global minimum, with $\widetilde{E}_0''(\alpha_0)=2J(1-m_0'(\alpha_0))>0$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:ground-uniqueness}, items~\ref{item:ground-uniqueness}--\ref{item:ground-iterations}]\prooflabel{proof:ground-main}{Theorem~\ref*{item:ground-uniqueness}--\ref*{item:ground-iterations}}
@@ -664,7 +662,7 @@
 
     By Lemma~\ref{lem:ground-reduction}, every normalized ground state $\widetilde{\varphi}$ of $\widetilde{h}(\alpha_0)$ is a nonlinear minimizer and satisfies the self-consistency relation $\alpha_{\widetilde{\varphi}}=\alpha_0$.
 
-    When $\alpha_0>0$, Proposition~\ref{item:ground-linear-positivity} gives a simple ground eigenvalue and a unique normalized positive ground state $\varphi_0\coloneq\widetilde{\varphi}_0(\alpha_0)$. Thus the nonlinear minimizer identified by Lemma~\ref{lem:ground-reduction} satisfies $\braket{n|\varphi_0}>0$ for every $n\in\mbN$. When $\alpha_0=0$, Lemma~\ref{lem:ground-phase-criterion} excludes degeneracy of $\widetilde{h}(0)$. By the minimizing-integer characterization in Lemma~\ref{lem:ground-zero-response}, its unique normalized nonnegative ground state is therefore $\varphi_0\coloneq\ket{\ceil{\mu}_+}$.
+    When $\alpha_0>0$, Proposition~\ref{item:ground-linear-positivity} gives a simple ground eigenvalue and a unique normalized positive ground state $\varphi_0\coloneq\widetilde{\varphi}_0(\alpha_0)$. Thus the nonlinear minimizer identified by Lemma~\ref{lem:ground-reduction} satisfies $\braket{n|\varphi_0}>0$ for every $n\in\mbN$. When $\alpha_0=0$, Lemma~\ref{lem:ground-phase-criterion} excludes degeneracy of $\widetilde{h}(0)$. By the minimizing-integer characterization in Lemma~\ref{lem:ground-zero-response}, its unique normalized nonnegative ground state is therefore $\varphi_0\coloneq\ket{n_0}$.
 
     Let $\varphi$ be any complex nonlinear minimizer. By the gauge invariance \eqref{eq:model-gauge-action}, choose $\theta\in\mbR$ so that $\psi\coloneq e^{-i\theta\mcN}\varphi$ has $\alpha_\psi\geq0$. Lemma~\ref{lem:ground-reduction} implies that $\alpha_\psi$ minimizes $\widetilde{E}_0$ and that $\psi$ is a ground state of $\widetilde{h}(\alpha_\psi)$. By uniqueness of the minimizing order parameter, $\alpha_\psi=\alpha_0$. The simplicity established above gives $\psi=e^{i\gamma}\varphi_0$ for some $\gamma\in\mbR$, proving \eqref{eq:ground-minimizer-orbit}. Conversely, every vector in that orbit is a minimizer by gauge and global-phase invariance. Since $\varphi_0$ is positive when $\alpha_0>0$ and a number vector when $\alpha_0=0$, it is the only normalized nonnegative vector in the orbit.
 
@@ -676,27 +674,17 @@
 
     We prove the phase criterion here. For the occupation bound, see \proofref{proof:ground-occupation}.
 
-    To recover the stated phase boundary, suppose first that $\mu<0$. Formula~\eqref{eq:ground-zero-response} gives
-    \begin{align*}
-        m_0'(0)\leq1
-        \quad\Longleftrightarrow\quad
-        -\frac1{U\mu}\leq1
-        \quad\Longleftrightarrow\quad
-        \mu\leq-\frac1U.
-    \end{align*}
-    In this Mott regime the minimizing state is the vacuum $\ket0$ by the uniqueness argument above. If $\mu>0$ is not an integer, set $x\coloneq\mu-\floor{\mu}\in(0,1)$. Then $\ceil{\mu}-\mu=1-x$, $\mu-\ceil{\mu}+1=x$, and $\mu+1=\ceil{\mu}+x$, so \eqref{eq:ground-zero-response} gives
-    \begin{align*}
-        m_0'(0)\leq1
-        \quad\Longleftrightarrow\quad
-        \frac1U\leq\frac{x(1-x)}{\ceil{\mu}+x}
-        =\mcL_{\ceil{\mu}}(x).
-    \end{align*}
-    By the definition of $1/U_c$ in \eqref{eq:lobes}, both non-degenerate
-    cases give $m_0'(0)\leq1$ if and only if $1/U\leq1/U_c$.
-    If $\mu\in\mbN$, Lemma~\ref{lem:ground-phase-criterion} gives
-    $\alpha_0>0$, while $1/U_c=0<1/U$.
-    Thus $1/U\leq1/U_c$ is precisely the condition $\alpha_0=0$,
-    including the phase boundary. The Mott and superfluid states have the positivity properties established in the uniqueness argument.
+    If $\mu<J$, \eqref{eq:ground-zero-response} gives $m_0'(0)=J/(J-\mu)\leq1$ precisely when $\mu\leq0$. In this Mott regime the minimizing state is the vacuum $\ket0$. If $\mu-J\in\mbN$, Lemma~\ref{lem:ground-phase-criterion} gives $\alpha_0>0$.
+
+    Suppose $\mu>J$ and $\mu-J\notin\mbN$. If $m_0'(0)\leq1$, the particle contribution $J(n_0+1)/(n_0+J-\mu)$ in \eqref{eq:ground-susceptibility-sum} is at most one, which gives $\mu\leq n_0-Jn_0<n_0$. Moreover, $\mu>n_0-1$ since $\mu-J>n_0-1$. On this interval \eqref{eq:ground-zero-response} gives
+    \begin{align}\label{eq:ground-critical-difference}
+        m_0'(0)-1
+        &=\frac{J(\mu-J+1)-(n_0+J-\mu)(\mu-J-n_0+1)}
+                {(n_0+J-\mu)(\mu-J-n_0+1)}\notag\\
+        &=\frac{J(2n_0-\mu)-(n_0-\mu)(\mu-n_0+1)}
+                {(n_0+J-\mu)(\mu-J-n_0+1)}.
+    \end{align}
+    Thus $m_0'(0)\leq1$ implies $J\leq J_c(\mu)$ by \eqref{eq:lobes}. Conversely, for $n-1<\mu<n$, $n\geq1$, \eqref{eq:lobes} gives $J_c(\mu)<\mu-n+1$. Hence $J\leq J_c(\mu)$ implies $n-1<\mu-J<n$, so $n_0=n$ and \eqref{eq:ground-critical-difference} gives $m_0'(0)\leq1$. At positive integer $\mu$ the necessary condition $n_0-1<\mu<n_0$ excludes a nonvacuum Mott state, in agreement with $J_c(\mu)=0$. This proves the stated phase boundary and the positivity properties follow from the uniqueness argument.
 
 \subProof{proof of Theorem~\ref{item:ground-iterations}.}
 

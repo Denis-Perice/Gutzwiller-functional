@@ -1,7 +1,7 @@
 {
-  "model": "V(n)=U/2*n*(n-1-2*mu); h=V(N)-alpha*(a+a*)",
+  "model": "V(n)=n*(n-1)/2+(J-mu)*n; h=V(N)-J*alpha*(a+a*)",
   "coordinates": {
-    "x": "1/U",
+    "x": "J",
     "vertical": "mu"
   },
   "precision": 1,
@@ -25,7 +25,7 @@
     0.5
   ],
   "phase_mu_range": [
-    -0.7,
+    -0.2,
     4.5
   ],
   "density_levels": [
@@ -68,11 +68,7 @@
     9.25,
     9.5,
     9.75,
-    10.0,
-    10.25,
-    10.5,
-    10.75,
-    11.0
+    10.0
   ],
   "source_alpha_range": [
     0,
@@ -92,7 +88,7 @@
     1.5
   ],
   "horizontal_density": "rho(alpha0)=<N>; atomic limit rho=1 at x=0",
-  "horizontal_energy": "e0(alpha0)/U=x*e0(alpha0); limit -1/2 at x=0; linear vertical axis",
+  "horizontal_energy": "e0(alpha0); limit -1/2 at x=0; linear vertical axis",
   "figures": [
     1,
     2,

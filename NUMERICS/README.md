@@ -4,16 +4,16 @@ The manuscript and numerical code share the repository
 [Denis-Perice/MF-GF-functional](https://github.com/Denis-Perice/MF-GF-functional).
 The manuscript is in [../TEX/](../TEX/) and this README is in NUMERICS/.
 
-Numerical ground states, six figures, and an interactive viewer for the bosonic model with hopping
+Numerical ground states, six figures, and an interactive viewer for the bosonic model with on-site interaction
 coefficient one:
 
 ```text
-V(n) = (U/2) n (n - 1 - 2 mu)
-h(alpha) = V(N) - alpha (a + a*)
+V(n) = n(n-1)/2 + (J-mu)n
+h(alpha) = V(N) - J alpha (a + a*)
 ```
 
-Here `a` is the annihilation operator, `a*` its adjoint, `N=a* a`, `U>0`,
-`mu` is dimensionless, and `alpha>=0`. Numerical inputs use `x=1/U>0`
+Here `a` is the annihilation operator, `a*` its adjoint, `N=a* a`, `J>0`,
+`mu` is the chemical potential, and `alpha>=0`. Numerical inputs use `x=J>0`
 and `mu`.
 
 ## Installation and use
@@ -164,7 +164,7 @@ arrays and manifests are published atomically, with the manifest last.
 The contour, horizontal-observable, and sample-response datasets are also
 cached, so unchanged full figure runs reuse those computations.
 
-At every phase-grid cell the cache stores `x=1/U`, `mu`, `alpha0`, `rho0`,
+At every phase-grid cell the cache stores `x=J`, `mu`, `alpha0`, `rho0`,
 `m0=<a>`, the reduced ground energy, condensate fraction, and the normalized
 nonnegative number-basis vector `psi[..., n]`, for `0<=n<=cutoff`.
 MI and vacuum vectors are canonical number states.
@@ -186,14 +186,14 @@ Hover over the condensate-fraction map to update:
 - a histogram of the nonnegative amplitudes `<n|phi0>` versus occupation
   `n`, alongside analytic MI and coherent-state references;
 - density, order parameter, and condensate fraction;
-- numeric ground energies `e0` and `e0/U`;
+- numeric ground energy `e0`;
 - `m0(alpha)` with the identity line and its fixed point;
 - `e0(alpha)-e0(0)` with its minimum.
 
 The amplitude histogram shows amplitudes, not occupation probabilities.
 The MI reference is drawn with scatter dots and the SF reference with crosses.
-The MI reference is the unit delta at `n_min=max(0, ceil(mu))`, obtained
-analytically from the on-site potential. At nonnegative integer `mu` there
+The MI reference is the unit delta at `n0=max(0, ceil(mu-J))`, obtained
+analytically from the on-site potential. At nonnegative integer `mu-J` there
 are two minimizing occupations; this reference chooses the lower one.
 The SF reference is the coherent state of density `rho0`, with amplitudes
 `exp(-rho0/2) rho0^(n/2) / sqrt(n!)`. For `rho0=0` it is the vacuum.
@@ -201,15 +201,14 @@ Only coefficients within the displayed basis are shown, without
 renormalizing the truncated coherent reference. Neither reference invokes
 the solver.
 
-The displayed `U` and `mu` are those of the nearest saved grid-cell centre,
+The displayed `J` and `mu` are those of the nearest saved grid-cell centre,
 including at the plot edges. No interpolation between physical states
 or new solve is performed during hover. Increasing `precision` makes
 spatial updates finer. The viewer reuses its plot artists and supports
 blitting for responsive updates. The `x=0` axis is only a limiting axis;
-the first saved column has `x>0`, so the viewer always reports finite `U`.
-In vacuum the condensate fraction is labelled undefined. At integer
-nonnegative `mu`, the viewer's source curve uses the right limit
-`m0(0+)=sqrt(mu+1)/2`; the low-level `response()` convention is unchanged.
+the first saved column has `x>0`, so the viewer always reports positive `J`.
+In vacuum the condensate fraction is labelled undefined. At `mu=J+k` with nonnegative integer `k`, the viewer's source curve uses the right limit
+`m0(0+)=sqrt(k+1)/2`; the low-level `response()` convention is unchanged.
 
 The [Matplotlib event-handling documentation](https://matplotlib.org/stable/users/event_handling.html)
 describes the mouse callbacks used by the viewer.
@@ -219,7 +218,7 @@ describes the mouse callbacks used by the viewer.
 The solver diagonalizes
 
 ```text
-x h(alpha) = (1/2) N (N - 1 - 2 mu) - x alpha (a + a*)
+h(alpha) = (1/2) N (N - 1) + (J-mu) N - J alpha (a + a*)
 ```
 
 in the number basis `|0>, ..., |cutoff>`, in bounded batches. Energies are
@@ -228,7 +227,7 @@ returned in the original unscaled units. Ground-state expectations define
 ```text
 m(alpha) = <a>
 rho(alpha) = <N>
-e0(alpha) = alpha^2 + lambda_min(h(alpha))
+e0(alpha) = J alpha^2 + lambda_min(h(alpha))
 ```
 
 `equilibrium` returns the order parameter `alpha0`, density `rho0`, and
@@ -237,14 +236,14 @@ the normalized nonnegative number-basis vector. It selects `alpha0=0` when the z
 susceptibility is at most one within tolerance; otherwise it bisects
 `m(alpha0)=alpha0`. These are finite-basis numerical approximations.
 
-The atomic occupation is `max(0, ceil(mu))`. At nonnegative integer `mu`,
+The atomic occupation is `max(0, ceil(mu-J))`. At nonnegative integer `mu-J`,
 the atomic ground state is degenerate and zero-source susceptibility
-diverges. The nonlinear vacuum is `mu<=-x`. For occupation `n>=1`,
+diverges. The nonlinear vacuum is `mu<=0`. For occupation `n>=1`,
 
 ```text
-(n - mu) (mu - n + 1) = x (mu + 1)
+(n - mu) (mu - n + 1) = J (2n - mu),  n-1 <= mu <= n
 x_tip = (sqrt(n+1) - sqrt(n))^2
-mu_tip = sqrt(n(n+1)) - 1
+mu_tip = n - 1/2 + x_tip/2
 ```
 
 give the Mott boundary and its tip. Susceptibility means
@@ -265,7 +264,7 @@ eigenvalue, psi = ground_state(x, mu, alpha0, accuracy=accuracy)
 
 Numerical routines require an explicit `accuracy=accuracy` argument, as
 above; `Accuracy` requires a precision value when constructed.
-`V(n, U, mu)` evaluates the on-site potential. `response(x, mu, alpha, accuracy=accuracy)`
+`V(n, J, mu)` evaluates the on-site potential. `response(x, mu, alpha, accuracy=accuracy)`
 returns `m`, `rho`, and `e0` at a prescribed source;
 `zero_source_susceptibility(x, mu)` gives the analytic atomic response.
 State routines accept scalar or broadcast NumPy inputs. Use `progress=True`
@@ -285,7 +284,7 @@ MI means Mott insulator and SF means superfluid.
 | --- | --- | --- |
 | 1 | `phase_diagram.pdf` | Order parameter, boundaries, and locally shaded grey density contours every 0.25 over the selected range. |
 | 2 | `condensate_fraction.pdf` | Condensate fraction; the undefined vacuum fraction is grey. |
-| 3 | `horizontal_observables.pdf` | Order parameter, condensate fraction, density `rho0`, and energy `e0(alpha0)/U` in a separate panel, with labels beside the curves. |
+| 3 | `horizontal_observables.pdf` | Order parameter, condensate fraction, density `rho0`, and energy `e0(alpha0)` in a separate panel, with labels beside the curves. |
 | 4 | `phase_samples.pdf` | Boundaries and six numbered sample points. |
 | 5 | `response_energy.pdf` | Response `m0(alpha)` and shifted reduced energy for six points, identity line `m0=alpha`, and minima. |
 | 6 | `density.pdf` | Ground-state density `rho0` over the phase diagram, with lobe boundaries and a density colour scale. |
@@ -318,11 +317,9 @@ Figure 3 is specialized to `mu=1/2`, over `0<=x<=1.5`. The transition is
 at `x=1/6`. The ground-state density `rho0=<N>` is one in MI and varies in SF;
 `horizontal_data` returns it in the `rho0` field. Exact `x=0` limits are
 zero for the order parameter and condensate fraction, and one for density.
-The scaled energy `e0(alpha0)/U=x e0(alpha0)` equals `-1/2` throughout MI,
-including its finite limit at `x=0`. `horizontal_data` returns it in the
-`energy_over_U` field. The energy panel uses a linear vertical scale.
-From top to bottom at the right edge, density, order parameter, condensate
-fraction, and scaled energy use red, yellow, green, and blue, respectively.
+The energy `e0(alpha0)` equals `J-1/2` throughout MI and tends to `-1/2` as `J` tends to zero. `horizontal_data` returns it in the
+`energy` field. The energy panel uses a linear vertical scale.
+Density, order parameter, condensate fraction, and energy use red, yellow, green, and blue, respectively.
 Curve labels appear beside their lines in the same colour. `horizontal_data`
 rejects other `SAMPLE_MU` values because these atomic limits are specific
 to `mu=1/2`.

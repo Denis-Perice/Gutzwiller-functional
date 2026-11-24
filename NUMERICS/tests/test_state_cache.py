@@ -275,7 +275,7 @@ class StateCacheTests(unittest.TestCase):
         eigenvalue, psi = gs.ground_state(data["x"], data["mu"], data["alpha0"],
                                          accuracy=self.accuracy)
         np.testing.assert_allclose(data["psi"], psi, atol=2e-13)
-        np.testing.assert_allclose(data["energy"], data["alpha0"]**2 + eigenvalue, atol=2e-12)
+        np.testing.assert_allclose(data["energy"], data["x"] * data["alpha0"]**2 + eigenvalue, atol=2e-12)
         m, rho = gs._observables(psi)
         np.testing.assert_allclose(data["m0"], m, atol=1e-14)
         np.testing.assert_allclose(data["rho0"], rho, atol=1e-14)
@@ -401,11 +401,11 @@ class StateCacheTests(unittest.TestCase):
 
     def test_degenerate_viewer_endpoint_is_right_limit_only(self):
         class DegenerateAccuracy(TinyAccuracy):
-            phase_grid = property(lambda self: (3, 2))
-        with patch.object(gs, "MUMIN", -.5), patch.object(gs, "MUMAX", 2.5):
+            phase_grid = property(lambda self: (3, 1))
+        with patch.multiple(gs, XMAX=.5, MUMIN=-.25, MUMAX=2.75):
             data = gs.phase_data(accuracy=DegenerateAccuracy(.1), cache_dir=self.cache,
                                  include_responses=True)
-            expected = np.sqrt(data["mu"] + 1) / 2
+            expected = np.sqrt(data["mu"] - data["x"] + 1) / 2
             np.testing.assert_allclose(data["source_m"][..., 0], expected, atol=1e-14)
             m, _, _ = gs.response(data["x"], data["mu"], 0, accuracy=self.accuracy)
             np.testing.assert_array_equal(m, 0.)
@@ -461,17 +461,17 @@ class StateCacheTests(unittest.TestCase):
         self.assertEqual([path.name for path in self.cache.glob("*/*.npz")], ["ground-states.npz"])
         self.assertEqual({path.name for path in self.cache.iterdir() if path.is_dir()}, {"phase-diagram"})
 
-    @patch.multiple(gs, MUMIN=2.463, MUMAX=2.47)
+    @patch.multiple(gs, MUMIN=.925, MUMAX=.929)
     def test_clipped_repeated_contour_segments_cache_losslessly(self):
         class ClippedAccuracy(TinyAccuracy):
             contour_points = property(lambda self: 6)
             tolerance = property(lambda self: 1e-8)
         accuracy = ClippedAccuracy(.1)
-        curves = gs.density_contours(.3, cutoff=4, accuracy=accuracy, cache_dir=self.cache)
-        self.assertEqual([item[0] for item in curves], [3., 3.])
+        curves = gs.density_contours(.5, cutoff=4, accuracy=accuracy, cache_dir=self.cache)
+        self.assertEqual([item[0] for item in curves], [1.25, 1.25])
         manifest = next(self.cache.glob("*/density-level-curves.json"))
         record = json.loads(manifest.read_text(encoding="utf-8"))
-        self.assertEqual(record["metadata"]["parameters"]["phase_mu_range"], [2.463, 2.47])
+        self.assertEqual(record["metadata"]["parameters"]["phase_mu_range"], [.925, .929])
         self.assertGreater(len(record["metadata"]["parameters"]["density_levels"]), len(curves))
         with np.load(manifest.with_suffix(".npz"), allow_pickle=False) as archive:
             self.assertEqual(archive["x"].ndim, 1)
@@ -479,14 +479,14 @@ class StateCacheTests(unittest.TestCase):
             data = {name: archive[name] for name in archive.files}
         with patch.object(gs, "equilibrium", side_effect=AssertionError("cached contour solve")), \
                 patch.object(np.linalg, "eigh", side_effect=AssertionError("cached diagonalization")):
-            repeated = gs.density_contours(.3, cutoff=4, accuracy=accuracy, cache_dir=self.cache)
+            repeated = gs.density_contours(.5, cutoff=4, accuracy=accuracy, cache_dir=self.cache)
         for first, second in zip(curves, repeated):
             for a, b in zip(first, second):
                 np.testing.assert_array_equal(a, b)
         data["offsets"][0] = 1
         self.reseal(manifest.with_suffix(".npz"), manifest, data)
         with self.assertWarns(RuntimeWarning):
-            repaired = gs.density_contours(.3, cutoff=4, accuracy=accuracy, cache_dir=self.cache)
+            repaired = gs.density_contours(.5, cutoff=4, accuracy=accuracy, cache_dir=self.cache)
         for first, second in zip(curves, repaired):
             for a, b in zip(first, second):
                 np.testing.assert_array_equal(a, b)

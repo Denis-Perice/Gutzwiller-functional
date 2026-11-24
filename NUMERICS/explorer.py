@@ -8,14 +8,14 @@ from matplotlib import patheffects
 from matplotlib.ticker import MaxNLocator
 
 from figures import CMAP, DARK_COLOURS, DARK_FONT, theme_style
-from settings import MUMIN, MUMAX, XMAX
+from settings import MUMIN, MUMAX, XMAX, atomic_detuning
 
 
-def reference_amplitudes(mu, rho, cutoff):
+def reference_amplitudes(J, mu, rho, cutoff):
     """Atomic delta and coherent amplitudes, restricted to the displayed basis."""
     n = np.arange(cutoff + 1)
-    # At integer mu choose the lower of the two atomic minimizing occupations.
-    mi = (n == max(0, int(np.ceil(mu)))).astype(float)
+    # At nonnegative integer mu-J choose the lower of the two atomic minimizing occupations.
+    mi = (n == max(0, int(np.ceil(atomic_detuning(J, mu))))).astype(float)
     if rho == 0:
         return mi, (n == 0).astype(float)
     log_factorial = np.array([lgamma(int(k) + 1) for k in n])
@@ -48,14 +48,14 @@ class PhaseExplorer:
             cmap=CMAP.with_extremes(bad="#525252"), vmin=0, vmax=1,
         )
         self.map_ax.set(xlim=(0, XMAX), ylim=(MUMIN, MUMAX),
-                        xlabel=r"$1/U$", ylabel=r"$\mu$",
+                        xlabel=r"$J$", ylabel=r"$\mu$",
                         title="Hover to select a saved grid point")
         self.map_ax.set_box_aspect(1)
         self.figure.colorbar(image, ax=self.map_ax, orientation="horizontal",
                              location="top", label=r"$\alpha_0^2/\rho_0$", shrink=.9)
         for x, mu in boundaries:
             self.map_ax.plot(x, mu, color="black", linewidth=.8)
-        self.map_ax.plot([0, XMAX], [0, -XMAX], color="black", linewidth=.8)
+        self.map_ax.plot([0, XMAX], [0, 0], color="black", linewidth=.8)
         self.cross, = self.map_ax.plot([], [], marker="+", color="black",
                                        markersize=12, markeredgewidth=1.6, linestyle="none")
         self.cross.set_path_effects([patheffects.withStroke(linewidth=3.5, foreground="white")])
@@ -167,10 +167,9 @@ class PhaseExplorer:
         baseline = float(self.data["source_energy"][index][0])
         fraction = float(self.data["condensate_fraction"][index])
         phase = "vacuum" if self.data["rho0"][index] == 0 else "MI" if alpha0 == 0 else "SF"
-        self.header.set_text(f"Saved grid point: U = {1/x:.6g}, mu = {mu:.6g}, "
-                             f"1/U = {x:.6g}  |  {phase}")
+        self.header.set_text(f"Saved grid point: J = {x:.6g}, mu = {mu:.6g}  |  {phase}")
         self.cross.set_data([x], [mu])
-        mi, coherent = reference_amplitudes(mu, float(self.data["rho0"][index]),
+        mi, coherent = reference_amplitudes(x, mu, float(self.data["rho0"][index]),
                                              self.data["psi"].shape[-1]-1)
         for bar, amplitude in zip(self.state_bars, self.data["psi"][index]):
             bar.set_height(amplitude)
@@ -183,7 +182,7 @@ class PhaseExplorer:
             bar.set_height(height)
             label.set_y(height+.025*max(1., self.observable_max))
             label.set_text(f"{value:.4g}" if np.isfinite(value) else "undefined")
-        self.energy_text.set_text(f"e0/U = {x*energy:.6g};  e0 = {energy:.6g}"
+        self.energy_text.set_text(f"e0 = {energy:.6g}"
                                   + ("\nVacuum: condensate fraction undefined" if np.isnan(fraction) else ""))
         self.response_line.set_ydata(self.data["source_m"][index])
         self.energy_line.set_ydata(self.data["source_energy"][index]-baseline)

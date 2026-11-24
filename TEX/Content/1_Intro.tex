@@ -4,7 +4,7 @@
 
     Our motivation comes from the rigorous mean-field limits obtained in \cite{Dynamics_2025,GS_2026}. The first work derives the one-site mean-field dynamics from Bose--Hubbard evolution in high dimension, while the second proves convergence of the ground-state energy per site to the minimum of the corresponding functional as the coordination number tends to infinity. In both limits the hopping is averaged over neighboring sites and the on-site interaction is retained. Understanding the minimizers of this effective model, and in particular their uniqueness and phase structure, is therefore a natural next question. Although this approximation reduces the problem to a single site, the resulting variational problem remains nonlinear and acts on an infinite-dimensional space.
 
-    In this work, we prove uniqueness of the mean-field ground state, up to its natural phase symmetries, for every repulsive interaction strength and chemical potential. The main ingredient is a strict correlation inequality implying that the susceptibility decreases with the source strength. Combined with perturbation theory around the Mott phase, in which the model is solvable, this determines the Mott--superfluid phase boundary and the phase diagram. Convergence of the fixed-point iteration on the order parameter from every positive initial value follows.
+    In this work, we prove uniqueness of the mean-field ground state, up to its natural phase symmetries, for a repulsive on-site interaction. The main ingredient is a strict correlation inequality implying that the susceptibility decreases with the source strength. Combined with perturbation theory around the Mott phase, in which the model is solvable, this determines the Mott--superfluid phase boundary and the phase diagram. Convergence of the fixed-point iteration on the order parameter from every positive initial value follows.
 
 \subsection{Model}\label{ssec:model}
 
@@ -28,43 +28,33 @@
     \begin{align*}
         \mcD \coloneq \sett{\varphi\in\mcD(\mcN) : \norm{\varphi}_{\ell^2}=1}.
     \end{align*}
-    For $\varphi \in \mcD$, the order parameter is $ \alpha_\varphi \coloneq \scp{\varphi}{a\varphi} \in \mbC$. For a chemical potential $\mu\in\mbR$ and the interaction strength $U>0$, set
+    For $\varphi \in \mcD$, the order parameter is $\alpha_\varphi\coloneq\scp{\varphi}{a\varphi}\in\mbC$. We fix the interaction strength to $1$ or in other words use the on-site repulsion as the unit of energy. For hopping $J>0$ and chemical potential $\mu\in\mbR$, set
     \begin{align}\label{eq:convention}
-        V(n)\coloneq\frac U2 n(n-1-2\mu),\qquad n\in\mbN.
+        V(n)\coloneq (J-\mu)n+\tfrac12 n(n-1),\qquad n\in\mbN.
     \end{align}
-    We write $x_+\coloneq\max\{x,0\}$ for the positive part of $x\in\mbR$, and $\ceil{x}$ for its ceiling. This parameter convention makes computations convenient since the unique minimizer of \eqref{eq:convention} is $\ceil{\mu}_+$ if $\mu \notin \mbN$. When $\mu \in \mbN$, both $\mu$ and $\mu+1$ minimize $V$.
+    Write $x_+\coloneq\max\{x,0\}$ for the positive part and $\ceil{x}$ for the ceiling. Set
+    \begin{align}\label{eq:bosons-number}
+        n_0\coloneq\ceil{\mu-J}_+.
+    \end{align}
+    If $\mu-J\notin\mbN$, then $n_0$ is the unique minimizer of $V$. If $\mu-J\in\mbN$, then only $n_0$ and $n_0+1$ minimize $V$.
     
     The mean-field Hamiltonian is 
     \begin{align*}
-        h(\varphi) \coloneq V(\mcN) +  \abs{\alpha_\varphi}^2 - \alpha_\varphi a^* - \overline{\alpha_\varphi}a,\qquad \varphi \in \mcD.
+        h(\varphi) \coloneq V(\mcN)+J\prth{\abs{\alpha_\varphi}^2-\alpha_\varphi a^*-\overline{\alpha_\varphi}a},\qquad \varphi \in \mcD.
     \end{align*}
     It acts nonlinearly on states through the state dependence of the order parameter. The dependence on the state through $\alpha_\varphi$ is analogous to the self-consistent potential in Hartree theory \cite[Section~1]{lewin2015}, where the state dependence appears in the density. In the present setting, the density is the mean occupation number $\rho_\varphi\coloneq\braket{\varphi,\mcN\varphi}$.
     
     The nonlinear mean-field energy functional is
     \begin{align}\label{eq:model-functional}
         E_0(\varphi)
-        \coloneq \braket{\varphi, h(\varphi) \varphi}
-        = \braket{\varphi, V(\mcN) \varphi}
-        -\abs{\alpha_\varphi}^2.
+            \coloneq \braket{\varphi, h(\varphi) \varphi}
+            = \braket{\varphi, V(\mcN) \varphi}-J\abs{\alpha_\varphi}^2
+            = J\prth{\rho_\varphi-\abs{\alpha_\varphi}^2}-\mu\rho_\varphi
+                +\tfrac12\braket{\varphi,\mcN(\mcN-1)\varphi}.
     \end{align}
-    For $\varphi\in\mcD$, the expectation of $h(\varphi)$ is understood as a quadratic form on $\mcD(\mcN)$.
+    For $\varphi\in\mcD$, the expectation of $h(\varphi)$ is understood as a quadratic form on $\mcD(\mcN)$. $J(\rho_\varphi-\abs{\alpha_\varphi}^2)$ is the kinetic energy; it is nonnegative by the Cauchy-Schwarz inequality.
 
     We call this the Gutzwiller functional, referring to Gutzwiller's variational ansatz for interacting electrons \cite{Gutzwiller1963} and its application to lattice bosons by Rokhsar and Kotliar \cite{Rokhsar_Kotliar_1991}. Gutzwiller variational states are lattice-site-factorized, this makes the Bose--Hubbard model reduce to the one-site approximation that we study in this paper.
-    
-    To compare conventions with \cite{Dynamics_2025,GS_2026,PhysRevB.40.546}, choose a hopping coefficient $J>0$ and define
-    \begin{align}
-        U_{\mathrm{BH}}\coloneq JU,
-        \qquad
-        \mu_{\mathrm{BH}}\coloneq J(1+U\mu). \label{eq:mu-U-choice}
-    \end{align}
-    Then the same variational problem, before division by $J$, is
-    \begin{align*}
-        J E_0(\varphi)
-        =&-J\abs{\alpha_\varphi}^2
-        +(J-\mu_{\mathrm{BH}})\rho_\varphi
-        +\frac{U_{\mathrm{BH}}}{2}
-        \braket{\varphi,\mcN(\mcN-1)\varphi}.
-    \end{align*}
 
 \paragraph{Gauge rotations.}
 
@@ -87,19 +77,19 @@
 
     To analyze the self-consistency of the order parameter, let $\Phi\coloneq a+a^*$. For $\alpha\geq0$, define the linearized mean-field Hamiltonian
     \begin{align}
-        \widetilde{h}(\alpha) \coloneq V(\mcN)-\alpha\Phi+\alpha^2,
+        \widetilde{h}(\alpha) \coloneq V(\mcN)-J\alpha\Phi+J\alpha^2,
         \qquad \mcD\prth{\widetilde{h}(\alpha)}\coloneq\mcD(\mcN^2).
     \end{align}
     Its quadratic form domain is $\mcD(\mcN)$.
     
-    If $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu \notin \mbN}$, Proposition~\ref{prop:ground-linear} and Lemma~\ref{lem:ground-zero-response} show that there exists a unique nonnegative normalized ground state of $\widetilde{h}(\alpha)$ denoted $\widetilde{\varphi}_0(\alpha)$. Here $\widetilde{\varphi}_0(\alpha) \ge 0$ means that its occupation basis coordinates are nonnegative.    
+    If $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$, Proposition~\ref{prop:ground-linear} and Lemma~\ref{lem:ground-zero-response} show that there exists a unique nonnegative normalized ground state of $\widetilde{h}(\alpha)$ denoted $\widetilde{\varphi}_0(\alpha)$. Here $\widetilde{\varphi}_0(\alpha) \ge 0$ means that its occupation basis coordinates are nonnegative.
 
-    We view $\Phi$ as a perturbation of the free Hamiltonian $V(\mcN)$. $\alpha$ is the perturbation strength, and thus we define the response (induced order parameter) and the susceptibility
+    We view $J\Phi$ as a perturbation of the free Hamiltonian $V(\mcN)$. $\alpha$ is the perturbation strength, and thus we define the response (induced order parameter) and the susceptibility
     \begin{align}
-        &m_0(\alpha) \coloneq \braket{\widetilde{\varphi}_0(\alpha), a\widetilde{\varphi}_0(\alpha)},\qquad \alpha > 0 \text{ or } \prth{\alpha = 0\text{ and }\mu \notin \mbN},\\
+        &m_0(\alpha) \coloneq \braket{\widetilde{\varphi}_0(\alpha), a\widetilde{\varphi}_0(\alpha)},\qquad \alpha > 0 \text{ or } \prth{\alpha = 0\text{ and }\mu-J \notin \mbN},\\
         &\chi_0(\alpha) \coloneq \frac{m_0(\alpha)}{\alpha},\qquad \alpha > 0.
     \end{align}
-    If $\alpha = 0$ and $\mu \notin \mbN$, then $m_0(0) = 0$, so $\chi_0(0) \coloneq m_0'(0)$ defines its continuous extension.
+    If $\alpha = 0$ and $\mu-J \notin \mbN$, then $m_0(0) = 0$, so $\chi_0(0) \coloneq m_0'(0)$ is a continuous extension.
 
     Let $\varphi \in \mcD$ be such that $\alpha_\varphi\geq0$. Then \eqref{eq:model-functional} becomes
     \begin{align}
@@ -114,8 +104,9 @@
 
 \subsection{Results}
 
+    With the assumptions and notations of Section~\ref{ssec:model}, in particular $J>0$ and $\mu\in\mbR$, the main results of the paper are listed in Theorem~\ref{thm:ground-uniqueness}.
     \begin{theorem}[Ground state uniqueness and phase transition]\label{thm:ground-uniqueness}
-        Let $U>0$ and $\mu\in\mbR$. Then
+        \leavevmode
         \thmit{
         \item\label{item:ground-uniqueness} \textbf{Uniqueness.} $E_0$ has a unique nonnegative minimizer $\varphi_0\in\mcD$ and all of its normalized complex minimizers are
             \begin{align}\label{eq:ground-minimizer-orbit}
@@ -126,22 +117,18 @@
             \begin{align}
                 E_0(\varphi_0)= \widetilde{E}_0(\alpha_0),\qquad \varphi_0 = \widetilde{\varphi}_0(\alpha_0), \qquad m_0(\alpha_0) = \alpha_0.
             \end{align}
-        \item\label{item:ground-phase-transition} \textbf{Phase transition.} Define
+        \item\label{item:ground-phase-transition} \textbf{Phase transition.} The critical hopping is
             \begin{align}\label{eq:lobes}
-                &\mcL_n(x) \coloneq \frac{x(1-x)}{n+x},\qquad x\in\sbra{0, 1},\ n\in\mbN \setminus \sett{0}, \nonumber \\
-                &\frac1{U_c}\coloneq
-                \begin{cases}
-                    -\mu,&\mu\leq0,\\
-                    \mcL_{\ceil{\mu}}(\mu-\floor{\mu}),&\mu>0,
-                \end{cases}
-                \qquad \text{ with } U_c=\infty \text{ for } \mu\in\mbN.
+                &\mcL_n(x) \coloneq \frac{x(1-x)}{n+1-x},\qquad x\in\sbra{0, 1},\ n\in\mbN \setminus \sett{0}, \nonumber \\
+                &J_c(\mu)\coloneq\mcL_{\ceil{\mu}}(\mu - \floor{\mu}),\qquad \mu > 0.
             \end{align}
             \begin{itemize}
-            \item \textbf{Mott insulator.} If $\frac1U\leq\frac1{U_c}$, then $\alpha_0=0$, $\mu\notin\mbN$ and $\varphi_0=\ket{\ceil{\mu}_+}$.
-            \item \textbf{Superfluid.} If $\frac1U>\frac1{U_c}$, then $\varphi_0 > 0$, in particular $\alpha_0>0$, and there exists $C_{U,\mu}\geq1$ such that
+            \item \textbf{Vacuum.} If $\mu \le 0$, then $\varphi_0 = \ket{0}$.
+            \item \textbf{Mott insulator.} If $\mu>0$ and $J\leq J_c(\mu)$, then $\mu \notin \mbN$ and $\varphi_0 = \ket{n_0},\ \alpha_0=0$.
+            \item \textbf{Superfluid.} If $\mu>0$ and $J>J_c(\mu)$, then $\varphi_0>0,\ \alpha_0>0$, and there exists $C_{J,\mu}\geq1$ such that
             \begin{align*}
                 \braket{\varphi_0,\mathds{1}_{\mcN\ge n}\varphi_0}
-                \leq\frac{C_{U,\mu}^n}{(n!)^3},\qquad n\in\mbN.
+                \leq\frac{C_{J,\mu}^n}{(n!)^3},\qquad n\in\mbN.
             \end{align*}
             \end{itemize}
         \item\label{item:ground-iterations} \textbf{Fixed point iterations.} Let $m_0^{(n)}$ denote the $n$-fold composition of $m_0$. Then
@@ -149,13 +136,18 @@
                 \forall \alpha >0,\ m_0^{(n)}(\alpha) \cvgto_{n\to\infty} \alpha_0.
             \end{align*}
         \item\label{item:ground-critical-exponent} \textbf{Critical exponent.}
-            If $\mu \notin \mbN$, then
+            If $\mu>0,\ \mu\notin\mbN$, then
             \begin{align*}
-                \alpha_0\asympsim{\frac{1}{U}\downarrow \frac{1}{U_c}}
-                \left(\frac{12U_c}
-                    {\left.\widetilde{E}_0^{(4)}(0)\right|_{U=U_c}}\right)^{1/2}\left(\frac1U-\frac1{U_c}\right)^{1/2},\qquad \text{ with } \left.\widetilde{E}_0^{(4)}(0)\right|_{U=U_c} > 0.
+                \alpha_0 \asympsim{J\downarrow J_c(\mu)}
+                \left(
+                    \frac{12(2\ceil{\mu}-\mu)}
+                        {(1+\mu-J_c(\mu))
+                        \left.\widetilde{E}_0^{(4)}(0)\right|_{J=J_c(\mu)}}
+                \right)^{1/2}
+                \sqrt{J-J_c(\mu)},\qquad \text{where } \left.\widetilde{E}_0^{(4)}(0)\right|_{J=J_c(\mu)}>0.
             \end{align*}
-            The critical exponent remains $1/2$ along every $C^1$ path crossing the phase boundary with a nonzero normal velocity.
+            The critical exponent remains $1/2$ along every $C^1$ path crossing
+            the phase boundary at $J>0$ with nonzero normal velocity.
         }
     \end{theorem}
 
@@ -232,9 +224,9 @@
 
     We first establish existence, positivity, and simplicity of the linear ground state for positive sources, then reduce the nonlinear variational problem to the scalar energy $\widetilde{E}_0$. Section~\ref{sec:ground-zero-response} computes the response at zero, including the degenerate case, and the fourth-order expansion in the non-degenerate case. The main step is Section~\ref{sec:ground-correlation}: positivity on a doubled Fock space gives a strict correlation inequality, and comparison of longitudinal and transverse responses yields the strict decrease of $m_0(\alpha)/\alpha$ and strict convexity of $s\mapsto \widetilde{E}_0(\sqrt{s})$.
 
-        Section~\ref{sec:ground-nonlinear-minimizer} combines these results to prove Theorem~\ref{item:ground-uniqueness}, \ref{item:ground-self-consistency}, and~\ref{item:ground-iterations}, together with the phase criterion and strict positivity of the superfluid minimizer in Theorem~\ref{item:ground-phase-transition}. Section~\ref{ssec:occupation-decay} proves the occupation-tail bound $C_{U,\mu}^n/(n!)^3$ (see \proofref{proof:ground-occupation}). Section~\ref{ssec:phase-diagram-limits} treats the ground-state, order-parameter, density and condensate-fraction limits in Proposition~\ref{prop:superfluid-ground-limits}, including the low- and large-density limits and the criterion for complete condensation. Section~\ref{ssec:critical-exponent} establishes the critical exponent (see \proofref{proof:ground-critical-exponent}).
+        Section~\ref{sec:ground-nonlinear-minimizer} combines these results to prove Theorem~\ref{item:ground-uniqueness}, \ref{item:ground-self-consistency}, and~\ref{item:ground-iterations}, together with the phase criterion and strict positivity of the superfluid minimizer in Theorem~\ref{item:ground-phase-transition}. Section~\ref{ssec:occupation-decay} proves the occupation-tail bound $C_{J,\mu}^n/(n!)^3$ (see \proofref{proof:ground-occupation}). Section~\ref{ssec:phase-diagram-limits} treats the ground-state, order-parameter, density and condensate-fraction limits in Proposition~\ref{prop:superfluid-ground-limits}, including the low- and large-density limits and the criterion for complete condensation. Section~\ref{ssec:critical-exponent} establishes the critical exponent (see \proofref{proof:ground-critical-exponent}).
 
-        Perturbation theory at $\alpha = 0$ identifies the local stability threshold of the Mott state, but does not by itself determine the global minimizer. The strict decrease of $\chi_0(\alpha)=m_0(\alpha)/\alpha$ implies that there is at most one positive self-consistent solution and, for $\mu\notin\mbN$, makes the local condition $m_0'(0)\leq1$ an exact characterization of the Mott phase; see Lemma~\ref{lem:ground-phase-criterion}. For $\mu\in\mbN$, the positive-source response has a nonzero limit at zero and the ground state is superfluid for every finite $U>0$. This gives a rigorous determination of the entire zero-temperature mean-field phase diagram, including its boundary.
+        Perturbation theory at $\alpha = 0$ identifies the local stability threshold of the Mott state, but does not by itself determine the global minimizer. The strict decrease of $\chi_0(\alpha)=m_0(\alpha)/\alpha$ implies that there is at most one positive self-consistent solution and, for $\mu-J\notin\mbN$, makes the local condition $m_0'(0)\leq1$ an exact characterization of the Mott phase; see Lemma~\ref{lem:ground-phase-criterion}. For $\mu-J\in\mbN$, the positive-source response has a nonzero limit at zero and the ground state is superfluid for every $J>0$. This gives a rigorous determination of the entire zero-temperature mean-field phase diagram, including its boundary.
 
 \paragraph{Literature review.}
 
@@ -261,11 +253,11 @@
     \end{align*}
     and let $a_x$ denote the annihilation operator at site $x$.
 
-    In the Mott regime, the occupation number at every lattice site is fixed to $\ceil{\mu}_+$ with no occupation-number fluctuations and the product state is
+    In the Mott regime, the occupation number at every lattice site is fixed to $n_0$, see \eqref{eq:bosons-number}, with no occupation-number fluctuations and the product state is
     \begin{align*}
-        \Psi_\Lambda \coloneq \ket{\ceil{\mu}_+}^{\otimes|\Lambda|}.
+        \Psi_\Lambda \coloneq \ket{n_0}^{\otimes|\Lambda|}.
     \end{align*}
-    The mean-field system is an insulator as $\ceil{\mu}_+$ bosons are localized on every lattice site.
+    The mean-field system is an insulator as $n_0$ bosons are localized on every lattice site.
 
     For the normalized constant mode $c(x)\coloneq|\Lambda|^{-1/2}$ and the operators
     \begin{align*}
@@ -285,7 +277,7 @@
     \begin{align*}
         \sum_{x\in\Lambda} \braket{\Psi_\Lambda, \mcN_x \Psi_\Lambda} = \abs{\Lambda} \rho_0.
     \end{align*}
-    If $ \mu > -\frac{1}{U}$, by Theorem \ref{item:ground-phase-transition}, $\rho_0 > 0$ and we find that the condensate fraction in the thermodynamic limit is given by
+    If $ \mu > 0$, by Theorem \ref{item:ground-phase-transition}, $\rho_0 > 0$ and we find that the condensate fraction in the thermodynamic limit is given by
     \begin{align*}
         \frac{\scp{\Psi_\Lambda}{a^*(c)a(c)\Psi_\Lambda}}{\abs{\Lambda} \rho_0}
             = \frac{1}{\abs{\Lambda}} + \prth{1 - \frac{1}{\abs{\Lambda}}} \frac{\abs{\alpha_0}^2}{\rho_0}
@@ -298,7 +290,7 @@
             \centering
             \includegraphics[width=\linewidth]{../NUMERICS/figures/phase_diagram\figurethemesuffix.pdf}
             \captionsetup{justification=raggedright}
-            \caption{Mean-field phase diagram: Mott insulator (MI), superfluid (SF), and vacuum. Grey curves show level curves $\rho_0\in \frac{\mbN}{4}$. The lobe boundaries are given by $\mcL_n$ as in \eqref{eq:lobes}. We refer to \eqref{eq:mu-U-choice} for a parameter comparison with \cite{Dynamics_2025,GS_2026}.}
+            \caption{Mean-field phase diagram: Mott insulator (MI), superfluid (SF), and vacuum. Grey curves show level curves $\rho_0\in \frac{\mbN}{4}$. The lobe boundaries are given by $\mcL_n$ as in \eqref{eq:lobes}.}
         \end{minipage}\hfill
         \begin{minipage}[t]{0.49\linewidth}
             \vspace{0pt}
@@ -331,40 +323,48 @@
     \thmit{
     \item\label{item:model-coherent-limit} \textbf{Coherent state limit.} Let $\rho>0$. Then
         \begin{align*}
-            \prth{\varphi_0, \alpha_0, \rho_0, \frac{\alpha_0^2}{\rho_0}} \cvgto_{\substack{U\downarrow0\\ \mu = -\frac1U+\rho}} \left(\varphi_{coh}(\sqrt{\rho}), \sqrt{\rho}, \rho, 1\right).
+            \prth{\varphi_0,\ \alpha_0,\ \rho_0,\ \frac{\alpha_0^2}{\rho_0}} \cvgto_{\substack{J\to\infty\\ \mu=\rho}} \left(\varphi_{coh}(\sqrt{\rho}), \sqrt{\rho}, \rho, 1\right).
         \end{align*}
     \item\label{item:model-boundary-limit} \textbf{Limit at the Mott boundary.}
-        Let $\mu\in\mbR$ and $U_c$ be as in Theorem~\ref{item:ground-phase-transition},
+        Fix the detuning $s\coloneq\mu-J$ and let $J_*(s)$ be the hopping at the boundary on this line, with
         \begin{align*}
-            \prth{\varphi_0, \alpha_0, \rho_0, \frac{\alpha_0^2}{\rho_0}} \cvgto_{\frac1U\downarrow\frac1{U_c}}
+            J_*(s)\coloneq
             \begin{cases}
-                \left(\ket0,0,0,1\right),&\mu<0,\\[1mm]
-                \left(\ket{\ceil{\mu}},0,\ceil{\mu},0\right),&\mu>0,\ \mu\notin\mbN,\\[1mm]
-                \left(\dfrac{\ket{\mu}+\ket{\mu+1}}{\sqrt2},
-                  \dfrac{\sqrt{\mu+1}}2,\mu+\dfrac12, \dfrac{\mu+1}{4\mu + 2}\right),&\mu\in\mbN.
+                -s,&s<0,\\
+                (n_0-s)(s-n_0+1)/(s+1),&s>0,\ s\notin\mbN,\\
+                0,&s\in\mbN.
+            \end{cases}
+        \end{align*}
+        Then
+        \begin{align*}
+            \prth{\varphi_0, \alpha_0, \rho_0, \frac{\alpha_0^2}{\rho_0}} \cvgto_{J\downarrow J_*(s)}
+            \begin{cases}
+                \left(\ket0,0,0,1\right),&s<0,\\[1mm]
+                \left(\ket{n_0},0,n_0,0\right),&s>0,\ s\notin\mbN,\\[1mm]
+                \left(\dfrac{\ket{n_0}+\ket{n_0+1}}{\sqrt2},
+                  \dfrac{\sqrt{s+1}}2,s+\dfrac12, \dfrac{s+1}{4s + 2}\right),&s\in\mbN.
             \end{cases}
         \end{align*}
     \item\label{item:model-low-density-limit} \textbf{Low density limit.}
-        Let $U > 0$,
+        Fix $J>0$. Then
         \begin{align*}
-            \left(\varphi_0,\alpha_0,\rho_0,\frac{\alpha_0^2}{\rho_0}\right)\xrightarrow[\mu\downarrow-1/U]{}\bigl(\lvert0\rangle,0,0,1\bigr).
+            \left(\varphi_0,\alpha_0,\rho_0,\frac{\alpha_0^2}{\rho_0}\right)\xrightarrow[\mu\downarrow0]{}\bigl(\lvert0\rangle,0,0,1\bigr).
         \end{align*}
     \item\label{item:model-large-density-limit} \textbf{Large density limit.}
-        Along every path such that \(\mu+1/U\to+\infty\),
+        Along every path such that \(\mu\to+\infty\),
         \begin{align*}
-            \rho_0\asympsim{\mu+1/U\to\infty}\mu+\frac1U, \qquad
+            \rho_0\asympsim{\mu\to\infty}\mu, \qquad
             \varphi_0\rightharpoonup0\quad\text{weakly in }\ell^2, \qquad
-            \frac{\alpha_0^2}{\rho_0}\longrightarrow1 \quad\Longleftrightarrow\quad \frac{U}{\mu+1/U}\longrightarrow0.
+            \frac{\alpha_0^2}{\rho_0}\longrightarrow1 \quad\Longleftrightarrow\quad J\mu\longrightarrow\infty.
         \end{align*}
     }
     \end{proposition}
 
-    See \proofref{proof:model-coherent-limit}, \proofref{proof:model-boundary-limit}, \proofref{proof:model-low-density-limit} and \proofref{proof:model-large-density-limit}. For $\mu\to\infty$, Proposition~\ref{item:model-large-density-limit} identifies $\mu/U\to\infty$ as the criterion for complete condensation, whereas, by \eqref{eq:lobes}, the Mott lobes lie at
+    See \proofref{proof:model-coherent-limit}, \proofref{proof:model-boundary-limit}, \proofref{proof:model-low-density-limit} and \proofref{proof:model-large-density-limit}. Proposition~\ref{item:model-large-density-limit} identifies $J\mu\to\infty$ as the criterion for complete condensation. Eventual superfluidity alone is a weaker condition. Indeed, by \eqref{eq:lobes}, the Mott lobes lie at
     \begin{align*}
-        \frac{1}{U} \asympeq{\mu\to\infty}\mathcal O\prth{\frac{1}{\mu}}.
+        J \asympeq{\mu\to\infty}\mathcal O\prth{\frac{1}{\mu}}.
     \end{align*}
-    Eventual superfluidity alone is a weaker condition.
-
+    
     \begin{figure}[H]
         \centering
         \resizebox{12cm}{!}{%
@@ -374,10 +374,10 @@
                     every node/.append style={font=\Large}}]
             \def\pathlength{3.9cm}
             \def\limitlength{6.5mm}
-            \pgfmathsetmacro{\coherentangle}{-atan((12.8/3.45)/(21.4/.5))}
+            \pgfmathsetmacro{\atomicangle}{atan((12.8/3.45)/(21.4/.5))}
             \newcommand{\atomicpath}[2]{
                 \coordinate (atomic-end) at (axis cs:0,#1);
-                \draw[patharrow,myPink] ([xshift=\pathlength]atomic-end) -- (atomic-end)
+                \draw[patharrow,myPink] ([shift={(\atomicangle:\pathlength)}]atomic-end) -- (atomic-end)
                     node[midway,above,inner sep=1pt,font=\small] {\hyperref[item:model-boundary-limit]{(b)}}
                     node[midway,above=4mm,inner sep=0pt] {%
                         \begin{tikzpicture}
@@ -388,28 +388,28 @@
             \path[use as bounding box] (0,0) rectangle (24,15);
             \begin{axis}[at={(1.5cm,1.4cm)},anchor=south west,width=21.4cm,height=12.8cm,scale only axis,
              xmin=0,xmax=.5,ymin=-.65,ymax=2.8,
-             xlabel={$1/U$},ylabel={$\mu$},
+             xlabel={$J$},ylabel={$\mu$},
              xtick={0,.1,.2,.3,.4,.5},ytick={0,1,2},
              axis background/.style={fill=none},axis line style={myFont!65!myPage},tick style={myFont!65!myPage},
              tick label style={font=\large,text=myFont},label style={font=\Large,text=myFont},
              grid=major,grid style={color=myFont!15!myPage},
              clip=true,clip mode=individual,every axis plot/.append style={line width=1pt}]
-            \addplot[fill=myFont!10!myPage,draw=none] coordinates {(0,-.65) (.5,-.65) (.5,-.5) (0,0)} \closedcycle;
+            \addplot[fill=myFont!10!myPage,draw=none] coordinates {(0,-.65) (.5,-.65) (.5,0) (0,0)} \closedcycle;
             \foreach \n in {1,2,3}{
-             \addplot[domain=0:1,samples=201,fill=none,draw=myFont!85!myPage] ({x*(1-x)/(\n+x)},{\n-1+x}) \closedcycle;
+             \addplot[domain=0:1,samples=201,fill=none,draw=myFont!85!myPage] ({x*(1-x)/(\n+1-x)},{\n-1+x}) \closedcycle;
             }
-            \draw[myFont!85!myPage,line width=1.2pt] (axis cs:0,0) -- (axis cs:.5,-.5);
+            \draw[myFont!85!myPage,line width=1.2pt] (axis cs:0,0) -- (axis cs:.5,0);
             \node[font=\Large] at (axis cs:.065,.52) {$\ket1$};
             \node[font=\Large] at (axis cs:.038,1.5) {$\ket2$};
             \node[font=\Large] at (axis cs:.026,2.5) {$\ket3$};
             
             \node[font=\LARGE] at (axis cs:.14,-.51) {Vacuum};
-            \node[font=\large,rotate=-5,anchor=north] at (axis cs:.37,-.41) {$\mu=-1/U$};
-            % Leftward paths to the atomic limit at the two degeneracies.
+            \node[font=\large,anchor=north] at (axis cs:.37,0) {$\mu=0$};
+            % The atomic paths follow the lines of constant detuning.
             \atomicpath{0}{\frac12}
             \atomicpath{1}{\frac32}
-            % Downward path to the vacuum boundary at fixed 1/U.
-            \coordinate (vacuum-end) at (axis cs:.20,-.20);
+            % Downward path to the vacuum boundary at fixed J.
+            \coordinate (vacuum-end) at (axis cs:.20,0);
             \draw[patharrow,myRed] ([yshift=\pathlength]vacuum-end) -- (vacuum-end)
                 node[midway,right,font=\small] {\hyperref[item:model-low-density-limit]{(c)}}
                 node[midway,left=2mm,inner sep=0pt] {%
@@ -417,14 +417,14 @@
                         \draw[limit arrow,myRed] (0,0) node[above] {$\dfrac{\alpha_0^2}{\rho_0}$}
                             -- ++(-90:\limitlength) node[below] {$1$};
                     \end{tikzpicture}};
-            % In these axis units the line of slope -1 makes this angle on the page.
-            \draw[patharrow,myGreen] (axis cs:.32,-.18) -- ++(\coherentangle:\pathlength)
+            % Coherent limit at fixed positive chemical potential.
+            \draw[patharrow,myGreen] (axis cs:.32,.22) -- ++(0:\pathlength)
                 node[midway,above,font=\small] (coherent-item) {\hyperref[item:model-coherent-limit]{(a)}};
             \node[above=1mm,inner sep=0pt,align=center,myGreen,font=\Large] at (coherent-item.north)
                 {\begin{tikzpicture}
                      \draw[limit arrow,myGreen] (0,0) node[left] {$\varphi_0$}
                          -- ++(0:\limitlength) node[right] {$\varphi_{\mathrm{coh}}(\sqrt\rho)$};
-                 \end{tikzpicture}\\[2pt]$\mu=\rho-1/U$};
+                 \end{tikzpicture}\\[2pt]$\mu=\rho$};
             % Three large-density paths with a common origin.
             \coordinate (density-origin) at (axis cs:.30,1.55);
             \draw[patharrow,myYellow] (density-origin) -- ++(90:\pathlength);
@@ -435,7 +435,7 @@
                         \draw[limit arrow,myYellow] (0,0) node[left] {$\rho$}
                             -- ++(0:\limitlength) node[right] {$\infty$};
                     \end{tikzpicture}};
-            \draw[patharrow,myYellow] (density-origin) -- ++(-3:\pathlength);
+            \draw[patharrow,myYellow] (density-origin) -- ++(3:\pathlength);
             \end{axis}
             \end{tikzpicture}
         }
@@ -458,13 +458,13 @@
 
 \paragraph{An open conjecture: concavity of the induced order parameter.}
 
-    For every fixed $U>0$ and $\mu\in\mbR$, we conjecture that the induced order parameter is concave:
+    Let $J>0$ and $\mu\in\mbR$, we conjecture that the induced order parameter is concave:
     \begin{align*}
         m_0''(\alpha)\leq0,\qquad \alpha>0.
     \end{align*}
     This is the zero-temperature counterpart of the concavity property considered by Bru and Dorlas \cite[Section~2, p.~180]{BD03}. They assume concavity of the finite-temperature source response to infer uniqueness of its positive self-consistent solution.
 
-    For $\mu\notin\mbN$, Lemma~\ref{lem:ground-fourth-order} proves strict concavity near $\alpha=0$ by a fourth-order energy expansion, but for general $\alpha>0$ both the authors and LLMs (as of 14/10/2026) were unsuccessful in solving this question. Lemma~\ref{lem:ground-strict-convexity} establishes the strict decrease of $\chi_0(\alpha)=m_0(\alpha)/\alpha$. 
+    For $\mu-J\notin\mbN$, Lemma~\ref{lem:ground-fourth-order} proves strict concavity near $\alpha=0$ by a fourth-order energy expansion, but for general $\alpha>0$ both the authors and LLMs (as of 14/10/2026) were unsuccessful in solving this question. Lemma~\ref{lem:ground-strict-convexity} establishes the strict decrease of $\chi_0(\alpha)=m_0(\alpha)/\alpha$. 
 
     The conjecture is motivated by the Griffiths--Hurst--Sherman (GHS) inequality \cite[Theorem~1]{GriffithsHurstSherman1970}, which gives concavity of the magnetization in a positive field for classical Ising ferromagnets with pair interactions. Lebowitz gave an alternative proof \cite{LebowitzGHS1974}. For a finite set $\Lambda$, spins $\sigma_x\in\{-1,1\}$, pair couplings $J_{xy}\geq0$, and a uniform external field $H$, let $\braket{\cdot}_{\beta,H}$ denote the Gibbs expectation at inverse temperature $\beta>0$ for the energy
     \begin{align*}
@@ -480,7 +480,7 @@
     \end{align*}
     The analogous concavity property for the ground-state response of $\widetilde{h}(\alpha)$ remains open.
 
-    Figures~\ref{fig:phase-samples} and~\ref{fig:response-energy} provide numerical evidence for the conjecture computed in the number basis $\ket{0},\ldots,\ket{20}$ \comment{to be checked on the last version}.
+    Figures~\ref{fig:phase-samples} and~\ref{fig:response-energy} provide numerical evidence for the conjecture computed in the number basis \unchecked{$\ket{0},\ldots,\ket{20}$}.
 
     \begin{figure}[H]
         \centering
@@ -489,7 +489,7 @@
             \centering
             \includegraphics[width=\linewidth]{../NUMERICS/figures/phase_samples\figurethemesuffix.pdf}
             \captionsetup{justification=raggedright}
-            \caption{Crosses $1$--$6$ mark $\mu=1/2$ and $1/U=0.025,0.10,0.16,0.175,0.25,0.325$, respectively.}
+            \caption{Crosses $1$--$6$ mark $\mu=1/2$ and $J\in \sett{0.025,0.10,0.16,0.175,0.25,0.325}$.}
             \label{fig:phase-samples}
         \end{minipage}\hfill
         \begin{minipage}[t]{0.49\linewidth}

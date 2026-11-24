@@ -1,11 +1,11 @@
-"""Unit-hopping mean-field model V(n)=U/2*n*(n-1-2*mu), x=1/U."""
+"""Unit-interaction mean-field model with hopping x=J and chemical potential mu."""
 
 import numpy as np
 from tqdm.auto import tqdm
 
 import state_cache
 from settings import (
-    ALPHA_MAX, DENSITY_LEVELS, density_levels,
+    ALPHA_MAX, DENSITY_LEVELS, atomic_detuning, critical_hopping, density_levels,
     HORIZONTAL_XMAX, MUMIN, MUMAX, SAMPLE_MU, SAMPLE_X, XMAX,
 )
 
@@ -31,15 +31,16 @@ def _cutoff(cutoff, accuracy):
     return cutoff
 
 
-def V(n, U, mu):
-    """On-site potential V(n); U and mu broadcast with the occupation n."""
-    return 0.5 * np.asarray(U) * np.asarray(n) * (np.asarray(n) - 1 - 2 * np.asarray(mu))
+def V(n, J, mu):
+    """On-site potential V(n); J and mu broadcast with the occupation n."""
+    n = np.asarray(n)
+    return 0.5 * n * (n - 1) - atomic_detuning(J, mu) * n
 
 
 def ground_state(x, mu, alpha, cutoff=None, *, accuracy, progress=False):
     """Lowest unscaled eigenvalue and number-basis vector for h(alpha).
 
-    h(alpha)=V(N)-alpha*(a+a*). Inputs broadcast; the vector's last axis
+    h(alpha)=V(N)-J*alpha*(a+a*). Inputs broadcast; the vector's last axis
     corresponds to occupations 0,...,cutoff. At alpha=0, an atomic degeneracy
     does not select a unique ground vector.
     """
@@ -56,13 +57,12 @@ def ground_state(x, mu, alpha, cutoff=None, *, accuracy, progress=False):
     for start in tqdm(starts, disable=not progress, desc="Source response", unit="batch"):
         stop = min(start + batch_size, x.size)
         matrix = np.zeros((stop-start, cutoff+1, cutoff+1))
-        matrix[:, n, n] = V(n, 1., mu[start:stop, None])
+        matrix[:, n, n] = V(n, x[start:stop, None], mu[start:stop, None])
         off_diagonal = -x[start:stop, None] * alpha[start:stop, None] * np.sqrt(n[1:])
         matrix[:, j, j + 1] = off_diagonal
         matrix[:, j + 1, j] = off_diagonal
         eigenvalues, eigenvectors = np.linalg.eigh(matrix)
-        # The matrix is x*h(alpha); return the original unscaled energy.
-        energies[start:stop] = eigenvalues[:, 0] / x[start:stop]
+        energies[start:stop] = eigenvalues[:, 0]
         # Perron ground states have a nonnegative representative, including
         # canonical number states returned by eigh at zero source.
         vector = np.abs(eigenvectors[:, :, 0])
@@ -78,18 +78,19 @@ def _observables(vector):
 
 
 def response(x, mu, alpha, cutoff=None, *, accuracy, progress=False):
-    """Return m=<a>, rho=<N>, and e0(alpha)=alpha**2+lambda_min(h(alpha))."""
+    """Return m=<a>, rho=<N>, and e0(alpha)=J*alpha**2+lambda_min(h(alpha))."""
     cutoff = _cutoff(cutoff, accuracy)
     energy, vector = ground_state(x, mu, alpha, cutoff, accuracy=accuracy, progress=progress)
     m, rho = _observables(vector)
-    return m, rho, np.asarray(alpha, dtype=float) ** 2 + energy
+    return m, rho, np.asarray(x) * np.asarray(alpha, dtype=float) ** 2 + energy
 
 
 def zero_source_susceptibility(x, mu):
     """Return chi(0)=m'(0), or +infinity at an atomic degeneracy."""
     shape, (x, mu) = _inputs(x, mu)
-    n = np.maximum(0, np.ceil(mu)).astype(int)
-    plus, minus = n - mu, mu - n + 1
+    delta = atomic_detuning(x, mu)
+    n = np.maximum(0, np.ceil(delta)).astype(int)
+    plus, minus = n - delta, delta - (n - 1)
     with np.errstate(divide="ignore", invalid="ignore"):
         chi = x * (n + 1) / plus
         occupied = n > 0
@@ -123,13 +124,13 @@ def equilibrium(x, mu, cutoff=None, *, accuracy, progress=False, return_state=Fa
     """
     cutoff = _cutoff(cutoff, accuracy)
     shape, (x, mu) = _inputs(x, mu)
-    n = np.maximum(0, np.ceil(mu)).astype(int)
+    n = np.maximum(0, np.ceil(atomic_detuning(x, mu))).astype(int)
     if np.any(n >= cutoff):
         raise ValueError("Increase cutoff: the zero-source occupation is too high.")
     chi = zero_source_susceptibility(x, mu)
     alpha = np.zeros(x.size)
     rho = n.astype(float)
-    energy = V(n, 1 / x, mu)
+    energy = V(n, x, mu)
     if return_state:
         vector = np.zeros((x.size, cutoff + 1))
         vector[np.arange(x.size), n] = 1.
@@ -157,7 +158,7 @@ def equilibrium(x, mu, cutoff=None, *, accuracy, progress=False, return_state=Fa
             linear_energy, final_vector = ground_state(xx, mm, alpha[take], cutoff,
                                                        accuracy=accuracy)
             _, rho[take] = _observables(final_vector)
-            energy[take] = alpha[take]**2 + linear_energy
+            energy[take] = xx * alpha[take]**2 + linear_energy
             if return_state:
                 vector[take] = final_vector
     result = alpha.reshape(shape), rho.reshape(shape), energy.reshape(shape)
@@ -165,13 +166,13 @@ def equilibrium(x, mu, cutoff=None, *, accuracy, progress=False, return_state=Fa
 
 
 def boundary(n, *, accuracy):
-    """Closed analytic n-th Mott boundary in coordinates (1/U, mu)."""
+    """Closed analytic n-th Mott boundary in coordinates (J, mu)."""
     if isinstance(n, bool) or not isinstance(n, (int, np.integer)) or n < 1:
         raise ValueError("n must be a positive integer.")
     t = np.linspace(0, np.pi, accuracy.boundary_points)
     r = np.cos(t)
     x = np.sin(t)**2 / (2*n + 1 + np.sqrt(4*n*(n+1) + r*r))
-    return x, n - .5 - x/2 + r/2
+    return x, n - .5 + x/2 + r/2
 
 
 def density_contours(xmax=XMAX, cutoff=None, *, accuracy, progress=False, cache_dir=None):
@@ -215,7 +216,7 @@ def _density_contours(xmax=XMAX, cutoff=None, *, accuracy, progress=False):
     for level in density_levels(xmax, MUMAX):
         if float(level).is_integer():
             tip = 1 / (2*level + 1 + 2*np.sqrt(level*(level+1)))
-            endpoint = (tip, np.sqrt(level*(level+1)) - 1)
+            endpoint = (tip, level - .5 + tip/2)
         else:
             endpoint = (0., np.floor(level))
         if xmax <= endpoint[0]:
@@ -323,7 +324,9 @@ def _contour_edge_density(x, mu, cutoff, accuracy, progress):
     """Edge density, including its fixed-mu right limit at x=0."""
     x = np.asarray(x)
     occupation = max(0, np.ceil(mu))
-    limit = mu + .5 if mu >= 0 and mu == np.floor(mu) else occupation
+    # At integer mu=k>=0 the first-order energy for weight p at k+1
+    # is J*(k-k*p+(k+1)*p**2). Its minimizer selects this edge limit.
+    limit = mu + mu/(2*(mu+1)) if mu >= 0 and mu == np.floor(mu) else occupation
     rho = np.full(x.shape, limit, dtype=float)
     positive = x > 0
     if np.any(positive):
@@ -336,7 +339,7 @@ def phase_data(*, accuracy, progress=False, cache_dir=None, include_responses=Fa
 
     Pass a cache directory to persist keyed, validated runs; None is uncached.
     Adding responses to a saved run reuses its equilibrium states. All returned
-    energies are unshifted reduced energies alpha**2+lambda_min(h(alpha)).
+    energies are reduced energies J*alpha**2+lambda_min(h(alpha)).
     """
     rows, columns = accuracy.phase_grid
     x_edges = np.linspace(0, XMAX, columns + 1)
@@ -385,8 +388,9 @@ def _phase_responses(x, mu, alpha_max, *, accuracy, progress):
         values, _, energies = response(x.ravel()[cell], mu.ravel()[cell], alpha[source],
                                       accuracy=accuracy)
         m.ravel()[start:stop], energy.ravel()[start:stop] = values, energies
-    degenerate = (mu >= 0) & (mu == np.floor(mu))
-    m[..., 0][degenerate] = np.sqrt(mu[degenerate] + 1) / 2
+    delta = atomic_detuning(x, mu)
+    degenerate = (delta >= 0) & (delta == np.floor(delta))
+    m[..., 0][degenerate] = np.sqrt(delta[degenerate] + 1) / 2
     return {"source_alpha": alpha, "source_m": m, "source_energy": energy}
 
 
@@ -429,7 +433,7 @@ def _horizontal_data(*, accuracy, progress=False):
     """Equilibrium observables at mu=1/2, with exact x=0 limiting values."""
     if SAMPLE_MU != 0.5:
         raise ValueError("The horizontal plot uses the x=0 limits at SAMPLE_MU=0.5.")
-    critical = 1 / float(zero_source_susceptibility(1., SAMPLE_MU))
+    critical = critical_hopping(SAMPLE_MU, 1)
     # Resolve the continuous onset of the order parameter.
     offsets = np.geomspace(accuracy.onset_offset, min(.08, critical*.4),
                            accuracy.onset_points)
@@ -443,7 +447,7 @@ def _horizontal_data(*, accuracy, progress=False):
         "x": x, "alpha0": np.r_[0., alpha0],
         "rho0": np.r_[1., rho0],
         "condensate_fraction": np.r_[0., fraction],
-        # In MI, e0/U=x*e0=-1/2, including the x=0 limit.
-        "energy_over_U": np.r_[-.5, x[1:] * energy],
+        # In the first Mott lobe the energy is J-mu.
+        "energy": np.r_[-.5, energy],
         "critical": critical,
     }

@@ -10,9 +10,10 @@ from matplotlib import patheffects
 from matplotlib.collections import LineCollection
 from matplotlib.colors import ListedColormap, to_rgb
 from matplotlib.lines import Line2D
+from matplotlib.ticker import MaxNLocator
 
 from settings import (
-    ALPHA_MAX, HORIZONTAL_XMAX,
+    ALPHA_MAX, HORIZONTAL_XMAX, critical_hopping,
     MUMIN, MUMAX, SAMPLE_MU, SAMPLE_X, XMAX,
 )
 
@@ -177,7 +178,7 @@ def phase_figure(field=None, contours=(), condensate=False, samples=False, *, bo
     ax.tick_params(length=4, width=0.65)
     ax.text(-37 / 445, 0.52, r"$\mu$", transform=ax.transAxes,
             fontsize=14, ha="center", va="center")
-    ax.text(1 + 18 / 445, 0, r"$\dfrac{1}{U}$", transform=ax.transAxes,
+    ax.text(1 + 18 / 445, 0, r"$J$", transform=ax.transAxes,
             fontsize=14, ha="center", va="center")
 
     if not condensate and not samples and not density:
@@ -201,7 +202,7 @@ def phase_figure(field=None, contours=(), condensate=False, samples=False, *, bo
         if lower >= upper:
             continue
         label_mu = (lower+upper)/2
-        lobe_width = (occupation-label_mu)*(label_mu-occupation+1)/(label_mu+1)
+        lobe_width = critical_hopping(label_mu, occupation)
         label_x = .35*min(XMAX, lobe_width)
         mi_ink = "white" if density and image.norm(occupation) > .5 else "black"
         ax.annotate("MI", (label_x, label_mu), (0, 7), textcoords="offset points",
@@ -210,11 +211,12 @@ def phase_figure(field=None, contours=(), condensate=False, samples=False, *, bo
                     textcoords="offset points", ha="center", fontsize=11,
                     color=mi_ink, clip_on=True)
     vacuum_x = np.array([0, XMAX])
-    ax.plot(vacuum_x, -vacuum_x, color="black", linewidth=0.9)
-    ax.fill_between(vacuum_x, MUMIN, -vacuum_x, facecolor=vacuum_colour, edgecolor="none")
+    ax.plot(vacuum_x, [0, 0], color="black", linewidth=0.9)
+    if MUMIN < 0:
+        ax.fill_between(vacuum_x, MUMIN, 0, facecolor=vacuum_colour, edgecolor="none")
     vacuum = r"Vacuum ($\rho_0=0$)" if condensate or density else r"Vacuum ($n=0$)"
     vacuum_label_x = .415*XMAX
-    vacuum_top = min(MUMAX, -vacuum_label_x)
+    vacuum_top = min(MUMAX, 0)
     if MUMIN < vacuum_top:
         ax.text(vacuum_label_x, (MUMIN+vacuum_top)/2, vacuum, ha="center", clip_on=True)
 
@@ -228,8 +230,7 @@ def phase_figure(field=None, contours=(), condensate=False, samples=False, *, bo
         if len(levels) >= 2 and MUMIN < np.mean(levels) < MUMAX:
             sf_mu = float(np.mean(levels))
     n = ceil(sf_mu)
-    threshold = -sf_mu if sf_mu < 0 else (n-sf_mu)*(sf_mu-n+1)/(sf_mu+1)
-    if sf_x > threshold:
+    if sf_mu > 0 and sf_x > critical_hopping(sf_mu, n):
         ax.text(sf_x, sf_mu, "SF", fontsize=17 if samples or condensate or density else 11,
                 fontweight="bold", ha="center", clip_on=True)
 
@@ -305,23 +306,26 @@ def response_figure(data):
     def response_y(value):
         return 0.4 + 0.4 * np.asarray(value)
 
-    energy_scale = (response_y(m[0, -1]) - 19 / 445) / (shifted[0, -1] + 0.3)
+    low, high = min(shifted.min(), minimum.min()), shifted.max()
+    energy_scale = .30 / (high - low)
 
     def energy_y(value):
-        return 5 / 445 + energy_scale * (np.asarray(value) + 0.3)
+        return .035 + energy_scale * (np.asarray(value) - low)
 
     label_x = 0.1934111657303371
     ax.text(label_x, response_y(0.75), r"$m_0(\alpha)$", ha="center", fontsize=16)
-    energy_label = ax.text(label_x, energy_y(0.5), r"$\widetilde{E}_0(\alpha)-\widetilde{E}_0(0)$",
+    energy_label = ax.text(label_x, energy_y(low + .75 * (high - low)), r"$\widetilde{E}_0(\alpha)-\widetilde{E}_0(0)$",
                            ha="center", fontsize=15)
     fig.canvas.draw()
     label_box = energy_label.get_window_extent().expanded(1.06, 1.35)
     label_box = label_box.transformed(ax.transData.inverted())
 
     ticks = np.array([0, 0.5, 1, 1.5])
-    positions = np.r_[energy_y(ticks), response_y(ticks)]
+    energy_ticks = MaxNLocator(nbins=4).tick_values(low, high)
+    energy_ticks = energy_ticks[(energy_ticks >= low) & (energy_ticks <= high)]
+    positions = np.r_[energy_y(energy_ticks), response_y(ticks)]
     order = np.argsort(positions)
-    labels = np.tile([f"{value:g}" for value in ticks], 2)
+    labels = np.array([f"{value:g}" for value in np.r_[energy_ticks, ticks]])
     ax.set_yticks(positions[order], labels[order])
     xticks = np.linspace(0, ALPHA_MAX, 7)
     ax.set_xticks(xticks, [f"{value:g}" for value in xticks])
@@ -357,7 +361,7 @@ def response_figure(data):
 
 
 def horizontal_figure(data):
-    """Order parameter, condensate fraction, density, and energy divided by U."""
+    """Order parameter, condensate fraction, density, and ground energy."""
     x, critical = data["x"], data["critical"]
     fig = plt.figure(figsize=(625 / 72, 550 / 72))
     ax = fig.add_axes([65 / 625, 215 / 550, 445 / 625, 300 / 550])
@@ -373,10 +377,10 @@ def horizontal_figure(data):
         ax.annotate(label, (label_x, np.interp(label_x, x, data[name])),
                     (0, offset), textcoords="offset points", color=colour,
                     fontsize=14, ha="center")
-    energy_ax.plot(x, data["energy_over_U"], color=colours[3], linewidth=1.7)
+    energy_ax.plot(x, data["energy"], color=colours[3], linewidth=1.7)
     energy_ax.set_yscale("linear")
-    energy_ax.set_ylim(1.2 * np.min(data["energy_over_U"]), 0)
-    energy_ax.annotate(r"$\widetilde{E}_0(\alpha_0)/U$", (.8, np.interp(.8, x, data["energy_over_U"])),
+    energy_ax.set_ylim(1.2 * np.min(data["energy"]), 0)
+    energy_ax.annotate(r"$\widetilde{E}_0(\alpha_0)$", (.8, np.interp(.8, x, data["energy"])),
                        (0, 12), textcoords="offset points", color=colours[3],
                        fontsize=14, ha="center")
     ax.set(xlim=(0, HORIZONTAL_XMAX), ylim=(0, 1.10*max(
@@ -393,7 +397,7 @@ def horizontal_figure(data):
             transform=ax.get_xaxis_transform(), fontsize=12,
             fontweight="bold", ha="center", va="top")
     energy_ax.set_xticks(np.arange(0, HORIZONTAL_XMAX+.01, .5))
-    energy_ax.set_xlabel(r"$1/U$", fontsize=15)
+    energy_ax.set_xlabel(r"$J$", fontsize=15)
     ax.text(.96, .95, r"$\mu=1/2$", transform=ax.transAxes, fontsize=14,
             ha="right", va="top")
     return fig

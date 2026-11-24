@@ -17,10 +17,10 @@ import zipfile
 
 import numpy as np
 
-from settings import ALPHA_MAX, run_metadata
+from settings import ALPHA_MAX, atomic_detuning, run_metadata
 
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 DEFAULT_CACHE_DIR = Path(__file__).resolve().parent / "solved-ground-states"
 _CHUNK = 262144
 
@@ -70,8 +70,8 @@ def response_metadata(metadata, alpha0):
     return {**metadata, "source_response": {
         "alpha_min": 0., "alpha_max": max(ALPHA_MAX, 1.15 * float(np.max(alpha0))),
         "points": metadata["parameters"]["viewer_source_points"],
-        "energy": "unshifted e0(alpha)=alpha^2+lambda_min(h(alpha))",
-        "zero_source": "right limit m(0+)=sqrt(mu+1)/2 at nonnegative integer mu; zero otherwise",
+        "energy": "unshifted e0(alpha)=J*alpha^2+lambda_min(h(alpha))",
+        "zero_source": "right limit m(0+)=sqrt(k+1)/2 at mu=J+k for nonnegative integer k; zero otherwise",
     }}
 
 
@@ -266,15 +266,16 @@ def _validate(data, metadata, kind):
                  f"Invalid shape or dtype for {name}.")
         if name != "condensate_fraction":
             _finite(value, nonnegative=name in ("psi", "alpha0", "rho0", "m0", "source_alpha", "source_m"))
+    delta = atomic_detuning(x, mu)
     if kind == "responses":
         source = metadata["source_response"]
         np.testing.assert_array_equal(data["source_alpha"],
                                       np.linspace(source["alpha_min"], source["alpha_max"], points))
-        degenerate = (mu >= 0) & (mu == np.floor(mu))
-        endpoint = np.where(degenerate, np.sqrt(np.maximum(mu + 1, 0)) / 2, 0.)
+        degenerate = (delta >= 0) & (delta == np.floor(delta))
+        endpoint = np.where(degenerate, np.sqrt(np.maximum(delta + 1, 0)) / 2, 0.)
         np.testing.assert_allclose(data["source_m"][..., 0], endpoint, atol=1e-12, rtol=1e-12)
-        occupation = np.maximum(0, np.ceil(mu))
-        atomic_energy = occupation * (occupation - 1 - 2 * mu) / (2 * x)
+        occupation = np.maximum(0, np.ceil(delta))
+        atomic_energy = occupation * ((occupation - 1)/2 - delta)
         np.testing.assert_allclose(data["source_energy"][..., 0], atomic_energy,
                                    atol=1e-9, rtol=1e-10)
         return
@@ -291,12 +292,11 @@ def _validate(data, metadata, kind):
     alpha = data["alpha0"]
     tolerance = max(2e-9, 32 * metadata["parameters"]["tolerance"])
     np.testing.assert_allclose(m, alpha, atol=tolerance, rtol=tolerance)
-    onsite = n * (n - 1 - 2 * mu[..., None]) / (2 * x[..., None])
-    energy = np.sum(onsite * probability, axis=-1) - 2 * alpha * m + alpha**2
+    onsite = n * ((n - 1)/2 - delta[..., None])
+    energy = np.sum(onsite * probability, axis=-1) + x * (alpha**2 - 2 * alpha * m)
     np.testing.assert_allclose(data["energy"], energy, atol=2e-9, rtol=2e-10)
-    # A scaled tridiagonal residual checks the state without diagonalizing.
-    residual = (x[..., None] * onsite -
-                (x * (data["energy"] - alpha**2))[..., None]) * psi
+    # A tridiagonal residual checks the state without diagonalizing.
+    residual = (onsite - (data["energy"] - x * alpha**2)[..., None]) * psi
     coupling = (x * alpha)[..., None] * np.sqrt(n[1:])
     residual[..., :-1] -= coupling * psi[..., 1:]
     residual[..., 1:] -= coupling * psi[..., :-1]
@@ -309,7 +309,7 @@ def _validate(data, metadata, kind):
     np.testing.assert_allclose(fraction, alpha[~vacuum]**2 / rho[~vacuum], atol=2e-11, rtol=2e-11)
     zero = alpha == 0
     if np.any(zero):
-        occupation = np.maximum(0, np.ceil(mu[zero])).astype(int)
+        occupation = np.maximum(0, np.ceil(delta[zero])).astype(int)
         canonical = np.zeros((occupation.size, cutoff + 1))
         canonical[np.arange(occupation.size), occupation] = 1.
         np.testing.assert_array_equal(psi[zero], canonical)
@@ -331,7 +331,7 @@ def _validate_auxiliary(data, metadata, kind):
                  "Invalid horizontal grid.")
         shape = data["x"].shape
         expected = {name: shape for name in (
-            "x", "alpha0", "rho0", "condensate_fraction", "energy_over_U")}
+            "x", "alpha0", "rho0", "condensate_fraction", "energy")}
         expected["critical"] = ()
     else:
         raise ValueError("Unknown auxiliary dataset.")
@@ -366,7 +366,7 @@ def _validate_auxiliary(data, metadata, kind):
         _require(data["x"][0] == 0 and np.all(np.diff(data["x"]) > 0),
                  "Invalid horizontal grid.")
         np.testing.assert_allclose([data["alpha0"][0], data["rho0"][0],
-                                    data["condensate_fraction"][0], data["energy_over_U"][0]],
+                                    data["condensate_fraction"][0], data["energy"][0]],
                                    [0., 1., 0., -.5], atol=1e-12)
         _require(np.all(data["rho0"] > 0) and np.all(data["alpha0"] >= 0),
                  "Invalid horizontal observables.")
