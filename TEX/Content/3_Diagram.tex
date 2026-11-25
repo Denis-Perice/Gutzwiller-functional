@@ -354,12 +354,8 @@
 \begin{proof}[Proof of Theorem~\ref{item:ground-critical-exponent}]\prooflabel{proof:ground-critical-exponent}{Theorem~\ref*{item:ground-critical-exponent}}
     Fix a phase-boundary point $(J_c,\mu_c)$ with $J_c>0$ and put $r\coloneq m_0'(0)-1$ near this point.
     The atomic ground state is simple there, and Lemma~\ref{lem:ground-fourth-order} gives continuity and strict positivity of $\widetilde{E}_0^{(4)}(0)$.
-    Near a positive-occupation lobe boundary, $n\coloneq\ceil{\mu_c}$ stays equal to $n_0$. By \eqref{eq:ground-critical-difference} and \eqref{eq:lobes},
-    \begin{align}\label{eq:ground-critical-distance}
-        r&=J\left(\frac{n+1}{n-\mu+J}+\frac{n}{\mu-J-n+1}\right)-1\notag\\
-         &=\frac{(2n-\mu)(J-J_c(\mu))}{(n-\mu+J)(\mu-J-n+1)}.
-    \end{align}
-    Near the vacuum boundary $\mu_c=0$, only the first excited occupation contributes and $r=J/(J-\mu)-1=\mu/(J-\mu)$. In both cases $r>0$ is precisely the superfluid condition.
+    Near a positive-occupation lobe boundary, $n\coloneq\ceil{\mu_c}$ stays equal to $n_0$, so Lemma~\ref{lem:ground-zero-response} gives \eqref{eq:ground-critical-difference} for $r$. Near the vacuum boundary $\mu_c=0$, \eqref{eq:ground-zero-response} gives $r=\mu/(J-\mu)$. In both cases $r>0$ is precisely the superfluid condition.
+
     We shall prove the common superfluid-side asymptotic
     \begin{align}\label{eq:ground-critical-asymptotic}
         \alpha_0^2\asympsim{\substack{(J,\mu)\to(J_c,\mu_c)\\r>0}}
@@ -368,13 +364,12 @@
 
 \subProof{horizontal approach and transverse crossings.}
 
-    Fix $\mu=\mu_c\in(n-1,n)$ and write $J_c=J_c(\mu_c)$. At $r=0$, the first equality in \eqref{eq:ground-critical-distance} gives
+    Fix $\mu=\mu_c\in(n-1,n)$ and write $J_c=J_c(\mu_c)$. At $r=0$, the first equality in \eqref{eq:ground-critical-difference} gives
     \begin{align*}
-        (n-\mu_c+J_c)(\mu_c-J_c-n+1)
-        &=J_c\bigl((n+1)(\mu_c-J_c-n+1)+n(n-\mu_c+J_c)\bigr)\\
-        &=J_c(1+\mu_c-J_c).
+        (n-\mu_c+J_c)(\mu_c-J_c-n+1)=J_c(1+\mu_c-J_c).
     \end{align*}
-    Substitution in \eqref{eq:ground-critical-distance} and \eqref{eq:ground-critical-asymptotic} gives
+
+    Substitution in \eqref{eq:ground-critical-difference} and \eqref{eq:ground-critical-asymptotic} gives
     \begin{align*}
         \alpha_0\asympsim{J\downarrow J_c}
         \left(\frac{12(2n-\mu_c)}
@@ -383,7 +378,7 @@
     \end{align*}
 
     Finally, let $t\mapsto(J(t),\mu(t))$ be a $C^1$ path through $(J_c,\mu_c)$ at $t=0$.
-    At a lobe boundary, \eqref{eq:ground-critical-distance} writes $r$ as a smooth positive factor times $J-J_c(\mu)$. At the vacuum boundary, $r=\mu/(J-\mu)$ is a smooth positive factor times $\mu$. Thus a crossing with nonzero normal velocity has $\frac{\mathrm d}{\mathrm dt}r(J(t),\mu(t))|_{t=0}\ne0$. Orienting the path toward the superfluid side, $r(J(t),\mu(t))/t$ has a strictly positive limit as $t\downarrow0$. Equation~\eqref{eq:ground-critical-asymptotic} then gives the exponent $1/2$.
+    At a lobe boundary, \eqref{eq:ground-critical-difference} writes $r$ as a smooth positive factor times $J-J_c(\mu)$. At the vacuum boundary, $r=\mu/(J-\mu)$ is a smooth positive factor times $\mu$. Thus a crossing with nonzero normal velocity has $\frac{\mathrm d}{\mathrm dt}r(J(t),\mu(t))|_{t=0}\ne0$. Orienting the path toward the superfluid side, $r(J(t),\mu(t))/t$ has a strictly positive limit as $t\downarrow0$. Equation~\eqref{eq:ground-critical-asymptotic} then gives the exponent $1/2$.
 
 \subProof{vanishing order parameter and uniform expansion.}
 

@@ -201,11 +201,10 @@
             &m_0(\alpha) \asympeq{\alpha\to0}\frac{\sqrt{n_0+1}}2+\mathcal O(\alpha),\label{eq:ground-degenerate-response}\\
             &\widetilde{E}_0(\alpha) \asympeq{\alpha\to0} V(n_0)-J\sqrt{n_0+1}\,\alpha+\mathcal O(\alpha^2). \label{eq:ground-degenerate-expansion}
         \end{align}
-        In both base, if $\mu >0$, then
+        In both cases, if $\mu>0$, then
         \begin{align*}
-            &\chi_0(0) > 1 \iff J_c(\mu) > J,\\
-            &\chi_0(0) = 1 \iff J_c(\mu) = J,\\
-            &\chi_0(0) < 1 \iff J_c(\mu) < J.
+            \chi_0(0) > 1 \iff J > J_c(\mu),\qquad
+            \chi_0(0) = 1 \iff J = J_c(\mu).
         \end{align*}
     \end{lem}
 
@@ -276,9 +275,35 @@
         \asympeq{\alpha\to0}V(n_0) -J\sqrt{n_0+1}\,\alpha+\mathcal O(\alpha^2).
     \end{align*}
 
-\subProof{Phase criterion}
+\subProof{phase criterion.}\todo{}
 
+    If $0<\mu\leq n_0$, then \eqref{eq:bosons-number} gives $n_0-1<\mu-J<\mu\leq n_0$. So $\ceil{\mu} = n_0$ and with \eqref{eq:lobes},
+    \begin{align*}
+        J_c(\mu)=\mcL_{n_0}(\mu-n_0+1)
+        =\frac{(n_0-\mu)(\mu-n_0+1)}{2n_0-\mu},
+    \end{align*}
+    also at $\mu=n_0$, since $\mcL_{n_0}(1)=\mcL_{n_0}(0)=0$. \tofo{shorten step 3 from here. Write the equivalence directly in an align environment without introducing new notation}
+    Subtracting one from the coefficient of $\alpha$ in \eqref{eq:ground-zero-response} yields
+    \begin{align}\label{eq:ground-critical-difference}
+        \chi_0(0)-1
+        &=\frac{J(\mu-J+1)-(n_0+J-\mu)(\mu-J-n_0+1)}
+                {(n_0+J-\mu)(\mu-J-n_0+1)}\notag\\
+        &=\frac{J(2n_0-\mu)-(n_0-\mu)(\mu-n_0+1)}
+                {(n_0+J-\mu)(\mu-J-n_0+1)}\notag\\
+        &=\frac{(2n_0-\mu)(J-J_c(\mu))}
+                {(n_0+J-\mu)(\mu-J-n_0+1)}.
+    \end{align}
+    Both gaps and $2n_0-\mu$ are positive, so $\chi_0(0)-1$ has the sign of $J-J_c(\mu)$.
 
+    If $\mu>n_0$, then $\mu-J\leq n_0\leq\floor{\mu}$ by \eqref{eq:bosons-number}.
+    For noninteger $\mu$, \eqref{eq:lobes} gives
+    $J_c(\mu)<\mu-\floor{\mu}\leq J$. At integer $\mu$, it gives $J_c(\mu)=0<J$.
+    If $\mu-J\notin\mbN$, the particle contribution in \eqref{eq:ground-susceptibility-sum} gives
+    \begin{align*}
+        \chi_0(0)\geq\frac{J(n_0+1)}{n_0+J-\mu}>1,
+    \end{align*}
+    since $0<n_0+J-\mu<J$. If $\mu-J\in\mbN$, \eqref{eq:ground-degenerate-response} gives
+    $\chi_0(0)=+\infty$. Thus both strict inequalities hold throughout this case.
 \end{proof}
 
 \begin{lem}[Fourth-order response at $\alpha=0$]\label{lem:ground-fourth-order}
@@ -651,13 +676,9 @@
 \end{lem}
 
 \begin{proof}
-    By \eqref{eq:ground-coercivity} and the continuity established in Proposition~\ref{item:ground-linear-regularity}, $\widetilde{E}_0$ attains a global minimum on $[0,\infty)$. Equation~\eqref{eq:ground-ratio-decrease} shows that $m_0(\alpha)/\alpha$ has strictly negative derivative. In the non-degenerate case, \eqref{eq:ground-zero-expansion} gives
-    \begin{align*}
-        \frac{m_0(\alpha)}{\alpha}\cvgto_{\alpha\to0}m_0'(0).
-    \end{align*}
-    If $m_0'(0)\leq1$, \eqref{eq:ground-ratio-decrease} implies $m_0(\alpha)/\alpha<m_0'(0)\leq1$ for every $\alpha>0$. This includes the equality case $m_0'(0)=1$. By \eqref{eq:ground-hellmann-feynman}, $\widetilde{E}_0$ is strictly increasing and its unique minimum is at zero.
+    By \eqref{eq:ground-coercivity} and the continuity established in Proposition~\ref{item:ground-linear-regularity}, $\widetilde{E}_0$ attains a global minimum on $[0,\infty)$. Equation~\eqref{eq:ground-ratio-decrease} shows that $m_0(\alpha)/\alpha$ has strictly negative derivative. By Lemma~\ref{lem:ground-zero-response}, its limit at zero is $\chi_0(0)$. If $\chi_0(0)\leq1$, it follows that $m_0(\alpha)/\alpha<1$ for every $\alpha>0$. By \eqref{eq:ground-hellmann-feynman}, $\widetilde{E}_0$ is strictly increasing and its unique minimum is at zero.
 
-    If $m_0'(0)>1$, \eqref{eq:ground-zero-expansion} and \eqref{eq:ground-hellmann-feynman} give $\widetilde{E}_0'(\alpha)<0$ for all sufficiently small $\alpha>0$. The same conclusion holds in the degenerate case, where \eqref{eq:ground-degenerate-response} gives $m_0(\alpha)/\alpha\cvgto_{\alpha\to0}\infty$. Every global minimizer is therefore positive and satisfies $m_0(\alpha_0)=\alpha_0$ by \eqref{eq:ground-hellmann-feynman}. Equation~\eqref{eq:ground-ratio-decrease} makes this positive fixed point unique and gives its strict crossing slope,
+    If $\chi_0(0)>1$, then $m_0(\alpha)/\alpha>1$ for all sufficiently small $\alpha>0$, and \eqref{eq:ground-hellmann-feynman} gives $\widetilde{E}_0'(\alpha)<0$ there. Every global minimizer is therefore positive and satisfies $m_0(\alpha_0)=\alpha_0$ by \eqref{eq:ground-hellmann-feynman}. Equation~\eqref{eq:ground-ratio-decrease} makes this positive fixed point unique and gives its strict crossing slope,
     \begin{align*}
         m_0'(\alpha_0)-1
         =\alpha_0\left.\frac{\mathrm{d}}{\mathrm{d}\alpha}
@@ -683,19 +704,10 @@
 
 \subProof{proof of Theorem~\ref{item:ground-phase-transition}.}
 
-    We prove the phase criterion here. For the occupation bound, see \proofref{proof:ground-occupation}.
-
-    If $\mu<J$, \eqref{eq:ground-zero-response} gives $m_0'(0)=J/(J-\mu)\leq1$ precisely when $\mu\leq0$. In this Mott regime the minimizing state is the vacuum $\ket0$. If $\mu-J\in\mbN$, Lemma~\ref{lem:ground-phase-criterion} gives $\alpha_0>0$.
-
-    Suppose $\mu>J$ and $\mu-J\notin\mbN$. If $m_0'(0)\leq1$, the particle contribution $J(n_0+1)/(n_0+J-\mu)$ in \eqref{eq:ground-susceptibility-sum} is at most one, which gives $\mu\leq n_0-Jn_0<n_0$. Moreover, $\mu>n_0-1$ since $\mu-J>n_0-1$. On this interval \eqref{eq:ground-zero-response} gives
-    \begin{align}\label{eq:ground-critical-difference}
-        m_0'(0)-1
-        &=\frac{J(\mu-J+1)-(n_0+J-\mu)(\mu-J-n_0+1)}
-                {(n_0+J-\mu)(\mu-J-n_0+1)}\notag\\
-        &=\frac{J(2n_0-\mu)-(n_0-\mu)(\mu-n_0+1)}
-                {(n_0+J-\mu)(\mu-J-n_0+1)}.
-    \end{align}
-    Thus $m_0'(0)\leq1$ implies $J\leq J_c(\mu)$ by \eqref{eq:lobes}. Conversely, for $n-1<\mu<n$, $n\geq1$, \eqref{eq:lobes} gives $J_c(\mu)<\mu-n+1$. Hence $J\leq J_c(\mu)$ implies $n-1<\mu-J<n$, so $n_0=n$ and \eqref{eq:ground-critical-difference} gives $m_0'(0)\leq1$. At positive integer $\mu$ the necessary condition $n_0-1<\mu<n_0$ excludes a non-vacuum Mott state, in agreement with $J_c(\mu)=0$. This proves the stated phase boundary and the positivity properties follow from the uniqueness argument.
+    By Lemmas~\ref{lem:ground-zero-response} and~\ref{lem:ground-phase-criterion}, for $\mu>0$ we have
+    $\alpha_0>0$ exactly when $\chi_0(0)>1$, equivalently $J>J_c(\mu)$.
+    For $\mu\leq0$, \eqref{eq:ground-zero-response} gives $\chi_0(0)=J/(J-\mu)\leq1$ and $n_0=0$, so the minimizer is the vacuum.
+    The ground states in the Mott and superfluid cases were identified in the proof of Theorem~\ref{item:ground-uniqueness}. For the occupation bound, see \proofref{proof:ground-occupation}.
 
 \subProof{proof of Theorem~\ref{item:ground-iterations}.}
 
