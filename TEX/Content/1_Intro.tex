@@ -327,35 +327,31 @@
     \thmit{
     \item\label{item:model-coherent-limit} \textbf{Coherent state limit.} Let $\rho>0$. Then
         \begin{align*}
-            \prth{\varphi_0,\ \alpha_0,\ \rho_0,\ \frac{\alpha_0^2}{\rho_0}} \cvgto_{\substack{J\to\infty\\ \mu=\rho}} \left(\varphi_{coh}(\sqrt{\rho}), \sqrt{\rho}, \rho, 1\right).
+            \prth{\varphi_0,\ \alpha_0,\ \rho_0,\ \frac{\alpha_0^2}{\rho_0}} \cvgto_{\substack{J\to\infty\\ \mu=\rho}} \left(\varphi_{coh}(\sqrt{\rho}),\ \sqrt{\rho},\ \rho,\ 1\right).
         \end{align*}
     \item\label{item:model-boundary-limit} \textbf{Limit at the Mott boundary.}
-        Fix the detuning $s\coloneq\mu-J$ and let $J_*(s)$ be the hopping at the boundary on this line, with
+        Consider a path $t\mapsto(J,\ \mu)$ with $\mu>0$ and $J>J_c(\mu)$ such that
+        $\mu\to\mu_*\geq0$ and $J-J_c(\mu)\to0$ as $t\to0$.
+        If $\mu_*\notin\mbN$, then
         \begin{align*}
-            J_*(s)\coloneq
-            \begin{cases}
-                -s,&s<0,\\
-                (n_0-s)(s-n_0+1)/(s+1),&s>0,\ s\notin\mbN,\\
-                0,&s\in\mbN.
-            \end{cases}
+            \prth{\varphi_0,\ \alpha_0,\ \rho_0,\ \frac{\alpha_0^2}{\rho_0}}
+            \cvgto_{t\to0}\prth{\ket{\ceil{\mu_*}},\ 0,\ \ceil{\mu_*},\ 0}.
         \end{align*}
-        Then
+        If $\mu_*=n\in\mbN$, take any subsequence along which $(\mu-n)/J\to\lambda$.
+        This ratio is bounded, and $p\coloneq(n+\lambda)/(2(n+1))\in[0,1]$. Along that subsequence,
         \begin{align*}
-            \prth{\varphi_0, \alpha_0, \rho_0, \frac{\alpha_0^2}{\rho_0}} \cvgto_{J\downarrow J_*(s)}
-            \begin{cases}
-                \left(\ket0,0,0,1\right),&s<0,\\[1mm]
-                \left(\ket{n_0},0,n_0,0\right),&s>0,\ s\notin\mbN,\\[1mm]
-                \left(\dfrac{\ket{n_0}+\ket{n_0+1}}{\sqrt2},
-                  \dfrac{\sqrt{s+1}}2,s+\dfrac12, \dfrac{s+1}{4s + 2}\right),&s\in\mbN.
-            \end{cases}
+            &\varphi_0\cvgto_{t\to0}\sqrt{1-p}\ket n+\sqrt p\ket{n+1},\\
+            &\prth{\alpha_0,\ \rho_0,\ \frac{\alpha_0^2}{\rho_0}}
+            \cvgto_{t\to0}\prth{\sqrt{(n+1)p(1-p)},\ n+p,\ \frac{(n+1)p(1-p)}{n+p}}.
         \end{align*}
+        For $n=0$, the limiting fraction is $1-p$, including at $p=0$.
     \item\label{item:model-low-density-limit} \textbf{Low density limit.}
-        Fix $J>0$. Then
+        If $J\to J_*>0$, then
         \begin{align*}
-            \left(\varphi_0,\alpha_0,\rho_0,\frac{\alpha_0^2}{\rho_0}\right)\xrightarrow[\mu\downarrow0]{}\bigl(\lvert0\rangle,0,0,1\bigr).
+            \left(\varphi_0,\ \alpha_0,\ \rho_0,\ \frac{\alpha_0^2}{\rho_0}\right)\xrightarrow[\mu\downarrow0]{}\bigl(\lvert0\rangle,\ 0,\ 0,\ 1\bigr).
         \end{align*}
     \item\label{item:model-large-density-limit} \textbf{Large density limit.}
-        Along every path such that \(\mu\to+\infty\),
+        Along every path with $\mu>0$, $J>J_c(\mu)$ and $\mu\to\infty$,
         \begin{align*}
             \rho_0\asympsim{\mu\to\infty}\mu, \qquad
             \varphi_0\rightharpoonup0\quad\text{weakly in }\ell^2, \qquad
@@ -364,11 +360,12 @@
     }
     \end{proposition}
 
-    See \proofref{proof:model-coherent-limit}, \proofref{proof:model-boundary-limit}, \proofref{proof:model-low-density-limit} and \proofref{proof:model-large-density-limit}. Proposition~\ref{item:model-large-density-limit} identifies $J\mu\to\infty$ as the criterion for complete condensation. Eventual superfluidity alone is a weaker condition. Indeed, by \eqref{eq:lobes}, the Mott lobes lie at
-    \begin{align*}
-        J \asympeq{\mu\to\infty}\mathcal O\prth{\frac{1}{\mu}}.
-    \end{align*}
-    
+    See \proofref{proof:model-coherent-limit}, \proofref{proof:model-boundary-limit}, \proofref{proof:model-low-density-limit} and \proofref{proof:model-large-density-limit}. Proposition~\ref{item:model-large-density-limit} identifies $J\mu\to\infty$ as the criterion for complete condensation. Eventual superfluidity alone is a weaker condition: by \eqref{eq:lobes}, the tips of the Lobes are given by
+    \begin{align}\label{eq:model-lobe-tip}
+        \max_{\mu\ \in]n, n+1]}J_c(\mu)
+        =\bigl(\sqrt{n+2}-\sqrt{n+1}\bigr)^2
+        \asympsim{n\to\infty}\frac1{4n},\qquad n\in \mbN.
+    \end{align}    
     \begin{figure}[H]
         \centering
         \resizebox{12cm}{!}{%

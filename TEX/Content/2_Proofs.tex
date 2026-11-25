@@ -250,7 +250,7 @@
 
 \subProof{$\mu-J\in\mbN$.}
 
-    In the ground-state basis $(\ket{n_0},\ket{n_0+1})$ of $V(\mcN)$,
+    In the ground-state basis $(\ket{n_0},\ \ket{n_0+1})$ of $V(\mcN)$,
     \begin{align}\label{eq:ground-matrix}
         (\braket{k|-J\Phi|\ell})_{k,\ell\in\{n_0,n_0+1\}} = -J\sqrt{n_0+1}
         \begin{pmatrix}0&1\\1&0\end{pmatrix}.
@@ -282,7 +282,7 @@
         J_c(\mu)=\mcL_{n_0}(\mu-n_0+1)
         =\frac{(n_0-\mu)(\mu-n_0+1)}{2n_0-\mu},
     \end{align*}
-    also at $\mu=n_0$, since $\mcL_{n_0}(1)=\mcL_{n_0}(0)=0$. \tofo{shorten step 3 from here. Write the equivalence directly in an align environment without introducing new notation}
+    also at $\mu=n_0$, since $\mcL_{n_0}(1)=\mcL_{n_0}(0)=0$.
     Subtracting one from the coefficient of $\alpha$ in \eqref{eq:ground-zero-response} yields
     \begin{align}\label{eq:ground-critical-difference}
         \chi_0(0)-1
@@ -315,7 +315,7 @@
             -\frac{\widetilde{E}_0^{(4)}(0)}{12J}\alpha^3+\mathcal O(\alpha^5).
     \end{align}
     In particular, $m_0''(\alpha)<0$ for all sufficiently small $\alpha>0$ in the non-degenerate case.
-    The coefficients are real analytic on $\{(J,\mu):J>0,\ \mu-J\notin\mbN\}$. For every compact subset $K$ of this set, there exist $r_K,C_K>0$ such that the energy remainder and its first three $\alpha$-derivatives are bounded by $C_K|\alpha|^{6-j}$, $0\leq j\leq3$, uniformly for $(J,\mu)\in K$ and $|\alpha|<r_K$. The corresponding bounds for the response remainder are $C_K|\alpha|^{5-j}$, $0\leq j\leq2$.
+    The coefficients are real analytic on $\{(J,\ \mu):J>0,\ \mu-J\notin\mbN\}$. For every compact subset $K$ of this set, there exist $r_K,C_K>0$ such that the energy remainder and its first three $\alpha$-derivatives are bounded by $C_K|\alpha|^{6-j}$, $0\leq j\leq3$, uniformly for $(J,\ \mu)\in K$ and $|\alpha|<r_K$. The corresponding bounds for the response remainder are $C_K|\alpha|^{5-j}$, $0\leq j\leq2$.
 \end{lem}
 
 \begin{proof}
@@ -354,11 +354,11 @@
     \end{align*}
     The fourth derivative is positive, so $m_0''(\alpha)<0$ for all sufficiently small $\alpha>0$.
 
-    Near each $(J,\mu)$ with $J>0$ and $\mu-J\notin\mbN$, the atomic ground energy $V(n_0)$ remains isolated by \eqref{eq:ground-atomic-gaps}. The family
+    Near each $(J,\ \mu)$ with $J>0$ and $\mu-J\notin\mbN$, the atomic ground energy $V(n_0)$ remains isolated by \eqref{eq:ground-atomic-gaps}. The family
     \begin{align*}
         \widetilde h(\alpha)=\frac12\mcN^2-\left(\mu-J+\frac12\right)\mcN-J\alpha\Phi+J\alpha^2
     \end{align*}
-    is jointly analytic in $(J,\mu,\alpha)$ from the common graph domain $\mcD(\mcN^2)$ to $\ell^2$. The relative bounds \eqref{eq:ground-relative-number} and \eqref{eq:ground-relative-field} give a locally uniform Neumann expansion of the resolvent on a contour enclosing only $V(n_0)$. The corresponding rank-one Riesz projection and its eigenvalue are jointly analytic \cite[Chapter~VII, \S1.3, Theorem~1.7]{KatoPerturbation}. A finite cover of $K$ gives a common complex $\alpha$-disc on which the ground energies are uniformly bounded. Cauchy's estimates on a smaller disc bound the Taylor tail starting at order six and its first three derivatives as claimed. Equation~\eqref{eq:ground-hellmann-feynman} gives the bounds for the response.
+    is jointly analytic in $(J,\ \mu,\ \alpha)$ from the common graph domain $\mcD(\mcN^2)$ to $\ell^2$. The relative bounds \eqref{eq:ground-relative-number} and \eqref{eq:ground-relative-field} give a locally uniform Neumann expansion of the resolvent on a contour enclosing only $V(n_0)$. The corresponding rank-one Riesz projection and its eigenvalue are jointly analytic \cite[Chapter~VII, \S1.3, Theorem~1.7]{KatoPerturbation}. A finite cover of $K$ gives a common complex $\alpha$-disc on which the ground energies are uniformly bounded. Cauchy's estimates on a smaller disc bound the Taylor tail starting at order six and its first three derivatives as claimed. Equation~\eqref{eq:ground-hellmann-feynman} gives the bounds for the response.
 \end{proof}
 
 \subsection{Strict monotonicity of the susceptibility}\label{sec:ground-correlation}
@@ -474,7 +474,7 @@
     \end{align}
     where the squared norms are the quadratic form of $\mathbb K$. For the extension to $\mcD(S)$, use the total-occupation cutoffs
     $P_L\coloneq\mathds{1}_{\{S\leq L\}}$, $L\in\mbN$.
-    They have finite-dimensional range and $P_Lu\to u$ in $\prth{\mcD(S),\norm{(1+S)\bullet}_{\ell^2\otimes\ell^2}}$. All terms in \eqref{eq:ground-rotated-hamiltonian-zero}, viewed as quadratic forms, are continuous in this norm. In particular, the pair-transfer form obeys
+    They have finite-dimensional range and $P_Lu\to u$ in $\prth{\mcD(S),\ \norm{(1+S)\bullet}_{\ell^2\otimes\ell^2}}$. All terms in \eqref{eq:ground-rotated-hamiltonian-zero}, viewed as quadratic forms, are continuous in this norm. In particular, the pair-transfer form obeys
     \begin{align*}
         \abs{\scp{b^2u}{c^2u}}\leq\norm{Su}_{\ell^2\otimes\ell^2}^2.
     \end{align*}
@@ -517,8 +517,8 @@
 
     To obtain strictness, test $\mathbb K\Psi=0$ against a number vector whose coefficient in $\Psi$ vanishes. The resulting finite sum contains only nonpositive off-diagonal terms. Hence every coefficient joined to it by a strictly negative matrix element must vanish. The source and pair-transfer terms in \eqref{eq:ground-rotated-hamiltonian-zero} give the path
     \begin{align*}
-        (0,0)\longleftrightarrow(1,0)
-        \longleftrightarrow(2,0)\longleftrightarrow(0,2).
+        (0,\ 0)\longleftrightarrow(1,\ 0)
+        \longleftrightarrow(2,\ 0)\longleftrightarrow(0,\ 2).
     \end{align*}
     As $\Psi_{0,0}=\abs{\braket{0|\varphi}}^2>0$ and $J,\alpha>0$, this implies $\Psi_{0,2}>0$. The two nonnegative vectors $c^*\Psi$ and $c\Psi$ therefore have a common strictly positive coefficient at $e\coloneq\ket{0,1}_{b,c}$:
     \begin{align*}
@@ -574,7 +574,7 @@
     \end{align*}
     Both $\Phi$ and $W$ have relative bound zero with respect to $\mcN^2$
     by the creation and annihilation bounds in \eqref{eq:ground-relative-field}.
-    Near $(\alpha,0)$, $\alpha>0$, this common-domain family has a simple
+    Near $(\alpha,\ 0)$, $\alpha>0$, this common-domain family has a simple
     isolated ground eigenvalue by Proposition~\ref{item:ground-linear-positivity}.
     Its analytic eigenprojection therefore gives normalized local eigenvectors
     analytic with values in $\prth{\mcD(\mcN^2),\ \norm{(1+\mcN^2)\bullet}_{\ell^2}}$; see
@@ -642,7 +642,7 @@
         &\chi_{0,\parallel}(\alpha)\coloneq1-\frac1{2J}\partial_x^2\widehat{E}_0(\alpha,0)=m_0'(\alpha),\\
         &\chi_{0,\perp}(\alpha)\coloneq1-\frac1{2J}\partial_y^2\widehat{E}_0(\alpha,0)=\frac{m_0(\alpha)}{\alpha}=\chi_0(\alpha).
     \end{align*}
-    Indeed, for $(x,y)$ in a neighborhood of $(\alpha,0)$ with $\alpha>0$, where the ground eigenvalue is simple, let $\psi$ be a normalized ground state of $\widehat{h}(x,y)$. The Hellmann--Feynman formula gives $\Re\scp{\psi}{a\psi}=x-\partial_x\widehat{E}_0/(2J)$ and $\Im\scp{\psi}{a\psi}=y-\partial_y\widehat{E}_0/(2J)$. Expanding $\Phi$ and $W$ in \eqref{eq:ground-radial-response} and \eqref{eq:ground-phase-response} gives
+    Indeed, for $(x,\ y)$ in a neighborhood of $(\alpha,\ 0)$ with $\alpha>0$, where the ground eigenvalue is simple, let $\psi$ be a normalized ground state of $\widehat{h}(x,y)$. The Hellmann--Feynman formula gives $\Re\scp{\psi}{a\psi}=x-\partial_x\widehat{E}_0/(2J)$ and $\Im\scp{\psi}{a\psi}=y-\partial_y\widehat{E}_0/(2J)$. Expanding $\Phi$ and $W$ in \eqref{eq:ground-radial-response} and \eqref{eq:ground-phase-response} gives
     \begin{align*}
         m_0'(\alpha)-\frac{m_0(\alpha)}{\alpha}
         &=J\scp{\Phi\widetilde{\varphi}_0(\alpha)}{R_\alpha\Phi\widetilde{\varphi}_0(\alpha)}

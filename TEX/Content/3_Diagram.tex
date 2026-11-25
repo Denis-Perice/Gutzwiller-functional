@@ -21,7 +21,7 @@
     \begin{align*}
         C_{J,\mu}\coloneq\max\left\{1,16J^2\alpha_0^2,M^3\right\}.
     \end{align*}
-    These choices depend only on the fixed parameters $(J,\mu)$. We shall prove
+    These choices depend only on the fixed parameters $(J,\ \mu)$. We shall prove
     \begin{align}\label{eq:ground-tail-recurrence}
         T_{m+1}\leq\frac{C_{J,\mu}}{(m+1)^3}T_m,\qquad m\in\mbN.
     \end{align}
@@ -64,7 +64,7 @@
 \subProof{coherent trial comparison.}
 
         Fix $\rho>0$. Throughout, $E_0$ and its normalized nonnegative minimizer
-        $\varphi_0$ are evaluated at $(J,\rho)$. When needed, we write
+        $\varphi_0$ are evaluated at $(J,\ \rho)$. When needed, we write
         $\varphi_0(J),\rho_0(J),\alpha_0(J)$ to display this dependence.
 
         For $\varphi\in\mcD$, set
@@ -174,13 +174,13 @@
 
 \subProof{joint approach to a non-degenerate boundary.}
 
-    Fix a phase-boundary point $(J_*,\mu_*)$ with $J_*>0$, and set $s_*\coloneq\mu_*-J_*$.
-    By \eqref{eq:lobes}, $s_*\notin\mbN$. Consider $(J,\mu)\to(J_*,\mu_*)$ on the superfluid side.
-    Then $\mu>0$, and substituting $\rho=\mu$ in
+    Consider a superfluid path with $\mu\to\mu_*\notin\mbN$ and $J-J_c(\mu)\to0$.
+    Continuity in \eqref{eq:lobes} gives $J\to J_*\coloneq J_c(\mu_*)>0$.
+    We also treat the vacuum boundary $\mu\to\mu_*=0$ with $J\to J_*>0$ for Proposition~\ref{item:model-low-density-limit}.
+    In both cases put $s_*\coloneq\mu_*-J_*$. Substituting $\rho=\mu$ in
     \eqref{eq:model-coherent-bounds} gives a uniform bound on
     $\norm{\mcN\varphi_0}_{\ell^2}$.
-
-    Along any sequence $(J_j,\mu_j)$ of these parameters, the compactness
+    Along any sequence $(J_j,\ \mu_j)$ of these parameters, the compactness
     argument \eqref{eq:ground-moment-tail} gives a subsequence
     $\varphi_j\coloneq\varphi_0(J_j,\mu_j)\to\psi$ in $\ell^2$,
     for a normalized nonnegative $\psi\in\mcD$.
@@ -188,7 +188,7 @@
     give $\alpha_{\varphi_j}\to\alpha_\psi$ and $\rho_{\varphi_j}\to\rho_\psi$.
     Define $W_*(n)\coloneq\frac12n(n-1)-s_*n$. Writing the parameters of the functional as superscripts gives
     \begin{align*}
-        E_0^{(J_j,\mu_j)}(\varphi_j)
+        E_0^{(J_j,\ \mu_j)}(\varphi_j)
         =\braket{\varphi_j,W_*(\mcN)\varphi_j}
            -J_j\alpha_{\varphi_j}^2
            -(\mu_j-J_j-s_*)\rho_{\varphi_j}.
@@ -199,30 +199,27 @@
     \begin{align}\label{eq:ground-boundary-variational}
         \braket{\psi,W_*(\mcN)\psi}-J_*\alpha_\psi^2
         &\leq\liminf_{j\to\infty}
-           E_0^{(J_j,\mu_j)}(\varphi_j)\notag\\
+           E_0^{(J_j,\ \mu_j)}(\varphi_j)\notag\\
         &\leq\braket{\eta,W_*(\mcN)\eta}
            -J_*\abs{\alpha_\eta}^2.
     \end{align}
-    By \eqref{eq:ground-boundary-variational}, $\psi$ is the nonnegative minimizer at $(J_*,\mu_*)$.
+    By \eqref{eq:ground-boundary-variational}, $\psi$ is the nonnegative minimizer at $(J_*,\ \mu_*)$.
     The uniqueness and phase classification in
     Theorem~\ref{item:ground-uniqueness} and~\ref{item:ground-phase-transition}
-    identify it as $\ket{n_0}$, with $n_0$ evaluated at $(J_*,\mu_*)$.
+    identify it as $\ket{n_0}$, with $n_0$ evaluated at $(J_*,\ \mu_*)$.
     Every sequence has a subsequence with this same limit, so
     \begin{align}\label{eq:model-joint-boundary-limit}
-        (\varphi_0,\alpha_0,\rho_0)
-        \cvgto_{\substack{(J,\mu)\to(J_*,\mu_*)\\\alpha_0>0}}
-        \bigl(\ket{n_0},0,n_0\bigr),
+        (\varphi_0,\ \alpha_0,\ \rho_0)
+        \cvgto_{\substack{(J,\ \mu)\to(J_*,\ \mu_*)\\\alpha_0>0}}
+        \bigl(\ket{n_0},\ 0,\ n_0\bigr),
         \qquad J_*>0.
     \end{align}
-    If $s_*>0$, the limiting density is positive and hence
-    $\alpha_0^2/\rho_0\to0$. This proves the non-integer positive case
-    along $\mu-J=s_*$.
+    If $\mu_*\notin\mbN$, then $0<J_c(\mu_*)<\mu_*-\floor{\mu_*}$ by \eqref{eq:lobes}.
+    Hence $n_0=\ceil{\mu_*}>0$ at the boundary, and $\alpha_0^2/\rho_0\to0$.
 
 \subProof{vacuum boundary.}
 
-    For $\mu_*=0$ we have $s_*=-J_*<0$, so \eqref{eq:model-joint-boundary-limit} gives convergence
-    to the vacuum. To determine the fraction, substitute $\rho=\mu$
-    in \eqref{eq:model-coherent-comparison} and write
+    For any $\mu>0$ and $J>0$, substitute $\rho=\mu$ in \eqref{eq:model-coherent-comparison} and write
     $\norm{\mcN\varphi_0}_{\ell^2}^2
       =\rho_0+\braket{\varphi_0,\mcN(\mcN-1)\varphi_0}$.
     Since the factorial moment is nonnegative,
@@ -237,52 +234,67 @@
     As $\mu\downarrow0$ and $J\to J_*>0$, the phase criterion gives $\alpha_0>0$ for all sufficiently small $\mu>0$. Thus \eqref{eq:model-joint-boundary-limit}
     and \eqref{eq:model-vacuum-depletion} prove
     \begin{align}\label{eq:model-joint-vacuum-limit}
-        \left(\varphi_0,\alpha_0,\rho_0,\frac{\alpha_0^2}{\rho_0}\right)
+        \left(\varphi_0,\ \alpha_0,\ \rho_0,\ \frac{\alpha_0^2}{\rho_0}\right)
         \cvgto_{\substack{\mu\downarrow0\\J\to J_*\in(0,\infty)}}
-        (\ket0,0,0,1).
+        (\ket0,\ 0,\ 0,\ 1).
     \end{align}
-    Along $\mu-J=s<0$, the approach $J\downarrow-s$ gives $\mu\downarrow0$ and $J_*=-s$, proving the asserted limit.
 
-\subProof{degenerate atomic limit.}
+\subProof{integer endpoints at $J=0$.}
 
-    Fix $s\in\mbN$ and take $\mu=s+J$. The moment bound \eqref{eq:model-coherent-bounds},
-    with $\rho=s+J$, bounds $\norm{\mcN\varphi_0}_{\ell^2}$
-    and hence $\alpha_0^2\leq\rho_0$ uniformly as $J\downarrow0$.
-    The phase classification in Theorem~\ref{item:ground-phase-transition} gives $\alpha_0>0$ on this path.
-    Theorem~\ref{item:ground-self-consistency} gives
-    $\varphi_0=\widetilde\varphi_0(\alpha_0)$, so $\varphi_0$ is the
-    normalized positive ground vector of
+    Suppose $\mu\to n\in\mbN$ and $J-J_c(\mu)\to0$. By \eqref{eq:lobes}, $J\to0$.
+    On the superfluid side, the same equation gives
     \begin{align*}
-        \widetilde h(\alpha_0)-J\alpha_0^2
-        =\frac12\mcN(\mcN-1-2s)-J\alpha_0\Phi.
+        &\frac{\mu-n}{J}<\frac{n+2-(\mu-n)}{1-(\mu-n)}
+            &&\text{if }n<\mu<n+1,\\
+        &\frac{n-\mu}{J}<\frac{n+(n-\mu)}{1-(n-\mu)}
+            &&\text{if }n-1<\mu<n.
     \end{align*}
-    Adding $(J\alpha_0)^2$ gives the linearized Hamiltonian at hopping $1$, chemical potential $s+1$
-    and source $J\alpha_0\to0^+$ with the same ground vector. The limit
-    \eqref{eq:ground-degenerate-vector-limit} at these fixed parameters therefore gives
+    Thus $(\mu-n)/J$ is bounded with limit points in $[-n,n+2]$.
+    Pass to a subsequence on which it tends to $\lambda$. The bound
+    \eqref{eq:model-coherent-bounds} with $\rho=\mu$ and the compactness argument
+    \eqref{eq:ground-moment-tail}--\eqref{eq:ground-moment-observables} give a further subsequence
+    such that $\varphi_0\to\psi$ in $\ell^2$, $\rho_0\to\rho_\psi$ and $\alpha_0\to\alpha_\psi$.
+
+    Put $H_n\coloneq\tfrac12\mcN(\mcN-1)-n\mcN$ and $e_n\coloneq-n(n+1)/2$. Then
+    $H_n-e_n=\tfrac12(\mcN-n)(\mcN-n-1)\geq0$ with kernel spanned by $\ket n$ and $\ket{n+1}$.
+    For $q\in[0,1]$, set $\eta_q\coloneq\sqrt{1-q}\ket n+\sqrt q\ket{n+1}$.
+    Comparing $\varphi_0$ with $\eta_q$ in \eqref{eq:model-functional} and dividing by $J$ yields
+    \begin{align}\label{eq:model-endpoint-comparison}
+        \frac{\braket{\varphi_0,(H_n-e_n)\varphi_0}}{J}
+        +\left(1-\frac{\mu-n}{J}\right)\rho_0-\alpha_0^2
+        \leq\left(1-\frac{\mu-n}{J}\right)(n+q)-(n+1)q(1-q).
+    \end{align}
+    Taking $q=0$ bounds the first term uniformly. The gap of $H_n$ above $e_n$ is at least one,
+    so the squared norm outside its kernel tends to zero. Nonnegativity and normalization give
+    $\psi=\eta_p$ for some $p\in[0,1]$. Dropping the first term in
+    \eqref{eq:model-endpoint-comparison} and passing to the limit shows that $p$ minimizes
     \begin{align*}
-        \varphi_0\cvgto_{J\downarrow0}
-        \frac{\ket s+\ket{s+1}}{\sqrt2}
-        \quad\text{in }\prth{\mcD(\mcN^2),\ \norm{(1+\mcN^2)\bullet}_{\ell^2}}.
+        (1-\lambda)(n+q)-(n+1)q(1-q)
+        =(n+1)q^2-(n+\lambda)q+n(1-\lambda)
     \end{align*}
-    Consequently,
-    $\alpha_0\to\sqrt{s+1}/2$, $\rho_0\to s+1/2$, and
-    \begin{align*}
-        \frac{\alpha_0^2}{\rho_0}
-        \cvgto_{J\downarrow0}\frac{s+1}{4s+2}.
-    \end{align*}
-    This includes the fraction $1/2$ at $s=0$.
+    over $0\leq q\leq1$. Its unique minimizer is $p=(n+\lambda)/(2(n+1))$.
+    Thus every convergent subsequence with the same $\lambda$ gives the same vector.
+    Its density and order parameter are $n+p$ and $\sqrt{(n+1)p(1-p)}$.
+    If $n=p=0$, then $\mu/J\to0$, and \eqref{eq:model-vacuum-depletion} gives $\alpha_0^2/\rho_0\to1$.
+
+    The paths $\mu=n+J$ in Figure~\ref{fig:ground-state-limits} give $p=1/2$.
+    On these paths $\widetilde h(\alpha_0)-J\alpha_0^2=H_n-J\alpha_0\Phi$.
+    At hopping $1$ and chemical potential $n+1$, the same operator differs from
+    $\widetilde h(J\alpha_0)$ by a scalar. Since $J\alpha_0\to0^+$,
+    \eqref{eq:ground-degenerate-vector-limit} also gives convergence in
+    $\prth{\mcD(\mcN^2),\ \norm{(1+\mcN^2)\bullet}_{\ell^2}}$.
 \end{proof}
 
 \paragraph{Low-density limit}
 
 \begin{proof}[Proof of Proposition~\ref{item:model-low-density-limit}]\prooflabel{proof:model-low-density-limit}{Proposition~\ref*{item:model-low-density-limit}}
-    At fixed $J>0$, apply \eqref{eq:model-joint-vacuum-limit} with $J_*=J$ as $\mu\downarrow0$.
+    The conclusion is \eqref{eq:model-joint-vacuum-limit}.
 \end{proof}
 
 \paragraph{Large-density limit}
 
 \begin{proof}[Proof of Proposition~\ref{item:model-large-density-limit}]\prooflabel{proof:model-large-density-limit}{Proposition~\ref*{item:model-large-density-limit}}
-    Let $\mu\to\infty$. Put $t\coloneq\mu+1/2$ and $\sigma\coloneq\norm{(\mcN-\rho_0)\varphi_0}_{\ell^2}$.
+    Consider a path with $\mu>0$, $J>J_c(\mu)$ and $\mu\to\infty$. Put $t\coloneq\mu+1/2$ and $\sigma\coloneq\norm{(\mcN-\rho_0)\varphi_0}_{\ell^2}$.
 
 \subProof{density and weak convergence.}
     Substituting $\rho=\mu$ in \eqref{eq:model-coherent-comparison} and using $\norm{\mcN\varphi_0}_{\ell^2}^2=\rho_0^2+\sigma^2$ gives
@@ -322,7 +334,7 @@
         \leq\lim_{\mu\to\infty}\left(\frac{D_{\eta_L}}t+\frac{(L+1)^2}{2Jt}\right)
         =1-\left(\frac{2L}{2L+1}\right)^2.
     \end{align*}
-    Sending $L\to\infty$ gives $D_{\varphi_0}/t\to0$. Since $\rho_0/t\to1$ by \eqref{eq:model-large-density-comparison}, this proves $\alpha_0^2/\rho_0\to1$, and in particular eventual superfluidity.
+    Sending $L\to\infty$ gives $D_{\varphi_0}/t\to0$. Since $\rho_0/t\to1$ by \eqref{eq:model-large-density-comparison}, this proves $\alpha_0^2/\rho_0\to1$.
 
 \subProof{necessity and lobe scaling.}
     Suppose $\alpha_0^2/\rho_0\to1$ and take a subsequence with $1/(Jt)\geq c>0$. Testing \eqref{eq:model-large-density-shift} with $\ket m$, $m=\floor{t+1/2}$, gives
@@ -330,7 +342,7 @@
         \sigma^2\leq\norm{(\mcN-t)\varphi_0}_{\ell^2}^2
         \leq2Jm+\frac14\leq\frac3c+\frac14,\qquad t\geq1.
     \end{align}
-    Finite occupation cutoffs converge in $\prth{\mcD(\mcN),\norm{(1+\mcN)\bullet}_{\ell^2}}$, hence also after applying $a,a^*$. The identity $[\mcN,a]=-a$ on finite sums therefore gives, as a form identity for $\varphi_0\in\mcD$,
+    Finite occupation cutoffs converge in $\prth{\mcD(\mcN),\ \norm{(1+\mcN)\bullet}_{\ell^2}}$, hence also after applying $a,a^*$. The identity $[\mcN,a]=-a$ on finite sums therefore gives, as a form identity for $\varphi_0\in\mcD$,
     \begin{align}\label{eq:model-large-density-commutator}
         -\alpha_0
         =\scp{(\mcN-\rho_0)\varphi_0}{(a-\alpha_0)\varphi_0}
@@ -346,19 +358,19 @@
     \end{align*}
     Here $\rho_0\to\infty$ by \eqref{eq:model-large-density-comparison}, while $D_{\varphi_0}/\rho_0\to0$ by assumption. This contradicts $\alpha_0/\sqrt{\rho_0}\to1$. Thus $Jt\to\infty$, equivalently $J\mu\to\infty$.
 
-    By \eqref{eq:lobes}, every Mott lobe with $\mu>0$ satisfies $J\leq1/(4\ceil{\mu})$. Thus $J=1/\mu$ with $\mu\to\infty$ is superfluid but fails the complete-condensation criterion.
+    For example, \eqref{eq:model-lobe-tip} gives $J_c(\mu)\leq J_{\floor{\mu}}<1/\mu$ for all sufficiently large $\mu$. Thus $J=1/\mu$ lies in the superfluid phase while $J\mu=1$.
 \end{proof}
 
 \subsection{Critical exponent}\label{ssec:critical-exponent}
 
 \begin{proof}[Proof of Theorem~\ref{item:ground-critical-exponent}]\prooflabel{proof:ground-critical-exponent}{Theorem~\ref*{item:ground-critical-exponent}}
-    Fix a phase-boundary point $(J_c,\mu_c)$ with $J_c>0$ and put $r\coloneq m_0'(0)-1$ near this point.
+    Fix a phase-boundary point $(J_c,\ \mu_c)$ with $J_c>0$ and put $r\coloneq m_0'(0)-1$ near this point.
     The atomic ground state is simple there, and Lemma~\ref{lem:ground-fourth-order} gives continuity and strict positivity of $\widetilde{E}_0^{(4)}(0)$.
     Near a positive-occupation lobe boundary, $n\coloneq\ceil{\mu_c}$ stays equal to $n_0$, so Lemma~\ref{lem:ground-zero-response} gives \eqref{eq:ground-critical-difference} for $r$. Near the vacuum boundary $\mu_c=0$, \eqref{eq:ground-zero-response} gives $r=\mu/(J-\mu)$. In both cases $r>0$ is precisely the superfluid condition.
 
     We shall prove the common superfluid-side asymptotic
     \begin{align}\label{eq:ground-critical-asymptotic}
-        \alpha_0^2\asympsim{\substack{(J,\mu)\to(J_c,\mu_c)\\r>0}}
+        \alpha_0^2\asympsim{\substack{(J,\ \mu)\to(J_c,\ \mu_c)\\r>0}}
         \frac{12Jr}{\widetilde{E}_0^{(4)}(0)}.
     \end{align}
 
@@ -377,20 +389,20 @@
         (J-J_c)^{1/2}.
     \end{align*}
 
-    Finally, let $t\mapsto(J(t),\mu(t))$ be a $C^1$ path through $(J_c,\mu_c)$ at $t=0$.
-    At a lobe boundary, \eqref{eq:ground-critical-difference} writes $r$ as a smooth positive factor times $J-J_c(\mu)$. At the vacuum boundary, $r=\mu/(J-\mu)$ is a smooth positive factor times $\mu$. Thus a crossing with nonzero normal velocity has $\frac{\mathrm d}{\mathrm dt}r(J(t),\mu(t))|_{t=0}\ne0$. Orienting the path toward the superfluid side, $r(J(t),\mu(t))/t$ has a strictly positive limit as $t\downarrow0$. Equation~\eqref{eq:ground-critical-asymptotic} then gives the exponent $1/2$.
+    Finally, let $t\mapsto(J(t),\ \mu(t))$ be a $C^1$ path through $(J_c,\ \mu_c)$ at $t=0$.
+    At a lobe boundary, \eqref{eq:ground-critical-difference} writes $r$ as a smooth positive factor times $J-J_c(\mu)$. At the vacuum boundary, $r=\mu/(J-\mu)$ is a smooth positive factor times $\mu$. Thus a crossing with nonzero normal velocity has $\frac{\mathrm d}{\mathrm dt}r(J(t),\ \mu(t))|_{t=0}\ne0$. Orienting the path toward the superfluid side, $r(J(t),\ \mu(t))/t$ has a strictly positive limit as $t\downarrow0$. Equation~\eqref{eq:ground-critical-asymptotic} then gives the exponent $1/2$.
 
 \subProof{vanishing order parameter and uniform expansion.}
 
     Equation~\eqref{eq:model-joint-boundary-limit} gives $\alpha_0\to0$
-    as $(J,\mu)\to(J_c,\mu_c)$ through the superfluid region.
+    as $(J,\ \mu)\to(J_c,\ \mu_c)$ through the superfluid region.
     Theorem~\ref{item:ground-self-consistency} gives
     $m_0(\alpha_0)=\alpha_0$, and Theorem~\ref{item:ground-phase-transition}
     gives $\alpha_0>0$ there.
 
-    Choose a compact parameter neighborhood of $(J_c,\mu_c)$ contained in $\{J>0,\ \mu-J\notin\mbN\}$. The locally uniform response expansion \eqref{eq:ground-fourth-expansion}, evaluated at the fixed point and divided by $\alpha_0>0$, gives
+    Choose a compact parameter neighborhood of $(J_c,\ \mu_c)$ contained in $\{J>0,\ \mu-J\notin\mbN\}$. The locally uniform response expansion \eqref{eq:ground-fourth-expansion}, evaluated at the fixed point and divided by $\alpha_0>0$, gives
     \begin{align*}
-        r\asympeq{\substack{(J,\mu)\to(J_c,\mu_c)\\r>0}}
+        r\asympeq{\substack{(J,\ \mu)\to(J_c,\ \mu_c)\\r>0}}
         \frac{\widetilde{E}_0^{(4)}(0)}{12J}\alpha_0^2+\mathcal O(\alpha_0^4).
     \end{align*}
     The remainder is uniform on this neighborhood. Since $\widetilde{E}_0^{(4)}(0)/(12J)$ is bounded away from zero there, division by $\widetilde{E}_0^{(4)}(0)\alpha_0^2/(12J)$ proves \eqref{eq:ground-critical-asymptotic}.
