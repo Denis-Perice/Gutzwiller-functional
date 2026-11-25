@@ -190,18 +190,25 @@
     \end{align}
     At fixed $\mu>0$ with $\mu\notin\mbN$, \eqref{eq:lobes} gives $0<J_c(\mu)<\mu-\floor{\mu}$. Hence \eqref{eq:bosons-number} gives $n_0=\ceil{\mu}>0$ at $J_c(\mu)$, and the limiting condensate fraction is zero.
 
-\subProof{fixed positive integer $\mu=n$.}
+\subProof{approach to $(0,\ n)$ along $\mu=n+s_nJ$.}
 
-    Here $J_c(n)=0$. At $J=0$ the two minimizing occupations of $V$ are $n$ and $n+1$ by \eqref{eq:convention}. Thus \eqref{eq:ground-boundary-variational} gives $\psi=\eta_p$ for some $p\in[0,1]$, where $\eta_q\coloneq\sqrt{1-q}\ket n+\sqrt q\ket{n+1}$ for $q\in[0,1]$. By \eqref{eq:model-functional} and \eqref{eq:model-coherent-defect}, $E_0^{(J,\ n)}(\varphi)=E_0^{(0,\ n)}(\varphi)+JD_\varphi$. Comparing $\varphi_0$ with $\eta_q$ at hopping $J$ and using minimality of $\eta_q$ at zero hopping give
+    For $0<|s_n|J<1$, the lobe equation \eqref{eq:lobes} gives
     \begin{align*}
-        J(D_{\varphi_0}-D_{\eta_q})
-        \leq E_0^{(0,\ n)}(\eta_q)-E_0^{(0,\ n)}(\varphi_0)\leq0.
+        \frac{J_c(n+s_nJ)}{J}=
+        \begin{cases}
+            \dfrac{s_n(1-s_nJ)}{n+2-s_nJ}<\dfrac{s_n}{n+2}\leq1, & s_n>0,\\[4pt]
+            \dfrac{-s_n(1+s_nJ)}{n-s_nJ}<\dfrac{-s_n}{n}\leq1, & s_n<0.
+        \end{cases}
     \end{align*}
-    Dividing by $J>0$ and passing to the limit shows that $p$ minimizes
+    If $s_n=0$, then $n\geq1$ and $J_c(n)=0$. Thus every admissible ray is superfluid for small $J>0$, including the endpoint slopes.
+
+    At $(0,\ n)$ only the occupations $n$ and $n+1$ minimize \eqref{eq:convention}. By \eqref{eq:ground-boundary-variational}, every subsequential limit is therefore some $\eta_r$, where $\eta_q\coloneq\sqrt{1-q}\ket n+\sqrt q\ket{n+1}$ for $q\in[0,1]$. Along the ray, \eqref{eq:model-functional} gives $E_0^{(J,\ \mu)}(\varphi)=E_0^{(0,\ n)}(\varphi)+J\big((1-s_n)\rho_\varphi-|\alpha_\varphi|^2\big)$. Since $\eta_q$ minimizes $E_0^{(0,\ n)}$, comparison with $\eta_q$ at $J>0$ gives
     \begin{align*}
-        D_{\eta_q}=n+q-(n+1)q(1-q)=n-nq+(n+1)q^2,\qquad 0\leq q\leq1.
+        (1-s_n)\rho_0-\alpha_0^2
+        &\leq (1-s_n)(n+q)-(n+1)q(1-q)\\
+        &=(n+1)q^2-(n+s_n)q+n(1-s_n).
     \end{align*}
-    Its unique minimizer is $p=n/(2(n+1))$, so every subsequence gives the same limit. Since $\rho_{\eta_p}=n+p$ and $\alpha_{\eta_p}=\sqrt{(n+1)p(1-p)}$, the claimed limits follow.
+    By \eqref{eq:ground-moment-observables}, the left side converges to the value of this quadratic at $r$. Hence $r$ is its unique minimizer on $[0,1]$, namely $p=(n+s_n)/(2(n+1))$, also when $p=0$ or $1$. All subsequential limits thus equal $\eta_p$. Its density is $n+p$ and its order parameter is $\sqrt{(n+1)p(1-p)}$. Since $s_0>0$ when $n=0$, we have $n+p>0$, which also gives the condensate-fraction limit.
 \end{proof}
 
 \paragraph{Low-density limit}
