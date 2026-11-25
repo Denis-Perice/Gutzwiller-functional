@@ -185,22 +185,28 @@
 
 \subsection{Perturbation theory at \texorpdfstring{$\alpha = 0$}{}}\label{sec:ground-zero-response}
 
-    \unchecked{The response at $\alpha = 0$ determines the local stability of the Mott state in the mean-field phase diagram of Fisher et al.\ \cite{PhysRevB.40.546}. For the particle and hole contributions, the fourth-order coefficient, and the splitting at a degenerate occupation, see \cite[Section~III, Eqs.~(26)--(29), (32), and (33)]{vanOosten2001}. Section~\ref{sec:ground-nonlinear-minimizer} proves that the local stability criterion gives the global phase boundary.}
+    The following lemma explicit $\chi_0(0) > 1$ as a superfluidity criterion using perturbation theory \cite{KatoPerturbation} at $\alpha = 0$. \unchecked{For the particle and hole contributions, the fourth-order coefficient, and the splitting at a degenerate occupation, see \cite[Section~III, Eqs.~(26)--(29), (32), and (33)]{vanOosten2001} .\todo{add more refs and explicit this is well known computation in physics littterature}}
+
 
     \begin{lem}[Response at $\alpha = 0$]\label{lem:ground-zero-response}
         If $\mu-J \notin \mbN$, then
         \begin{align}
-            &m_0(\alpha) \asympeq{\alpha\to0} J\alpha
-              \sum_{\substack{n\in\mbN\\|n-n_0|=1}}
-              \frac{\abs{\braket{n|\Phi|n_0}}^2}{V(n)-V(n_0)}
-              +\mathcal O(\alpha^2), \label{eq:ground-zero-response}\\
-            &\widetilde{E}_0(\alpha) \asympeq{\alpha\to0} V(n_0)+J(1-m_0'(0))\alpha^2+\mathcal O(\alpha^4) \label{eq:ground-zero-expansion}
+            &m_0(\alpha) \asympeq{\alpha\to0}
+                \syst{&\dfrac{J\alpha}{J-\mu}+ \mathcal O(\alpha^2), \qquad \text{if } \mu<J, \\[4mm]
+                &\dfrac{J\alpha}{\mcL_{n_0}\big(n_0-(\mu-J)\big)} + \mathcal O(\alpha^2),\qquad \text{if } \mu>J,} \label{eq:ground-zero-response}\\[4mm]
+            &\widetilde{E}_0(\alpha) \asympeq{\alpha\to0} V(n_0)+J(1-m_0'(0))\alpha^2+\mathcal O(\alpha^4). \label{eq:ground-zero-expansion}
         \end{align}
         If instead $\mu-J\in\mbN$, then
         \begin{align}
             &m_0(\alpha) \asympeq{\alpha\to0}\frac{\sqrt{n_0+1}}2+\mathcal O(\alpha),\label{eq:ground-degenerate-response}\\
             &\widetilde{E}_0(\alpha) \asympeq{\alpha\to0} V(n_0)-J\sqrt{n_0+1}\,\alpha+\mathcal O(\alpha^2). \label{eq:ground-degenerate-expansion}
         \end{align}
+        In both base, if $\mu >0$, then
+        \begin{align*}
+            &\chi_0(0) > 1 \iff J_c(\mu) > J,\\
+            &\chi_0(0) = 1 \iff J_c(\mu) = J,\\
+            &\chi_0(0) < 1 \iff J_c(\mu) < J.
+        \end{align*}
     \end{lem}
 
 \begin{proof}
@@ -222,25 +228,26 @@
         =J\sum_{n\in\mbN \setminus\sett{n_0}}
         \frac{|\braket{n|\Phi|n_0}|^2}{V(n)-V(n_0)}.
     \end{align}
-    For $\mu<J,\ n_0 = 1$, and only $n=1$ contributes and with \eqref{eq:ground-atomic-gaps},
+    For $\mu<J,\ n_0 = 0$, and only $n=1$ contributes and with \eqref{eq:ground-atomic-gaps},
     \begin{align*}
         m_0'(0) = \frac{J}{V(1)-V(0)} = \frac{J}{J-\mu}.
     \end{align*}
-    For $\mu>J$, the occupations $n=n_0\pm1$ contribute. By \eqref{eq:ground-atomic-gaps},
+    For $\mu>J$, the occupations $n=n_0\pm1$ contribute. Recalling \eqref{eq:bosons-number}, $n_0 = \ceil{\mu-J}$, so by \eqref{eq:ground-atomic-gaps} and \eqref{eq:lobes},
     \begin{align*}
         m_0'(0)
         &=\frac{J(n_0+1)}{V(n_0+1)-V(n_0)}
           +\frac{Jn_0}{V(n_0-1)-V(n_0)}
         =\frac{J(n_0+1)}{n_0+J-\mu}
           +\frac{Jn_0}{\mu-J-n_0+1} \\
-         &=\frac{J(\mu-J+1)}{(n_0+J-\mu)(\mu-J-n_0+1)}
-         = \frac{J}{J_c(\mu-J)}.
+        &=\frac{J(\mu-J+1)}{(n_0+J-\mu)(\mu-J-n_0+1)}
+        = J\frac{n_0+1-\big(n_0 - (\mu - J)\big)}{\big(n_0-(\mu-J)\big)\Big(1-\big(n_0-(\mu-J)\big)\Big)} \\
+        &= \frac{J}{\mcL_{n_0}\big(n_0-(\mu-J)\big)}.
     \end{align*}
     Analyticity of $m_0$ and $m_0(0)=0$ now give \eqref{eq:ground-zero-response}. The identity
     \begin{align*}
         \widetilde{h}(-\alpha)=e^{i\pi\mcN}\widetilde{h}(\alpha)e^{-i\pi\mcN}
     \end{align*}
-    makes the analytic ground energy even near zero. Its Taylor expansion, with the second derivative given by \eqref{eq:ground-susceptibility-sum}, yields \eqref{eq:ground-zero-expansion}.
+    makes the analytic ground energy even. Its Taylor expansion, with the second derivative given by \eqref{eq:ground-susceptibility-sum}, yields \eqref{eq:ground-zero-expansion}.
 
 \subProof{$\mu-J\in\mbN$.}
 
@@ -268,6 +275,10 @@
         =V(n_0) + 2J\int_0^\alpha (s-m_0(s))\,\mathrm{d}s
         \asympeq{\alpha\to0}V(n_0) -J\sqrt{n_0+1}\,\alpha+\mathcal O(\alpha^2).
     \end{align*}
+
+\subProof{Phase criterion}
+
+
 \end{proof}
 
 \begin{lem}[Fourth-order response at $\alpha=0$]\label{lem:ground-fourth-order}
