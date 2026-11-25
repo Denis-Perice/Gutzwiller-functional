@@ -214,11 +214,11 @@
             \node[heading] at (0,236) {\depName{prop:superfluid-ground-limits}{Proposition~}{Ground-state limits}};
             \depEntry{0}{256}{\depNum{item:ground-uniqueness}, \depNum{prop:ground-linear}}
                 {item:model-coherent-limit}{Coherent-state limit}
-            \depEntry{240}{256}{\depNum{item:ground-uniqueness}, \depNum{item:ground-self-consistency}, \depNum{item:ground-phase-transition}, \depNum{item:model-coherent-limit}, \depNum{lem:ground-zero-response}}
+            \depEntry{240}{256}{\depNum{item:ground-uniqueness}, \depNum{item:ground-phase-transition}, \depNum{item:model-coherent-limit}}
                 {item:model-boundary-limit}{Mott boundary}
-            \depEntry{0}{281}{\depNum{item:model-boundary-limit}}
+            \depEntry{0}{281}{\depNum{item:model-coherent-limit}, \depNum{item:model-boundary-limit}}
                 {item:model-low-density-limit}{Low-density limit}
-            \depEntry{240}{281}{\depNum{item:ground-uniqueness}, \depNum{item:ground-phase-transition}, \depNum{item:model-coherent-limit}}
+            \depEntry{240}{281}{\depNum{item:model-coherent-limit}}
                 {item:model-large-density-limit}{Large-density limit}
         \end{tikzpicture}
         \endgroup
@@ -228,7 +228,7 @@
 
     We first establish existence, positivity, and simplicity of the linear ground state for positive sources, then reduce the nonlinear variational problem to the scalar energy $\widetilde{E}_0$. Section~\ref{sec:ground-zero-response} computes the response at zero, including the degenerate case, and the fourth-order expansion in the non-degenerate case. The main step is Section~\ref{sec:ground-correlation}: positivity on a doubled Fock space gives a strict correlation inequality, and comparison of longitudinal and transverse responses yields the strict decrease of $m_0(\alpha)/\alpha$ and strict convexity of $s\mapsto \widetilde{E}_0(\sqrt{s})$.
 
-        Section~\ref{sec:ground-nonlinear-minimizer} combines these results to prove Theorem~\ref{item:ground-uniqueness}, \ref{item:ground-self-consistency}, and~\ref{item:ground-iterations}, together with the phase criterion and strict positivity of the superfluid minimizer in Theorem~\ref{item:ground-phase-transition}. Section~\ref{ssec:occupation-decay} proves the occupation-tail bound $C_{J,\mu}^n/(n!)^3$ (see \proofref{proof:ground-occupation}). Section~\ref{ssec:phase-diagram-limits} treats the ground-state, order-parameter, density and condensate-fraction limits in Proposition~\ref{prop:superfluid-ground-limits}, including the low- and large-density limits and the criterion for complete condensation. Section~\ref{ssec:critical-exponent} establishes the critical exponent (see \proofref{proof:ground-critical-exponent}).
+        Section~\ref{sec:ground-nonlinear-minimizer} combines these results to prove Theorem~\ref{item:ground-uniqueness}, \ref{item:ground-self-consistency}, and~\ref{item:ground-iterations}, together with the phase criterion and strict positivity of the superfluid minimizer in Theorem~\ref{item:ground-phase-transition}. Section~\ref{ssec:occupation-decay} proves the occupation-tail bound $C_{J,\mu}^n/(n!)^3$ (see \proofref{proof:ground-occupation}). Section~\ref{ssec:phase-diagram-limits} treats the ground-state, order-parameter, density and condensate-fraction limits in Proposition~\ref{prop:superfluid-ground-limits}, including complete condensation in the low- and large-density limits. Section~\ref{ssec:critical-exponent} establishes the critical exponent (see \proofref{proof:ground-critical-exponent}).
 
         Perturbation theory at $\alpha = 0$ identifies the local stability threshold of the Mott state, but does not by itself determine the global minimizer. The strict decrease of $\chi_0(\alpha)=m_0(\alpha)/\alpha$ implies that there is at most one positive self-consistent solution and, for $\mu-J\notin\mbN$, makes the local condition $m_0'(0)\leq1$ an exact characterization of the Mott phase; see Lemma~\ref{lem:ground-phase-criterion}. For $\mu-J\in\mbN$, the positive-source response has a nonzero limit at zero and the ground state is superfluid for every $J>0$. This gives a rigorous determination of the entire zero-temperature mean-field phase diagram, including its boundary.
 
@@ -330,39 +330,41 @@
             \prth{\varphi_0,\ \alpha_0,\ \rho_0,\ \frac{\alpha_0^2}{\rho_0}} \cvgto_{\substack{J\to\infty\\ \mu=\rho}} \left(\varphi_{coh}(\sqrt{\rho}),\ \sqrt{\rho},\ \rho,\ 1\right).
         \end{align*}
     \item\label{item:model-boundary-limit} \textbf{Limit at the Mott boundary.}
-        Consider a path $t\mapsto(J,\ \mu)$ with $\mu>0$ and $J>J_c(\mu)$ such that
-        $\mu\to\mu_*\geq0$ and $J-J_c(\mu)\to0$ as $t\to0$.
-        If $\mu_*\notin\mbN$, then
+        Let $\mu\in\mbR_+\setminus\mbN$ and $s\in\mbR$
         \begin{align*}
             \prth{\varphi_0,\ \alpha_0,\ \rho_0,\ \frac{\alpha_0^2}{\rho_0}}
-            \cvgto_{t\to0}\prth{\ket{\ceil{\mu_*}},\ 0,\ \ceil{\mu_*},\ 0}.
+            \cvgto_{J\downarrow J_c(\mu)}\prth{\ket{\ceil{\mu}},\ 0,\ \ceil{\mu},\ 0}.
         \end{align*}
-        If $\mu_*=n\in\mbN$, take any subsequence along which $(\mu-n)/J\to\lambda$.
-        This ratio is bounded, and $p\coloneq(n+\lambda)/(2(n+1))\in[0,1]$. Along that subsequence,
+        Let $n\in\mbN$ and $s\in\mbR$. The line $\mu=n+sJ$ lies in the superfluid phase for all sufficiently small $J>0$ if and only if
         \begin{align*}
-            &\varphi_0\cvgto_{t\to0}\sqrt{1-p}\ket n+\sqrt p\ket{n+1},\\
-            &\prth{\alpha_0,\ \rho_0,\ \frac{\alpha_0^2}{\rho_0}}
-            \cvgto_{t\to0}\prth{\sqrt{(n+1)p(1-p)},\ n+p,\ \frac{(n+1)p(1-p)}{n+p}}.
+            -n\leq s\leq n+2 \quad\text{for }n\geq1,\qquad
+            0<s\leq2 \quad\text{for }n=0.
         \end{align*}
-        For $n=0$, the limiting fraction is $1-p$, including at $p=0$.
+        For these slopes, set $p\coloneq(n+s)/(2(n+1))$. Along this line,
+        \begin{align*}
+            &\varphi_0\cvgto_{J\downarrow0}\sqrt{1-p}\ket n+\sqrt p\ket{n+1},\\
+            &\prth{\alpha_0,\ \rho_0,\ \frac{\alpha_0^2}{\rho_0}}
+            \cvgto_{J\downarrow0}\prth{\sqrt{(n+1)p(1-p)},\ n+p,\ \frac{(n+1)p(1-p)}{n+p}}.
+        \end{align*}
     \item\label{item:model-low-density-limit} \textbf{Low density limit.}
-        If $J\to J_*>0$, then
+        Let $J>0$,
         \begin{align*}
             \left(\varphi_0,\ \alpha_0,\ \rho_0,\ \frac{\alpha_0^2}{\rho_0}\right)\xrightarrow[\mu\downarrow0]{}\bigl(\lvert0\rangle,\ 0,\ 0,\ 1\bigr).
         \end{align*}
     \item\label{item:model-large-density-limit} \textbf{Large density limit.}
-        Along every path with $\mu>0$, $J>J_c(\mu)$ and $\mu\to\infty$,
+        Let $J>0$,
         \begin{align*}
-            \rho_0\asympsim{\mu\to\infty}\mu, \qquad
-            \varphi_0\rightharpoonup0\quad\text{weakly in }\ell^2, \qquad
-            \frac{\alpha_0^2}{\rho_0}\longrightarrow1 \quad\Longleftrightarrow\quad J\mu\longrightarrow\infty.
+            \rho_0\asympsim{\mu\to\infty}\mu,\qquad
+            \varphi_0\mathrel{\underset{\mu\to\infty}{\rightharpoonup}}0\quad\text{in }\ell^2,\qquad
+            \frac{\alpha_0^2}{\rho_0}\cvgto_{\mu\to\infty}1.
         \end{align*}
     }
     \end{proposition}
 
-    See \proofref{proof:model-coherent-limit}, \proofref{proof:model-boundary-limit}, \proofref{proof:model-low-density-limit} and \proofref{proof:model-large-density-limit}. Proposition~\ref{item:model-large-density-limit} identifies $J\mu\to\infty$ as the criterion for complete condensation.
+    See \proofref{proof:model-coherent-limit}, \proofref{proof:model-boundary-limit}, \proofref{proof:model-low-density-limit} and \proofref{proof:model-large-density-limit}.
     \begin{figure}[H]
         \centering
+        \usetikzlibrary{calc}
         \resizebox{12cm}{!}{%
             \begin{tikzpicture}[x=1cm,y=1cm,text=myFont,
                 patharrow/.style={-{Stealth[length=3.5mm,width=2.5mm]},line width=1.8pt},
@@ -370,15 +372,15 @@
                     every node/.append style={font=\Large}}]
             \def\pathlength{3.9cm}
             \def\limitlength{6.5mm}
-            \pgfmathsetmacro{\atomicangle}{atan((12.8/3.45)/(21.4/.5))}
-            \newcommand{\atomicpath}[2]{
+            \newcommand{\atomicpath}[3]{
                 \coordinate (atomic-end) at (axis cs:0,#1);
-                \draw[patharrow,myPink] ([shift={(\atomicangle:\pathlength)}]atomic-end) -- (atomic-end)
-                    node[midway,above,inner sep=1pt,font=\small] {\hyperref[item:model-boundary-limit]{(b)}}
-                    node[midway,above=4mm,inner sep=0pt] {%
+                \coordinate (atomic-ray) at (axis cs:.1,{#1+.1*#2});
+                \draw[patharrow,myPink] ($(atomic-end)!\pathlength!(atomic-ray)$) -- (atomic-end)
+                    node[pos=.45,above,inner sep=.35pt,fill=myPage,font=\small] {\hyperref[item:model-boundary-limit]{(b)}}
+                    node[pos=.62,above=5mm,inner sep=0pt] {%
                         \begin{tikzpicture}
-                            \draw[limit arrow,myPink] (0,0) node[right] {$\rho$}
-                                -- ++(180:\limitlength) node[left] {$#2$};
+                            \draw[limit arrow,myPink] (0,0) node[right] {$\rho_0$}
+                                -- ++(180:\limitlength) node[left] {$#3$};
                         \end{tikzpicture}};
             }
             \path[use as bounding box] (0,0) rectangle (24,15);
@@ -401,9 +403,9 @@
             
             \node[font=\LARGE] at (axis cs:.14,-.51) {Vacuum};
             \node[font=\large,anchor=north] at (axis cs:.37,0) {$\mu=0$};
-            % The atomic paths follow the lines of constant detuning.
-            \atomicpath{0}{\frac12}
-            \atomicpath{1}{\frac32}
+            % Approach (0,n) along the line of slope s in the (J,mu) plane.
+            \atomicpath{0}{1}{\frac12}
+            \atomicpath{1}{0}{\frac54}
             % Downward path to the vacuum boundary at fixed J.
             \coordinate (vacuum-end) at (axis cs:.20,0);
             \draw[patharrow,myRed] ([yshift=\pathlength]vacuum-end) -- (vacuum-end)
@@ -421,17 +423,14 @@
                      \draw[limit arrow,myGreen] (0,0) node[left] {$\varphi_0$}
                          -- ++(0:\limitlength) node[right] {$\varphi_{\mathrm{coh}}(\sqrt\rho)$};
                  \end{tikzpicture}\\[2pt]$\mu=\rho$};
-            % Three large-density paths with a common origin.
-            \coordinate (density-origin) at (axis cs:.30,1.55);
-            \draw[patharrow,myYellow] (density-origin) -- ++(90:\pathlength);
-            \draw[patharrow,myYellow] (density-origin) -- ++(45:\pathlength)
-                node[midway,above=2mm,inner sep=1pt,font=\small] {\hyperref[item:model-large-density-limit]{(d)}}
-                node[midway,above=8mm,inner sep=0pt] {%
-                    \begin{tikzpicture}
-                        \draw[limit arrow,myYellow] (0,0) node[left] {$\rho$}
-                            -- ++(0:\limitlength) node[right] {$\infty$};
-                    \end{tikzpicture}};
-            \draw[patharrow,myYellow] (density-origin) -- ++(3:\pathlength);
+            % Large-density limit at fixed hopping.
+            \draw[patharrow,myYellow] (axis cs:.30,1.55) -- ++(90:\pathlength)
+                node[midway,left,font=\small] {\hyperref[item:model-large-density-limit]{(d)}}
+                node[midway,right=2mm,inner sep=0pt] {%
+                \begin{tikzpicture}
+                        \draw[limit arrow,myYellow] (0,0) node[below] {$\rho$}
+                            -- ++(90:\limitlength) node[above] {$\infty$};
+                \end{tikzpicture}};
             \end{axis}
             \end{tikzpicture}
         }

@@ -172,193 +172,74 @@
 
 \begin{proof}[Proof of Proposition~\ref{item:model-boundary-limit}]\prooflabel{proof:model-boundary-limit}{Proposition~\ref*{item:model-boundary-limit}}
 
-\subProof{joint approach to a non-degenerate boundary.}
-
-    Consider a superfluid path with $\mu\to\mu_*\notin\mbN$ and $J-J_c(\mu)\to0$.
-    Continuity in \eqref{eq:lobes} gives $J\to J_*\coloneq J_c(\mu_*)>0$.
-    We also treat the vacuum boundary $\mu\to\mu_*=0$ with $J\to J_*>0$ for Proposition~\ref{item:model-low-density-limit}.
-    In both cases put $s_*\coloneq\mu_*-J_*$. Substituting $\rho=\mu$ in
-    \eqref{eq:model-coherent-bounds} gives a uniform bound on
-    $\norm{\mcN\varphi_0}_{\ell^2}$.
-    Along any sequence $(J_j,\ \mu_j)$ of these parameters, the compactness
-    argument \eqref{eq:ground-moment-tail} gives a subsequence
-    $\varphi_j\coloneq\varphi_0(J_j,\mu_j)\to\psi$ in $\ell^2$,
-    for a normalized nonnegative $\psi\in\mcD$.
-    Equations~\eqref{eq:ground-moment-interpolation} and~\eqref{eq:ground-moment-observables}
-    give $\alpha_{\varphi_j}\to\alpha_\psi$ and $\rho_{\varphi_j}\to\rho_\psi$.
-    Define $W_*(n)\coloneq\frac12n(n-1)-s_*n$. Writing the parameters of the functional as superscripts gives
-    \begin{align*}
-        E_0^{(J_j,\ \mu_j)}(\varphi_j)
-        =\braket{\varphi_j,W_*(\mcN)\varphi_j}
-           -J_j\alpha_{\varphi_j}^2
-           -(\mu_j-J_j-s_*)\rho_{\varphi_j}.
-    \end{align*}
-    The last term tends to zero by \eqref{eq:ground-moment-observables}.
-    Lower semicontinuity of the form of the bounded-below operator
-    $W_*(\mcN)$ and minimality therefore give, for every $\eta\in\mcD$,
+    Let $(J_j,\ \mu_j)\to(J_*,\ \mu_*)$ with $J_j,\mu_j>0$. By \eqref{eq:model-coherent-bounds} with $\rho=\mu_j$, the minimizers $\varphi_j\coloneq\varphi_0(J_j,\mu_j)$ have uniformly bounded number moments $\norm{\mcN\varphi_j}_{\ell^2}$. By \eqref{eq:ground-moment-tail}--\eqref{eq:ground-moment-observables}, a subsequence converges in $\ell^2$ to a nonnegative $\psi\in\mcD$, with $\rho_{\varphi_j}\to\rho_\psi$ and $\alpha_{\varphi_j}\to\alpha_\psi$.
+    Write $E_0^{(J,\ \mu)}$ for the functional in \eqref{eq:model-functional}, also at $J=0$. The factorial moment is lower semicontinuous by Fatou's lemma, and the other terms converge. Thus, for every $\eta\in\mcD$, minimality gives
     \begin{align}\label{eq:ground-boundary-variational}
-        \braket{\psi,W_*(\mcN)\psi}-J_*\alpha_\psi^2
-        &\leq\liminf_{j\to\infty}
-           E_0^{(J_j,\ \mu_j)}(\varphi_j)\notag\\
-        &\leq\braket{\eta,W_*(\mcN)\eta}
-           -J_*\abs{\alpha_\eta}^2.
+        E_0^{(J_*,\ \mu_*)}(\psi)
+        \leq\liminf_{j\to\infty} E_0^{(J_j,\ \mu_j)}(\varphi_j)
+        \leq\lim_{j\to\infty} E_0^{(J_j,\ \mu_j)}(\eta)
+        =E_0^{(J_*,\ \mu_*)}(\eta).
     \end{align}
-    By \eqref{eq:ground-boundary-variational}, $\psi$ is the nonnegative minimizer at $(J_*,\ \mu_*)$.
-    The uniqueness and phase classification in
-    Theorem~\ref{item:ground-uniqueness} and~\ref{item:ground-phase-transition}
-    identify it as $\ket{n_0}$, with $n_0$ evaluated at $(J_*,\ \mu_*)$.
-    Every sequence has a subsequence with this same limit, so
+
+\subProof{boundary points with $J_*>0$.}
+
+    At a Mott or vacuum boundary point with $J_*>0$, Theorem~\ref{item:ground-uniqueness} and~\ref{item:ground-phase-transition} identify $\ket{n_0}$ as the unique nonnegative minimizer in \eqref{eq:ground-boundary-variational}, with $n_0$ evaluated at $(J_*,\ \mu_*)$. Since every subsequence has a further subsequence with this limit,
     \begin{align}\label{eq:model-joint-boundary-limit}
         (\varphi_0,\ \alpha_0,\ \rho_0)
-        \cvgto_{\substack{(J,\ \mu)\to(J_*,\ \mu_*)\\\alpha_0>0}}
-        \bigl(\ket{n_0},\ 0,\ n_0\bigr),
-        \qquad J_*>0.
+        \cvgto_{(J,\ \mu)\to(J_*,\ \mu_*)}\bigl(\ket{n_0},\ 0,\ n_0\bigr).
     \end{align}
-    If $\mu_*\notin\mbN$, then $0<J_c(\mu_*)<\mu_*-\floor{\mu_*}$ by \eqref{eq:lobes}.
-    Hence $n_0=\ceil{\mu_*}>0$ at the boundary, and $\alpha_0^2/\rho_0\to0$.
+    At fixed $\mu>0$ with $\mu\notin\mbN$, \eqref{eq:lobes} gives $0<J_c(\mu)<\mu-\floor{\mu}$. Hence \eqref{eq:bosons-number} gives $n_0=\ceil{\mu}>0$ at $J_c(\mu)$, and the limiting condensate fraction is zero.
 
-\subProof{vacuum boundary.}
+\subProof{fixed positive integer $\mu=n$.}
 
-    For any $\mu>0$ and $J>0$, substitute $\rho=\mu$ in \eqref{eq:model-coherent-comparison} and write
-    $\norm{\mcN\varphi_0}_{\ell^2}^2
-      =\rho_0+\braket{\varphi_0,\mcN(\mcN-1)\varphi_0}$.
-    Since the factorial moment is nonnegative,
+    Here $J_c(n)=0$. At $J=0$ the two minimizing occupations of $V$ are $n$ and $n+1$ by \eqref{eq:convention}. Thus \eqref{eq:ground-boundary-variational} gives $\psi=\eta_p$ for some $p\in[0,1]$, where $\eta_q\coloneq\sqrt{1-q}\ket n+\sqrt q\ket{n+1}$ for $q\in[0,1]$. By \eqref{eq:model-functional} and \eqref{eq:model-coherent-defect}, $E_0^{(J,\ n)}(\varphi)=E_0^{(0,\ n)}(\varphi)+JD_\varphi$. Comparing $\varphi_0$ with $\eta_q$ at hopping $J$ and using minimality of $\eta_q$ at zero hopping give
     \begin{align*}
-        0\leq JD_{\varphi_0}\leq\mu\rho_0-\frac12\mu^2.
+        J(D_{\varphi_0}-D_{\eta_q})
+        \leq E_0^{(0,\ n)}(\eta_q)-E_0^{(0,\ n)}(\varphi_0)\leq0.
     \end{align*}
-    For $\mu>0$ this forces $\rho_0>0$, and division gives
-    \begin{align}\label{eq:model-vacuum-depletion}
-        0\leq1-\frac{\alpha_0^2}{\rho_0}
-        =\frac{D_{\varphi_0}}{\rho_0}\leq\frac{\mu}{J}.
-    \end{align}
-    As $\mu\downarrow0$ and $J\to J_*>0$, the phase criterion gives $\alpha_0>0$ for all sufficiently small $\mu>0$. Thus \eqref{eq:model-joint-boundary-limit}
-    and \eqref{eq:model-vacuum-depletion} prove
-    \begin{align}\label{eq:model-joint-vacuum-limit}
-        \left(\varphi_0,\ \alpha_0,\ \rho_0,\ \frac{\alpha_0^2}{\rho_0}\right)
-        \cvgto_{\substack{\mu\downarrow0\\J\to J_*\in(0,\infty)}}
-        (\ket0,\ 0,\ 0,\ 1).
-    \end{align}
-
-\subProof{integer endpoints at $J=0$.}
-
-    Suppose $\mu\to n\in\mbN$ and $J-J_c(\mu)\to0$. By \eqref{eq:lobes}, $J\to0$.
-    On the superfluid side, the same equation gives
+    Dividing by $J>0$ and passing to the limit shows that $p$ minimizes
     \begin{align*}
-        &\frac{\mu-n}{J}<\frac{n+2-(\mu-n)}{1-(\mu-n)}
-            &&\text{if }n<\mu<n+1,\\
-        &\frac{n-\mu}{J}<\frac{n+(n-\mu)}{1-(n-\mu)}
-            &&\text{if }n-1<\mu<n.
+        D_{\eta_q}=n+q-(n+1)q(1-q)=n-nq+(n+1)q^2,\qquad 0\leq q\leq1.
     \end{align*}
-    Thus $(\mu-n)/J$ is bounded with limit points in $[-n,n+2]$.
-    Pass to a subsequence on which it tends to $\lambda$. The bound
-    \eqref{eq:model-coherent-bounds} with $\rho=\mu$ and the compactness argument
-    \eqref{eq:ground-moment-tail}--\eqref{eq:ground-moment-observables} give a further subsequence
-    such that $\varphi_0\to\psi$ in $\ell^2$, $\rho_0\to\rho_\psi$ and $\alpha_0\to\alpha_\psi$.
-
-    Put $H_n\coloneq\tfrac12\mcN(\mcN-1)-n\mcN$ and $e_n\coloneq-n(n+1)/2$. Then
-    $H_n-e_n=\tfrac12(\mcN-n)(\mcN-n-1)\geq0$ with kernel spanned by $\ket n$ and $\ket{n+1}$.
-    For $q\in[0,1]$, set $\eta_q\coloneq\sqrt{1-q}\ket n+\sqrt q\ket{n+1}$.
-    Comparing $\varphi_0$ with $\eta_q$ in \eqref{eq:model-functional} and dividing by $J$ yields
-    \begin{align}\label{eq:model-endpoint-comparison}
-        \frac{\braket{\varphi_0,(H_n-e_n)\varphi_0}}{J}
-        +\left(1-\frac{\mu-n}{J}\right)\rho_0-\alpha_0^2
-        \leq\left(1-\frac{\mu-n}{J}\right)(n+q)-(n+1)q(1-q).
-    \end{align}
-    Taking $q=0$ bounds the first term uniformly. The gap of $H_n$ above $e_n$ is at least one,
-    so the squared norm outside its kernel tends to zero. Nonnegativity and normalization give
-    $\psi=\eta_p$ for some $p\in[0,1]$. Dropping the first term in
-    \eqref{eq:model-endpoint-comparison} and passing to the limit shows that $p$ minimizes
-    \begin{align*}
-        (1-\lambda)(n+q)-(n+1)q(1-q)
-        =(n+1)q^2-(n+\lambda)q+n(1-\lambda)
-    \end{align*}
-    over $0\leq q\leq1$. Its unique minimizer is $p=(n+\lambda)/(2(n+1))$.
-    Thus every convergent subsequence with the same $\lambda$ gives the same vector.
-    Its density and order parameter are $n+p$ and $\sqrt{(n+1)p(1-p)}$.
-    If $n=p=0$, then $\mu/J\to0$, and \eqref{eq:model-vacuum-depletion} gives $\alpha_0^2/\rho_0\to1$.
-
-    The paths $\mu=n+J$ in Figure~\ref{fig:ground-state-limits} give $p=1/2$.
-    On these paths $\widetilde h(\alpha_0)-J\alpha_0^2=H_n-J\alpha_0\Phi$.
-    At hopping $1$ and chemical potential $n+1$, the same operator differs from
-    $\widetilde h(J\alpha_0)$ by a scalar. Since $J\alpha_0\to0^+$,
-    \eqref{eq:ground-degenerate-vector-limit} also gives convergence in
-    $\prth{\mcD(\mcN^2),\ \norm{(1+\mcN^2)\bullet}_{\ell^2}}$.
+    Its unique minimizer is $p=n/(2(n+1))$, so every subsequence gives the same limit. Since $\rho_{\eta_p}=n+p$ and $\alpha_{\eta_p}=\sqrt{(n+1)p(1-p)}$, the claimed limits follow.
 \end{proof}
 
 \paragraph{Low-density limit}
 
 \begin{proof}[Proof of Proposition~\ref{item:model-low-density-limit}]\prooflabel{proof:model-low-density-limit}{Proposition~\ref*{item:model-low-density-limit}}
-    The conclusion is \eqref{eq:model-joint-vacuum-limit}.
+    Equation~\eqref{eq:model-joint-boundary-limit} at $(J_*,\ 0)$ gives $(\varphi_0,\ \alpha_0,\ \rho_0)\to(\ket0,\ 0,\ 0)$. Taking $\rho=\mu$ in \eqref{eq:model-coherent-comparison} and dropping the nonnegative factorial moment gives
+    \begin{align*}
+        0\leq JD_{\varphi_0}\leq\mu\rho_0-\tfrac12\mu^2.
+    \end{align*}
+    Thus $\rho_0>0$ for $\mu>0$, and $0\leq1-\alpha_0^2/\rho_0=D_{\varphi_0}/\rho_0\leq\mu/J\to0$ as $\mu\downarrow0$ and $J\to J_*>0$.
 \end{proof}
 
 \paragraph{Large-density limit}
 
 \begin{proof}[Proof of Proposition~\ref{item:model-large-density-limit}]\prooflabel{proof:model-large-density-limit}{Proposition~\ref*{item:model-large-density-limit}}
-    Consider a path with $\mu>0$, $J>J_c(\mu)$ and $\mu\to\infty$. Put $t\coloneq\mu+1/2$ and $\sigma\coloneq\norm{(\mcN-\rho_0)\varphi_0}_{\ell^2}$.
-
-\subProof{density and weak convergence.}
-    Substituting $\rho=\mu$ in \eqref{eq:model-coherent-comparison} and using $\norm{\mcN\varphi_0}_{\ell^2}^2=\rho_0^2+\sigma^2$ gives
-    \begin{align}\label{eq:model-large-density-comparison}
-        (\rho_0-\mu)^2+\sigma^2+2JD_{\varphi_0}\leq\rho_0.
-    \end{align}
-    For $\mu>0$, this inequality gives $\rho_0>0$. Also $|\rho_0-\mu|\leq\sqrt{\rho_0}\leq\sqrt{\mu}+1$, so
-    \begin{align*}
-        \rho_0\asympsim{\mu\to\infty} \mu,\qquad \mu\asympsim{\mu\to\infty} t.
-    \end{align*}
-    For fixed $K\in\mbN$ and $\rho_0>K$, \eqref{eq:model-large-density-comparison} yields
-    \begin{align*}
-        \norm{\mathds{1}_{\mcN\leq K}\varphi_0}_{\ell^2}^2
-        \leq\frac{\sigma^2}{(\rho_0-K)^2}
-        \leq\frac{\rho_0}{(\rho_0-K)^2}\cvgto_{\mu\to\infty}0.
-    \end{align*}
-    Normalization and density of finite sums of number states give $\varphi_0\rightharpoonup0$.
-
-\subProof{sufficiency for complete condensation.}
-    Suppose $Jt\to\infty$. By \eqref{eq:model-functional} and \eqref{eq:model-coherent-defect}, $\varphi_0$ minimizes
+    Fix $J>0$ and put $t\coloneq\mu+1/2$. Completing the square in \eqref{eq:model-coherent-energy} with $\rho=\mu$ gives
     \begin{align}\label{eq:model-large-density-shift}
-        E_0(\varphi)+\frac12t^2
-        =JD_\varphi+\frac12\norm{(\mcN-t)\varphi}_{\ell^2}^2,
-        \qquad \varphi\in\mcD.
+        E_0(\varphi)+\tfrac12t^2
+        =JD_\varphi+\tfrac12\norm{(\mcN-t)\varphi}_{\ell^2}^2,\qquad \varphi\in\mcD.
     \end{align}
-    Fix an integer $L\geq1$ and put $m\coloneq\floor{t+1/2}$. Eventually $m\geq L$, and the normalized packet $\eta_L\coloneq(2L+1)^{-1/2}\sum_{n=m-L}^{m+L}\ket n$ satisfies
-    \begin{align}\label{eq:model-large-density-packet}
-        &\rho_{\eta_L}=m,\qquad
-        \alpha_{\eta_L}=\frac{\sum_{n=m-L+1}^{m+L}\sqrt n}{2L+1},\qquad
-        \frac{\alpha_{\eta_L}^2}t\cvgto_{\mu\to\infty}\left(\frac{2L}{2L+1}\right)^2,\notag\\
-        &\norm{(\mcN-t)\eta_L}_{\ell^2}^2
-        =\frac{L(L+1)}3+(m-t)^2\leq(L+1)^2.
-    \end{align}
-    By \eqref{eq:model-coherent-defect}, \eqref{eq:model-large-density-packet} and $m/t\to1$, minimality in \eqref{eq:model-large-density-shift} gives
+    Take $m\coloneq\floor{t+1/2}$ and $L\coloneq\floor{t^{1/4}}$. For $t$ large enough that $m\geq L\geq1$, the normalized trial state $\eta\coloneq(2L+1)^{-1/2}\sum_{k=m-L}^{m+L}\ket k$ satisfies
     \begin{align*}
-        0\leq\limsup_{\mu\to\infty}\frac{D_{\varphi_0}}t
-        \leq\lim_{\mu\to\infty}\left(\frac{D_{\eta_L}}t+\frac{(L+1)^2}{2Jt}\right)
-        =1-\left(\frac{2L}{2L+1}\right)^2.
+        &\rho_\eta=m,\qquad
+        \alpha_\eta=\frac{1}{2L+1}\sum_{k=m-L+1}^{m+L}\sqrt k
+            \geq\frac{2L}{2L+1}\sqrt{m-L},\\
+        &\norm{(\mcN-t)\eta}_{\ell^2}^2\leq(L+1)^2.
     \end{align*}
-    Sending $L\to\infty$ gives $D_{\varphi_0}/t\to0$. Since $\rho_0/t\to1$ by \eqref{eq:model-large-density-comparison}, this proves $\alpha_0^2/\rho_0\to1$.
-
-\subProof{necessity and lobe scaling.}
-    Suppose $\alpha_0^2/\rho_0\to1$ and take a subsequence with $1/(Jt)\geq c>0$. Testing \eqref{eq:model-large-density-shift} with $\ket m$, $m=\floor{t+1/2}$, gives
-    \begin{align}\label{eq:model-large-density-variance}
-        \sigma^2\leq\norm{(\mcN-t)\varphi_0}_{\ell^2}^2
-        \leq2Jm+\frac14\leq\frac3c+\frac14,\qquad t\geq1.
-    \end{align}
-    Finite occupation cutoffs converge in $\prth{\mcD(\mcN),\ \norm{(1+\mcN)\bullet}_{\ell^2}}$, hence also after applying $a,a^*$. The identity $[\mcN,a]=-a$ on finite sums therefore gives, as a form identity for $\varphi_0\in\mcD$,
-    \begin{align}\label{eq:model-large-density-commutator}
-        -\alpha_0
-        =\scp{(\mcN-\rho_0)\varphi_0}{(a-\alpha_0)\varphi_0}
-          -\scp{(a^*-\alpha_0)\varphi_0}{(\mcN-\rho_0)\varphi_0}.
-    \end{align}
-    The two centered source norms are $\sqrt{D_{\varphi_0}}$ and $\sqrt{D_{\varphi_0}+1}$. Cauchy--Schwarz in \eqref{eq:model-large-density-commutator} and \eqref{eq:model-large-density-variance} yield
+    Since $m/t\to1$, $L\to\infty$ and $L^2/t\to0$, the first line gives $0\leq D_\eta/t\leq m/t-(2L/(2L+1))^2(m-L)/t\to0$. By minimality in \eqref{eq:model-large-density-shift},
     \begin{align*}
-        \frac{\alpha_0}{\sqrt{\rho_0}}
-        \leq\sqrt{\frac3c+\frac14}
-        \left(\sqrt{\frac{D_{\varphi_0}}{\rho_0}}
-            +\sqrt{\frac{D_{\varphi_0}+1}{\rho_0}}\right)
-        \cvgto_{\mu\to\infty}0.
+        0\leq\frac{JD_{\varphi_0}}t+\frac{\norm{(\mcN-t)\varphi_0}_{\ell^2}^2}{2t}
+        \leq\frac{JD_\eta}t+\frac{(L+1)^2}{2t}\cvgto_{\mu\to\infty}0.
     \end{align*}
-    Here $\rho_0\to\infty$ by \eqref{eq:model-large-density-comparison}, while $D_{\varphi_0}/\rho_0\to0$ by assumption. This contradicts $\alpha_0/\sqrt{\rho_0}\to1$. Thus $Jt\to\infty$, equivalently $J\mu\to\infty$.
-
-    For example, \eqref{eq:model-lobe-tip} gives $J_c(\mu)\leq J_{\floor{\mu}}<1/\mu$ for all sufficiently large $\mu$. Thus $J=1/\mu$ lies in the superfluid phase while $J\mu=1$.
+    Cauchy--Schwarz gives $|\rho_0-t|\leq\norm{(\mcN-t)\varphi_0}_{\ell^2}$, hence $\rho_0\asympsim{\mu\to\infty}\mu$. As $J$ is fixed and positive, $D_{\varphi_0}/t\to0$ and $\alpha_0^2/\rho_0=1-D_{\varphi_0}/\rho_0\to1$. Finally, for each fixed $K\in\mbN$ and $t>K$,
+    \begin{align*}
+        \norm{\mathds{1}_{\mcN\leq K}\varphi_0}_{\ell^2}
+        \leq\frac{\norm{(\mcN-t)\varphi_0}_{\ell^2}}{t-K}\cvgto_{\mu\to\infty}0.
+    \end{align*}
+    Finite sums of number states are dense in $\ell^2$ and $\norm{\varphi_0}_{\ell^2}=1$, so $\varphi_0\rightharpoonup0$.
 \end{proof}
 
 \subsection{Critical exponent}\label{ssec:critical-exponent}
