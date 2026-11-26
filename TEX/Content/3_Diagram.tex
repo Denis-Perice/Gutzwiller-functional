@@ -252,13 +252,12 @@
 \subsection{Critical exponent}\label{ssec:critical-exponent}
 
 \begin{proof}[Proof of Theorem~\ref{item:ground-critical-exponent}]\prooflabel{proof:ground-critical-exponent}{Theorem~\ref*{item:ground-critical-exponent}}
-    Fix a phase-boundary point $(J_c,\ \mu_c)$ with $J_c>0$ and put $r\coloneq m_0'(0)-1$ near this point.
-    The atomic ground state is simple there.
-    Near a positive-occupation lobe boundary, $n\coloneq\ceil{\mu_c}$ stays equal to $n_0$, so Lemma~\ref{lem:ground-zero-response} gives \eqref{eq:ground-critical-difference} for $r$. Near the vacuum boundary $\mu_c=0$, \eqref{eq:ground-zero-response} gives $r=\mu/(J-\mu)$. In both cases $r>0$ is precisely the superfluid condition.
+    Fix a phase-boundary point $(J_c,\ \mu_c)$ with $J_c>0$. At the vacuum boundary, $\mu_c=0$ gives $\mu_c-J_c<0$. At a positive-occupation lobe boundary, \eqref{eq:lobes} gives $0<J_c<\mu_c-\floor{\mu_c}$, hence $\floor{\mu_c}<\mu_c-J_c<\ceil{\mu_c}$. Thus $\mu_c-J_c\notin\mbN$ in both cases and Lemma~\ref{lem:ground-fourth-order} applies.
+    Put $r\coloneq m_0'(0)-1$ near this point. Near the lobe boundary, $n\coloneq\ceil{\mu_c}$ stays equal to $n_0$, so Lemma~\ref{lem:ground-zero-response} gives \eqref{eq:ground-critical-difference} for $r$. Near the vacuum boundary, \eqref{eq:ground-zero-response} gives $r=\mu/(J-\mu)$. In both cases $r>0$ is precisely the superfluid condition.
 
 \subproof{asymptotic at the fixed point.}
 
-    On the superfluid side, $\alpha_0>0$ and $m_0(\alpha_0)=\alpha_0$ by Theorem~\ref{item:ground-phase-transition} and~\ref{item:ground-self-consistency}. Equation~\eqref{eq:model-joint-boundary-limit} gives $\alpha_0\to0$. Thus \eqref{eq:ground-fourth-expansion} at $\alpha=\alpha_0$ gives a strictly positive limit for $r/\alpha_0^2$, or equivalently
+    On the superfluid side, $\alpha_0>0$ and $m_0(\alpha_0)=\alpha_0$ by Theorem~\ref{item:ground-phase-transition} and~\ref{item:ground-self-consistency}. Equation~\eqref{eq:model-joint-boundary-limit} gives $\alpha_0\to0$. Thus local uniformity in \eqref{eq:ground-fourth-expansion} and continuity of its coefficient give, at $\alpha=\alpha_0$, a strictly positive limit for $r/\alpha_0^2$, or equivalently
     \begin{align}\label{eq:ground-critical-asymptotic}
         \alpha_0^2\asympsim{\substack{(J,\ \mu)\to(J_c,\ \mu_c)\\r>0}}
         \frac{12J_c\,r}{\left.\widetilde E_0^{(4)}(0)\right|_{(J,\ \mu)=(J_c,\ \mu_c)}}.

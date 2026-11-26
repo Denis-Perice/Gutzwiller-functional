@@ -313,19 +313,20 @@
     \end{itemize}
 \end{proof}
 
-\begin{lem}[Cubic response at the phase boundary]\label{lem:ground-fourth-order},
-    Let $\nu \in \mbR_+\setminus\mbN$
+\begin{lem}[Cubic response at $\alpha=0$]\label{lem:ground-fourth-order}
+    If $\mu - J \notin\mbN$, then
     \begin{align}\label{eq:ground-fourth-expansion}
         \frac{m_0'(0)\alpha-m_0(\alpha)}{\alpha^3}
-        \cvgto_{\substack{(J,\ \mu)\to(J_c(\nu),\ \nu)\\J > J_c(\mu)}}
-        \frac{1}{12J_c(\nu)}\left.\widetilde{E}_0^{(4)}(0)\right|_{(J,\ \mu)=(J_c(\nu),\ \nu)}>0.
+        \cvgto_{\alpha\downarrow0}
+        \frac{\widetilde E_0^{(4)}(0)}{12J}>0.
     \end{align}
+    The convergence is locally uniform in \((J,\mu)\).
 \end{lem}
 
 \begin{proof}
 \subproof{fourth-order perturbation theory.}
 
-    At the vacuum boundary $\mu_c=0$, we have $\mu_c-J_c<0$. At a positive-occupation boundary with $J_c>0$, \eqref{eq:lobes} gives $0<J_c<\mu_c-\floor{\mu_c}$. Thus $\mu_c-J_c\notin\mbN$ in both cases. We compute the coefficient whenever $\ket n$ is the simple ground state of $V(\mcN)$. The scalar shift $J\alpha^2$ contributes only at second order. Since $\Phi$ changes occupation by one, the only four-step paths from $n$ back to $n$ that avoid $n$ at the intermediate steps are $n\to n\pm1\to n\pm2\to n\pm1\to n$, with all occupations nonnegative. Fourth-order perturbation theory \cite[Chapter~II, \S2.2, Eq.~(2.33)]{KatoPerturbation} thus gives
+    Fix $(J,\ \mu)$ with $\mu-J\notin\mbN$. By \eqref{eq:bosons-number}, the atomic ground state is $\ket n$ with $n\coloneq n_0$ and is simple. The scalar shift $J\alpha^2$ contributes only at second order. Since $\Phi$ changes occupation by one, the only four-step paths from $n$ back to $n$ that avoid $n$ at the intermediate steps are $n\to n\pm1\to n\pm2\to n\pm1\to n$, with all occupations nonnegative. Fourth-order perturbation theory \cite[Chapter~II, \S2.2, Eq.~(2.33)]{KatoPerturbation} thus gives
     \begin{align}\label{eq:ground-quartic-coefficient}
         \frac{\widetilde{E}_0^{(4)}(0)}{24J^4}
         ={}&\left(\frac{n+1}{V(n+1)-V(n)}+\frac{n}{V(n-1)-V(n)}\right)\notag\\
@@ -350,16 +351,16 @@
         &+\frac{n(n+1)}{(n+J-\mu)^2(\mu-J-n+1)^2}>0.
     \end{align*}
 
-\subproof{joint limit of the response.}
+\subproof{local uniformity of the cubic expansion.}
 
-    Near $(J_c,\ \mu_c,\ 0)$, the family $\widetilde h(\alpha)$ is polynomial in $(J,\ \mu,\ \alpha)$ from the common graph domain $\mcD(\mcN^2)$ to $\ell^2$. The gap in \eqref{eq:ground-atomic-gaps} isolates the simple atomic eigenvalue. By the relative bounds \eqref{eq:ground-relative-number} and \eqref{eq:ground-relative-field}, the resolvent has a locally uniform Neumann expansion on a contour enclosing only this eigenvalue. The rank-one Riesz projection and the corresponding ground energy are therefore jointly analytic \cite[Chapter~VII, \S1.3, Theorem~1.7]{KatoPerturbation}.
+    The family $\widetilde h(\alpha)$ is polynomial in $(J,\ \mu,\ \alpha)$ as an operator from the common graph domain $\mcD(\mcN^2)$ to $\ell^2$. At $\alpha=0$, \eqref{eq:ground-atomic-gaps} isolates the simple ground eigenvalue $V(n)$. By the relative bounds \eqref{eq:ground-relative-number} and \eqref{eq:ground-relative-field}, the resolvent has a locally uniform Neumann expansion on a contour enclosing only this eigenvalue. The rank-one Riesz projection and the corresponding ground energy are therefore jointly analytic \cite[Chapter~VII, \S1.3, Theorem~1.7]{KatoPerturbation}.
 
     By evenness of $\widetilde E_0$ and the Hellmann--Feynman identity \eqref{eq:ground-hellmann-feynman}, $m_0$ extends to an odd function with $m_0^{(3)}(\alpha)=-\widetilde E_0^{(4)}(\alpha)/(2J)$. Taylor's formula with integral remainder gives
     \begin{align*}
         \frac{m_0'(0)\alpha-m_0(\alpha)}{\alpha^3}
         =\frac{1}{4J}\int_0^1(1-t)^2\widetilde E_0^{(4)}(t\alpha)\,\mathrm{d}t.
     \end{align*}
-    Joint continuity of the integrand and $\int_0^1(1-t)^2\,\mathrm{d}t=1/3$ give \eqref{eq:ground-fourth-expansion}.
+    On a compact neighborhood of the chosen parameters, joint continuity gives $\widetilde E_0^{(4)}(t\alpha)\to\widetilde E_0^{(4)}(0)$ uniformly in $(J,\ \mu)$ and $t\in[0,1]$. Since $\int_0^1(1-t)^2\,\mathrm{d}t=1/3$, this proves the locally uniform limit \eqref{eq:ground-fourth-expansion}.
 \end{proof}
 
 \subsection{Strict monotonicity of the susceptibility}\label{sec:ground-correlation}
