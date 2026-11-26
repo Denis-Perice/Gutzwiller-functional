@@ -179,7 +179,7 @@
             \node[box] (reduction) at (71,43) {\depName{lem:ground-reduction}{Lemma~}{Scalar reduction}};
             \node[box] (zero) at (234,43) {\depName{lem:ground-zero-response}{Lemma~}{Response at zero}};
             \node[box] (correlation) at (391,43) {\depName{prop:ground-correlation}{Prop.~}{Strict correlation}};
-            \node[box] (fourth) at (71,75) {\depName{lem:ground-fourth-order}{Lemma~}{Fourth-order response}};
+            \node[box] (fourth) at (71,75) {\depName{lem:ground-fourth-order}{Lemma~}{Cubic response}};
             \node[box] (convex) at (391,75) {\depName{lem:ground-strict-convexity}{Lemma~}{Strict convexity}};
             \node[box] (criterion) at (234,107) {\depName{lem:ground-phase-criterion}{Lemma~}{Phase criterion}};
             \node[box] (susceptibility) at (391,107) {\depName{rmk:susceptibility-interpretation}{Remark~}{Susceptibility}};
@@ -226,7 +226,7 @@
         \label{fig:section2-dependencies}
     \end{figure}
 
-    We first establish existence, positivity, and simplicity of the linear ground state for positive sources, then reduce the nonlinear variational problem to the scalar energy $\widetilde{E}_0$. Section~\ref{sec:ground-zero-response} computes the response at zero, including the degenerate case, and the fourth-order expansion in the non-degenerate case. The main step is Section~\ref{sec:ground-correlation}: positivity on a doubled Fock space gives a strict correlation inequality, and comparison of longitudinal and transverse responses yields the strict decrease of $m_0(\alpha)/\alpha$ and strict convexity of $s\mapsto \widetilde{E}_0(\sqrt{s})$.
+    We first establish existence, positivity, and simplicity of the linear ground state for positive sources, then reduce the nonlinear variational problem to the scalar energy $\widetilde{E}_0$. Section~\ref{sec:ground-zero-response} computes the response at zero, including the degenerate case, and the cubic response at the phase boundary. The main step is Section~\ref{sec:ground-correlation}: positivity on a doubled Fock space gives a strict correlation inequality, and comparison of longitudinal and transverse responses yields the strict decrease of $m_0(\alpha)/\alpha$ and strict convexity of $s\mapsto \widetilde{E}_0(\sqrt{s})$.
 
         Section~\ref{sec:ground-nonlinear-minimizer} combines these results to prove Theorem~\ref{item:ground-uniqueness}, \ref{item:ground-self-consistency}, and~\ref{item:ground-iterations}, together with the phase criterion and strict positivity of the superfluid minimizer in Theorem~\ref{item:ground-phase-transition}. Section~\ref{ssec:occupation-decay} proves the occupation-tail bound $C_{J,\mu}^n/(n!)^3$ (see \proofref{proof:ground-occupation}). Section~\ref{ssec:phase-diagram-limits} treats the ground-state, order-parameter, density and condensate-fraction limits in Proposition~\ref{prop:superfluid-ground-limits}, including complete condensation in the low- and large-density limits. Section~\ref{ssec:critical-exponent} establishes the critical exponent (see \proofref{proof:ground-critical-exponent}).
 
@@ -456,7 +456,7 @@
     \end{align*}
     This is the zero-temperature counterpart of the concavity property considered by Bru and Dorlas \cite[Section~2, p.~180]{BD03}. They assume concavity of the finite-temperature source response to infer uniqueness of its positive self-consistent solution.
 
-    For $\mu-J\notin\mbN$, Lemma~\ref{lem:ground-fourth-order} proves strict concavity near $\alpha=0$ by a fourth-order energy expansion, but for general $\alpha>0$ both the authors and LLMs (as of 14/10/2026) were unsuccessful in solving this question. Lemma~\ref{lem:ground-strict-convexity} establishes the strict decrease of $\chi_0(\alpha)=m_0(\alpha)/\alpha$. 
+    For $\mu-J\notin\mbN$, Lemma~\ref{lem:ground-fourth-order} proves strict concavity near $\alpha=0$ by a third-order response expansion, but for general $\alpha>0$ both the authors and LLMs (as of 14/10/2026) were unsuccessful in solving this question. Lemma~\ref{lem:ground-strict-convexity} establishes the strict decrease of $\chi_0(\alpha)=m_0(\alpha)/\alpha$. 
 
     The conjecture is motivated by the Griffiths--Hurst--Sherman (GHS) inequality \cite[Theorem~1]{GriffithsHurstSherman1970}, which gives concavity of the magnetization in a positive field for classical Ising ferromagnets with pair interactions. Lebowitz gave an alternative proof \cite{LebowitzGHS1974}. For a finite set $\Lambda$, spins $\sigma_x\in\{-1,1\}$, pair couplings $J_{xy}\geq0$, and a uniform external field $H$, let $\braket{\cdot}_{\beta,H}$ denote the Gibbs expectation at inverse temperature $\beta>0$ for the energy
     \begin{align*}

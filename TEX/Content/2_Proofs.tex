@@ -313,22 +313,19 @@
     \end{itemize}
 \end{proof}
 
-\begin{lem}[Fourth-order response at $\alpha=0$]\label{lem:ground-fourth-order}
-    If $\mu-J\notin\mbN$, then $\widetilde{E}_0^{(4)}(0)>0$ and
+\begin{lem}[Cubic response at the phase boundary]\label{lem:ground-fourth-order},
+    Let $\nu \in \mbR_+\setminus\mbN$
     \begin{align}\label{eq:ground-fourth-expansion}
-        &\widetilde{E}_0(\alpha)\asympeq{\alpha\to0}V(n_0)+J(1-m_0'(0))\alpha^2
-            +\frac{\widetilde{E}_0^{(4)}(0)}{24}\alpha^4+\mathcal O(\alpha^6),\notag\\
-        &m_0(\alpha)\asympeq{\alpha\to0}m_0'(0)\alpha
-            -\frac{\widetilde{E}_0^{(4)}(0)}{12J}\alpha^3+\mathcal O(\alpha^5).
+        \frac{m_0'(0)\alpha-m_0(\alpha)}{\alpha^3}
+        \cvgto_{\substack{(J,\ \mu)\to(J_c(\nu),\ \nu)\\J > J_c(\mu)}}
+        \frac{1}{12J_c(\nu)}\left.\widetilde{E}_0^{(4)}(0)\right|_{(J,\ \mu)=(J_c(\nu),\ \nu)}>0.
     \end{align}
-    In particular, $m_0''(\alpha)<0$ for all sufficiently small $\alpha>0$ in the non-degenerate case.
-    The coefficients are real analytic on $\{(J,\ \mu):J>0,\ \mu-J\notin\mbN\}$. For every compact subset $K$ of this set, there exist $r_K,C_K>0$ such that the energy remainder and its first three $\alpha$-derivatives are bounded by $C_K|\alpha|^{6-j}$, $0\leq j\leq3$, uniformly for $(J,\ \mu)\in K$ and $|\alpha|<r_K$. The corresponding bounds for the response remainder are $C_K|\alpha|^{5-j}$, $0\leq j\leq2$.
 \end{lem}
 
 \begin{proof}
 \subproof{fourth-order perturbation theory.}
 
-    For each $n\in\mbN$, consider the parameters for which $\ket n$ is the simple ground state of $V(\mcN)$. The scalar shift $J\alpha^2$ contributes only at second order. Since $\Phi$ changes occupation by one, the only four-step paths from $n$ back to $n$ that avoid $n$ at the intermediate steps are $n\to n\pm1\to n\pm2\to n\pm1\to n$, with all occupations nonnegative. Fourth-order perturbation theory \cite[Chapter~II, \S2.2, Eq.~(2.33)]{KatoPerturbation} thus gives
+    At the vacuum boundary $\mu_c=0$, we have $\mu_c-J_c<0$. At a positive-occupation boundary with $J_c>0$, \eqref{eq:lobes} gives $0<J_c<\mu_c-\floor{\mu_c}$. Thus $\mu_c-J_c\notin\mbN$ in both cases. We compute the coefficient whenever $\ket n$ is the simple ground state of $V(\mcN)$. The scalar shift $J\alpha^2$ contributes only at second order. Since $\Phi$ changes occupation by one, the only four-step paths from $n$ back to $n$ that avoid $n$ at the intermediate steps are $n\to n\pm1\to n\pm2\to n\pm1\to n$, with all occupations nonnegative. Fourth-order perturbation theory \cite[Chapter~II, \S2.2, Eq.~(2.33)]{KatoPerturbation} thus gives
     \begin{align}\label{eq:ground-quartic-coefficient}
         \frac{\widetilde{E}_0^{(4)}(0)}{24J^4}
         ={}&\left(\frac{n+1}{V(n+1)-V(n)}+\frac{n}{V(n-1)-V(n)}\right)\notag\\
@@ -353,19 +350,16 @@
         &+\frac{n(n+1)}{(n+J-\mu)^2(\mu-J-n+1)^2}>0.
     \end{align*}
 
-\subproof{Taylor expansions and uniform remainders.}
+\subproof{joint limit of the response.}
 
-    The ground energy is even and analytic at $\alpha=0$ by Lemma~\ref{lem:ground-zero-response}. Its quadratic term is given by \eqref{eq:ground-zero-expansion}. Taylor expansion and the Hellmann--Feynman identity \eqref{eq:ground-hellmann-feynman} give \eqref{eq:ground-fourth-expansion} and
-    \begin{align*}
-        m_0''(\alpha)\asympeq{\alpha\to0}-\frac{\widetilde{E}_0^{(4)}(0)}{2J}\alpha+\mathcal O(\alpha^3).
-    \end{align*}
-    The fourth derivative is positive, so $m_0''(\alpha)<0$ for all sufficiently small $\alpha>0$.
+    Near $(J_c,\ \mu_c,\ 0)$, the family $\widetilde h(\alpha)$ is polynomial in $(J,\ \mu,\ \alpha)$ from the common graph domain $\mcD(\mcN^2)$ to $\ell^2$. The gap in \eqref{eq:ground-atomic-gaps} isolates the simple atomic eigenvalue. By the relative bounds \eqref{eq:ground-relative-number} and \eqref{eq:ground-relative-field}, the resolvent has a locally uniform Neumann expansion on a contour enclosing only this eigenvalue. The rank-one Riesz projection and the corresponding ground energy are therefore jointly analytic \cite[Chapter~VII, \S1.3, Theorem~1.7]{KatoPerturbation}.
 
-    Near each $(J,\ \mu)$ with $J>0$ and $\mu-J\notin\mbN$, the atomic ground energy $V(n_0)$ remains isolated by \eqref{eq:ground-atomic-gaps}. The family
+    By evenness of $\widetilde E_0$ and the Hellmann--Feynman identity \eqref{eq:ground-hellmann-feynman}, $m_0$ extends to an odd function with $m_0^{(3)}(\alpha)=-\widetilde E_0^{(4)}(\alpha)/(2J)$. Taylor's formula with integral remainder gives
     \begin{align*}
-        \widetilde h(\alpha)=\frac12\mcN^2-\left(\mu-J+\frac12\right)\mcN-J\alpha\Phi+J\alpha^2
+        \frac{m_0'(0)\alpha-m_0(\alpha)}{\alpha^3}
+        =\frac{1}{4J}\int_0^1(1-t)^2\widetilde E_0^{(4)}(t\alpha)\,\mathrm{d}t.
     \end{align*}
-    is jointly analytic in $(J,\ \mu,\ \alpha)$ from the common graph domain $\mcD(\mcN^2)$ to $\ell^2$. The relative bounds \eqref{eq:ground-relative-number} and \eqref{eq:ground-relative-field} give a locally uniform Neumann expansion of the resolvent on a contour enclosing only $V(n_0)$. The corresponding rank-one Riesz projection and its eigenvalue are jointly analytic \cite[Chapter~VII, \S1.3, Theorem~1.7]{KatoPerturbation}. A finite cover of $K$ gives a common complex $\alpha$-disc on which the ground energies are uniformly bounded. Cauchy's estimates on a smaller disc bound the Taylor tail starting at order six and its first three derivatives as claimed. Equation~\eqref{eq:ground-hellmann-feynman} gives the bounds for the response.
+    Joint continuity of the integrand and $\int_0^1(1-t)^2\,\mathrm{d}t=1/3$ give \eqref{eq:ground-fourth-expansion}.
 \end{proof}
 
 \subsection{Strict monotonicity of the susceptibility}\label{sec:ground-correlation}

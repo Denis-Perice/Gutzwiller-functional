@@ -253,13 +253,15 @@
 
 \begin{proof}[Proof of Theorem~\ref{item:ground-critical-exponent}]\prooflabel{proof:ground-critical-exponent}{Theorem~\ref*{item:ground-critical-exponent}}
     Fix a phase-boundary point $(J_c,\ \mu_c)$ with $J_c>0$ and put $r\coloneq m_0'(0)-1$ near this point.
-    The atomic ground state is simple there, and Lemma~\ref{lem:ground-fourth-order} gives continuity and strict positivity of $\widetilde{E}_0^{(4)}(0)$.
+    The atomic ground state is simple there.
     Near a positive-occupation lobe boundary, $n\coloneq\ceil{\mu_c}$ stays equal to $n_0$, so Lemma~\ref{lem:ground-zero-response} gives \eqref{eq:ground-critical-difference} for $r$. Near the vacuum boundary $\mu_c=0$, \eqref{eq:ground-zero-response} gives $r=\mu/(J-\mu)$. In both cases $r>0$ is precisely the superfluid condition.
 
-    We shall prove the common superfluid-side asymptotic
+\subproof{asymptotic at the fixed point.}
+
+    On the superfluid side, $\alpha_0>0$ and $m_0(\alpha_0)=\alpha_0$ by Theorem~\ref{item:ground-phase-transition} and~\ref{item:ground-self-consistency}. Equation~\eqref{eq:model-joint-boundary-limit} gives $\alpha_0\to0$. Thus \eqref{eq:ground-fourth-expansion} at $\alpha=\alpha_0$ gives a strictly positive limit for $r/\alpha_0^2$, or equivalently
     \begin{align}\label{eq:ground-critical-asymptotic}
         \alpha_0^2\asympsim{\substack{(J,\ \mu)\to(J_c,\ \mu_c)\\r>0}}
-        \frac{12Jr}{\widetilde{E}_0^{(4)}(0)}.
+        \frac{12J_c\,r}{\left.\widetilde E_0^{(4)}(0)\right|_{(J,\ \mu)=(J_c,\ \mu_c)}}.
     \end{align}
 
 \subproof{horizontal approach and transverse crossings.}
@@ -279,19 +281,4 @@
 
     Finally, let $t\mapsto(J(t),\ \mu(t))$ be a $C^1$ path through $(J_c,\ \mu_c)$ at $t=0$.
     At a lobe boundary, \eqref{eq:ground-critical-difference} writes $r$ as a smooth positive factor times $J-J_c(\mu)$. At the vacuum boundary, $r=\mu/(J-\mu)$ is a smooth positive factor times $\mu$. Thus a crossing with nonzero normal velocity has $\frac{\mathrm d}{\mathrm dt}r(J(t),\ \mu(t))|_{t=0}\ne0$. Orienting the path toward the superfluid side, $r(J(t),\ \mu(t))/t$ has a strictly positive limit as $t\downarrow0$. Equation~\eqref{eq:ground-critical-asymptotic} then gives the exponent $1/2$.
-
-\subproof{vanishing order parameter and uniform expansion.}
-
-    Equation~\eqref{eq:model-joint-boundary-limit} gives $\alpha_0\to0$
-    as $(J,\ \mu)\to(J_c,\ \mu_c)$ through the superfluid region.
-    Theorem~\ref{item:ground-self-consistency} gives
-    $m_0(\alpha_0)=\alpha_0$, and Theorem~\ref{item:ground-phase-transition}
-    gives $\alpha_0>0$ there.
-
-    Choose a compact parameter neighborhood of $(J_c,\ \mu_c)$ contained in $\{J>0,\ \mu-J\notin\mbN\}$. The locally uniform response expansion \eqref{eq:ground-fourth-expansion}, evaluated at the fixed point and divided by $\alpha_0>0$, gives
-    \begin{align*}
-        r\asympeq{\substack{(J,\ \mu)\to(J_c,\ \mu_c)\\r>0}}
-        \frac{\widetilde{E}_0^{(4)}(0)}{12J}\alpha_0^2+\mathcal O(\alpha_0^4).
-    \end{align*}
-    The remainder is uniform on this neighborhood. Since $\widetilde{E}_0^{(4)}(0)/(12J)$ is bounded away from zero there, division by $\widetilde{E}_0^{(4)}(0)\alpha_0^2/(12J)$ proves \eqref{eq:ground-critical-asymptotic}.
 \end{proof}
