@@ -186,6 +186,7 @@
             \draw[arrow] (linear.south west) -- (reduction.north);
             \draw[arrow] (linear.south) -- (zero.north);
             \draw[arrow] (linear.south east) -- (correlation.north);
+            \draw[arrow] (linear.south east) -- (convex.north west);
             \draw[arrow] (zero.south west) -- (fourth.north);
             \draw[arrow] (zero.south) -- (criterion.north);
             \draw[arrow] (reduction.south east) -- (criterion.north west);
@@ -224,7 +225,7 @@
         \label{fig:section2-dependencies}
     \end{figure}
 
-    We first establish existence, positivity, and simplicity of the linear ground state for positive sources, then reduce the nonlinear variational problem to the scalar energy $\widetilde{E}_0$. Section~\ref{sec:ground-zero-response} computes the response at zero, including the degenerate case, and gives the cubic expansion when the atomic ground state is simple. The main step is Section~\ref{sec:ground-correlation}: positivity on a doubled Fock space gives a strict correlation inequality, and comparison of longitudinal and transverse responses yields the strict decrease of $m_0(\alpha)/\alpha$ and strict convexity of $s\mapsto \widetilde{E}_0(\sqrt{s})$.
+    We first establish existence, positivity, and simplicity of the linear ground state for positive sources, then reduce the nonlinear variational problem to the scalar energy $\widetilde{E}_0$. Section~\ref{sec:ground-zero-response} computes the response at zero, including the degenerate case, and gives the cubic expansion when the atomic ground state is simple. In Section~\ref{sec:ground-correlation}, Proposition~\ref{prop:ground-correlation} uses positivity on a doubled Fock space to prove a strict correlation inequality. Lemma~\ref{lem:ground-strict-convexity} integrates this inequality and compares the longitudinal and transverse responses to prove the strict decrease of $m_0(\alpha)/\alpha$ and strict convexity of $s\mapsto \widetilde{E}_0(\sqrt{s})$.
 
     Section~\ref{sec:ground-nonlinear-minimizer} combines these results to prove Theorem~\ref{item:ground-uniqueness}, \ref{item:ground-self-consistency}, and~\ref{item:ground-iterations}, together with the phase criterion and strict positivity of the superfluid minimizer in Theorem~\ref{item:ground-phase-transition}. Section~\ref{ssec:occupation-decay} proves the occupation-tail bound $C_{J,\mu}^n/(n!)^3$ (see \proofref{proof:ground-occupation}). Section~\ref{ssec:phase-diagram-limits} treats the ground-state, order-parameter, density and condensate-fraction limits in Proposition~\ref{prop:superfluid-ground-limits}, including complete condensation in the low- and large-density limits. Section~\ref{ssec:critical-exponent} establishes the critical exponent (see \proofref{proof:ground-critical-exponent}).
 

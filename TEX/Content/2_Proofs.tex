@@ -456,26 +456,23 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
 
     Ginibre's framework \cite{Ginibre1970} relates correlation inequalities to positivity on a doubled space. In Miyao's quantum formulation, the one-site case gives the non-strict form of the bound below \cite[Theorem~6.3 and Remark~6.4]{MiyaoGriffiths} in the $0$-temperature limit. We prove strictness for $J>0$ and $\alpha>0$ and use it in Lemma~\ref{lem:ground-strict-convexity} to show that the susceptibility is strictly decreasing.
     \begin{proposition}[A strict ground-state correlation inequality]\label{prop:ground-correlation}
-        For every $\alpha>0$ and every finite $t\geq0$,
+        Let $\alpha>0,\ t\geq0$,
         \begin{align}\label{eq:ground-correlation}
             C_\alpha(t)\coloneq
             \scp{a^*\widetilde{\varphi}_0(\alpha)}{e^{-t(\widetilde{h}(\alpha)-\widetilde{E}_0(\alpha))}a\widetilde{\varphi}_0(\alpha)}
             <m_0(\alpha)^2.
         \end{align}
-        Consequently,
-        \begin{align}\label{eq:ground-resolvent-negative}
-            \scp{a^*\widetilde{\varphi}_0(\alpha)}{R_\alpha a\widetilde{\varphi}_0(\alpha)}<0.
-        \end{align}
     \end{proposition}
 \begin{proof}
-    By Proposition~\ref{item:ground-linear-operator} and~\ref{item:ground-linear-positivity}, the ground eigenvalue is simple and isolated, so $R_\alpha$ is well-defined and bounded. Fix $\alpha>0$ and write $\widetilde{h}\coloneq \widetilde{h}(\alpha)$, $\widetilde{E}_0\coloneq \widetilde{E}_0(\alpha)$, $\varphi\coloneq\widetilde{\varphi}_0(\alpha)$, and $m_0\coloneq m_0(\alpha)$. On $\ell^2\otimes\ell^2$, introduce
+\unchecked{
+    Fix $\alpha>0$ and write $\widetilde{h}\coloneq \widetilde{h}(\alpha)$, $\widetilde{E}_0\coloneq \widetilde{E}_0(\alpha)$, $\varphi\coloneq\widetilde{\varphi}_0(\alpha)$, and $m_0\coloneq m_0(\alpha)$. On $\ell^2\otimes\ell^2$, introduce
     \begin{align*}
         &a_1\coloneq a\otimes1,\qquad a_2\coloneq1\otimes a,\\
         &\mathbb H\coloneq \widetilde{h}\otimes1+1\otimes \widetilde{h},\qquad
         \mathbb K\coloneq\mathbb H-2\widetilde{E}_0,\\
         &\Psi\coloneq\varphi\otimes\varphi.
     \end{align*}
-    Then $\mathbb K\geq0$ and $\ker\mathbb K$ is spanned by $\Psi$. Rotate the two modes by setting
+    Then $\mathbb K\geq0$ and, by simplicity of the one-site ground state in Proposition~\ref{item:ground-linear-positivity}, $\ker\mathbb K$ is spanned by $\Psi$. Rotate the two modes by setting
     \begin{align}
         b\coloneq\frac{a_1+a_2}{\sqrt2},
         \qquad
@@ -487,20 +484,7 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
         =\scp{c^*\Psi}{e^{-t\mathbb K}c\Psi}>0,
         \qquad 0\leq t<\infty.
     \end{align}
-    This gives \eqref{eq:ground-correlation}. To deduce the resolvent estimate, let
-    $\Delta\coloneq\inf(\sigma(\widetilde h)\setminus\{\widetilde{E}_0\})-\widetilde{E}_0>0$
-    be the one-site spectral gap at this fixed $\alpha$. Since $Q_\alpha$ removes the ground-state component, the spectral theorem gives
-    \begin{align}\label{eq:ground-centered-decay}
-        \abs{C_\alpha(t)-m_0^2}
-        &=\abs{\scp{a^*\varphi}{e^{-t(\widetilde h-\widetilde{E}_0)}Q_\alpha a\varphi}}\notag\\
-        &\leq\norm{a^*\varphi}_{\ell^2}\,\norm{a\varphi}_{\ell^2}\,e^{-\Delta t}.
-    \end{align}
-    By \eqref{eq:ground-centered-decay}, the centered correlation is absolutely integrable, and the semigroup representation of the inverse on $Q_\alpha\ell^2$ gives
-    \begin{align}\label{eq:ground-resolvent-integral}
-        \scp{a^*\varphi}{R_\alpha a\varphi}
-        =\int_0^\infty\bigl(C_\alpha(t)-m_0^2\bigr)\,\mathrm{d}t<0
-    \end{align}
-    once \eqref{eq:ground-centered-correlation} is proved. This is \eqref{eq:ground-resolvent-negative}.
+    This gives \eqref{eq:ground-correlation}.
 
 \subproof{rotation and form core.}
 
@@ -616,18 +600,34 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
     \end{align*}
     The last inequality follows from
     $\scp{e}{e^{-t\mathbb K}e}=\norm{e^{-t\mathbb K/2}e}_{\ell^2\otimes\ell^2}^2>0$
-    for finite $t$, by the spectral theorem. This proves \eqref{eq:ground-centered-correlation}, and \eqref{eq:ground-resolvent-integral} gives the second conclusion.
+    for finite $t$, by the spectral theorem. This proves \eqref{eq:ground-centered-correlation}.
+}
 \end{proof}
 
 \begin{lem}[Strict convexity in the squared order parameter]\label{lem:ground-strict-convexity}
     For every $\alpha>0$,
-    \begin{align*}
-        \frac{\mathrm{d}}{\mathrm{d}\alpha}\prth{\frac{m_0(\alpha)}{\alpha}}<0.
-    \end{align*}
+    \begin{align}
+        &\scp{a^*\widetilde{\varphi}_0(\alpha)}{R_\alpha a\widetilde{\varphi}_0(\alpha)}<0,\label{eq:ground-resolvent-negative}\\
+        &\frac{\mathrm{d}}{\mathrm{d}\alpha}\prth{\frac{m_0(\alpha)}{\alpha}}<0.\notag
+    \end{align}
     Consequently, the function $F(s)\coloneq \widetilde{E}_0(\sqrt{s})$, $s\geq0$, satisfies $F''(s)>0$ for $s>0$ and is strictly convex on $[0,\infty)$.
 \end{lem}
 
 \begin{proof}\prooflabel{proof:ground-strict-convexity}{Lemma~\ref*{lem:ground-strict-convexity}}
+\subproof{sign of the reduced-resolvent matrix element.}
+
+    Fix $\alpha>0$ and write $\varphi\coloneq\widetilde{\varphi}_0(\alpha)$. By Proposition~\ref{item:ground-linear-operator} and~\ref{item:ground-linear-positivity}, the ground eigenvalue is simple and isolated. Let $\Delta>0$ denote its spectral gap. Removing the ground-state contribution with $Q_\alpha$ from \eqref{eq:resolvent}, the spectral theorem gives, for $t\geq0$,
+    \begin{align}\label{eq:ground-centered-decay}
+        \abs{C_\alpha(t)-m_0(\alpha)^2}
+        &=\abs{\scp{a^*\varphi}{e^{-t(\widetilde{h}(\alpha)-\widetilde{E}_0(\alpha))}Q_\alpha a\varphi}}\notag\\
+        &\leq\norm{a^*\varphi}_{\ell^2}\,\norm{a\varphi}_{\ell^2}\,e^{-\Delta t}.
+    \end{align}
+    By \eqref{eq:ground-centered-decay}, the centered correlation is absolutely integrable. The semigroup representation of $R_\alpha$ and the strict correlation inequality \eqref{eq:ground-correlation} of Proposition~\ref{prop:ground-correlation} give
+    \begin{align*}
+        \scp{a^*\varphi}{R_\alpha a\varphi}
+        =\int_0^\infty\bigl(C_\alpha(t)-m_0(\alpha)^2\bigr)\,\mathrm{d}t<0.
+    \end{align*}
+
 \subproof{signed response formula and convexity.}
 
     We shall establish, for $\alpha>0$,
@@ -637,14 +637,14 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
           \scp{a^*\widetilde{\varphi}_0(\alpha)}{R_\alpha a\widetilde{\varphi}_0(\alpha)}
         <0.
     \end{align}
-    Its strict sign follows from \eqref{eq:ground-resolvent-negative} in Proposition~\ref{prop:ground-correlation}. The Hellmann--Feynman identity from Proposition~\ref{item:ground-linear-response} and \eqref{eq:ground-ratio-decrease} give, for $s>0$,
+    Its strict sign follows from \eqref{eq:ground-resolvent-negative}. The Hellmann--Feynman identity from Proposition~\ref{item:ground-linear-response} and \eqref{eq:ground-ratio-decrease} give, for $s>0$,
     \begin{align*}
         &F'(s)=J-J\frac{m_0(\sqrt{s})}{\sqrt{s}},\\
         &F''(s)=-\frac{J}{2\sqrt{s}}
         \left.\frac{\mathrm{d}}{\mathrm{d}\alpha}\prth{\frac{m_0(\alpha)}{\alpha}}
         \right|_{\alpha=\sqrt{s}}>0.
     \end{align*}
-    Continuity at zero, supplied by Proposition~\ref{item:ground-linear-regularity}, extends convexity to $[0,\infty)$. Equality in a convexity inequality between two distinct points would force $F$ to be affine on the interval between them, contradicting $F''>0$ in its positive interior. Thus \eqref{eq:ground-ratio-decrease} implies all the conclusions of the lemma.
+    Continuity at zero, supplied by Proposition~\ref{item:ground-linear-regularity}, extends convexity to $[0,\infty)$. Equality in a convexity inequality between two distinct points would force $F$ to be affine on the interval between them, contradicting $F''>0$ in its positive interior.
 
 \subproof{directional reduced-resolvent formula.}
 
