@@ -344,7 +344,11 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
     \begin{align*}
         \Delta_k\coloneq V(n_0+k)-V(n_0), \qquad n_0+k\geq0.
     \end{align*}
-    In the following computation terms involving a negative occupation should be omitted. Using $R_0\ket{n_0}=0$ and $R_0\ket{n_0+k}=\Delta_k^{-1}\ket{n_0+k}$ for $k\ne0$,
+    Because $n_0$ is the unique minimizer of $V$, $\forall k\in\mbZ\setminus\sett{0},\ \Delta_k > 0$. In the following computations terms involving a negative occupation should be omitted. Using
+    \begin{align*}
+        R_0\ket{n_0}=0,\qquad R_0\ket{n_0+k}=\Delta_k^{-1}\ket{n_0+k},\qquad k\in\mbZ\setminus\sett{0},
+    \end{align*}
+    we obtain
     \begin{figure}[H]
         \centering
         \setlength{\belowdisplayskip}{0pt}
@@ -407,10 +411,26 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
         =\frac{1}{\Delta_{1}^3\Delta_{2}}
         >0.
     \end{align*}
-    For $\mu>J$, we have $n_0-1<\mu-J<n_0$, so $\Delta_{1}=n_0+J-\mu$ and $\Delta_{-1}=1-\Delta_{1}$ are both positive by \eqref{eq:ground-atomic-gaps}. Expanding the product in \eqref{eq:ground-quartic-coefficient} and collecting terms gives
+    For $\mu>J$, when $n_0=1$,
     \begin{align*}
         \frac{\widetilde{E}_0^{(4)}(0)}{24J^4}
-        =\frac{(n_0+1)[n_0\Delta_{1}+n_0+1]}{\Delta_{1}^3(2\Delta_{1}+1)}
+            =
+    \end{align*}
+    using \eqref{eq:ground-quartic-coefficient} and $\Delta_{1}+\Delta_{-1}=1$, we obtain
+    \begin{align*}
+        \frac{\widetilde{E}_0^{(4)}(0)}{24J^4}
+        ={}&\left(\frac{(n_0+1)^2}{\Delta_{1}^3}
+            -\frac{(n_0+1)(n_0+2)}{\Delta_{1}^2(2\Delta_{1}+1)}\right)
+        +\left(\frac{n_0^2}{\Delta_{-1}^3}
+            -\frac{n_0(n_0-1)}{\Delta_{-1}^2(2\Delta_{-1}+1)}\right)\\
+        &+n_0(n_0+1)\left(\frac{1}{\Delta_{1}\Delta_{-1}^2}
+            +\frac{1}{\Delta_{1}^2\Delta_{-1}}\right)\\
+        ={}&\frac{(n_0+1)[(n_0+1)(2\Delta_{1}+1)-(n_0+2)\Delta_{1}]}
+                 {\Delta_{1}^3(2\Delta_{1}+1)}
+        +\frac{n_0[n_0(2\Delta_{-1}+1)-(n_0-1)\Delta_{-1}]}
+              {\Delta_{-1}^3(2\Delta_{-1}+1)}\\
+        &+\frac{n_0(n_0+1)(\Delta_{1}+\Delta_{-1})}{\Delta_{1}^2\Delta_{-1}^2}\\
+        ={}&\frac{(n_0+1)[n_0\Delta_{1}+n_0+1]}{\Delta_{1}^3(2\Delta_{1}+1)}
         +\frac{n_0[(n_0+1)\Delta_{-1}+n_0]}{\Delta_{-1}^3(2\Delta_{-1}+1)}
         +\frac{n_0(n_0+1)}{\Delta_{1}^2\Delta_{-1}^2}>0.
     \end{align*}
