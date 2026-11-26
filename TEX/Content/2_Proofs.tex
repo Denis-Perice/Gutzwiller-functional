@@ -10,8 +10,8 @@
     \item\label{item:ground-linear-operator} $\widetilde{h}(\alpha)$ is self-adjoint on $\mcD(\mcN^2)$ and has compact resolvent, with quadratic form domain $\mcD(\mcN)$. In the sense of quadratic forms,
     \begin{align}\label{eq:lower-bound-h}
         \widetilde{h}(\alpha)\geq
-        J\alpha^2-\left(\mu-J+\frac12\right)_+^2
-        -3\left(\frac{(J\alpha)^4}{4}\right)^{1/3}.
+        J\alpha^2-\prth{\mu-J+\frac12}_+^2
+        -3\prth{\frac{(J\alpha)^4}{4}}^{1/3}.
     \end{align}
     Its ground-state energy satisfies
     \begin{align}\label{eq:upper-bound-e}
@@ -53,17 +53,17 @@
     \begin{align}\label{eq:lower-bound-start}
         \scp{\varphi}{\widetilde{h}(\alpha)\varphi}
         \geq J\alpha^2+\frac12\rho_\varphi^2
-            -\left(\mu-J+\frac12\right)\rho_\varphi
+            -\prth{\mu-J+\frac12}\rho_\varphi
             -2J\alpha\sqrt{\rho_\varphi}.
     \end{align}
     Young's inequality yields
     \begin{align*}
-        &\left(\mu-J+\frac12\right)\rho_\varphi
+        &\prth{\mu-J+\frac12}\rho_\varphi
         \leq\frac14\rho_\varphi^2
-            +\left(\mu-J+\frac12\right)_+^2,\\
+            +\prth{\mu-J+\frac12}_+^2,\\
         &2J\alpha\sqrt{\rho_\varphi}
             \leq \frac{(\sqrt{\rho_\varphi})^4}{4}+\frac34(2J\alpha)^{4/3}
-            = \frac14\rho_\varphi^2 +3\left(\frac{(J\alpha)^4}{4}\right)^{1/3}.
+            = \frac14\rho_\varphi^2 +3\prth{\frac{(J\alpha)^4}{4}}^{1/3}.
     \end{align*}
     Inserting these estimates in \eqref{eq:lower-bound-start} proves \eqref{eq:lower-bound-h}.
 
@@ -158,8 +158,8 @@
         Then minimizing over $\alpha \ge 0$ yields \eqref{eq:scalar-reduction}. By \eqref{eq:lower-bound-h}, the common infimum is finite:
         \begin{align}\label{eq:ground-coercivity}
             \widetilde{E}_0(\alpha)
-            \geq J\alpha^2-\left(\mu-J+\frac12\right)_+^2
-                -3\left(\frac{(J\alpha)^4}{4}\right)^{1/3}
+            \geq J\alpha^2-\prth{\mu-J+\frac12}_+^2
+                -3\prth{\frac{(J\alpha)^4}{4}}^{1/3}
             \cvgto_{\alpha\to\infty}\infty.
         \end{align}
         If $\alpha_0$ minimizes $\widetilde{E}_0$ and $\widetilde{\varphi}$ is a normalized ground state of $\widetilde{h}(\alpha_0)$, then \eqref{eq:ground-square} and \eqref{eq:scalar-reduction} gives
@@ -411,28 +411,35 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
         =\frac{1}{\Delta_{1}^3\Delta_{2}}
         >0.
     \end{align*}
-    For $\mu>J$, when $n_0=1$,
+    For $\mu>J$, we have $\Delta_{1}+\Delta_{-1}=1$ by \eqref{eq:ground-atomic-gaps}. When $n_0=1$, \eqref{eq:ground-quartic-coefficient} gives
     \begin{align*}
         \frac{\widetilde{E}_0^{(4)}(0)}{24J^4}
-            =
+        &=\prth{\frac{2}{\Delta_{1}}+\frac{1}{\Delta_{-1}}}
+          \prth{\frac{2}{\Delta_{1}^2}+\frac{1}{\Delta_{-1}^2}}
+          -\frac{6}{\Delta_{1}^2\Delta_{2}}
+        =\frac{4\Delta_{2}-6\Delta_{1}}{\Delta_{1}^3\Delta_{2}}
+          +\frac{2(\Delta_{1}+\Delta_{-1})}{\Delta_{1}^2\Delta_{-1}^2}
+          +\frac{1}{\Delta_{-1}^3}\\
+        &=\frac{2(\Delta_{1}+2)}{\Delta_{1}^3\Delta_{2}}
+          +\frac{2}{\Delta_{1}^2\Delta_{-1}^2}
+          +\frac{1}{\Delta_{-1}^3}>0.
     \end{align*}
-    using \eqref{eq:ground-quartic-coefficient} and $\Delta_{1}+\Delta_{-1}=1$, we obtain
+    For $n_0\geq2$, \eqref{eq:ground-quartic-coefficient} gives
     \begin{align*}
-        \frac{\widetilde{E}_0^{(4)}(0)}{24J^4}
-        ={}&\left(\frac{(n_0+1)^2}{\Delta_{1}^3}
-            -\frac{(n_0+1)(n_0+2)}{\Delta_{1}^2(2\Delta_{1}+1)}\right)
-        +\left(\frac{n_0^2}{\Delta_{-1}^3}
-            -\frac{n_0(n_0-1)}{\Delta_{-1}^2(2\Delta_{-1}+1)}\right)\\
-        &+n_0(n_0+1)\left(\frac{1}{\Delta_{1}\Delta_{-1}^2}
-            +\frac{1}{\Delta_{1}^2\Delta_{-1}}\right)\\
-        ={}&\frac{(n_0+1)[(n_0+1)(2\Delta_{1}+1)-(n_0+2)\Delta_{1}]}
-                 {\Delta_{1}^3(2\Delta_{1}+1)}
-        +\frac{n_0[n_0(2\Delta_{-1}+1)-(n_0-1)\Delta_{-1}]}
+        &\frac{\widetilde{E}_0^{(4)}(0)}{24J^4} \\
+        ={}&\prth{\frac{(n_0+1)^2}{\Delta_{1}^3}
+            -\frac{(n_0+1)(n_0+2)}{\Delta_{1}^2(2\Delta_{1}+1)}}
+            +\prth{\frac{n_0^2}{\Delta_{-1}^3}
+            -\frac{n_0(n_0-1)}{\Delta_{-1}^2(2\Delta_{-1}+1)}}
+            +n_0(n_0+1)\prth{\frac{1}{\Delta_{1}\Delta_{-1}^2}
+            +\frac{1}{\Delta_{1}^2\Delta_{-1}}}\\
+        ={}&\frac{(n_0+1)[(n_0+1)(2\Delta_{1}+1)-(n_0+2)\Delta_{1}]}{\Delta_{1}^3(2\Delta_{1}+1)}
+            +\frac{n_0[n_0(2\Delta_{-1}+1)-(n_0-1)\Delta_{-1}]}
               {\Delta_{-1}^3(2\Delta_{-1}+1)}\\
-        &+\frac{n_0(n_0+1)(\Delta_{1}+\Delta_{-1})}{\Delta_{1}^2\Delta_{-1}^2}\\
+            &+\frac{n_0(n_0+1)(\Delta_{1}+\Delta_{-1})}{\Delta_{1}^2\Delta_{-1}^2}\\
         ={}&\frac{(n_0+1)[n_0\Delta_{1}+n_0+1]}{\Delta_{1}^3(2\Delta_{1}+1)}
-        +\frac{n_0[(n_0+1)\Delta_{-1}+n_0]}{\Delta_{-1}^3(2\Delta_{-1}+1)}
-        +\frac{n_0(n_0+1)}{\Delta_{1}^2\Delta_{-1}^2}>0.
+            +\frac{n_0[(n_0+1)\Delta_{-1}+n_0]}{\Delta_{-1}^3(2\Delta_{-1}+1)}
+            +\frac{n_0(n_0+1)}{\Delta_{1}^2\Delta_{-1}^2}>0.
     \end{align*}
 
 \subproof{local uniformity of the cubic expansion.}
@@ -570,7 +577,7 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
     \begin{align*}
         e^{-t\mathbb K}
         =\operatorname*{s-lim}_{j\to\infty}
-        \left(1+\frac{t}{j}\mathbb K\right)^{-j}.
+        \prth{1+\frac{t}{j}\mathbb K}^{-j}.
     \end{align*}
     Indeed, $(1+tr/j)^{-j}\cvgto_{j\to\infty}e^{-tr}$ for every $r\geq0$, and these functions are bounded by one. Dominated convergence with respect to the spectral measure of each vector proves convergence in the strong operator topology. Each resolvent power preserves coefficientwise positivity, and the cone of nonnegative vectors is norm closed. Thus the semigroup preserves positivity as well.
 
@@ -617,7 +624,7 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
 \begin{lem}[Strict convexity in the squared order parameter]\label{lem:ground-strict-convexity}
     For every $\alpha>0$,
     \begin{align*}
-        \frac{\mathrm{d}}{\mathrm{d}\alpha}\left(\frac{m_0(\alpha)}{\alpha}\right)<0.
+        \frac{\mathrm{d}}{\mathrm{d}\alpha}\prth{\frac{m_0(\alpha)}{\alpha}}<0.
     \end{align*}
     Consequently, the function $F(s)\coloneq \widetilde{E}_0(\sqrt{s})$, $s\geq0$, satisfies $F''(s)>0$ for $s>0$ and is strictly convex on $[0,\infty)$.
 \end{lem}
@@ -627,7 +634,7 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
 
     We shall establish, for $\alpha>0$,
     \begin{align}\label{eq:ground-ratio-decrease}
-        \frac{\mathrm{d}}{\mathrm{d}\alpha}\left(\frac{m_0(\alpha)}{\alpha}\right)
+        \frac{\mathrm{d}}{\mathrm{d}\alpha}\prth{\frac{m_0(\alpha)}{\alpha}}
         =\frac{4J}{\alpha}
           \scp{a^*\widetilde{\varphi}_0(\alpha)}{R_\alpha a\widetilde{\varphi}_0(\alpha)}
         <0.
@@ -636,7 +643,7 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
     \begin{align*}
         &F'(s)=J-J\frac{m_0(\sqrt{s})}{\sqrt{s}},\\
         &F''(s)=-\frac{J}{2\sqrt{s}}
-        \left.\frac{\mathrm{d}}{\mathrm{d}\alpha}\left(\frac{m_0(\alpha)}{\alpha}\right)
+        \left.\frac{\mathrm{d}}{\mathrm{d}\alpha}\prth{\frac{m_0(\alpha)}{\alpha}}
         \right|_{\alpha=\sqrt{s}}>0.
     \end{align*}
     Continuity at zero, supplied by Proposition~\ref{item:ground-linear-regularity}, extends convexity to $[0,\infty)$. Equality in a convexity inequality between two distinct points would force $F$ to be affine on the interval between them, contradicting $F''>0$ in its positive interior. Thus \eqref{eq:ground-ratio-decrease} implies all the conclusions of the lemma.
@@ -730,7 +737,7 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
     \end{align*}
     The two cross terms coincide because $R_\alpha$ is self-adjoint and real in the number basis and $\widetilde{\varphi}_0(\alpha)$ has real coefficients. Dividing by $\alpha>0$ and using \eqref{eq:ground-resolvent-negative} proves \eqref{eq:ground-ratio-decrease}. In terms of the susceptibilities, this is
     \begin{align*}
-        \frac{\mathrm{d}}{\mathrm{d}\alpha}\left(\frac{m_0(\alpha)}{\alpha}\right)
+        \frac{\mathrm{d}}{\mathrm{d}\alpha}\prth{\frac{m_0(\alpha)}{\alpha}}
         =\frac{\chi_{0,\parallel}(\alpha)-\chi_{0,\perp}(\alpha)}{\alpha}<0.
     \end{align*}
 \end{proof}
@@ -759,7 +766,7 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
     \begin{align*}
         m_0'(\alpha_0)-1
         =\alpha_0\left.\frac{\mathrm{d}}{\mathrm{d}\alpha}
-          \left(\frac{m_0(\alpha)}{\alpha}\right)\right|_{\alpha=\alpha_0}<0.
+          \prth{\frac{m_0(\alpha)}{\alpha}}\right|_{\alpha=\alpha_0}<0.
     \end{align*}
     Thus the graph of $m_0$ crosses the identity line from above with slope less than one. By \eqref{eq:ground-hellmann-feynman}, the energy decreases before this intersection and increases afterwards. The intersection is therefore its unique global minimum, with $\widetilde{E}_0''(\alpha_0)=2J(1-m_0'(\alpha_0))>0$.
 \end{proof}
