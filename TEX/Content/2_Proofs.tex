@@ -232,16 +232,16 @@
         m_0'(0) = \frac{J}{V(1)-V(0)} = \frac{J}{J-\mu}.
     \end{align*}
     For $\mu>J$, the occupations $n=n_0\pm1$ contribute. Recalling \eqref{eq:bosons-number}, $n_0 = \ceil{\mu-J}$, so by \eqref{eq:ground-atomic-gaps} and \eqref{eq:lobes},
-    \begin{align*}
+    \begin{align}
         m_0'(0)
         &=\frac{J(n_0+1)}{V(n_0+1)-V(n_0)}
           +\frac{Jn_0}{V(n_0-1)-V(n_0)}
         =\frac{J(n_0+1)}{n_0+J-\mu}
-          +\frac{Jn_0}{\mu-J-n_0+1} \\
+          +\frac{Jn_0}{\mu-J-n_0+1} \label{eq:particle-hole} \\
         &=\frac{J(\mu-J+1)}{(n_0+J-\mu)(\mu-J-n_0+1)}
-        = J\frac{n_0+1-\big(n_0 - (\mu - J)\big)}{\big(n_0-(\mu-J)\big)\Big(1-\big(n_0-(\mu-J)\big)\Big)} \\
-        &= \frac{J}{\mcL_{n_0}\big(n_0-(\mu-J)\big)}.
-    \end{align*}
+        = J\frac{n_0+1-\big(n_0 - (\mu - J)\big)}{\big(n_0-(\mu-J)\big)\Big(1-\big(n_0-(\mu-J)\big)\Big)} \notag\\
+        &= \frac{J}{\mcL_{n_0}\big(n_0-(\mu-J)\big)}. \notag
+    \end{align}
     Analyticity of $m_0$ and $m_0(0)=0$ now give \eqref{eq:ground-zero-response}. The identity
     \begin{align*}
         \widetilde{h}(-\alpha)=e^{i\pi\mcN}\widetilde{h}(\alpha)e^{-i\pi\mcN}
@@ -305,9 +305,10 @@
             \chi_0(0)=\frac{J}{J-\mu} >1,
         \end{align*}
         \item if $\mu-J\in\mbN$, then \eqref{eq:ground-degenerate-response} implies that $\chi_0(0)=+\infty$,
-        \item if $\mu>J$ and $\mu-J\notin\mbN$, then $\mu-J<n_0<\mu$. Thus $0<n_0+J-\mu<J$, and the particle contribution in \eqref{eq:ground-susceptibility-sum} gives
+        \item if $\mu>J$ and $\mu-J\notin\mbN$, then $\mu-J<n_0<\mu$ by \eqref{eq:bosons-number} so $0< n_0 + J - \mu < J$. With \eqref{eq:particle-hole},
         \begin{align*}
-            \chi_0(0)\geq\frac{J(n_0+1)}{n_0+J-\mu}>1.
+            \chi_0(0)= \frac{J(n_0+1)}{n_0+J-\mu}+\frac{Jn_0}{\mu-J-n_0+1}
+            \geq\frac{J(n_0+1)}{n_0+J-\mu}>n_0+1\geq1.
         \end{align*}
     \end{itemize}
 \end{proof}
