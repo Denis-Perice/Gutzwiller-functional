@@ -277,25 +277,24 @@
 
 \subproof{phase criterion.}
 
-    \emph{Case $0<\mu\leq n_0$.} Here $n_0\geq1$, so \eqref{eq:bosons-number} gives $n_0-1<\mu-J<\mu\leq n_0$. In particular, $\mu>J$, $\mu-J\notin\mbN$ and $\ceil{\mu}=n_0$. By \eqref{eq:lobes},
+    \ssubproof{$0<\mu\leq n_0$.} Here \eqref{eq:bosons-number} gives $0\le n_0-1<\mu-J<\mu\leq n_0$. In particular, $\mu>J$, $\mu-J\notin\mbN$ and $\ceil{\mu}=n_0$. By \eqref{eq:lobes},
     \begin{align*}
         J_c(\mu)=\mcL_{n_0}(\mu-n_0+1)
         =\frac{(n_0-\mu)(\mu-n_0+1)}{2n_0-\mu},
     \end{align*}
-    also at $\mu=n_0$, since $\mcL_{n_0}(1)=\mcL_{n_0}(0)=0$.
-    Subtracting one from the coefficient of $\alpha$ in \eqref{eq:ground-zero-response} yields
+    also at $\mu=n_0$, since $\mcL_{n_0}(1)=\mcL_{n_0}(0)=0$. $m_0'(0) = \chi_0(0)$ and \eqref{eq:ground-zero-response} yields
     \begin{align}\label{eq:ground-critical-difference}
         \chi_0(0)-1
         &=\frac{J(\mu-J+1)-(n_0+J-\mu)(\mu-J-n_0+1)}
-                {(n_0+J-\mu)(\mu-J-n_0+1)}\notag\\
-        &=\frac{J(2n_0-\mu)-(n_0-\mu)(\mu-n_0+1)}
+                {(n_0+J-\mu)(\mu-J-n_0+1)}\notag
+        =\frac{J(2n_0-\mu)-(n_0-\mu)(\mu-n_0+1)}
                 {(n_0+J-\mu)(\mu-J-n_0+1)}\notag\\
         &=\frac{(2n_0-\mu)(J-J_c(\mu))}
                 {(n_0+J-\mu)(\mu-J-n_0+1)}.
     \end{align}
     Both gaps and $2n_0-\mu$ are positive, so $\chi_0(0)-1$ has the sign of $J-J_c(\mu)$, including equality.
 
-    \emph{Case $\mu>n_0$.} By \eqref{eq:bosons-number}, $\mu-J\leq n_0\leq\floor{\mu}$. If $\mu$ is noninteger, \eqref{eq:lobes} gives $J_c(\mu)<\mu-\floor{\mu}\leq J$. For integer $\mu$ it gives $J_c(\mu)=0<J$. It remains to show $\chi_0(0)>1$ in each of the three possibilities.
+    \ssubproof{case $\mu>n_0$.} By \eqref{eq:bosons-number}, $\mu-J\leq n_0\leq\floor{\mu}$. If $\mu$ is noninteger, \eqref{eq:lobes} gives $J_c(\mu)<\mu-\floor{\mu}\leq J$. For integer $\mu$ it gives $J_c(\mu)=0<J$. It remains to show $\chi_0(0)>1$ in each of the three possibilities.
     \begin{itemize}
         \item If $\mu<J$, then $n_0=0$ and $\mu-J\notin\mbN$. Since $\mu>0$, \eqref{eq:ground-zero-response} gives $\chi_0(0)=J/(J-\mu)>1$.
         \item If $\mu-J\in\mbN$, then $n_0=\mu-J$ and \eqref{eq:ground-degenerate-response} gives $\chi_0(0)=+\infty$. This includes $\mu=J$, for which $n_0=0$.

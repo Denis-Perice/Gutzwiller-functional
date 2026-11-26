@@ -38,10 +38,16 @@
 \newcommand{\corit}[1]{\begin{enumerate}[label={(\alph*)}, ref={\thecor\alph*}]{#1}\end{enumerate}}
 \newcommand{\defit}[1]{\begin{enumerate}[label={(\alph*)}, ref={\thedefinition\alph*}]{#1}\end{enumerate}}
 \newcount\subproofStep
+\newcount\ssubproofStep
 \AddToHook{env/proof/begin}{\subproofStep=0\relax}
 \newcommand{\subproof}[1]{%
     \advance\subproofStep by 1\relax
+    \ssubproofStep=0\relax
     \vspace{0.2cm}\noindent\textit{\uline{Step~\the\subproofStep: #1}}\vspace{0.2cm}}
+\newcommand{\ssubproof}[1]{%
+    \par\noindent\hspace*{1.5em}%
+    \advance\ssubproofStep by 1\relax
+    \textit{\uline{Step~\the\subproofStep.\the\ssubproofStep: #1}}\nobreak\space\ignorespaces}
 
 \newcommand{\D}{\mathcal{D}}
 \newcommand{\R}{\mathbb{R}}
