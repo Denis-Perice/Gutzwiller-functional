@@ -292,9 +292,13 @@
         &=\frac{(2n_0-\mu)(J-J_c(\mu))}
                 {(n_0+J-\mu)(\mu-J-n_0+1)}.
     \end{align}
-    Both gaps and $2n_0-\mu$ are positive, so $\chi_0(0)-1$ has the sign of $J-J_c(\mu)$, including equality.
+    The two gaps at the denominator and $2n_0-\mu$ are positive, so $\chi_0(0)-1$ has the sign of $J-J_c(\mu)$, including equality.
 
-    \ssubproof{case $\mu>n_0$.} By \eqref{eq:bosons-number}, $\mu-J\leq n_0\leq\floor{\mu}$. If $\mu$ is noninteger, \eqref{eq:lobes} gives $J_c(\mu)<\mu-\floor{\mu}\leq J$. For integer $\mu$ it gives $J_c(\mu)=0<J$. It remains to show $\chi_0(0)>1$ in each of the three possibilities.
+    \ssubproof{case $\mu>n_0$.} By \eqref{eq:bosons-number}, $\mu-J\leq n_0\leq\floor{\mu}$.\eqref{eq:lobes} gives 
+    \begin{align*}
+        \mcL_n(x) < x,\qquad x\in\sbra{0, 1},\ n\in\mbN\setminus\sett{0}.
+    \end{align*}
+    If $\mu\notin\mbN$, then $J_c(\mu)<\mu-\floor{\mu}\leq J$. For integer $\mu$ it gives $J_c(\mu)=0<J$. It remains to show $\chi_0(0)>1$ in each of the three possibilities.
     \begin{itemize}
         \item If $\mu<J$, then $n_0=0$ and $\mu-J\notin\mbN$. Since $\mu>0$, \eqref{eq:ground-zero-response} gives $\chi_0(0)=J/(J-\mu)>1$.
         \item If $\mu-J\in\mbN$, then $n_0=\mu-J$ and \eqref{eq:ground-degenerate-response} gives $\chi_0(0)=+\infty$. This includes $\mu=J$, for which $n_0=0$.
