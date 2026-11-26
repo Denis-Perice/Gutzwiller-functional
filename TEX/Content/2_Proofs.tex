@@ -294,15 +294,18 @@
     \end{align}
     The two gaps at the denominator and $2n_0-\mu$ are positive, so $\chi_0(0)-1$ has the sign of $J-J_c(\mu)$, including equality.
 
-    \ssubproof{case $\mu>n_0$.} By \eqref{eq:bosons-number}, $\mu-J\leq n_0\leq\floor{\mu}$.\eqref{eq:lobes} gives 
+    \ssubproof{case $\mu>n_0$.} By \eqref{eq:bosons-number}, $\mu-J\leq n_0\leq\floor{\mu}$. From \eqref{eq:lobes},
     \begin{align*}
-        \mcL_n(x) < x,\qquad x\in\sbra{0, 1},\ n\in\mbN\setminus\sett{0}.
+        \mcL_n(x)<x,\qquad 0<x\leq1,\ n\in\mbN\setminus\sett{0}.
     \end{align*}
-    If $\mu\notin\mbN$, then $J_c(\mu)<\mu-\floor{\mu}\leq J$. For integer $\mu$ it gives $J_c(\mu)=0<J$. It remains to show $\chi_0(0)>1$ in each of the three possibilities.
+    If $\mu\notin\mbN$, then $J_c(\mu)<\mu-\floor{\mu}\leq J$. If $\mu\in\mbN\setminus\sett{0}$, then $J_c(\mu)=0<J$. In either cases $\chi_0(0)>1$:
     \begin{itemize}
-        \item If $\mu<J$, then $n_0=0$ and $\mu-J\notin\mbN$. Since $\mu>0$, \eqref{eq:ground-zero-response} gives $\chi_0(0)=J/(J-\mu)>1$.
-        \item If $\mu-J\in\mbN$, then $n_0=\mu-J$ and \eqref{eq:ground-degenerate-response} gives $\chi_0(0)=+\infty$. This includes $\mu=J$, for which $n_0=0$.
-        \item If $\mu>J$ and $\mu-J\notin\mbN$, then $\mu-J<n_0<\mu$. Thus $0<n_0+J-\mu<J$, and the particle contribution in \eqref{eq:ground-susceptibility-sum} gives
+        \item if $\mu<J$, then $\mu-J\notin\mbN$ and \eqref{eq:ground-zero-response} gives
+        \begin{align*}
+            \chi_0(0)=\frac{J}{J-\mu} >1,
+        \end{align*}
+        \item if $\mu-J\in\mbN$, then \eqref{eq:ground-degenerate-response} implies that $\chi_0(0)=+\infty$,
+        \item if $\mu>J$ and $\mu-J\notin\mbN$, then $\mu-J<n_0<\mu$. Thus $0<n_0+J-\mu<J$, and the particle contribution in \eqref{eq:ground-susceptibility-sum} gives
         \begin{align*}
             \chi_0(0)\geq\frac{J(n_0+1)}{n_0+J-\mu}>1.
         \end{align*}
