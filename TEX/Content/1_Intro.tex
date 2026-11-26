@@ -135,10 +135,7 @@
                 \leq\frac{C_{J,\mu}^n}{(n!)^3},\qquad n\in\mbN.
             \end{align*}
             \end{itemize}
-        \item\label{item:ground-iterations} \textbf{Fixed point iterations.} Let $m_0^{(n)}$ denote the $n$-fold composition of $m_0$. Then
-            \begin{align*}
-                \forall \alpha >0,\ m_0^{(n)}(\alpha) \cvgto_{n\to\infty} \alpha_0.
-            \end{align*}
+        \item\label{item:ground-iterations} \textbf{Fixed point iterations.} For every $x_0>0$, the successive iterations $x_{n+1}\coloneq m_0(x_n)$, $n\geq0$, converge monotonically to $\alpha_0$.
         \item\label{item:ground-critical-exponent} \textbf{Critical exponent.}
             If $\mu>0,\ \mu\notin\mbN$, then
             \begin{align*}
@@ -181,7 +178,7 @@
             \node[box] (correlation) at (391,43) {\depName{prop:ground-correlation}{Prop.~}{Strict correlation}};
             \node[box] (fourth) at (71,75) {\depName{lem:ground-fourth-order}{Lemma~}{Cubic response at $\alpha=0$}};
             \node[box] (decay) at (391,75) {\depName{lem:ground-susceptibility-decay}{Lemma~}{Strict decay of $\chi_0$}};
-            \node[box] (fixedpoint) at (234,75) {\depName{lem:positive-fixed-point}{Lemma~}{Positive fixed points}};
+            \node[box] (fixedpoint) at (234,75) {\depName{lem:positive-fixed-point}{Lemma~}{Fixed point criterion}};
 
             \draw[arrow] (linear.south west) -- (reduction.north);
             \draw[arrow] (linear.south) -- (zero.north);
@@ -203,7 +200,7 @@
             \depEntry{0}{174}{\depNum{item:ground-uniqueness}, \depNum{item:ground-self-consistency}, \depNum{prop:ground-linear}, \depNum{lem:ground-zero-response}, \depNum{lem:ground-susceptibility-decay}}
                 {item:ground-phase-transition}{Phase and occupation tail}
             \depEntry{240}{124}{\depNum{item:ground-uniqueness}, \depNum{lem:positive-fixed-point}}
-                {item:ground-iterations}{Fixed-point iteration}
+                {item:ground-iterations}{Successive iterations}
             \depEntry{240}{149}{\depNum{item:ground-self-consistency}, \depNum{item:ground-phase-transition}, \depNum{item:model-boundary-limit}, \depNum{lem:ground-zero-response}, \depNum{lem:ground-fourth-order}}
                 {item:ground-critical-exponent}{Critical exponent}
 
@@ -224,7 +221,7 @@
 
     We first establish existence, positivity, and simplicity of the linear ground state for positive sources, then reduce the nonlinear variational problem to the scalar energy $\widetilde{E}_0$. Section~\ref{sec:ground-zero-response} computes the response at zero, including the degenerate case, and gives the cubic expansion when the atomic ground state is simple. In Section~\ref{sec:ground-correlation}, Proposition~\ref{prop:ground-correlation} uses positivity on a doubled Fock space to prove a strict correlation inequality. Lemma~\ref{lem:ground-susceptibility-decay} integrates this inequality and compares the longitudinal and transverse responses to prove $\chi_0'(\alpha)<0$ for $\alpha>0$.
 
-    In the proof of Theorem~\ref{item:ground-self-consistency}, the Hellmann--Feynman identity then gives strict convexity of $s\mapsto\widetilde{E}_0(\sqrt{s})$. Section~\ref{sec:ground-nonlinear-minimizer} applies the elementary fixed-point criterion of Lemma~\ref{lem:positive-fixed-point} to $m_0$ to identify the unique minimizer in Theorem~\ref{item:ground-uniqueness} and prove convergence of the iterations in Theorem~\ref{item:ground-iterations}. The response at zero then determines the phase in Theorem~\ref{item:ground-phase-transition}. Section~\ref{ssec:occupation-decay} proves the occupation-tail bound $C_{J,\mu}^n/(n!)^3$ (see \proofref{proof:ground-occupation}). Section~\ref{ssec:phase-diagram-limits} treats the ground-state, order-parameter, density and condensate-fraction limits in Proposition~\ref{prop:superfluid-ground-limits}, including complete condensation in the low- and large-density limits. Section~\ref{ssec:critical-exponent} establishes the critical exponent (see \proofref{proof:ground-critical-exponent}).
+    In the proof of Theorem~\ref{item:ground-self-consistency}, the Hellmann--Feynman identity then gives strict convexity of $s\mapsto\widetilde{E}_0(\sqrt{s})$. Section~\ref{sec:ground-nonlinear-minimizer} applies the elementary fixed-point criterion of Lemma~\ref{lem:positive-fixed-point} to $m_0$ to identify the unique minimizer in Theorem~\ref{item:ground-uniqueness} and prove convergence of the successive iterations in Theorem~\ref{item:ground-iterations}. The response at zero then determines the phase in Theorem~\ref{item:ground-phase-transition}. Section~\ref{ssec:occupation-decay} proves the occupation-tail bound $C_{J,\mu}^n/(n!)^3$ (see \proofref{proof:ground-occupation}). Section~\ref{ssec:phase-diagram-limits} treats the ground-state, order-parameter, density and condensate-fraction limits in Proposition~\ref{prop:superfluid-ground-limits}, including complete condensation in the low- and large-density limits. Section~\ref{ssec:critical-exponent} establishes the critical exponent (see \proofref{proof:ground-critical-exponent}).
 
     Perturbation theory at $\alpha = 0$ identifies the local stability threshold of the Mott state, but does not by itself determine the global minimizer. The strict decrease of $\chi_0(\alpha)=m_0(\alpha)/\alpha$ implies that there is at most one positive self-consistent solution and, for $\mu-J\notin\mbN$, makes the local condition $m_0'(0)\leq1$ an exact characterization of the Mott phase; see Theorem~\ref{item:ground-phase-transition}. For $\mu-J\in\mbN$, the positive-source response has a nonzero limit at zero and the ground state is superfluid for every $J>0$. This gives a rigorous determination of the entire zero-temperature mean-field phase diagram, including its boundary.
 }

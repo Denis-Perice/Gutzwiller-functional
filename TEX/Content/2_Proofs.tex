@@ -661,12 +661,12 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
 
     The response at $\alpha = 0$ from Section~\ref{sec:ground-zero-response} and the strict decrease proved in Lemma~\ref{lem:ground-susceptibility-decay} determine the global minimum with the following criterion.
 
-\begin{lem}[Positive fixed points and iteration]\label{lem:positive-fixed-point}
+\begin{lem}[Fixed point criterion]\label{lem:positive-fixed-point}
     Let $f:(0,\infty)\to(0,\infty)$ be continuous and nondecreasing. Suppose that $x\mapsto f(x)/x$ is strictly decreasing and that $f(b)<b$ for some $b>0$. Then $f$ has a positive fixed point if and only if
     \begin{align*}
         \lim_{x\downarrow0}\frac{f(x)}{x}>1.
     \end{align*}
-    When it exists, this fixed point is unique. Denote it by $p$ in that case and set $p\coloneq0$ otherwise. For every $x>0$, the iterates of $f$ starting at $x$ converge monotonically to $p$.
+    When it exists, this fixed point is unique. Denote it by $p$ in that case and set $p\coloneq0$ otherwise. For every $x_0>0$, the successive iterations $x_{n+1}\coloneq f(x_n)$, $n\geq0$, converge monotonically to $p$.
 \end{lem}
 
 \begin{proof}
@@ -677,7 +677,7 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
         &0<x<p\quad\Longrightarrow\quad x<f(x)\leq p,\\
         &x>p\quad\Longrightarrow\quad p\leq f(x)<x.
     \end{align*}
-    The iterates therefore converge monotonically. If $p>0$, their limit is at least $\min\{x,p\}>0$ and is a fixed point by continuity, hence equals $p$. If $p=0$, a positive limit would likewise be a fixed point, so the limit is zero.
+    The successive iterations therefore converge monotonically. If $p>0$, their limit is at least $\min\{x_0,p\}>0$ and is a fixed point by continuity, hence equals $p$. If $p=0$, a positive limit would likewise be a fixed point, so the limit is zero.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:ground-uniqueness}, items~\ref{item:ground-uniqueness}--\ref{item:ground-iterations}]\prooflabel{proof:ground-main}{Theorem~\ref*{item:ground-uniqueness}--\ref*{item:ground-iterations}}
@@ -725,6 +725,6 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
 
 \subproof{proof of Theorem~\ref{item:ground-iterations}.}
 
-    In the proof of Theorem~\ref{item:ground-uniqueness} we verified the hypotheses of Lemma~\ref{lem:positive-fixed-point} for $m_0$ and identified $p$ with $\alpha_0$. The lemma therefore gives $m_0^{(n)}(\alpha)\cvgto_{n\to\infty}\alpha_0$ monotonically for every $\alpha>0$.
+    In the proof of Theorem~\ref{item:ground-uniqueness} we verified the hypotheses of Lemma~\ref{lem:positive-fixed-point} for $m_0$ and identified $p$ with $\alpha_0$. Hence the successive iterations of $m_0$ from every $x_0>0$ converge monotonically to $\alpha_0$.
 }
 \end{proof}
