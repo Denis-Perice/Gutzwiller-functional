@@ -37,11 +37,11 @@
 \newcommand{\remit}[1]{\begin{enumerate}[label={(\alph*)}, ref={\theremark\alph*}]{#1}\end{enumerate}}
 \newcommand{\corit}[1]{\begin{enumerate}[label={(\alph*)}, ref={\thecor\alph*}]{#1}\end{enumerate}}
 \newcommand{\defit}[1]{\begin{enumerate}[label={(\alph*)}, ref={\thedefinition\alph*}]{#1}\end{enumerate}}
-\newcount\subProofStep
-\AddToHook{env/proof/begin}{\subProofStep=0\relax}
-\newcommand{\subProof}[1]{%
-    \advance\subProofStep by 1\relax
-    \vspace{0.2cm}\noindent\textit{\uline{Step~\the\subProofStep: #1}}\vspace{0.2cm}}
+\newcount\subproofStep
+\AddToHook{env/proof/begin}{\subproofStep=0\relax}
+\newcommand{\subproof}[1]{%
+    \advance\subproofStep by 1\relax
+    \vspace{0.2cm}\noindent\textit{\uline{Step~\the\subproofStep: #1}}\vspace{0.2cm}}
 
 \newcommand{\D}{\mathcal{D}}
 \newcommand{\R}{\mathbb{R}}

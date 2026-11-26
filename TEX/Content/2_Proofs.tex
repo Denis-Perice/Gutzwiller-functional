@@ -36,7 +36,7 @@
 \end{proposition}
 
 \begin{proof}\prooflabel{proof:ground-linear}{Proposition~\ref*{prop:ground-linear}}
-\subProof{proof of Proposition~\ref{item:ground-linear-operator}.}
+\subproof{proof of Proposition~\ref{item:ground-linear-operator}.}
 
     Let $\varepsilon>0$ and $u\in\mcD(\mcN^2)$, Cauchy–Schwarz' and Young's inequalities give
     \begin{align}
@@ -85,7 +85,7 @@
     \end{align*}
     The vacuum trial state gives the upper bound $J\alpha^2$, yielding \eqref{eq:upper-bound-e}.
  
-\subProof{proof of Proposition~\ref{item:ground-linear-positivity}.}
+\subproof{proof of Proposition~\ref{item:ground-linear-positivity}.}
 
     For $\alpha>0$, let $\widetilde{\varphi}$ be a normalized ground eigenvector of $\widetilde{h}(\alpha)$ and write
     \begin{align*}
@@ -111,7 +111,7 @@
 
     \eqref{eq:EL-ground-state} also proves that every ground state occupation coefficient is determined from the vacuum ($n=0$) coefficient. The ground eigenspace is therefore one-dimensional, and $\abs{\widetilde{\varphi}}$ is its unique normalized strictly positive eigenvector.
 
-\subProof{proof of Proposition~\ref{item:ground-linear-regularity}.}
+\subproof{proof of Proposition~\ref{item:ground-linear-regularity}.}
 
     For each $z\in\mbC$, the bounds \eqref{eq:ground-relative-number} and \eqref{eq:ground-relative-field} imply that the complex continuation
     \begin{align*}
@@ -119,7 +119,7 @@
     \end{align*}
     is closed on $\mcD(\mcN^2)$ by \cite[Chapter~IV, Theorem~1.1]{KatoPerturbation}. For each $u\in\mcD(\mcN^2)$, the map $z\mapsto\widetilde{h}(z)u$ is polynomial and therefore entire as an $\ell^2$-valued map. Thus the operator family $(\widetilde{h}(z))_{z\in\mbC}$ is analytic of type (A) in the sense of \cite[Chapter~VII, \S2.1]{KatoPerturbation}. Analytic perturbation theory for isolated eigenvalues gives the asserted analyticity and continuity, including continuity at a possibly degenerate ground eigenvalue at $\alpha = 0$; see \cite[Chapter~VII, \S\S1--3]{KatoPerturbation}.
 
-\subProof{proof of Proposition~\ref{item:ground-linear-response}.}
+\subproof{proof of Proposition~\ref{item:ground-linear-response}.}
 
     For $\alpha>0$, differentiating its eigenvalue equation and using normalization gives the Hellmann--Feynman identity
     \begin{align*}
@@ -214,7 +214,7 @@
         V(n+1)-V(n)=n+J-\mu,\qquad n\in\mbN.
     \end{align}
 
-\subProof{$\mu-J\notin\mbN$.}
+\subproof{$\mu-J\notin\mbN$.}
 
     Second order perturbation theory \cite[Chapter~VII, \S1.5, and Chapter~II, \S2.2, Eq.~(2.33)]{KatoPerturbation} gives
     \begin{align*}
@@ -248,7 +248,7 @@
     \end{align*}
     makes the analytic ground energy even. Its Taylor expansion, with the second derivative given by \eqref{eq:ground-susceptibility-sum}, yields \eqref{eq:ground-zero-expansion}.
 
-\subProof{$\mu-J\in\mbN$.}
+\subproof{$\mu-J\in\mbN$.}
 
     In the ground-state basis $(\ket{n_0},\ \ket{n_0+1})$ of $V(\mcN)$,
     \begin{align}\label{eq:ground-matrix}
@@ -275,9 +275,9 @@
         \asympeq{\alpha\to0}V(n_0) -J\sqrt{n_0+1}\,\alpha+\mathcal O(\alpha^2).
     \end{align*}
 
-\subProof{phase criterion.}\todo{}
+\subproof{phase criterion.}
 
-    If $0<\mu\leq n_0$, then \eqref{eq:bosons-number} gives $n_0-1<\mu-J<\mu\leq n_0$. So $\ceil{\mu} = n_0$ and with \eqref{eq:lobes},
+    \emph{Case $0<\mu\leq n_0$.} Here $n_0\geq1$, so \eqref{eq:bosons-number} gives $n_0-1<\mu-J<\mu\leq n_0$. In particular, $\mu>J$, $\mu-J\notin\mbN$ and $\ceil{\mu}=n_0$. By \eqref{eq:lobes},
     \begin{align*}
         J_c(\mu)=\mcL_{n_0}(\mu-n_0+1)
         =\frac{(n_0-\mu)(\mu-n_0+1)}{2n_0-\mu},
@@ -293,17 +293,17 @@
         &=\frac{(2n_0-\mu)(J-J_c(\mu))}
                 {(n_0+J-\mu)(\mu-J-n_0+1)}.
     \end{align}
-    Both gaps and $2n_0-\mu$ are positive, so $\chi_0(0)-1$ has the sign of $J-J_c(\mu)$.
+    Both gaps and $2n_0-\mu$ are positive, so $\chi_0(0)-1$ has the sign of $J-J_c(\mu)$, including equality.
 
-    If $\mu>n_0$, then $\mu-J\leq n_0\leq\floor{\mu}$ by \eqref{eq:bosons-number}.
-    For noninteger $\mu$, \eqref{eq:lobes} gives
-    $J_c(\mu)<\mu-\floor{\mu}\leq J$. At integer $\mu$, it gives $J_c(\mu)=0<J$.
-    If $\mu-J\notin\mbN$, the particle contribution in \eqref{eq:ground-susceptibility-sum} gives
-    \begin{align*}
-        \chi_0(0)\geq\frac{J(n_0+1)}{n_0+J-\mu}>1,
-    \end{align*}
-    since $0<n_0+J-\mu<J$. If $\mu-J\in\mbN$, \eqref{eq:ground-degenerate-response} gives
-    $\chi_0(0)=+\infty$. Thus both strict inequalities hold throughout this case.
+    \emph{Case $\mu>n_0$.} By \eqref{eq:bosons-number}, $\mu-J\leq n_0\leq\floor{\mu}$. If $\mu$ is noninteger, \eqref{eq:lobes} gives $J_c(\mu)<\mu-\floor{\mu}\leq J$. For integer $\mu$ it gives $J_c(\mu)=0<J$. It remains to show $\chi_0(0)>1$ in each of the three possibilities.
+    \begin{itemize}
+        \item If $\mu<J$, then $n_0=0$ and $\mu-J\notin\mbN$. Since $\mu>0$, \eqref{eq:ground-zero-response} gives $\chi_0(0)=J/(J-\mu)>1$.
+        \item If $\mu-J\in\mbN$, then $n_0=\mu-J$ and \eqref{eq:ground-degenerate-response} gives $\chi_0(0)=+\infty$. This includes $\mu=J$, for which $n_0=0$.
+        \item If $\mu>J$ and $\mu-J\notin\mbN$, then $\mu-J<n_0<\mu$. Thus $0<n_0+J-\mu<J$, and the particle contribution in \eqref{eq:ground-susceptibility-sum} gives
+        \begin{align*}
+            \chi_0(0)\geq\frac{J(n_0+1)}{n_0+J-\mu}>1.
+        \end{align*}
+    \end{itemize}
 \end{proof}
 
 \begin{lem}[Fourth-order response at $\alpha=0$]\label{lem:ground-fourth-order}
@@ -319,7 +319,7 @@
 \end{lem}
 
 \begin{proof}
-\subProof{fourth-order perturbation theory.}
+\subproof{fourth-order perturbation theory.}
 
     For each $n\in\mbN$, consider the parameters for which $\ket n$ is the simple ground state of $V(\mcN)$. The scalar shift $J\alpha^2$ contributes only at second order. Since $\Phi$ changes occupation by one, the only four-step paths from $n$ back to $n$ that avoid $n$ at the intermediate steps are $n\to n\pm1\to n\pm2\to n\pm1\to n$, with all occupations nonnegative. Fourth-order perturbation theory \cite[Chapter~II, \S2.2, Eq.~(2.33)]{KatoPerturbation} thus gives
     \begin{align}\label{eq:ground-quartic-coefficient}
@@ -346,7 +346,7 @@
         &+\frac{n(n+1)}{(n+J-\mu)^2(\mu-J-n+1)^2}>0.
     \end{align*}
 
-\subProof{Taylor expansions and uniform remainders.}
+\subproof{Taylor expansions and uniform remainders.}
 
     The ground energy is even and analytic at $\alpha=0$ by Lemma~\ref{lem:ground-zero-response}. Its quadratic term is given by \eqref{eq:ground-zero-expansion}. Taylor expansion and the Hellmann--Feynman identity \eqref{eq:ground-hellmann-feynman} give \eqref{eq:ground-fourth-expansion} and
     \begin{align*}
@@ -420,7 +420,7 @@
     \end{align}
     once \eqref{eq:ground-centered-correlation} is proved. This is \eqref{eq:ground-resolvent-negative}.
 
-\subProof{rotation and form core.}
+\subproof{rotation and form core.}
 
     The operators $b,c$ satisfy the two-mode canonical commutation relations and share the vacuum $\Omega\coloneq\ket{0}\otimes\ket{0}$. Their occupation basis is
     \begin{align*}
@@ -480,7 +480,7 @@
     \end{align*}
     Applying the finite-sum inequality to $P_Lu$ and passing to the limit proves \eqref{eq:ground-modulus-form} on $\mcD(S)$.
 
-\subProof{positivity preservation.}
+\subproof{positivity preservation.}
 
     By \eqref{eq:ground-modulus-form},
     $0\leq\norm{\mathbb K^{1/2}\abs{\Psi}}_{\ell^2\otimes\ell^2}^2\leq\norm{\mathbb K^{1/2}\Psi}_{\ell^2\otimes\ell^2}^2=0$,
@@ -497,7 +497,7 @@
     \end{align*}
     Indeed, $(1+tr/j)^{-j}\cvgto_{j\to\infty}e^{-tr}$ for every $r\geq0$, and these functions are bounded by one. Dominated convergence with respect to the spectral measure of each vector proves convergence in the strong operator topology. Each resolvent power preserves coefficientwise positivity, and the cone of nonnegative vectors is norm closed. Thus the semigroup preserves positivity as well.
 
-\subProof{centered identity and strict overlap at finite time.}
+\subproof{centered identity and strict overlap at finite time.}
 
     Since $\Psi\in\mcD(S)$, both $c\Psi$ and $c^*\Psi$ are square integrable; they are nonnegative in the rotated occupation basis. The tensor product factorization of the semigroup and $e^{-t(\widetilde h-\widetilde{E}_0)}\varphi=\varphi$ give the same-copy and mixed terms
     \begin{align*}
@@ -546,7 +546,7 @@
 \end{lem}
 
 \begin{proof}\prooflabel{proof:ground-strict-convexity}{Lemma~\ref*{lem:ground-strict-convexity}}
-\subProof{signed response formula and convexity.}
+\subproof{signed response formula and convexity.}
 
     We shall establish, for $\alpha>0$,
     \begin{align}\label{eq:ground-ratio-decrease}
@@ -564,7 +564,7 @@
     \end{align*}
     Continuity at zero, supplied by Proposition~\ref{item:ground-linear-regularity}, extends convexity to $[0,\infty)$. Equality in a convexity inequality between two distinct points would force $F$ to be affine on the interval between them, contradicting $F''>0$ in its positive interior. Thus \eqref{eq:ground-ratio-decrease} implies all the conclusions of the lemma.
 
-\subProof{directional reduced-resolvent formula.}
+\subproof{directional reduced-resolvent formula.}
 
     Put $W\coloneq i(a^*-a)$ and consider
     \begin{align*}
@@ -600,7 +600,7 @@
     These differentiations are valid because $Z$ is continuous from the
     common graph domain into $\ell^2$.
 
-\subProof{longitudinal and transverse responses.}
+\subproof{longitudinal and transverse responses.}
 
     The scalar term in $\widehat h$ gives
     $\widehat h(\alpha+t,0)=\widetilde h(\alpha)-Jt\Phi+J(2\alpha t+t^2)$
@@ -688,7 +688,7 @@
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:ground-uniqueness}, items~\ref{item:ground-uniqueness}--\ref{item:ground-iterations}]\prooflabel{proof:ground-main}{Theorem~\ref*{item:ground-uniqueness}--\ref*{item:ground-iterations}}
-\subProof{proof of Theorem~\ref{item:ground-uniqueness}.}
+\subproof{proof of Theorem~\ref{item:ground-uniqueness}.}
 
     Lemma~\ref{lem:ground-phase-criterion} gives a unique minimizing order parameter $\alpha_0\geq0$.
 
@@ -698,18 +698,18 @@
 
     Let $\varphi$ be any complex nonlinear minimizer. By the gauge invariance \eqref{eq:model-gauge-action}, choose $\theta\in\mbR$ so that $\psi\coloneq e^{-i\theta\mcN}\varphi$ has $\alpha_\psi\geq0$. Lemma~\ref{lem:ground-reduction} implies that $\alpha_\psi$ minimizes $\widetilde{E}_0$ and that $\psi$ is a ground state of $\widetilde{h}(\alpha_\psi)$. By uniqueness of the minimizing order parameter, $\alpha_\psi=\alpha_0$. The simplicity established above gives $\psi=e^{i\gamma}\varphi_0$ for some $\gamma\in\mbR$, proving \eqref{eq:ground-minimizer-orbit}. Conversely, every vector in that orbit is a minimizer by gauge and global-phase invariance. Since $\varphi_0$ is positive when $\alpha_0>0$ and a number vector when $\alpha_0=0$, it is the only normalized nonnegative vector in the orbit.
 
-\subProof{proof of Theorem~\ref{item:ground-self-consistency}.}
+\subproof{proof of Theorem~\ref{item:ground-self-consistency}.}
 
     The minimizer identified above satisfies $\varphi_0=\widetilde{\varphi}_0(\alpha_0)$ and $\alpha_{\varphi_0}=\alpha_0$. Lemma~\ref{lem:ground-reduction} gives $E_0(\varphi_0)=\widetilde{E}_0(\alpha_0)$, and the definition of $m_0$ gives $m_0(\alpha_0)=\alpha_0$. Strict convexity of $s\mapsto \widetilde{E}_0(\sqrt s)$, including at $s=0$, is Lemma~\ref{lem:ground-strict-convexity}.
 
-\subProof{proof of Theorem~\ref{item:ground-phase-transition}.}
+\subproof{proof of Theorem~\ref{item:ground-phase-transition}.}
 
     By Lemmas~\ref{lem:ground-zero-response} and~\ref{lem:ground-phase-criterion}, for $\mu>0$ we have
     $\alpha_0>0$ exactly when $\chi_0(0)>1$, equivalently $J>J_c(\mu)$.
     For $\mu\leq0$, \eqref{eq:ground-zero-response} gives $\chi_0(0)=J/(J-\mu)\leq1$ and $n_0=0$, so the minimizer is the vacuum.
     The ground states in the Mott and superfluid cases were identified in the proof of Theorem~\ref{item:ground-uniqueness}. For the occupation bound, see \proofref{proof:ground-occupation}.
 
-\subProof{proof of Theorem~\ref{item:ground-iterations}.}
+\subproof{proof of Theorem~\ref{item:ground-iterations}.}
 
     Equation~\eqref{eq:ground-radial-response} gives $m_0'(\alpha)\geq0$, and Proposition~\ref{item:ground-linear-response} gives $m_0(\alpha)>0$ for every $\alpha>0$. If $\alpha_0>0$, \eqref{eq:ground-ratio-decrease} and $m_0(\alpha_0)=\alpha_0$ imply
     \begin{align*}
