@@ -180,44 +180,41 @@
             \node[box] (zero) at (234,43) {\depName{lem:ground-zero-response}{Lemma~}{Response at zero}};
             \node[box] (correlation) at (391,43) {\depName{prop:ground-correlation}{Prop.~}{Strict correlation}};
             \node[box] (fourth) at (71,75) {\depName{lem:ground-fourth-order}{Lemma~}{Cubic response at $\alpha=0$}};
-            \node[box] (convex) at (391,75) {\depName{lem:ground-strict-convexity}{Lemma~}{Strict convexity}};
-            \node[box] (criterion) at (234,107) {\depName{lem:ground-phase-criterion}{Lemma~}{Phase criterion}};
+            \node[box] (decay) at (391,75) {\depName{lem:ground-susceptibility-decay}{Lemma~}{Strict decay of $\chi_0$}};
+            \node[box] (fixedpoint) at (234,75) {\depName{lem:positive-fixed-point}{Lemma~}{Positive fixed points}};
 
             \draw[arrow] (linear.south west) -- (reduction.north);
             \draw[arrow] (linear.south) -- (zero.north);
             \draw[arrow] (linear.south east) -- (correlation.north);
-            \draw[arrow] (linear.south east) -- (convex.north west);
+            \draw[arrow] (linear.south east) -- (decay.north west);
             \draw[arrow] (zero.south west) -- (fourth.north);
-            \draw[arrow] (zero.south) -- (criterion.north);
-            \draw[arrow] (reduction.south east) -- (criterion.north west);
-            \draw[arrow] (correlation.south) -- (convex.north);
-            \draw[arrow] (convex.south west) -- (criterion.north east);
+            \draw[arrow] (correlation.south) -- (decay.north);
 
             % Each row gives the prerequisites, followed by the main-result item.
             \newcommand{\depEntry}[5]{%
                 \node[inputs] (from) at (#1+59,#2) {#3};
                 \node[result] (to) at (#1+77,#2) {\depName{#4}{}{#5}};
                 \draw[arrow] (from.east) -- (to.west);}
-            \node[heading] at (0,136) {\depName{thm:ground-uniqueness}{Theorem~}{Uniqueness and phase transition}};
-            \depEntry{0}{156}{\depNum{prop:ground-linear}, \depNum{lem:ground-reduction}, \depNum{lem:ground-zero-response}, \depNum{lem:ground-phase-criterion}}
+            \node[heading] at (0,104) {\depName{thm:ground-uniqueness}{Theorem~}{Uniqueness and phase transition}};
+            \depEntry{0}{124}{\depNum{prop:ground-linear}, \depNum{lem:ground-reduction}, \depNum{lem:ground-zero-response}, \depNum{lem:ground-susceptibility-decay}, \depNum{lem:positive-fixed-point}}
                 {item:ground-uniqueness}{Uniqueness}
-            \depEntry{0}{181}{\depNum{item:ground-uniqueness}, \depNum{lem:ground-reduction}, \depNum{lem:ground-strict-convexity}}
+            \depEntry{0}{149}{\depNum{item:ground-uniqueness}, \depNum{prop:ground-linear}, \depNum{lem:ground-reduction}, \depNum{lem:ground-susceptibility-decay}}
                 {item:ground-self-consistency}{Self-consistency}
-            \depEntry{0}{206}{\depNum{item:ground-uniqueness}, \depNum{item:ground-self-consistency}, \depNum{prop:ground-linear}, \depNum{lem:ground-zero-response}, \depNum{lem:ground-phase-criterion}}
+            \depEntry{0}{174}{\depNum{item:ground-uniqueness}, \depNum{item:ground-self-consistency}, \depNum{prop:ground-linear}, \depNum{lem:ground-zero-response}, \depNum{lem:ground-susceptibility-decay}}
                 {item:ground-phase-transition}{Phase and occupation tail}
-            \depEntry{240}{156}{\depNum{prop:ground-linear}, \depNum{lem:ground-strict-convexity}, \depNum{lem:ground-phase-criterion}}
+            \depEntry{240}{124}{\depNum{item:ground-uniqueness}, \depNum{lem:positive-fixed-point}}
                 {item:ground-iterations}{Fixed-point iteration}
-            \depEntry{240}{181}{\depNum{item:ground-self-consistency}, \depNum{item:ground-phase-transition}, \depNum{item:model-boundary-limit}, \depNum{lem:ground-zero-response}, \depNum{lem:ground-fourth-order}}
+            \depEntry{240}{149}{\depNum{item:ground-self-consistency}, \depNum{item:ground-phase-transition}, \depNum{item:model-boundary-limit}, \depNum{lem:ground-zero-response}, \depNum{lem:ground-fourth-order}}
                 {item:ground-critical-exponent}{Critical exponent}
 
-            \node[heading] at (0,236) {\depName{prop:superfluid-ground-limits}{Proposition~}{Ground-state limits}};
-            \depEntry{0}{256}{\depNum{item:ground-uniqueness}, \depNum{prop:ground-linear}}
+            \node[heading] at (0,204) {\depName{prop:superfluid-ground-limits}{Proposition~}{Ground-state limits}};
+            \depEntry{0}{224}{\depNum{item:ground-uniqueness}, \depNum{prop:ground-linear}}
                 {item:model-coherent-limit}{Coherent-state limit}
-            \depEntry{240}{256}{\depNum{item:ground-uniqueness}, \depNum{item:ground-phase-transition}, \depNum{item:model-coherent-limit}}
+            \depEntry{240}{224}{\depNum{item:ground-uniqueness}, \depNum{item:ground-phase-transition}, \depNum{item:model-coherent-limit}}
                 {item:model-boundary-limit}{Mott boundary}
-            \depEntry{0}{281}{\depNum{item:model-coherent-limit}, \depNum{item:model-boundary-limit}}
+            \depEntry{0}{249}{\depNum{item:model-coherent-limit}, \depNum{item:model-boundary-limit}}
                 {item:model-low-density-limit}{Low-density limit}
-            \depEntry{240}{281}{\depNum{item:model-coherent-limit}}
+            \depEntry{240}{249}{\depNum{item:model-coherent-limit}}
                 {item:model-large-density-limit}{Large-density limit}
         \end{tikzpicture}
         \endgroup
@@ -225,11 +222,11 @@
         \label{fig:section2-dependencies}
     \end{figure}
 
-    We first establish existence, positivity, and simplicity of the linear ground state for positive sources, then reduce the nonlinear variational problem to the scalar energy $\widetilde{E}_0$. Section~\ref{sec:ground-zero-response} computes the response at zero, including the degenerate case, and gives the cubic expansion when the atomic ground state is simple. In Section~\ref{sec:ground-correlation}, Proposition~\ref{prop:ground-correlation} uses positivity on a doubled Fock space to prove a strict correlation inequality. Lemma~\ref{lem:ground-strict-convexity} integrates this inequality and compares the longitudinal and transverse responses to prove the strict decrease of $m_0(\alpha)/\alpha$ and strict convexity of $s\mapsto \widetilde{E}_0(\sqrt{s})$.
+    We first establish existence, positivity, and simplicity of the linear ground state for positive sources, then reduce the nonlinear variational problem to the scalar energy $\widetilde{E}_0$. Section~\ref{sec:ground-zero-response} computes the response at zero, including the degenerate case, and gives the cubic expansion when the atomic ground state is simple. In Section~\ref{sec:ground-correlation}, Proposition~\ref{prop:ground-correlation} uses positivity on a doubled Fock space to prove a strict correlation inequality. Lemma~\ref{lem:ground-susceptibility-decay} integrates this inequality and compares the longitudinal and transverse responses to prove $\chi_0'(\alpha)<0$ for $\alpha>0$.
 
-    Section~\ref{sec:ground-nonlinear-minimizer} combines these results to prove Theorem~\ref{item:ground-uniqueness}, \ref{item:ground-self-consistency}, and~\ref{item:ground-iterations}, together with the phase criterion and strict positivity of the superfluid minimizer in Theorem~\ref{item:ground-phase-transition}. Section~\ref{ssec:occupation-decay} proves the occupation-tail bound $C_{J,\mu}^n/(n!)^3$ (see \proofref{proof:ground-occupation}). Section~\ref{ssec:phase-diagram-limits} treats the ground-state, order-parameter, density and condensate-fraction limits in Proposition~\ref{prop:superfluid-ground-limits}, including complete condensation in the low- and large-density limits. Section~\ref{ssec:critical-exponent} establishes the critical exponent (see \proofref{proof:ground-critical-exponent}).
+    In the proof of Theorem~\ref{item:ground-self-consistency}, the Hellmann--Feynman identity then gives strict convexity of $s\mapsto\widetilde{E}_0(\sqrt{s})$. Section~\ref{sec:ground-nonlinear-minimizer} applies the elementary fixed-point criterion of Lemma~\ref{lem:positive-fixed-point} to $m_0$ to identify the unique minimizer in Theorem~\ref{item:ground-uniqueness} and prove convergence of the iterations in Theorem~\ref{item:ground-iterations}. The response at zero then determines the phase in Theorem~\ref{item:ground-phase-transition}. Section~\ref{ssec:occupation-decay} proves the occupation-tail bound $C_{J,\mu}^n/(n!)^3$ (see \proofref{proof:ground-occupation}). Section~\ref{ssec:phase-diagram-limits} treats the ground-state, order-parameter, density and condensate-fraction limits in Proposition~\ref{prop:superfluid-ground-limits}, including complete condensation in the low- and large-density limits. Section~\ref{ssec:critical-exponent} establishes the critical exponent (see \proofref{proof:ground-critical-exponent}).
 
-    Perturbation theory at $\alpha = 0$ identifies the local stability threshold of the Mott state, but does not by itself determine the global minimizer. The strict decrease of $\chi_0(\alpha)=m_0(\alpha)/\alpha$ implies that there is at most one positive self-consistent solution and, for $\mu-J\notin\mbN$, makes the local condition $m_0'(0)\leq1$ an exact characterization of the Mott phase; see Lemma~\ref{lem:ground-phase-criterion}. For $\mu-J\in\mbN$, the positive-source response has a nonzero limit at zero and the ground state is superfluid for every $J>0$. This gives a rigorous determination of the entire zero-temperature mean-field phase diagram, including its boundary.
+    Perturbation theory at $\alpha = 0$ identifies the local stability threshold of the Mott state, but does not by itself determine the global minimizer. The strict decrease of $\chi_0(\alpha)=m_0(\alpha)/\alpha$ implies that there is at most one positive self-consistent solution and, for $\mu-J\notin\mbN$, makes the local condition $m_0'(0)\leq1$ an exact characterization of the Mott phase; see Theorem~\ref{item:ground-phase-transition}. For $\mu-J\in\mbN$, the positive-source response has a nonzero limit at zero and the ground state is superfluid for every $J>0$. This gives a rigorous determination of the entire zero-temperature mean-field phase diagram, including its boundary.
 }
 \paragraph{Literature review.}
 
@@ -455,7 +452,7 @@
     \end{align*}
     This is the zero-temperature counterpart of the concavity property considered by Bru and Dorlas \cite[Section~2, p.~180]{BD03}. They assume concavity of the finite-temperature source response to infer uniqueness of its positive self-consistent solution.
 
-    For $\mu-J\notin\mbN$, the cubic expansion in Lemma~\ref{lem:ground-fourth-order} and analyticity of the response give strict concavity near $\alpha=0$, but for general $\alpha>0$ both the authors and LLMs (as of 14/10/2026) were unsuccessful in solving this question. Lemma~\ref{lem:ground-strict-convexity} establishes the strict decrease of $\chi_0(\alpha)=m_0(\alpha)/\alpha$. 
+    For $\mu-J\notin\mbN$, the cubic expansion in Lemma~\ref{lem:ground-fourth-order} and analyticity of the response give strict concavity near $\alpha=0$, but for general $\alpha>0$ both the authors and LLMs (as of 14/10/2026) were unsuccessful in solving this question. Lemma~\ref{lem:ground-susceptibility-decay} establishes the strict decrease of $\chi_0(\alpha)=m_0(\alpha)/\alpha$. 
 
     The conjecture is motivated by the Griffiths--Hurst--Sherman (GHS) inequality \cite[Theorem~1]{GriffithsHurstSherman1970}, which gives concavity of the magnetization in a positive field for classical Ising ferromagnets with pair interactions. Lebowitz gave an alternative proof \cite{LebowitzGHS1974}. For a finite set $\Lambda$, spins $\sigma_x\in\{-1,1\}$, pair couplings $J_{xy}\geq0$, and a uniform external field $H$, let $\braket{\cdot}_{\beta,H}$ denote the Gibbs expectation at inverse temperature $\beta>0$ for the energy
     \begin{align*}

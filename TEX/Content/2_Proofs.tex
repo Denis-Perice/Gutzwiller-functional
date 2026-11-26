@@ -454,7 +454,7 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
 
 \subsection{Strict monotonicity of the susceptibility}\label{sec:ground-correlation}
 
-    Ginibre's framework \cite{Ginibre1970} relates correlation inequalities to positivity on a doubled space. In Miyao's quantum formulation, the one-site case gives the non-strict form of the bound below \cite[Theorem~6.3 and Remark~6.4]{MiyaoGriffiths} in the $0$-temperature limit. We prove strictness for $J>0$ and $\alpha>0$ and use it in Lemma~\ref{lem:ground-strict-convexity} to show that the susceptibility is strictly decreasing.
+    Ginibre's framework \cite{Ginibre1970} relates correlation inequalities to positivity on a doubled space. In Miyao's quantum formulation, the one-site case gives the non-strict form of the bound below \cite[Theorem~6.3 and Remark~6.4]{MiyaoGriffiths} in the $0$-temperature limit. We prove strictness for $J>0$ and $\alpha>0$ and use it in Lemma~\ref{lem:ground-susceptibility-decay} to show that the susceptibility is strictly decreasing.
     \begin{proposition}[A strict ground-state correlation inequality]\label{prop:ground-correlation}
         Let $\alpha>0,\ t\geq0$,
         \begin{align}\label{eq:ground-correlation}
@@ -604,11 +604,12 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
 }
 \end{proof}
 
-\begin{lem}[Strict decay of the susceptibility]\label{lem:ground-strict-convexity}
-    Let $\alpha > 0,\ \chi_0(\alpha)<0$.
+\begin{lem}[Strict decay of the susceptibility]\label{lem:ground-susceptibility-decay}
+    For every $\alpha>0$, $\chi_0'(\alpha)<0$.
 \end{lem}
 
-\begin{proof}\prooflabel{proof:ground-strict-convexity}{Lemma~\ref*{lem:ground-strict-convexity}}
+\begin{proof}\prooflabel{proof:ground-susceptibility-decay}{Lemma~\ref*{lem:ground-susceptibility-decay}}
+\unchecked{
 \subproof{sign of the reduced-resolvent matrix element.}
 
     Fix $\alpha>0$ and write $\varphi\coloneq\widetilde{\varphi}_0(\alpha)$. By Proposition~\ref{item:ground-linear-operator} and~\ref{item:ground-linear-positivity}, the ground eigenvalue is simple and isolated. Let $\Delta>0$ denote its spectral gap. Removing the ground-state contribution with $Q_\alpha$ from \eqref{eq:resolvent}, the spectral theorem gives, for $t\geq0$,
@@ -618,178 +619,112 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
         &\leq\norm{a^*\varphi}_{\ell^2}\,\norm{a\varphi}_{\ell^2}\,e^{-\Delta t}.
     \end{align}
     By \eqref{eq:ground-centered-decay}, the centered correlation is absolutely integrable. The semigroup representation of $R_\alpha$ and the strict correlation inequality \eqref{eq:ground-correlation} of Proposition~\ref{prop:ground-correlation} give
-    \begin{align*}
+    \begin{align}\label{eq:ground-resolvent-negative}
         \scp{a^*\varphi}{R_\alpha a\varphi}
         =\int_0^\infty\bigl(C_\alpha(t)-m_0(\alpha)^2\bigr)\,\mathrm{d}t<0.
-    \end{align*}
-
-\subproof{signed response formula and convexity.}
-
-    We shall establish, for $\alpha>0$,
-    \begin{align}\label{eq:ground-ratio-decrease}
-        \frac{\mathrm{d}}{\mathrm{d}\alpha}\prth{\frac{m_0(\alpha)}{\alpha}}
-        =\frac{4J}{\alpha}
-          \scp{a^*\widetilde{\varphi}_0(\alpha)}{R_\alpha a\widetilde{\varphi}_0(\alpha)}
-        <0.
     \end{align}
-    Its strict sign follows from \eqref{eq:ground-resolvent-negative}. The Hellmann--Feynman identity from Proposition~\ref{item:ground-linear-response} and \eqref{eq:ground-ratio-decrease} give, for $s>0$,
-    \begin{align*}
-        &F'(s)=J-J\frac{m_0(\sqrt{s})}{\sqrt{s}},\\
-        &F''(s)=-\frac{J}{2\sqrt{s}}
-        \left.\frac{\mathrm{d}}{\mathrm{d}\alpha}\prth{\frac{m_0(\alpha)}{\alpha}}
-        \right|_{\alpha=\sqrt{s}}>0.
-    \end{align*}
-    Continuity at zero, supplied by Proposition~\ref{item:ground-linear-regularity}, extends convexity to $[0,\infty)$. Equality in a convexity inequality between two distinct points would force $F$ to be affine on the interval between them, contradicting $F''>0$ in its positive interior.
-
-\subproof{directional reduced-resolvent formula.}
-
-    Put $W\coloneq i(a^*-a)$ and consider
-    \begin{align*}
-        &\widehat h(x,y)\coloneq V(\mcN)-Jx\Phi-JyW+J(x^2+y^2),\\
-        &\widehat{E}_0(x,y)\coloneq\inf\sigma(\widehat h(x,y)),
-          \qquad x,y\in\mbR.
-    \end{align*}
-    Both $\Phi$ and $W$ have relative bound zero with respect to $\mcN^2$
-    by the creation and annihilation bounds in \eqref{eq:ground-relative-field}.
-    Near $(\alpha,\ 0)$, $\alpha>0$, this common-domain family has a simple
-    isolated ground eigenvalue by Proposition~\ref{item:ground-linear-positivity}.
-    Its analytic eigenprojection therefore gives normalized local eigenvectors
-    analytic with values in $\prth{\mcD(\mcN^2),\ \norm{(1+\mcN^2)\bullet}_{\ell^2}}$; see
-    \cite[Chapter~VII, \S1.3, Theorem~1.7]{KatoPerturbation}.
-
-    For $Z\in\{\Phi,W\}$, let $\psi_Z(t)$ and $\varepsilon_Z(t)$ be
-    the normalized ground vector and energy of $\widetilde h(\alpha)-tZ$,
-    with $\psi_Z(0)=\widetilde\varphi_0(\alpha)$.
-    Choose its phase so that
-    $\scp{\widetilde\varphi_0(\alpha)}{\psi_Z(t)}$ is real and positive.
-    Normalization gives
-    $\scp{\widetilde\varphi_0(\alpha)}{\psi_Z'(0)}=0$.
-    Differentiating the eigenvalue equation, projecting onto the orthogonal
-    complement, and differentiating the Hellmann--Feynman identity yield
-    \begin{align}\label{eq:ground-directional-response}
-        &\psi_Z'(0)=R_\alpha Z\widetilde\varphi_0(\alpha),\notag\\
-        &\varepsilon_Z'(t)=-\scp{\psi_Z(t)}{Z\psi_Z(t)},\notag\\
-        &\varepsilon_Z''(0)
-          =-2\Re\scp{\psi_Z'(0)}{Z\widetilde\varphi_0(\alpha)}
-          =-2\scp{Z\widetilde\varphi_0(\alpha)}
-                    {R_\alpha Z\widetilde\varphi_0(\alpha)}.
-    \end{align}
-    These differentiations are valid because $Z$ is continuous from the
-    common graph domain into $\ell^2$.
 
 \subproof{longitudinal and transverse responses.}
 
-    The scalar term in $\widehat h$ gives
-    $\widehat h(\alpha+t,0)=\widetilde h(\alpha)-Jt\Phi+J(2\alpha t+t^2)$
-    and $\widehat h(\alpha,t)=\widetilde h(\alpha)-JtW+Jt^2$.
-    Thus $\partial_x^2\widehat{E}_0(\alpha,0)=J^2\varepsilon_\Phi''(0)+2J$
-    and $\partial_y^2\widehat{E}_0(\alpha,0)=J^2\varepsilon_W''(0)+2J$.
-    With $Z=\Phi$, \eqref{eq:ground-directional-response}
-    and the derivative of \eqref{eq:ground-hellmann-feynman} give
-    \begin{align}\label{eq:ground-radial-response}
-        m_0'(\alpha)
-        =J\scp{\Phi\widetilde\varphi_0(\alpha)}
-              {R_\alpha\Phi\widetilde\varphi_0(\alpha)}.
+    Put $W\coloneq i(a^*-a)$. For a source $z\coloneq x+iy=re^{i\theta}$ with $r>0$, the Hamiltonian
+    \begin{align*}
+        \widehat h(z)\coloneq V(\mcN)-J(x\Phi+yW)+Jr^2
+        =e^{i\theta\mcN}\widetilde h(r)e^{-i\theta\mcN}
+    \end{align*}
+    has ground vector $e^{i\theta\mcN}\widetilde{\varphi}_0(r)$. Thus for any normalized ground vector $\psi(z)$, gauge covariance \eqref{eq:model-gauge-action} gives
+    \begin{align*}
+        M(z)\coloneq\scp{\psi(z)}{a\psi(z)}=e^{i\theta}m_0(r)=z\chi_0(r).
+    \end{align*}
+    In particular, $M(x)=m_0(x)$ for $x>0$ and $\Im M(\alpha+iy)=y\chi_0(\sqrt{\alpha^2+y^2})$.
+
+    Along each coordinate direction, the relative bounds \eqref{eq:ground-relative-field} give an analytic family on $\mcD(\mcN^2)$. Since the ground eigenvalue at $z=\alpha$ is simple and isolated, we may take $\psi$ locally analytic in the graph norm with $\scp{\varphi}{\psi(z)}>0$ \cite[Chapter~VII, \S1.3, Theorem~1.7]{KatoPerturbation}. At $(x,\ y)=(\alpha,\ 0)$, differentiating the eigenvalue equation and applying $R_\alpha$ from \eqref{eq:resolvent} gives
+    \begin{align*}
+        \partial_x\psi=JR_\alpha\Phi\varphi,\qquad
+        \partial_y\psi=JR_\alpha W\varphi.
+    \end{align*}
+    Here the chosen phase and normalization give both derivatives orthogonal to $\varphi$. Since $2\Re M=\scp{\psi}{\Phi\psi}$ and $2\Im M=\scp{\psi}{W\psi}$, differentiation yields
+    \begin{align}
+        &m_0'(\alpha)=\left.\partial_x\Re M(x)\right|_{x=\alpha}
+          =J\scp{\Phi\varphi}{R_\alpha\Phi\varphi},\label{eq:ground-radial-response}\\
+        &\chi_0(\alpha)=\left.\partial_y\Im M(\alpha+iy)\right|_{y=0}
+          =J\scp{W\varphi}{R_\alpha W\varphi}.\label{eq:ground-phase-response}
     \end{align}
-    The gauge action \eqref{eq:model-gauge-action} gives
-    $\widehat{E}_0(x,y)=\widetilde{E}_0(\sqrt{x^2+y^2})$.
-    The radial chain rule gives, near $y=0$,
-    \begin{align*}
-        \partial_y^2\widehat{E}_0(\alpha,y)
-        =\widetilde{E}_0^{\,\prime\prime}(\sqrt{\alpha^2+y^2})
-            \frac{y^2}{\alpha^2+y^2}
-          +\widetilde{E}_0^{\,\prime}(\sqrt{\alpha^2+y^2})
-            \frac{\alpha^2}{(\alpha^2+y^2)^{3/2}}.
-    \end{align*}
-    Setting $y=0$ and using \eqref{eq:ground-hellmann-feynman} yields
-    \begin{align}\label{eq:ground-phase-chain-rule}
-        \partial_y^2\widehat{E}_0(\alpha,0)
-        =\frac{\widetilde{E}_0^{\,\prime}(\alpha)}{\alpha}
-        =2J-\frac{2Jm_0(\alpha)}{\alpha}.
+    Subtracting \eqref{eq:ground-phase-response} from \eqref{eq:ground-radial-response} and expanding $\Phi$ and $W$, the diagonal terms cancel and the two cross terms are conjugate by self-adjointness of $R_\alpha$. Hence \eqref{eq:ground-resolvent-negative} gives
+    \begin{align}\label{eq:ground-ratio-decrease}
+        \chi_0'(\alpha)=\frac{m_0'(\alpha)-\chi_0(\alpha)}{\alpha}
+        =\frac{4J}{\alpha}\Re\scp{a^*\varphi}{R_\alpha a\varphi}<0.
     \end{align}
-    With $Z=W$, substituting $J^2\varepsilon_W''(0)+2J$ from
-    \eqref{eq:ground-directional-response} into \eqref{eq:ground-phase-chain-rule} gives
-    \begin{align}\label{eq:ground-phase-response}
-        \frac{m_0(\alpha)}{\alpha}
-        =J\scp{W\widetilde\varphi_0(\alpha)}
-              {R_\alpha W\widetilde\varphi_0(\alpha)}.
-    \end{align}
-    The longitudinal and transverse susceptibilities, normalized as the responses of the real and imaginary parts of $\scp{\psi}{a\psi}$ to the source components $x$ and $y$, are therefore
-    \begin{align*}
-        &\chi_{0,\parallel}(\alpha)\coloneq1-\frac1{2J}\partial_x^2\widehat{E}_0(\alpha,0)=m_0'(\alpha),\\
-        &\chi_{0,\perp}(\alpha)\coloneq1-\frac1{2J}\partial_y^2\widehat{E}_0(\alpha,0)=\frac{m_0(\alpha)}{\alpha}=\chi_0(\alpha).
-    \end{align*}
-    Indeed, for $(x,\ y)$ in a neighborhood of $(\alpha,\ 0)$ with $\alpha>0$, where the ground eigenvalue is simple, let $\psi$ be a normalized ground state of $\widehat{h}(x,y)$. The Hellmann--Feynman formula gives $\Re\scp{\psi}{a\psi}=x-\partial_x\widehat{E}_0/(2J)$ and $\Im\scp{\psi}{a\psi}=y-\partial_y\widehat{E}_0/(2J)$. Expanding $\Phi$ and $W$ in \eqref{eq:ground-radial-response} and \eqref{eq:ground-phase-response} gives
-    \begin{align*}
-        m_0'(\alpha)-\frac{m_0(\alpha)}{\alpha}
-        &=J\scp{\Phi\widetilde{\varphi}_0(\alpha)}{R_\alpha\Phi\widetilde{\varphi}_0(\alpha)}
-          -J\scp{W\widetilde{\varphi}_0(\alpha)}{R_\alpha W\widetilde{\varphi}_0(\alpha)}\\
-        &=2J\scp{a^*\widetilde{\varphi}_0(\alpha)}{R_\alpha a\widetilde{\varphi}_0(\alpha)}
-          +2J\scp{a\widetilde{\varphi}_0(\alpha)}{R_\alpha a^*\widetilde{\varphi}_0(\alpha)}\\
-        &=4J\scp{a^*\widetilde{\varphi}_0(\alpha)}{R_\alpha a\widetilde{\varphi}_0(\alpha)}.
-    \end{align*}
-    The two cross terms coincide because $R_\alpha$ is self-adjoint and real in the number basis and $\widetilde{\varphi}_0(\alpha)$ has real coefficients. Dividing by $\alpha>0$ and using \eqref{eq:ground-resolvent-negative} proves \eqref{eq:ground-ratio-decrease}. In terms of the susceptibilities, this is
-    \begin{align*}
-        \frac{\mathrm{d}}{\mathrm{d}\alpha}\prth{\frac{m_0(\alpha)}{\alpha}}
-        =\frac{\chi_{0,\parallel}(\alpha)-\chi_{0,\perp}(\alpha)}{\alpha}<0.
-    \end{align*}
+}
 \end{proof}
 
 \subsection{Existence and uniqueness of the nonlinear minimizer}\label{sec:ground-nonlinear-minimizer}
 
-    The local response from Section~\ref{sec:ground-zero-response} and the strict decrease proved in Lemma~\ref{lem:ground-strict-convexity} determine the global minimum.
+    The response at $\alpha = 0$ from Section~\ref{sec:ground-zero-response} and the strict decrease proved in Lemma~\ref{lem:ground-susceptibility-decay} determine the global minimum with the following criterion.
 
-\begin{lem}[Phase criterion]\label{lem:ground-phase-criterion}
-    The reduced energy $\widetilde{E}_0$ has a unique minimizer $\alpha_0\geq0$. If $V$ has a unique minimizing integer, the response $m_0'(0)$ from Lemma~\ref{lem:ground-zero-response} determines the phase: if $m_0'(0)\leq1$, then $\alpha_0=0$ (the Mott regime, including its boundary), while if $m_0'(0)>1$, then $\alpha_0$ is the unique positive solution of
-    \begin{align}\label{eq:ground-positive-crossing}
-        m_0(\alpha_0)=\alpha_0,
-        \qquad m_0'(\alpha_0)<1
-    \end{align}
-    (the superfluid regime). If $V$ has two minimizing integers, the minimum is again at the unique positive solution of \eqref{eq:ground-positive-crossing}.
+\begin{lem}[Positive fixed points and iteration]\label{lem:positive-fixed-point}
+    Let $f:(0,\infty)\to(0,\infty)$ be continuous and nondecreasing. Suppose that $x\mapsto f(x)/x$ is strictly decreasing and that $f(b)<b$ for some $b>0$. Then $f$ has a positive fixed point if and only if
+    \begin{align*}
+        \lim_{x\downarrow0}\frac{f(x)}{x}>1.
+    \end{align*}
+    When it exists, this fixed point is unique. Denote it by $p$ in that case and set $p\coloneq0$ otherwise. For every $x>0$, the iterates of $f$ starting at $x$ converge monotonically to $p$.
 \end{lem}
 
 \begin{proof}
-    By \eqref{eq:ground-coercivity} and the continuity established in Proposition~\ref{item:ground-linear-regularity}, $\widetilde{E}_0$ attains a global minimum on $[0,\infty)$. Equation~\eqref{eq:ground-ratio-decrease} shows that $m_0(\alpha)/\alpha$ has strictly negative derivative. By Lemma~\ref{lem:ground-zero-response}, its limit at zero is $\chi_0(0)$. If $\chi_0(0)\leq1$, it follows that $m_0(\alpha)/\alpha<1$ for every $\alpha>0$. By \eqref{eq:ground-hellmann-feynman}, $\widetilde{E}_0$ is strictly increasing and its unique minimum is at zero.
+    The ratio $f(x)/x$ is continuous, strictly decreasing, and less than one at $b$. By the intermediate value theorem it takes the value one exactly once if its limit at zero exceeds one, and never otherwise.
 
-    If $\chi_0(0)>1$, then $m_0(\alpha)/\alpha>1$ for all sufficiently small $\alpha>0$, and \eqref{eq:ground-hellmann-feynman} gives $\widetilde{E}_0'(\alpha)<0$ there. Every global minimizer is therefore positive and satisfies $m_0(\alpha_0)=\alpha_0$ by \eqref{eq:ground-hellmann-feynman}. Equation~\eqref{eq:ground-ratio-decrease} makes this positive fixed point unique and gives its strict crossing slope,
+    Monotonicity of $f$ and the sign of $f(x)/x-1$ give
     \begin{align*}
-        m_0'(\alpha_0)-1
-        =\alpha_0\left.\frac{\mathrm{d}}{\mathrm{d}\alpha}
-          \prth{\frac{m_0(\alpha)}{\alpha}}\right|_{\alpha=\alpha_0}<0.
+        &0<x<p\quad\Longrightarrow\quad x<f(x)\leq p,\\
+        &x>p\quad\Longrightarrow\quad p\leq f(x)<x.
     \end{align*}
-    Thus the graph of $m_0$ crosses the identity line from above with slope less than one. By \eqref{eq:ground-hellmann-feynman}, the energy decreases before this intersection and increases afterwards. The intersection is therefore its unique global minimum, with $\widetilde{E}_0''(\alpha_0)=2J(1-m_0'(\alpha_0))>0$.
+    The iterates therefore converge monotonically. If $p>0$, their limit is at least $\min\{x,p\}>0$ and is a fixed point by continuity, hence equals $p$. If $p=0$, a positive limit would likewise be a fixed point, so the limit is zero.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:ground-uniqueness}, items~\ref{item:ground-uniqueness}--\ref{item:ground-iterations}]\prooflabel{proof:ground-main}{Theorem~\ref*{item:ground-uniqueness}--\ref*{item:ground-iterations}}
+\unchecked{
+\par
 \subproof{proof of Theorem~\ref{item:ground-uniqueness}.}
 
-    Lemma~\ref{lem:ground-phase-criterion} gives a unique minimizing order parameter $\alpha_0\geq0$.
+    On $(0,\infty)$, $m_0$ is positive by \eqref{eq:ground-hellmann-feynman} and has nonnegative derivative by \eqref{eq:ground-radial-response}, since $R_\alpha\geq0$. Lemma~\ref{lem:ground-susceptibility-decay} gives $\chi_0'(\alpha)<0$. By coercivity \eqref{eq:ground-coercivity} and the mean value theorem, $\widetilde{E}_0^{\,\prime}(b)>0$ for some $b>0$, so \eqref{eq:ground-hellmann-feynman} gives $m_0(b)<b$.
+
+    Apply Lemma~\ref{lem:positive-fixed-point} to $f=m_0$. Let $\alpha_0$ denote its unique positive fixed point when it exists and set $\alpha_0\coloneq0$ otherwise. By the zero-source limit in Lemma~\ref{lem:ground-zero-response},
+    \begin{align}\label{eq:ground-minimizer-criterion}
+        \alpha_0>0\quad\Longleftrightarrow\quad\chi_0(0)>1.
+    \end{align}
+    Since $\chi_0$ is strictly decreasing, \eqref{eq:ground-hellmann-feynman} gives $\widetilde{E}_0^{\,\prime}(\alpha)=2J\alpha(1-\chi_0(\alpha))<0$ for $0<\alpha<\alpha_0$ and $\widetilde{E}_0^{\,\prime}(\alpha)>0$ for $\alpha>\alpha_0$. By continuity at zero from Proposition~\ref{item:ground-linear-regularity}, $\alpha_0$ is the unique global minimizer of $\widetilde{E}_0$.
 
     By Lemma~\ref{lem:ground-reduction}, every normalized ground state $\widetilde{\varphi}$ of $\widetilde{h}(\alpha_0)$ is a nonlinear minimizer and satisfies the self-consistency relation $\alpha_{\widetilde{\varphi}}=\alpha_0$.
 
-    When $\alpha_0>0$, Proposition~\ref{item:ground-linear-positivity} gives a simple ground eigenvalue and a unique normalized positive ground state $\varphi_0\coloneq\widetilde{\varphi}_0(\alpha_0)$. Thus the nonlinear minimizer identified by Lemma~\ref{lem:ground-reduction} satisfies $\braket{n|\varphi_0}>0$ for every $n\in\mbN$. When $\alpha_0=0$, Lemma~\ref{lem:ground-phase-criterion} excludes degeneracy of $\widetilde{h}(0)$. By the minimizing-integer characterization in Lemma~\ref{lem:ground-zero-response}, its unique normalized nonnegative ground state is therefore $\varphi_0\coloneq\ket{n_0}$.
+    When $\alpha_0>0$, Proposition~\ref{item:ground-linear-positivity} gives a simple ground eigenvalue and a unique normalized positive ground state $\varphi_0\coloneq\widetilde{\varphi}_0(\alpha_0)$. Thus the nonlinear minimizer identified by Lemma~\ref{lem:ground-reduction} satisfies $\braket{n|\varphi_0}>0$ for every $n\in\mbN$. When $\alpha_0=0$, the bound $\chi_0(0)\leq1$ from \eqref{eq:ground-minimizer-criterion} excludes an atomic degeneracy by \eqref{eq:ground-degenerate-response}. By the minimizing-integer characterization in Lemma~\ref{lem:ground-zero-response}, its unique normalized nonnegative ground state is therefore $\varphi_0\coloneq\ket{n_0}$.
 
     Let $\varphi$ be any complex nonlinear minimizer. By the gauge invariance \eqref{eq:model-gauge-action}, choose $\theta\in\mbR$ so that $\psi\coloneq e^{-i\theta\mcN}\varphi$ has $\alpha_\psi\geq0$. Lemma~\ref{lem:ground-reduction} implies that $\alpha_\psi$ minimizes $\widetilde{E}_0$ and that $\psi$ is a ground state of $\widetilde{h}(\alpha_\psi)$. By uniqueness of the minimizing order parameter, $\alpha_\psi=\alpha_0$. The simplicity established above gives $\psi=e^{i\gamma}\varphi_0$ for some $\gamma\in\mbR$, proving \eqref{eq:ground-minimizer-orbit}. Conversely, every vector in that orbit is a minimizer by gauge and global-phase invariance. Since $\varphi_0$ is positive when $\alpha_0>0$ and a number vector when $\alpha_0=0$, it is the only normalized nonnegative vector in the orbit.
 
 \subproof{proof of Theorem~\ref{item:ground-self-consistency}.}
 
-    The minimizer identified above satisfies $\varphi_0=\widetilde{\varphi}_0(\alpha_0)$ and $\alpha_{\varphi_0}=\alpha_0$. Lemma~\ref{lem:ground-reduction} gives $E_0(\varphi_0)=\widetilde{E}_0(\alpha_0)$, and the definition of $m_0$ gives $m_0(\alpha_0)=\alpha_0$. Strict convexity of $s\mapsto \widetilde{E}_0(\sqrt s)$, including at $s=0$, is Lemma~\ref{lem:ground-strict-convexity}.
+    Let $F(s)\coloneq\widetilde{E}_0(\sqrt{s})$ for $s\geq0$. By \eqref{eq:ground-hellmann-feynman} and Lemma~\ref{lem:ground-susceptibility-decay}, for $s>0$,
+    \begin{align*}
+        F'(s)=J\bigl(1-\chi_0(\sqrt{s})\bigr),\qquad
+        F''(s)=-\frac{J}{2\sqrt{s}}\,\chi_0'(\sqrt{s})>0.
+    \end{align*}
+    By Proposition~\ref{item:ground-linear-regularity}, $F$ is continuous at zero. For $0\leq u<v<w$, the mean value theorem on $[u,v]$ and $[v,w]$ gives strictly ordered secant slopes since $F'$ is strictly increasing. Hence $F$ is strictly convex on $[0,\infty)$.
+
+    The minimizer identified above satisfies $\varphi_0=\widetilde{\varphi}_0(\alpha_0)$ and $\alpha_{\varphi_0}=\alpha_0$. Lemma~\ref{lem:ground-reduction} gives $E_0(\varphi_0)=\widetilde{E}_0(\alpha_0)$, and the definition of $m_0$ gives $m_0(\alpha_0)=\alpha_0$.
 
 \subproof{proof of Theorem~\ref{item:ground-phase-transition}.}
 
-    By Lemmas~\ref{lem:ground-zero-response} and~\ref{lem:ground-phase-criterion}, for $\mu>0$ we have
-    $\alpha_0>0$ exactly when $\chi_0(0)>1$, equivalently $J>J_c(\mu)$.
+    For $\mu>0$, \eqref{eq:ground-minimizer-criterion} and Lemma~\ref{lem:ground-zero-response} give $\alpha_0>0$ exactly when $J>J_c(\mu)$.
     For $\mu\leq0$, \eqref{eq:ground-zero-response} gives $\chi_0(0)=J/(J-\mu)\leq1$ and $n_0=0$, so the minimizer is the vacuum.
     The ground states in the Mott and superfluid cases were identified in the proof of Theorem~\ref{item:ground-uniqueness}. For the occupation bound, see \proofref{proof:ground-occupation}.
 
+    At the superfluid fixed point, \eqref{eq:ground-ratio-decrease} and \eqref{eq:ground-hellmann-feynman} give
+    \begin{align*}
+        &m_0'(\alpha_0)-1=\alpha_0\chi_0'(\alpha_0)<0,\\
+        &\widetilde{E}_0^{\,\prime\prime}(\alpha_0)=2J\bigl(1-m_0'(\alpha_0)\bigr)>0.
+    \end{align*}
+    By the response formulas in \proofref{proof:ground-susceptibility-decay}, the longitudinal susceptibility \eqref{eq:ground-radial-response} is the crossing slope $m_0'(\alpha_0)<1$, and the transverse susceptibility \eqref{eq:ground-phase-response} is $\chi_0(\alpha_0)=1$.
+
 \subproof{proof of Theorem~\ref{item:ground-iterations}.}
 
-    Equation~\eqref{eq:ground-radial-response} gives $m_0'(\alpha)\geq0$, and Proposition~\ref{item:ground-linear-response} gives $m_0(\alpha)>0$ for every $\alpha>0$. If $\alpha_0>0$, \eqref{eq:ground-ratio-decrease} and $m_0(\alpha_0)=\alpha_0$ imply
-    \begin{align*}
-        &0<\alpha<\alpha_0\quad\Longrightarrow\quad
-          \alpha<m_0(\alpha)\leq\alpha_0,\\
-        &\alpha>\alpha_0\quad\Longrightarrow\quad
-          \alpha_0\leq m_0(\alpha)<\alpha.
-    \end{align*}
-    An iteration starting at $\alpha_0$ is constant. Otherwise, the displayed inequalities trap the iterates monotonically between their positive initial value and $\alpha_0$. Their limit is positive and is a fixed point by continuity from Proposition~\ref{item:ground-linear-regularity}; uniqueness from Lemma~\ref{lem:ground-phase-criterion} identifies it with $\alpha_0$. If $\alpha_0=0$, that lemma and positivity give $0<m_0(\alpha)<\alpha$ for every $\alpha>0$. The iterates therefore have a nonnegative decreasing limit. A positive limit would be a positive fixed point by the same continuity, contradicting Lemma~\ref{lem:ground-phase-criterion}. Thus the limit is zero.
+    In the proof of Theorem~\ref{item:ground-uniqueness} we verified the hypotheses of Lemma~\ref{lem:positive-fixed-point} for $m_0$ and identified $p$ with $\alpha_0$. The lemma therefore gives $m_0^{(n)}(\alpha)\cvgto_{n\to\infty}\alpha_0$ monotonically for every $\alpha>0$.
+}
 \end{proof}

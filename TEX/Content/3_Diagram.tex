@@ -1,5 +1,5 @@
 \section{Phase diagram properties}\label{sec:ground-phase-properties}
-
+\unchecked{
 \subsection{Occupation decay}\label{ssec:occupation-decay}
 
 \begin{proof}[Proof of Theorem~\ref{item:ground-phase-transition}]\prooflabel{proof:ground-occupation}{Theorem~\ref*{item:ground-phase-transition}}
@@ -173,7 +173,7 @@
 \begin{proof}[Proof of Proposition~\ref{item:model-boundary-limit}]\prooflabel{proof:model-boundary-limit}{Proposition~\ref*{item:model-boundary-limit}}
 
     Let $(J_j,\ \mu_j)\to(J_*,\ \mu_*)$ with $J_j,\mu_j>0$. By \eqref{eq:model-coherent-bounds} with $\rho=\mu_j$, the minimizers $\varphi_j\coloneq\varphi_0(J_j,\mu_j)$ have uniformly bounded number moments $\norm{\mcN\varphi_j}_{\ell^2}$. By \eqref{eq:ground-moment-tail}--\eqref{eq:ground-moment-observables}, a subsequence converges in $\ell^2$ to a nonnegative $\psi\in\mcD$, with $\rho_{\varphi_j}\to\rho_\psi$ and $\alpha_{\varphi_j}\to\alpha_\psi$.
-    Write $E_0^{(J,\ \mu)}$ for the functional in \eqref{eq:model-functional}, also at $J=0$. The factorial moment is lower semicontinuous by Fatou's lemma, and the other terms converge. Thus, for every $\eta\in\mcD$, minimality gives
+    Write $E_0^{(J,\ \mu)}$ for the functional in \eqref{eq:model-functional}, also at $J=0$. The factorial moment is lower semi-continuous by Fatou's lemma, and the other terms converge. Thus, for every $\eta\in\mcD$, minimality gives
     \begin{align}\label{eq:ground-boundary-variational}
         E_0^{(J_*,\ \mu_*)}(\psi)
         \leq\liminf_{j\to\infty} E_0^{(J_j,\ \mu_j)}(\varphi_j)
@@ -281,3 +281,4 @@
     Finally, let $t\mapsto(J(t),\ \mu(t))$ be a $C^1$ path through $(J_c,\ \mu_c)$ at $t=0$.
     At a lobe boundary, \eqref{eq:ground-critical-difference} writes $r$ as a smooth positive factor times $J-J_c(\mu)$. At the vacuum boundary, $r=\mu/(J-\mu)$ is a smooth positive factor times $\mu$. Thus a crossing with nonzero normal velocity has $\frac{\mathrm d}{\mathrm dt}r(J(t),\ \mu(t))|_{t=0}\ne0$. Orienting the path toward the superfluid side, $r(J(t),\ \mu(t))/t$ has a strictly positive limit as $t\downarrow0$. Equation~\eqref{eq:ground-critical-asymptotic} then gives the exponent $1/2$.
 \end{proof}
+}
