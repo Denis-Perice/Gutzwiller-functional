@@ -379,7 +379,7 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
                 &-&\dfrac{n_0(n_0-1)}{\Delta_{-1}^2\Delta_{-2}}. \\[5pt]
                 \begin{tikzpicture}[quartic axes]
                     \foreach \k/\occupation in {2/{n_0+2},1/{n_0+1},0/{n_0},-1/{n_0-1},-2/{n_0-2}}
-                        \node[anchor=east, inner sep=0pt, font=\scriptsize] at (0,\k) {$\occupation$};
+                        \node[anchor=west, inner sep=0pt, font=\scriptsize] at (0,\k) {$\occupation$};
                 \end{tikzpicture}
                 &&\quarticLoop{1}{rising}
                 &&\quarticLoop{-1}{falling}
@@ -389,12 +389,10 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
                 &&\quarticChain{-1}{falling}
             \end{array}
         \end{equation}
-        \caption{Occupation paths for $\widetilde E_0^{(4)}(0)$. The gaps are squared in the second factor.}
+        \caption{Occupation paths for $\widetilde E_0^{(4)}(0)$.}
         \label{fig:ground-quartic-paths}
     \end{figure}
-    The first factor is $m_0'(0)/J$ by \eqref{eq:ground-susceptibility-sum}. This is also the coefficient in \cite[Section~III.B, Eq.~(32)]{vanOosten2001} in the convention \eqref{eq:convention}. Figure~\ref{fig:ground-quartic-paths} shows the corresponding occupation paths.
-
-    By \eqref{eq:ground-atomic-gaps}, $\Delta_{\pm2}=2\Delta_{\pm1}+1$ whenever $n_0\pm2\geq0$. For $\mu<J$, we have $n_0=0$ and $\Delta_{1}=J-\mu$, so \eqref{eq:ground-quartic-coefficient} gives
+    The first factor is $m_0'(0)/J$ by \eqref{eq:ground-susceptibility-sum}. By \eqref{eq:ground-atomic-gaps}, $\Delta_{\pm2}=2\Delta_{\pm1}+1$ whenever $n_0\pm2\geq0$. For $\mu<J$, we have $n_0=0$ and $\Delta_{1}=J-\mu$, so \eqref{eq:ground-quartic-coefficient} gives
     \begin{align*}
         \frac{\widetilde{E}_0^{(4)}(0)}{24J^4}
         =\frac{1}{\Delta_{1}^3}-\frac{2}{\Delta_{1}^2\Delta_{2}}
