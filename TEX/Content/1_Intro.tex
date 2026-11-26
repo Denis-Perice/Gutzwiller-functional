@@ -182,7 +182,6 @@
             \node[box] (fourth) at (71,75) {\depName{lem:ground-fourth-order}{Lemma~}{Cubic response at $\alpha=0$}};
             \node[box] (convex) at (391,75) {\depName{lem:ground-strict-convexity}{Lemma~}{Strict convexity}};
             \node[box] (criterion) at (234,107) {\depName{lem:ground-phase-criterion}{Lemma~}{Phase criterion}};
-            \node[box] (susceptibility) at (391,107) {\depName{rmk:susceptibility-interpretation}{Remark~}{Susceptibility}};
 
             \draw[arrow] (linear.south west) -- (reduction.north);
             \draw[arrow] (linear.south) -- (zero.north);
@@ -192,7 +191,6 @@
             \draw[arrow] (reduction.south east) -- (criterion.north west);
             \draw[arrow] (correlation.south) -- (convex.north);
             \draw[arrow] (convex.south west) -- (criterion.north east);
-            \draw[arrow] (convex.south) -- (susceptibility.north);
 
             % Each row gives the prerequisites, followed by the main-result item.
             \newcommand{\depEntry}[5]{%
@@ -448,9 +446,9 @@
         \label{fig:horizontal-observables}
     \end{figure}
 
-\paragraph{An open conjecture: concavity of the induced order parameter.}
+\paragraph{An open conjecture: concavity of the response.}
 
-    Let $J>0$ and $\mu\in\mbR$, we conjecture that the induced order parameter is concave:
+    Let $J>0$ and $\mu\in\mbR$, we conjecture that the response is concave:
     \begin{align*}
         m_0''(\alpha)\leq0,\qquad \alpha>0.
     \end{align*}
