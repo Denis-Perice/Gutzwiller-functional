@@ -185,9 +185,7 @@
 
 \subsection{Perturbation theory at \texorpdfstring{$\alpha = 0$}{}}\label{sec:ground-zero-response}
 
-    The following lemma explicit $\chi_0(0) > 1$ as a superfluidity criterion using perturbation theory \cite{KatoPerturbation} at $\alpha = 0$. \unchecked{For the particle and hole contributions, the fourth-order coefficient, and the splitting at a degenerate occupation, see \cite[Section~III, Eqs.~(26)--(29), (32), and (33)]{vanOosten2001} .\todo{add more refs and explicit this is well known computation in physics littterature}}
-
-
+    The following lemma derives the superfluidity criterion $\chi_0(0)>1$ by perturbation theory at $\alpha=0$ \cite{KatoPerturbation}. Following the standard mean-field calculation in the physics literature \cite[Section~III, Eqs.~(26)--(29), (32), and (33)]{vanOosten2001}, \cite[Eqs.~(98)--(100)]{BradlynDosSantosPelster2009}, \cite[Section~II]{KublerEtAl2019}, we expand $\widetilde{E}_0(\alpha)$ to fourth order to prove the critical exponent $1/2$ in Theorem~\ref{item:ground-critical-exponent}.
     \begin{lem}[Response at $\alpha = 0$]\label{lem:ground-zero-response}
         If $\mu-J \notin \mbN$, then
         \begin{align}
@@ -444,19 +442,19 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
 
 \subproof{local uniformity of the cubic expansion.}
 
-    The family $\widetilde h(\alpha)$ is polynomial in $(J,\ \mu,\ \alpha)$ as an operator from the common graph domain $\mcD(\mcN^2)$ to $\ell^2$. At $\alpha=0$, \eqref{eq:ground-atomic-gaps} isolates the simple ground eigenvalue $V(n_0)$. By the relative bounds \eqref{eq:ground-relative-number} and \eqref{eq:ground-relative-field}, the resolvent has a locally uniform Neumann expansion on a contour enclosing only this eigenvalue. The rank-one Riesz projection and the corresponding ground energy are therefore jointly analytic \cite[Chapter~VII, \S1.3, Theorem~1.7]{KatoPerturbation}.
+    Since $\widetilde h(\alpha)$ is polynomial in $(J,\ \mu,\ \alpha)$ on $\mcD(\mcN^2)$ and $V(n_0)$ is simple and isolated by \eqref{eq:ground-atomic-gaps}, the ground energy and its Riesz projection are jointly analytic near $(J,\ \mu,\ 0)$ by the contour argument of \cite[Chapter~VII, \S1.3, proof of Theorem~1.7]{KatoPerturbation}.
 
-    By evenness of $\widetilde E_0$ and the Hellmann--Feynman identity \eqref{eq:ground-hellmann-feynman}, $m_0$ extends to an odd function with $m_0^{(3)}(\alpha)=-\widetilde E_0^{(4)}(\alpha)/(2J)$. Taylor's formula with integral remainder gives
+    By evenness of $\widetilde E_0$ and \eqref{eq:ground-hellmann-feynman}, $m_0$ extends to an odd function with $m_0^{(3)}(\alpha)=-\widetilde E_0^{(4)}(\alpha)/(2J)$ and
     \begin{align*}
         \frac{m_0'(0)\alpha-m_0(\alpha)}{\alpha^3}
         =\frac{1}{4J}\int_0^1(1-t)^2\widetilde E_0^{(4)}(t\alpha)\,\mathrm{d}t.
     \end{align*}
-    On a compact neighborhood of the chosen parameters, joint continuity gives $\widetilde E_0^{(4)}(t\alpha)\to\widetilde E_0^{(4)}(0)$ uniformly in $(J,\ \mu)$ and $t\in[0,1]$. Since $\int_0^1(1-t)^2\,\mathrm{d}t=1/3$, this proves the locally uniform limit \eqref{eq:ground-fourth-expansion}.
+    On a compact neighborhood of the chosen parameters, joint continuity gives $\widetilde E_0^{(4)}(t\alpha)\to\widetilde E_0^{(4)}(0)$ uniformly in $(J,\ \mu)$ and $t\in[0,1]$, proving the locally uniform limit \eqref{eq:ground-fourth-expansion}.
 \end{proof}
 
 \subsection{Strict monotonicity of the susceptibility}\label{sec:ground-correlation}
 
-    Ginibre's framework \cite{Ginibre1970} relates correlation inequalities to positivity on a doubled space. In Miyao's quantum formulation, the one-site ground-state case of his Bose--Hubbard inequality gives the non-strict form of the bound below \cite[Theorem~6.3 and Remark~6.4]{MiyaoGriffiths}. We prove strictness for $J>0$ and $\alpha>0$ and use it in Lemma~\ref{lem:ground-strict-convexity} to show that the susceptibility is strictly decreasing.
+    Ginibre's framework \cite{Ginibre1970} relates correlation inequalities to positivity on a doubled space. In Miyao's quantum formulation, the one-site case gives the non-strict form of the bound below \cite[Theorem~6.3 and Remark~6.4]{MiyaoGriffiths} in the $0$-temperature limit. We prove strictness for $J>0$ and $\alpha>0$ and use it in Lemma~\ref{lem:ground-strict-convexity} to show that the susceptibility is strictly decreasing.
     \begin{proposition}[A strict ground-state correlation inequality]\label{prop:ground-correlation}
         For every $\alpha>0$ and every finite $t\geq0$,
         \begin{align}\label{eq:ground-correlation}
