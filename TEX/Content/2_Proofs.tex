@@ -326,7 +326,7 @@
 \begin{proof}
 \subproof{fourth-order perturbation theory.}
 
-    Recalling \eqref{eq:bosons-number}, fourth-order perturbation theory \cite[Chapter~II, \S2.2, Eq.~(2.33)]{KatoPerturbation} gives
+    Recalling \eqref{eq:bosons-number}, define the gap $\Delta_k\coloneq V(n_0+k)-V(n_0)$ for $n_0+k\geq0$. In the following computation terms involving a negative occupation should be omitted. Fourth-order perturbation theory \cite[Chapter~II, \S2.2, Eq.~(2.33)]{KatoPerturbation} gives
     \begin{align}\label{eq:ground-quartic-coefficient}
         &\frac{\widetilde{E}_0^{(4)}(0)}{24J^4} \notag\\
         ={}&\left(\frac{n_0+1}{V(n_0+1)-V(n_0)}+\frac{n_0}{V(n_0-1)-V(n_0)}\right)
@@ -334,7 +334,70 @@
         &-\frac{(n_0+1)(n_0+2)}{[V(n_0+1)-V(n_0)]^2[V(n_0+2)-V(n_0)]}
         -\frac{n_0(n_0-1)}{[V(n_0-1)-V(n_0)]^2[V(n_0-2)-V(n_0)]}.
     \end{align}
-    where terms involving a negative occupation are omitted. The first factor is $m_0'(0)/J$ by \eqref{eq:ground-susceptibility-sum}. This is also the coefficient in \cite[Section~III.B, Eq.~(32)]{vanOosten2001} in the convention \eqref{eq:convention}.
+    where terms 
+    \begin{figure}[H]
+        \centering
+        \begin{tikzpicture}[
+            x=1cm, y=.46cm, text=myFont,
+            level guide/.style={draw=myFont!50!myPage, dash pattern=on 2.4pt off 2pt, thin},
+            level label/.style={anchor=east, inner sep=0pt, xshift=-4pt, font=\footnotesize},
+            hop/.style={line width=1.1pt, line cap=round, line join=round},
+            weight/.style={anchor=north, inner sep=0pt, font=\small}
+        ]
+            % One unit on the vertical axis is one occupation level in every diagram.
+            \newcommand{\quarticChain}[6]{% center, sign, color, sign in labels, weight anchor, weight
+                \begin{scope}[xshift=#1cm]
+                    \foreach \k/\occupation in {0/{n_0},1/{n_0#4 1},2/{n_0#4 2}} {
+                        \draw[level guide] (-1.84,{#2*\k}) -- (1.84,{#2*\k});
+                        \node[level label] at (-1.84,{#2*\k}) {$\occupation$};
+                    }
+                    \draw[hop,#3] (-1.62,0) -- (-.81,#2) -- (0,{2*#2})
+                        -- (.81,#2) -- (1.62,0);
+                    \foreach \x/\k in {-1.62/0,-.81/1,0/2,.81/1,1.62/0}
+                        \fill[#3] (\x,{#2*\k}) circle[radius=1.8pt];
+                    \node[weight,anchor=#5] at (0,{-.42*#2}) {$\displaystyle #6$};
+                \end{scope}
+            }
+            \newcommand{\quarticLoop}[3]{% center, sign, color
+                \begin{scope}[xshift=#1cm]
+                    \draw[hop,#3] (-.58,0) -- (0,#2) -- (.58,0);
+                    \foreach \x/\k in {-.58/0,0/1,.58/0}
+                        \fill[#3] (\x,{#2*\k}) circle[radius=1.55pt];
+                \end{scope}
+            }
+            \newcommand{\quarticPair}[6]{% center, two sign/color pairs, weight
+                \begin{scope}[xshift=#1cm]
+                    \foreach \k in {-1,0,1}
+                        \draw[level guide] (-1.51,\k) -- (1.51,\k);
+                    \quarticLoop{-.85}{#2}{#3}
+                    \quarticLoop{.85}{#4}{#5}
+                    \node[fill=myPage, inner sep=.65pt] at (0,0) {$\times$};
+                    \node[weight] at (0,-1.53) {$\displaystyle #6$};
+                \end{scope}
+            }
+
+            \quarticChain{3.3}{1}{myBlue}{+}{north}
+                {-\frac{(n_0+1)(n_0+2)}{\Delta_{+1}^{\,2}\Delta_{+2}}}
+            \quarticChain{10.7}{-1}{myPurple}{-}{south}
+                {-\frac{n_0(n_0-1)}{\Delta_{-1}^{\,2}\Delta_{-2}}}
+
+            \begin{scope}[yshift=-1.90cm]
+                \foreach \k/\occupation in {1/{n_0+1},0/{n_0},-1/{n_0-1}}
+                    \node[level label] at (.09,\k) {$\occupation$};
+                \quarticPair{1.6}{1}{myBlue}{1}{myBlue}
+                    {+\frac{(n_0+1)^2}{\Delta_{+1}^{\,3}}}
+                \quarticPair{5.2}{1}{myBlue}{-1}{myPurple}
+                    {+\frac{n_0(n_0+1)}{\Delta_{+1}\Delta_{-1}^{\,2}}}
+                \quarticPair{8.8}{-1}{myPurple}{1}{myBlue}
+                    {+\frac{n_0(n_0+1)}{\Delta_{-1}\Delta_{+1}^{\,2}}}
+                \quarticPair{12.4}{-1}{myPurple}{-1}{myPurple}
+                    {+\frac{n_0^2}{\Delta_{-1}^{\,3}}}
+            \end{scope}
+        \end{tikzpicture}
+        \caption{Occupation path for $\widetilde E_0^{(4)}(0)/(24J^4)$.}
+        \label{fig:ground-quartic-paths}
+    \end{figure}
+    The first factor is $m_0'(0)/J$ by \eqref{eq:ground-susceptibility-sum}. This is also the coefficient in \cite[Section~III.B, Eq.~(32)]{vanOosten2001} in the convention \eqref{eq:convention}. Figure~\ref{fig:ground-quartic-paths} shows the corresponding occupation paths.
 
     For $\mu<J$, only the occupations $1$ and $2$ contribute to \eqref{eq:ground-quartic-coefficient} above the vacuum. By \eqref{eq:ground-atomic-gaps},
     \begin{align*}
