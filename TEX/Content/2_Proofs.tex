@@ -313,6 +313,14 @@
     \end{itemize}
 \end{proof}
 
+For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the orthogonal projection and the Resolvent
+\begin{align}\label{eq:resolvent}
+    Q_\alpha\coloneq1-\ketbra{\widetilde{\varphi}_0(\alpha)},\qquad
+    R_\alpha\coloneq Q_\alpha
+    \left.\prth{\widetilde{h}(\alpha)-\widetilde{E}_0(\alpha)}\right|_{Q_\alpha\ell^2}^{-1}
+    Q_\alpha.
+\end{align}
+
 \begin{lem}[Cubic response at $\alpha=0$]\label{lem:ground-fourth-order}
     If $\mu - J \notin\mbN$, then
     \begin{align}\label{eq:ground-fourth-expansion}
@@ -328,13 +336,12 @@
 
     Recalling \eqref{eq:bosons-number}, define the gap $\Delta_k\coloneq V(n_0+k)-V(n_0)$ for $n_0+k\geq0$. In the following computation terms involving a negative occupation should be omitted. Fourth-order perturbation theory \cite[Chapter~II, \S2.2, Eq.~(2.33)]{KatoPerturbation} gives
     \begin{align}\label{eq:ground-quartic-coefficient}
-        &\frac{\widetilde{E}_0^{(4)}(0)}{24J^4} \notag\\
-        ={}&\left(\frac{n_0+1}{V(n_0+1)-V(n_0)}+\frac{n_0}{V(n_0-1)-V(n_0)}\right)
-        \left(\frac{n_0+1}{[V(n_0+1)-V(n_0)]^2}+\frac{n_0}{[V(n_0-1)-V(n_0)]^2}\right)\notag\\
-        &-\frac{(n_0+1)(n_0+2)}{[V(n_0+1)-V(n_0)]^2[V(n_0+2)-V(n_0)]}
-        -\frac{n_0(n_0-1)}{[V(n_0-1)-V(n_0)]^2[V(n_0-2)-V(n_0)]}.
+        \frac{\widetilde{E}_0^{(4)}(0)}{24J^4}
+        =\left(\frac{n_0+1}{\Delta_{1}}+\frac{n_0}{\Delta_{-1}}\right)
+        \left(\frac{n_0+1}{\Delta_{1}^2}+\frac{n_0}{\Delta_{-1}^2}\right)
+        -\frac{(n_0+1)(n_0+2)}{\Delta_{1}^2\Delta_{2}}
+        -\frac{n_0(n_0-1)}{\Delta_{-1}^2\Delta_{-2}}.
     \end{align}
-    where terms 
     \begin{figure}[H]
         \centering
         \begin{tikzpicture}[
@@ -377,7 +384,7 @@
             }
 
             \quarticChain{3.3}{1}{myBlue}{+}{north}
-                {-\frac{(n_0+1)(n_0+2)}{\Delta_{+1}^{\,2}\Delta_{+2}}}
+                {-\frac{(n_0+1)(n_0+2)}{\Delta_{1}^{\,2}\Delta_{2}}}
             \quarticChain{10.7}{-1}{myPurple}{-}{south}
                 {-\frac{n_0(n_0-1)}{\Delta_{-1}^{\,2}\Delta_{-2}}}
 
@@ -385,34 +392,33 @@
                 \foreach \k/\occupation in {1/{n_0+1},0/{n_0},-1/{n_0-1}}
                     \node[level label] at (.09,\k) {$\occupation$};
                 \quarticPair{1.6}{1}{myBlue}{1}{myBlue}
-                    {+\frac{(n_0+1)^2}{\Delta_{+1}^{\,3}}}
+                    {+\frac{(n_0+1)^2}{\Delta_{1}^{\,3}}}
                 \quarticPair{5.2}{1}{myBlue}{-1}{myPurple}
-                    {+\frac{n_0(n_0+1)}{\Delta_{+1}\Delta_{-1}^{\,2}}}
+                    {+\frac{n_0(n_0+1)}{\Delta_{1}\Delta_{-1}^{\,2}}}
                 \quarticPair{8.8}{-1}{myPurple}{1}{myBlue}
-                    {+\frac{n_0(n_0+1)}{\Delta_{-1}\Delta_{+1}^{\,2}}}
+                    {+\frac{n_0(n_0+1)}{\Delta_{-1}\Delta_{1}^{\,2}}}
                 \quarticPair{12.4}{-1}{myPurple}{-1}{myPurple}
                     {+\frac{n_0^2}{\Delta_{-1}^{\,3}}}
             \end{scope}
         \end{tikzpicture}
-        \caption{Occupation path for $\widetilde E_0^{(4)}(0)/(24J^4)$.}
+        \caption{Occupation paths for $\widetilde E_0^{(4)}(0)$.}
         \label{fig:ground-quartic-paths}
     \end{figure}
     The first factor is $m_0'(0)/J$ by \eqref{eq:ground-susceptibility-sum}. This is also the coefficient in \cite[Section~III.B, Eq.~(32)]{vanOosten2001} in the convention \eqref{eq:convention}. Figure~\ref{fig:ground-quartic-paths} shows the corresponding occupation paths.
 
-    For $\mu<J$, only the occupations $1$ and $2$ contribute to \eqref{eq:ground-quartic-coefficient} above the vacuum. By \eqref{eq:ground-atomic-gaps},
+    By \eqref{eq:ground-atomic-gaps}, $\Delta_{\pm2}=2\Delta_{\pm1}+1$ whenever $n_0\pm2\geq0$. For $\mu<J$, we have $n_0=0$ and $\Delta_{1}=J-\mu$, so \eqref{eq:ground-quartic-coefficient} gives
     \begin{align*}
         \frac{\widetilde{E}_0^{(4)}(0)}{24J^4}
-        =\frac{1}{[V(1)-V(0)]^3}
-          -\frac{2}{[V(1)-V(0)]^2[V(2)-V(0)]}
+        =\frac{1}{\Delta_{1}^3}-\frac{2}{\Delta_{1}^2\Delta_{2}}
+        =\frac{1}{\Delta_{1}^3\Delta_{2}}
         =\frac{1}{(J-\mu)^3[1+2(J-\mu)]}>0.
     \end{align*}
-    For $\mu>J$ the minimizing occupation $n_0$ satisfies $n_0-1<\mu-J<n_0$. Expanding the product in \eqref{eq:ground-quartic-coefficient} and using \eqref{eq:ground-atomic-gaps} gives
+    For $\mu>J$, we have $n_0-1<\mu-J<n_0$, so $\Delta_{1}=n_0+J-\mu$ and $\Delta_{-1}=1-\Delta_{1}$ are both positive by \eqref{eq:ground-atomic-gaps}. Expanding the product in \eqref{eq:ground-quartic-coefficient} and collecting terms gives
     \begin{align*}
         \frac{\widetilde{E}_0^{(4)}(0)}{24J^4}
-        ={}&\frac{(n_0+1)[n_0(n_0+J-\mu)+n_0+1]}{(n_0+J-\mu)^3[2(n_0+J-\mu)+1]}
-        +\frac{n_0[(n_0+1)(\mu-J-n_0+1)+n_0]}{(\mu-J-n_0+1)^3[2(\mu-J-n_0+1)+1]}\\
-        &+\frac{n_0(n_0+1)}{(n_0+J-\mu)^2(\mu-J-n_0+1)^2} \\
-        \ge&{}0.
+        =\frac{(n_0+1)[n_0\Delta_{1}+n_0+1]}{\Delta_{1}^3(2\Delta_{1}+1)}
+        +\frac{n_0[(n_0+1)\Delta_{-1}+n_0]}{\Delta_{-1}^3(2\Delta_{-1}+1)}
+        +\frac{n_0(n_0+1)}{\Delta_{1}^2\Delta_{-1}^2}>0.
     \end{align*}
 
 \subproof{local uniformity of the cubic expansion.}
@@ -428,15 +434,6 @@
 \end{proof}
 
 \subsection{Strict monotonicity of the susceptibility}\label{sec:ground-correlation}
-
-    For $\alpha>0$, set
-    \begin{align*}
-        &Q_\alpha\coloneq1-\ketbra{\widetilde{\varphi}_0(\alpha)},\\
-        &R_\alpha\coloneq Q_\alpha
-        \left(\left.(\widetilde{h}(\alpha)-\widetilde{E}_0(\alpha))\right|_{Q_\alpha\ell^2}\right)^{-1}
-        Q_\alpha.
-    \end{align*}
-    The inverse is taken on the orthogonal complement of the ground state.
 
     Ginibre's framework \cite{Ginibre1970} relates correlation inequalities to positivity on a doubled space. In Miyao's quantum formulation, the one-site ground-state case of his Bose--Hubbard inequality gives the non-strict form of the bound below \cite[Theorem~6.3 and Remark~6.4]{MiyaoGriffiths}. We prove strictness for $J>0$ and $\alpha>0$ and use it in Lemma~\ref{lem:ground-strict-convexity} to show that the susceptibility is strictly decreasing.
     \begin{proposition}[A strict ground-state correlation inequality]\label{prop:ground-correlation}
