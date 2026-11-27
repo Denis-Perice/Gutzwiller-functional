@@ -93,14 +93,14 @@
         \qquad \widetilde{\varphi}_n\coloneq\braket{n\mid\widetilde{\varphi}}.
     \end{align*}
     Consider $\abs{\widetilde{\varphi}}\coloneq\sum\limits_{n\geq0}\abs{\widetilde{\varphi}_n}\ket{n} \in \mcD(\mcN^2)$, also normalized. We obtain
-    \begin{align*}
+    \begin{align}
         \scp{\widetilde{\varphi}}{\widetilde{h}(\alpha)\widetilde{\varphi}}
         &=J\alpha^2+\sum_{n\geq0}V(n)\abs{\widetilde{\varphi}_n}^2
-          -2J\alpha\sum_{n\geq0}\sqrt{n+1}\,\Re\bigl(\overline{\widetilde{\varphi}_n}\,\widetilde{\varphi}_{n+1}\bigr)\\
+          -2J\alpha\sum_{n\geq0}\sqrt{n+1}\,\Re\bigl(\overline{\widetilde{\varphi}_n}\,\widetilde{\varphi}_{n+1}\bigr)\notag\\
         &\geq J\alpha^2+\sum_{n\geq0}V(n)\abs{\widetilde{\varphi}_n}^2
           -2J\alpha\sum_{n\geq0}\sqrt{n+1}\,\abs{\widetilde{\varphi}_n}\abs{\widetilde{\varphi}_{n+1}}
-        =\scp{\abs{\widetilde{\varphi}}}{\widetilde{h}(\alpha)\abs{\widetilde{\varphi}}}.
-    \end{align*}
+        =\scp{\abs{\widetilde{\varphi}}}{\widetilde{h}(\alpha)\abs{\widetilde{\varphi}}}. \label{eq:abs-varphi}
+    \end{align}
     So $\abs{\widetilde{\varphi}}$ is a ground eigenvector. Its eigenvalue equation reads
     \begin{align} \label{eq:EL-ground-state}
         \bigl(V(n)+J\alpha^2-\widetilde{E}_0(\alpha)\bigr)\abs{\widetilde{\varphi}_n}
@@ -117,9 +117,7 @@
     \begin{align*}
         \widetilde{h}(z)\coloneq V(\mcN)-Jz\Phi+Jz^2,\quad z\in\mbC,
     \end{align*}
-    is closed on $\mcD(\mcN^2)$, hence analytic of type (A) \cite[Chapter~IV, Theorem~1.1, and Chapter~VII, \S2.1]{KatoPerturbation}. Norm-resolvent continuity and the locally uniform bound \eqref{eq:lower-bound-h} give continuity of $\widetilde E_0$ at $\alpha=0$. For $\alpha>0$, simplicity gives an analytic ground eigenvalue.\unchecked{
- On an isolating contour the resolvent is analytic into the graph domain by bounded inversion, hence so is the Riesz projection \cite[Chapter~VII, \S1.3]{KatoPerturbation}. The normalized projection of $\ket{0}$ is $\widetilde{\varphi}_0(\alpha)$ by positivity.}
-    
+    is closed on $\mcD(\mcN^2)$, hence analytic of type (A) \cite[Chapter~IV, Theorem~1.1, and Chapter~VII, \S2.1]{KatoPerturbation}. Norm-resolvent continuity and the locally uniform bound \eqref{eq:lower-bound-h} give continuity of $\widetilde E_0$ at $\alpha=0$. For $\alpha>0$, simplicity gives an analytic ground eigenvalue. $\widetilde{\varphi}_0(\alpha)$ is real analytic in the graph norm by \cite[Chapter~VII, Theorem~3.9 and \S2.4, Eq.~(2.17)]{KatoPerturbation}.
 
 \subproof{proof of Proposition~\ref{item:ground-linear-response}.}
 
@@ -152,29 +150,29 @@
                 &=E_0(\varphi)+J\abs{\alpha-\alpha_\varphi}^2
                 \ge E_0(\varphi).\label{eq:ground-square}
         \end{align}
-        \agents{[15] A gauge rotation gives an admissible real source even when $\alpha_\varphi$ is complex.
-        \par\noindent Proposed EDIT: Taking the infimum over $\varphi\in\mcD$ in \eqref{eq:ground-square} gives $\widetilde E_0(\alpha)\geq\inf_{\varphi\in\mcD}E_0(\varphi)$ for every $\alpha\geq0$.
-        Conversely, let $\varphi\in\mcD$. By \eqref{eq:model-gauge-action}, a gauge rotation gives $\psi$ with $\alpha_\psi=\abs{\alpha_\varphi}$ and $E_0(\psi)=E_0(\varphi)$. The variational principle and \eqref{eq:ground-square} give
+        If $\alpha=\alpha_\varphi$, this recovers \eqref{eq:energy-split}. Minimizing over $\mcD$,
         \begin{align*}
-            \inf_{\alpha\geq0}\widetilde E_0(\alpha)
-            \leq\widetilde E_0(\abs{\alpha_\varphi})
-            \leq\scp{\psi}{\widetilde h(\abs{\alpha_\varphi})\psi}
-            =E_0(\varphi).
+            \widetilde{E}_0(\alpha) = \inf_{\varphi\in\mcD} \scp{\varphi}{\widetilde{h}(\alpha)\varphi} \ge \inf_{\varphi\in\mcD}E_0(\varphi).
         \end{align*}
-        Taking the infimum over $\varphi\in\mcD$ proves equality in \eqref{eq:scalar-reduction}. The common infimum is finite by \eqref{eq:lower-bound-h}, which gives}
-        \remove{If $\alpha=\alpha_\varphi$, this recovers \eqref{eq:energy-split}. Minimizing over $\mcD$ and using the variational inequality for $\widetilde{h}(\alpha)$,
+        Minimizing over $\alpha \ge 0$ yields the upper bound in \eqref{eq:scalar-reduction}. Let $\varphi \in \mcD$, similarly to \eqref{eq:abs-varphi}, $E_0(\varphi) \ge E_0(\abs{\varphi})$ since $\abs{\alpha_\varphi} \le \alpha_{\abs{\varphi}}$. Using the variational inequality for $\widetilde{h}(\alpha)$,
         \begin{align*}
-            &\widetilde{E}_0(\alpha) = \inf_{\varphi\in\mcD} \scp{\varphi}{\widetilde{h}(\alpha)\varphi} \ge \inf_{\varphi\in\mcD}E_0(\varphi), \\
-            &\widetilde{E}_0(\alpha) \le \scp{\varphi}{\widetilde{h}(\alpha)\varphi} = E_0(\varphi)+J\abs{\alpha-\alpha_\varphi}^2.
+            \widetilde{E}_0(\alpha) 
+                \le \scp{\abs{\varphi}}{\widetilde{h}(\alpha)\abs{\varphi}} 
+                = E_0(\abs{\varphi})+J\abs{\alpha-\alpha_{\abs{\varphi}}}^2
+                \le E_0(\varphi)+J\abs{\alpha-\alpha_{\abs{\varphi}}}^2.
         \end{align*}
-        Then minimizing over $\alpha \ge 0$ yields \eqref{eq:scalar-reduction}. By \eqref{eq:lower-bound-h}, the common infimum is finite:}
+        Minimizing over $\alpha \ge 0$, we obtain
+        \begin{align*}
+            \inf_{\alpha\geq0}\widetilde{E}_0(\alpha) \le E_0(\varphi).
+        \end{align*}
+        Then minimizing over $\varphi$ yields the lower bound in \eqref{eq:scalar-reduction}. By \eqref{eq:lower-bound-h}, the common infimum is finite:
         \begin{align}\label{eq:ground-coercivity}
             \widetilde{E}_0(\alpha)
             \geq J\alpha^2-\prth{\mu-J+\frac12}_+^2
                 -3\prth{\frac{(J\alpha)^4}{4}}^{1/3}
             \cvgto_{\alpha\to\infty}\infty.
         \end{align}
-        If $\alpha_0$ minimizes $\widetilde{E}_0$ and $\widetilde{\varphi}$ is a normalized ground state of $\widetilde{h}(\alpha_0)$, then \eqref{eq:ground-square} and \eqref{eq:scalar-reduction} gives
+        If $\alpha_0$ minimizes $\widetilde{E}_0$ and $\widetilde{\varphi}$ is a normalized ground state of $\widetilde{h}(\alpha_0)$, then \eqref{eq:ground-square} and \eqref{eq:scalar-reduction} give
         \begin{align*}
             \widetilde{E}_0(\alpha_0)
                 = \braket{\widetilde{\varphi}, \widetilde{h}(\alpha_0)\widetilde{\varphi}}
@@ -195,10 +193,7 @@
         Equality proves that $\alpha_\varphi$ minimizes $\widetilde{E}_0$ and that $\widetilde{E}_0(\alpha_\varphi) = \braket{\varphi, \widetilde{h}(\alpha_\varphi) \varphi}$.
     \end{proof}
 
-\subsection{Perturbation theory at \texorpdfstring{$\alpha = 0$}{}}\label{sec:ground-zero-response}
-\agents{[16] The PDF bookmark currently omits the expansion point.
-\par\noindent Proposed EDIT: \texttt{\detokenize{\texorpdfstring{$\alpha = 0$}{alpha = 0}}}}
-\remove{\texttt{\detokenize{\texorpdfstring{$\alpha = 0$}{}}}}
+\subsection{Perturbation theory at \texorpdfstring{$\alpha = 0$}{alpha = 0}}\label{sec:ground-zero-response}
 
     The following lemma derives the superfluidity criterion $\chi_0(0)>1$ by perturbation theory at $\alpha=0$ \cite{KatoPerturbation}. Following the standard mean-field calculation in the physics literature \cite[Section~III, Eqs.~(26)--(29), (32), and (33)]{vanOosten2001}, \cite[Eqs.~(98)--(100)]{BradlynDosSantosPelster2009}, \cite[Section~II]{KublerEtAl2019}, we expand $\widetilde{E}_0(\alpha)$ to fourth order to prove the critical exponent $1/2$ in Theorem~\ref{item:ground-critical-exponent}.
     \begin{lem}[Response at $\alpha = 0$]\label{lem:ground-zero-response}
@@ -228,14 +223,11 @@
     \end{align}
 
 \subproof{$\mu-J\notin\mbN$.}
-
-    \agents{[17] Parity rules out the cubic term and explains the $\mathcal O(\alpha^4)$ remainder in the next display.
-    \par\noindent Proposed EDIT: The simple isolated ground eigenvalue is analytic near zero, and
+    Noticing that $\widetilde{E}_0(\alpha)$ is even because
     \begin{align*}
-        \widetilde h(-\alpha)=e^{i\pi\mcN}\widetilde h(\alpha)e^{-i\pi\mcN}
+        \widetilde{h}(-\alpha)=e^{i\pi\mcN}\widetilde{h}(\alpha)e^{-i\pi\mcN},
     \end{align*}
-    makes its Taylor expansion even. By \eqref{eq:ground-hellmann-feynman}, its quadratic coefficient is $J(1-m_0'(0))$. Second-order perturbation theory \cite[Chapter~VII, \S1.5, and Chapter~II, \S2.2, Eq.~(2.33)]{KatoPerturbation} then gives \eqref{eq:ground-zero-expansion} in the form}
-    \remove{Second order perturbation theory \cite[Chapter~VII, \S1.5, and Chapter~II, \S2.2, Eq.~(2.33)]{KatoPerturbation} gives}
+    second order perturbation theory \cite[Chapter~VII, \S1.5, and Chapter~II, \S2.2, Eq.~(2.33)]{KatoPerturbation} gives
     \begin{align*}
         \widetilde{E}_0(\alpha) \asympeq{\alpha\to0} V(n_0) +J\alpha^2 -J^2\alpha^2\sum_{n\in\mbN \setminus\sett{n_0}}\frac{\abs{\braket{n|\Phi|n_0}}^2}{V(n)-V(n_0)} +\mathcal O(\alpha^4).
     \end{align*}
@@ -261,12 +253,7 @@
         = J\frac{n_0+1-\big(n_0 - (\mu - J)\big)}{\big(n_0-(\mu-J)\big)\Big(1-\big(n_0-(\mu-J)\big)\Big)} \notag\\
         &= \frac{J}{\mcL_{n_0}\big(n_0-(\mu-J)\big)}. \notag
     \end{align}
-    Analyticity of $m_0$ and $m_0(0)=0$ now give \eqref{eq:ground-zero-response}.
-    \remove{The identity
-    \begin{align*}
-        \widetilde{h}(-\alpha)=e^{i\pi\mcN}\widetilde{h}(\alpha)e^{-i\pi\mcN}
-    \end{align*}
-    makes the analytic ground energy even. Its Taylor expansion, with the second derivative given by \eqref{eq:ground-susceptibility-sum}, yields \eqref{eq:ground-zero-expansion}.}
+    Analyticity of $m_0$ and $m_0(0)=0$ now give \eqref{eq:ground-zero-response}. Taylor expansion, with the second derivative given by \eqref{eq:ground-susceptibility-sum}, yields \eqref{eq:ground-zero-expansion}.
 
 \subproof{$\mu-J\in\mbN$.}
 
@@ -275,10 +262,7 @@
         (\braket{k|-J\Phi|\ell})_{k,\ell\in\{n_0,n_0+1\}} = -J\sqrt{n_0+1}
         \begin{pmatrix}0&1\\1&0\end{pmatrix}.
     \end{align}
-    The eigenvalues are $\pm J\sqrt{n_0+1}$, with eigenvectors $(\ket{n_0}\mp\ket{n_0+1})/\sqrt2$.
-    \agents{[18] The sign of the source determines which branch is the ground state.
-    \par\noindent Proposed EDIT: For $\alpha>0$ near zero, the branch with slope $-J\sqrt{n_0+1}$ is the ground branch. Its positive normalized eigenvector converges to the corresponding eigenvector of \eqref{eq:ground-matrix} \cite[Chapter~II, \S2.3, Eq.~(2.38), and Chapter~VII, \S3.1]{KatoPerturbation}, so}
-    \remove{Analytic perturbation theory selects the ground-state of \eqref{eq:ground-matrix} as $\alpha \to 0$ \cite[Chapter~II, \S2.3, Eq.~(2.38), and Chapter~VII, \S3.1]{KatoPerturbation}, so}
+    The eigenvalues are $\pm J\sqrt{n_0+1}$, with eigenvectors $(\ket{n_0}\mp\ket{n_0+1})/\sqrt2$. Analytic perturbation theory selects the ground-state of \eqref{eq:ground-matrix} as $\alpha \to 0$ \cite[Chapter~II, \S2.3, Eq.~(2.38), and Chapter~VII, \S3.1]{KatoPerturbation}, so
     \begin{align*}
         \widetilde{\varphi}_0(\alpha)\cvgto_{\alpha\to0}
         \frac{\ket{n_0}+\ket{n_0+1}}{\sqrt2}
