@@ -54,8 +54,7 @@
     \end{align}
     For $\varphi\in\mcD$, the expectation of $h(\varphi)$ is understood as a quadratic form on $\mcD(\mcN)$. $J(\rho_\varphi-\abs{\alpha_\varphi}^2)$ is the kinetic energy; it is nonnegative by the Cauchy-Schwarz inequality.
 
-    We call this the Gutzwiller functional, referring to Gutzwiller's variational ansatz for interacting electrons \cite{Gutzwiller1963} and its application to lattice bosons by Rokhsar and Kotliar \cite{Rokhsar_Kotliar_1991}. Gutzwiller variational states are lattice-site-factorized, this makes the Bose--Hubbard model reduce to the one-site approximation that we study in this paper.
-    \agent{[3] The homogeneous bosonic Gutzwiller ansatz used here is a product of identical one-site states \cite{Rokhsar_Kotliar_1991}. This qualification distinguishes it from the original electronic ansatz in \cite{Gutzwiller1963}.}
+    We call this the Gutzwiller functional, referring to Gutzwiller's variational ansatz for interacting electrons \cite{Gutzwiller1963} and its application to lattice bosons by Rokhsar and Kotliar \cite{Rokhsar_Kotliar_1991}. In the homogeneous bosonic ansatz, the trial state is a product of identical one-site states, so the Bose--Hubbard model reduces to the one-site energy \eqref{eq:model-functional}.
 
 \paragraph{Gauge rotations.}
 
@@ -261,7 +260,7 @@
     \begin{align*}
         a^*(c)\coloneq\sum_{x\in\Lambda}c(x)a_x^*,\qquad a(c) \coloneq\sum_{x\in\Lambda}\overline{c(x)} a_x,
     \end{align*}
-    the occupation of this mode is
+    the product structure of $\Psi_\Lambda$ gives $\scp{\Psi_\Lambda}{a_x^*a_y\Psi_\Lambda}=\overline{\alpha_0}\alpha_0$ for $x\ne y$ and $\rho_0$ for $x=y$. Hence the occupation of this mode is
     \begin{align*}
         \scp{\Psi_\Lambda}{a^*(c)a(c)\Psi_\Lambda}
         &=\sum_{x,y\in\Lambda}c(x)\overline{c(y)}
@@ -275,10 +274,19 @@
     \begin{align*}
         \sum_{x\in\Lambda} \braket{\Psi_\Lambda, \mcN_x \Psi_\Lambda} = \abs{\Lambda} \rho_0.
     \end{align*}
-    \agent{[8] To identify the condensate fraction, observe that the one-particle density matrix is $(\rho_0-\abs{\alpha_0}^2)I+|\Lambda|\abs{\alpha_0}^2\ketbra{c}$. Its largest eigenvalue is the constant-mode occupation computed above.}
-    If $ \mu > 0$, by Theorem \ref{item:ground-phase-transition}, $\rho_0 > 0$ and we find that the condensate fraction in the thermodynamic limit is given by
+    For $\mu>0$, Theorem~\ref{item:ground-phase-transition} gives $\rho_0>0$. The normalized one-particle density matrix on $\ell^2(\Lambda)$ has entries
     \begin{align*}
-        \frac{\scp{\Psi_\Lambda}{a^*(c)a(c)\Psi_\Lambda}}{\abs{\Lambda} \rho_0}
+        \gamma_\Lambda(x,y)\coloneq\frac{\scp{\Psi_\Lambda}{a_y^*a_x\Psi_\Lambda}}{\abs{\Lambda}\rho_0}.
+    \end{align*}
+    Its trace is one. Since $\ketbra{c}$ has all entries equal to $1/\abs{\Lambda}$, the diagonal and off-diagonal expectations above give
+    \begin{align*}
+        \gamma_\Lambda
+        =\frac{1}{\abs{\Lambda}}\prth{1-\frac{\abs{\alpha_0}^2}{\rho_0}}I
+          +\frac{\abs{\alpha_0}^2}{\rho_0}\ketbra{c}.
+    \end{align*}
+    The coefficient of $\ketbra{c}$ is nonnegative, so the constant mode attains the largest eigenvalue. The condensate fraction is therefore
+    \begin{align*}
+        \lambda_{\max}(\gamma_\Lambda)
             = \frac{1}{\abs{\Lambda}} + \prth{1 - \frac{1}{\abs{\Lambda}}} \frac{\abs{\alpha_0}^2}{\rho_0}
             \cvgto_{\abs{\Lambda}\to\infty}  \frac{\abs{\alpha_0}^2}{\rho_0}.
     \end{align*}
@@ -418,7 +426,7 @@
                 node[midway,right,font=\small] {\hyperref[item:model-large-density-limit]{(d)}}
                 node[midway,left=2mm,inner sep=0pt] {%
                 \begin{tikzpicture}
-                        \draw[limit arrow,myYellow] (0,0) node[below] {$\rho$}
+                        \draw[limit arrow,myYellow] (0,0) node[below] {$\rho_0$}
                             -- ++(90:\limitlength) node[above] {$\infty$};
                 \end{tikzpicture}};
             \end{axis}
@@ -427,7 +435,6 @@
         \caption{Arrows indicate the parameter paths of Proposition~\ref{prop:superfluid-ground-limits}. For \ref{item:model-boundary-limit}, $(n,\ s_n)\in\sett{(0,\ 1), (1,\ 0)}$ are shown.}
         \label{fig:ground-state-limits}
     \end{figure}
-    \agent{[11] In the yellow legend of Figure~\ref{fig:ground-state-limits}, write $\rho_0\to\infty$. The symbol $\rho$ is the prescribed density on the green path.}
 
 
     Theorem~\ref{item:ground-critical-exponent} gives the critical exponent
