@@ -110,7 +110,7 @@
     with $\widetilde{\varphi}_{-1}\coloneq0$. If a coefficient vanishes, the nonnegative terms on the right force each neighboring coefficient to vanish and induction contradicts normalization. Thus $\abs{\widetilde{\varphi}} > 0$.
 
     \eqref{eq:EL-ground-state} also proves that every ground state occupation coefficient is determined from the vacuum ($n=0$) coefficient. The ground eigenspace is therefore one-dimensional, and $\abs{\widetilde{\varphi}}$ is its unique normalized strictly positive eigenvector.
-    \agent{For a complex eigenvector, the eigenvalue equation gives \eqref{eq:EL-ground-state} with its coefficients in place of their absolute values. At occupation $n$, the coefficient of $\widetilde{\varphi}_{n+1}$ is $J\alpha\sqrt{n+1}>0$, so $\widetilde{\varphi}_0$ determines the entire vector.}
+    \agent{[13] For a complex eigenvector, the eigenvalue equation gives \eqref{eq:EL-ground-state} with its coefficients in place of their absolute values. At occupation $n$, the coefficient of $\widetilde{\varphi}_{n+1}$ is $J\alpha\sqrt{n+1}>0$, so $\widetilde{\varphi}_0$ determines the entire vector.}
 
 \subproof{proof of Proposition~\ref{item:ground-linear-regularity}.}
 
@@ -119,7 +119,7 @@
         \widetilde{h}(z)\coloneq V(\mcN)-Jz\Phi+Jz^2
     \end{align*}
     is closed on $\mcD(\mcN^2)$ by \cite[Chapter~IV, Theorem~1.1]{KatoPerturbation}. For each $u\in\mcD(\mcN^2)$, the map $z\mapsto\widetilde{h}(z)u$ is polynomial and therefore entire as an $\ell^2$-valued map. Thus the operator family $(\widetilde{h}(z))_{z\in\mbC}$ is analytic of type (A) in the sense of \cite[Chapter~VII, \S2.1]{KatoPerturbation}. Analytic perturbation theory for isolated eigenvalues gives the asserted analyticity and continuity, including continuity at a possibly degenerate ground eigenvalue at $\alpha = 0$; see \cite[Chapter~VII, \S\S1--3]{KatoPerturbation}.
-    \agent{For the graph norm, take a contour around the simple eigenvalue at $\alpha_*>0$. On the contour the resolvent depends analytically on the source as a map from $\ell^2$ into $\mcD(\mcN^2)$ by bounded inversion on the common domain. Its Riesz projection applied to $\widetilde{\varphi}_0(\alpha_*)$ and normalized gives the positive eigenvector locally. At zero, \eqref{eq:lower-bound-h} gives a uniform lower bound, so the ground energy is the minimum of the finitely many continuous branches from the isolated ground eigenspace.}
+    \agent{[14] For the graph norm, take a contour around the simple eigenvalue at $\alpha_*>0$. On the contour the resolvent depends analytically on the source as a map from $\ell^2$ into $\mcD(\mcN^2)$ by bounded inversion on the common domain. Its Riesz projection applied to $\widetilde{\varphi}_0(\alpha_*)$ and normalized gives the positive eigenvector locally. At zero, \eqref{eq:lower-bound-h} gives a uniform lower bound, so the ground energy is the minimum of the finitely many continuous branches from the isolated ground eigenspace.}
 
 \subproof{proof of Proposition~\ref{item:ground-linear-response}.}
 
@@ -157,7 +157,7 @@
             &\widetilde{E}_0(\alpha) = \inf_{\varphi\in\mcD} \scp{\varphi}{\widetilde{h}(\alpha)\varphi} \ge \inf_{\varphi\in\mcD}E_0(\varphi), \\
             &\widetilde{E}_0(\alpha) \le \scp{\varphi}{\widetilde{h}(\alpha)\varphi} = E_0(\varphi)+J\abs{\alpha-\alpha_\varphi}^2.
         \end{align*}
-        \agent{Let $\varphi\in\mcD$. Choose $\theta\in\mbR$ so that $e^{-i\theta}\alpha_\varphi=\abs{\alpha_\varphi}$, taking $\theta=0$ if $\alpha_\varphi=0$. For $\psi\coloneq e^{-i\theta\mcN}\varphi$, \eqref{eq:model-gauge-action} gives $\alpha_\psi=\abs{\alpha_\varphi}$ and $E_0(\psi)=E_0(\varphi)$. Hence \eqref{eq:ground-square} gives $\widetilde E_0(\abs{\alpha_\varphi})\leq E_0(\varphi)$. Taking the infimum over $\varphi$ proves the reverse inequality in \eqref{eq:scalar-reduction}.}
+        \agent{[15] Let $\varphi\in\mcD$. Choose $\theta\in\mbR$ so that $e^{-i\theta}\alpha_\varphi=\abs{\alpha_\varphi}$, taking $\theta=0$ if $\alpha_\varphi=0$. For $\psi\coloneq e^{-i\theta\mcN}\varphi$, \eqref{eq:model-gauge-action} gives $\alpha_\psi=\abs{\alpha_\varphi}$ and $E_0(\psi)=E_0(\varphi)$. Hence \eqref{eq:ground-square} gives $\widetilde E_0(\abs{\alpha_\varphi})\leq E_0(\varphi)$. Taking the infimum over $\varphi$ proves the reverse inequality in \eqref{eq:scalar-reduction}.}
         Then minimizing over $\alpha \ge 0$ yields \eqref{eq:scalar-reduction}. By \eqref{eq:lower-bound-h}, the common infimum is finite:
         \begin{align}\label{eq:ground-coercivity}
             \widetilde{E}_0(\alpha)
@@ -187,7 +187,7 @@
     \end{proof}
 
 \subsection{Perturbation theory at \texorpdfstring{$\alpha = 0$}{}}\label{sec:ground-zero-response}
-\agent{Use \texttt{alpha = 0} as the PDF text of the subsection title so the bookmark also identifies the expansion point.}
+\agent{[16] Use \texttt{alpha = 0} as the PDF text of the subsection title so the bookmark also identifies the expansion point.}
 
     The following lemma derives the superfluidity criterion $\chi_0(0)>1$ by perturbation theory at $\alpha=0$ \cite{KatoPerturbation}. Following the standard mean-field calculation in the physics literature \cite[Section~III, Eqs.~(26)--(29), (32), and (33)]{vanOosten2001}, \cite[Eqs.~(98)--(100)]{BradlynDosSantosPelster2009}, \cite[Section~II]{KublerEtAl2019}, we expand $\widetilde{E}_0(\alpha)$ to fourth order to prove the critical exponent $1/2$ in Theorem~\ref{item:ground-critical-exponent}.
     \begin{lem}[Response at $\alpha = 0$]\label{lem:ground-zero-response}
@@ -218,7 +218,7 @@
 
 \subproof{$\mu-J\notin\mbN$.}
 
-    \agent{Invoke the parity identity below before the expansion. The simple ground branch is analytic and even, so its third-order coefficient vanishes and the remainder is $\mathcal O(\alpha^4)$.}
+    \agent{[17] Invoke the parity identity below before the expansion. The simple ground branch is analytic and even, so its third-order coefficient vanishes and the remainder is $\mathcal O(\alpha^4)$.}
     Second order perturbation theory \cite[Chapter~VII, \S1.5, and Chapter~II, \S2.2, Eq.~(2.33)]{KatoPerturbation} gives
     \begin{align*}
         \widetilde{E}_0(\alpha) \asympeq{\alpha\to0} V(n_0) +J\alpha^2 -J^2\alpha^2\sum_{n\in\mbN \setminus\sett{n_0}}\frac{\abs{\braket{n|\Phi|n_0}}^2}{V(n)-V(n_0)} +\mathcal O(\alpha^4).
@@ -253,7 +253,7 @@
 
 \subproof{$\mu-J\in\mbN$.}
 
-    \agent{Specify once that $\alpha\to0$ through positive sources, which selects the eigenvalue branch with slope $-J\sqrt{n_0+1}$.}
+    \agent{[18] Specify once that $\alpha\to0$ through positive sources, which selects the eigenvalue branch with slope $-J\sqrt{n_0+1}$.}
     In the ground-state basis $(\ket{n_0},\ \ket{n_0+1})$ of $V(\mcN)$,
     \begin{align}\label{eq:ground-matrix}
         (\braket{k|-J\Phi|\ell})_{k,\ell\in\{n_0,n_0+1\}} = -J\sqrt{n_0+1}
@@ -348,7 +348,7 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
     \begin{align*}
         \Delta_k\coloneq V(n_0+k)-V(n_0), \qquad n_0+k\geq0.
     \end{align*}
-    \agent{Restrict the two occurrences of $k\in\mbZ\setminus\sett{0}$ below to $k\ne0$ with $n_0+k\geq0$. Then \eqref{eq:ground-quartic-resolvent} has exactly the admissible occupation paths in Figure~\ref{fig:ground-quartic-paths}.}
+    \agent{[19] Restrict the two occurrences of $k\in\mbZ\setminus\sett{0}$ below to $k\ne0$ with $n_0+k\geq0$. Then \eqref{eq:ground-quartic-resolvent} has exactly the admissible occupation paths in Figure~\ref{fig:ground-quartic-paths}.}
     Because $n_0$ is the unique minimizer of $V$, $\forall k\in\mbZ\setminus\sett{0},\ \Delta_k > 0$. In the following computations terms involving a negative occupation should be omitted. Using
     \begin{align*}
         R_0\ket{n_0}=0,\qquad R_0\ket{n_0+k}=\Delta_k^{-1}\ket{n_0+k},\qquad k\in\mbZ\setminus\sett{0},

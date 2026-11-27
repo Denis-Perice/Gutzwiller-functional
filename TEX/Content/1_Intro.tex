@@ -55,7 +55,7 @@
     For $\varphi\in\mcD$, the expectation of $h(\varphi)$ is understood as a quadratic form on $\mcD(\mcN)$. $J(\rho_\varphi-\abs{\alpha_\varphi}^2)$ is the kinetic energy; it is nonnegative by the Cauchy-Schwarz inequality.
 
     We call this the Gutzwiller functional, referring to Gutzwiller's variational ansatz for interacting electrons \cite{Gutzwiller1963} and its application to lattice bosons by Rokhsar and Kotliar \cite{Rokhsar_Kotliar_1991}. Gutzwiller variational states are lattice-site-factorized, this makes the Bose--Hubbard model reduce to the one-site approximation that we study in this paper.
-    \agent{The homogeneous bosonic Gutzwiller ansatz used here is a product of identical one-site states \cite{Rokhsar_Kotliar_1991}. This qualification distinguishes it from the original electronic ansatz in \cite{Gutzwiller1963}.}
+    \agent{[3] The homogeneous bosonic Gutzwiller ansatz used here is a product of identical one-site states \cite{Rokhsar_Kotliar_1991}. This qualification distinguishes it from the original electronic ansatz in \cite{Gutzwiller1963}.}
 
 \paragraph{Gauge rotations.}
 
@@ -95,7 +95,7 @@
         m_0(0) \coloneq \frac{\sqrt{\mu-J+1}}{2},\qquad
         \chi_0(0) \coloneq +\infty. 
     \end{align*}
-    \agent{Use $J$ in $\mu-J$. At an atomic degeneracy define $m_0(0)$ by the right limit of $m_0(\alpha)$. The expectation of $a$ depends on the choice of ground vector at $\alpha=0$.}
+    \agent{[4] Use $J$ in $\mu-J$. At an atomic degeneracy define $m_0(0)$ by the right limit of $m_0(\alpha)$. The expectation of $a$ depends on the choice of ground vector at $\alpha=0$.}
 
     Let $\varphi \in \mcD$ be such that $\alpha_\varphi\geq0$. Then \eqref{eq:model-functional} becomes
     \begin{align}
@@ -107,7 +107,7 @@
         \widetilde{E}_0(\alpha)\coloneq\inf\sigma\prth{\widetilde{h}(\alpha)},
         \qquad \alpha\geq0.
     \end{align}
-    \agent{The displays defining $\widetilde h$ and $\widetilde E_0$ can use \texttt{align*}, as can the uncited self-consistency identities in Theorem~\ref{item:ground-self-consistency}.}
+    \agent{[5] The displays defining $\widetilde h$ and $\widetilde E_0$ can use \texttt{align*}, as can the uncited self-consistency identities in Theorem~\ref{item:ground-self-consistency}.}
 
 \subsection{Results}
 
@@ -156,7 +156,7 @@
     \end{theorem}
 
     See \proofref{proof:ground-main}, \proofref{proof:ground-occupation}, and \proofref{proof:ground-critical-exponent}.
-    \agent{For the final sentence of Theorem~\ref{item:ground-critical-exponent}, specify that the exponent is taken in the path parameter on the superfluid side of the crossing.}
+    \agent{[6] For the final sentence of Theorem~\ref{item:ground-critical-exponent}, specify that the exponent is taken in the path parameter on the superfluid side of the crossing.}
 
 \paragraph{Outline of the proofs.}
 \unchecked{
@@ -248,7 +248,7 @@
 
 \paragraph{Overview of the phase transition.}
     Let $\varphi_0$ be the normalized nonnegative minimizer of $E_0$ whose uniqueness is proved in Theorem~\ref{thm:ground-uniqueness}. $\alpha_0=0$ is called the Mott phase and $\alpha_0>0$ the superfluid phase, following the mean-field description in \cite{PhysRevB.40.546,Dynamics_2025,GS_2026}. Let its density be $\rho_0 \coloneq \braket{\varphi_0, \mcN \varphi_0}$.
-    \agent{Theorem~\ref{item:ground-phase-transition} distinguishes vacuum for $\mu\leq0$, a Mott state for $\mu>0$ and $\alpha_0=0$, and a superfluid state for $\alpha_0>0$.}
+    \agent{[7] Theorem~\ref{item:ground-phase-transition} distinguishes vacuum for $\mu\leq0$, a Mott state for $\mu>0$ and $\alpha_0=0$, and a superfluid state for $\alpha_0>0$.}
 
     The phase transition is better understood on a lattice with lattice product states: let $\Lambda$ denote a finite lattice, set
     \begin{align*}
@@ -280,7 +280,7 @@
     \begin{align*}
         \sum_{x\in\Lambda} \braket{\Psi_\Lambda, \mcN_x \Psi_\Lambda} = \abs{\Lambda} \rho_0.
     \end{align*}
-    \agent{To identify the condensate fraction, observe that the one-particle density matrix is $(\rho_0-\abs{\alpha_0}^2)I+|\Lambda|\abs{\alpha_0}^2\ketbra{c}$. Its largest eigenvalue is the constant-mode occupation computed above.}
+    \agent{[8] To identify the condensate fraction, observe that the one-particle density matrix is $(\rho_0-\abs{\alpha_0}^2)I+|\Lambda|\abs{\alpha_0}^2\ketbra{c}$. Its largest eigenvalue is the constant-mode occupation computed above.}
     If $ \mu > 0$, by Theorem \ref{item:ground-phase-transition}, $\rho_0 > 0$ and we find that the condensate fraction in the thermodynamic limit is given by
     \begin{align*}
         \frac{\scp{\Psi_\Lambda}{a^*(c)a(c)\Psi_\Lambda}}{\abs{\Lambda} \rho_0}
@@ -320,7 +320,7 @@
             = e^{-|\Lambda|\abs{\alpha}^2/2} e^{\alpha\sqrt{|\Lambda|}\,a^*(c)} \ket{0}^{\otimes\abs{\Lambda}}.
     \end{align}
 
-    \agent{The product-state identity is not cited elsewhere. Use \texttt{align*} and omit its label.}
+    \agent{[9] The product-state identity is not cited elsewhere. Use \texttt{align*} and omit its label.}
 
     Figure~\ref{fig:ground-state-limits} illustrates the limiting regimes in Proposition~\ref{prop:superfluid-ground-limits}.
 
@@ -361,7 +361,7 @@
     \end{proposition}
 
     See \proofref{proof:model-coherent-limit}, \proofref{proof:model-boundary-limit}, \proofref{proof:model-low-density-limit} and \proofref{proof:model-large-density-limit}. $s_n$ in Proposition~\ref{item:model-boundary-limit} is such that the path $\mu=n+s_nJ$ approaches $(0,\ n)$ through the superfluid phase.
-    \agent{Specify before Proposition~\ref{prop:superfluid-ground-limits} that convergence of the state in items (a)--(c) is in $\ell^2$ norm. Item (d) explicitly gives weak convergence.}
+    \agent{[10] Specify before Proposition~\ref{prop:superfluid-ground-limits} that convergence of the state in items (a)--(c) is in $\ell^2$ norm. Item (d) explicitly gives weak convergence.}
     \begin{figure}[H]
         \centering
         \usetikzlibrary{calc}
@@ -437,7 +437,7 @@
         \caption{Arrows indicate the parameter paths of Proposition~\ref{prop:superfluid-ground-limits}. For \ref{item:model-boundary-limit}, $(n,\ s_n)\in\sett{(0,\ 1), (1,\ 0)}$ are shown.}
         \label{fig:ground-state-limits}
     \end{figure}
-    \agent{In the yellow legend of Figure~\ref{fig:ground-state-limits}, write $\rho_0\to\infty$. The symbol $\rho$ is the prescribed density on the green path.}
+    \agent{[11] In the yellow legend of Figure~\ref{fig:ground-state-limits}, write $\rho_0\to\infty$. The symbol $\rho$ is the prescribed density on the green path.}
 
 
     Theorem~\ref{item:ground-critical-exponent} gives the critical exponent
@@ -451,7 +451,7 @@
         \caption{Some observables on the horizontal line $\mu=1/2$.}
         \label{fig:horizontal-observables}
     \end{figure}
-    \agent{The upper panel shows $\rho_0$, $\alpha_0$, and $\alpha_0^2/\rho_0$. The lower panel shows $\widetilde E_0(\alpha_0)$. The dashed line marks $J_c(1/2)=1/6$.}
+    \agent{[12] The upper panel shows $\rho_0$, $\alpha_0$, and $\alpha_0^2/\rho_0$. The lower panel shows $\widetilde E_0(\alpha_0)$. The dashed line marks $J_c(1/2)=1/6$.}
 
 \paragraph{An open conjecture: concavity of the response.}
 
