@@ -322,10 +322,10 @@
 
 For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the orthogonal projection and the Resolvent
 \begin{align}\label{eq:resolvent}
-    Q_\alpha\coloneq1-\ketbra{\widetilde{\varphi}_0(\alpha)},\qquad
-    R_\alpha\coloneq Q_\alpha
-    \left.\prth{\widetilde{h}(\alpha)-\widetilde{E}_0(\alpha)}\right|_{Q_\alpha\ell^2}^{-1}
-    Q_\alpha.
+    Q(\alpha)\coloneq1-\ketbra{\widetilde{\varphi}_0(\alpha)},\qquad
+    R(\alpha)\coloneq Q(\alpha)
+    \left.\prth{\widetilde{h}(\alpha)-\widetilde{E}_0(\alpha)}\right|_{Q(\alpha)\ell^2}^{-1}
+    Q(\alpha).
 \end{align}
 
 \begin{lem}[Cubic response at $\alpha=0$]\label{lem:ground-fourth-order}
@@ -467,7 +467,7 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
     \begin{proposition}[A strict ground-state correlation inequality]\label{prop:ground-correlation}
         Let $\alpha>0,\ t\geq0$,
         \begin{align}\label{eq:ground-correlation}
-            C_\alpha(t)\coloneq
+            C_t(\alpha)\coloneq
             \scp{a^*\widetilde{\varphi}_0(\alpha)}{e^{-t(\widetilde{h}(\alpha)-\widetilde{E}_0(\alpha))}a\widetilde{\varphi}_0(\alpha)}
             <m_0(\alpha)^2.
         \end{align}
@@ -489,7 +489,7 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
     \end{align*}
     We shall prove the centered correlation identity and its strict sign,
     \begin{align}\label{eq:ground-centered-correlation}
-        m_0^2-C_\alpha(t)
+        m_0^2-C_t(\alpha)
         =\scp{c^*\Psi}{e^{-t\mathbb K}c\Psi}>0,
         \qquad 0\leq t<\infty.
     \end{align}
@@ -576,7 +576,7 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
 
     Since $\Psi\in\mcD(S)$, both $c\Psi$ and $c^*\Psi$ are square integrable; they are nonnegative in the rotated occupation basis. The tensor product factorization of the semigroup and $e^{-t(\widetilde h-\widetilde{E}_0)}\varphi=\varphi$ give the same-copy and mixed terms
     \begin{align*}
-        &\scp{a_i^*\Psi}{e^{-t\mathbb K}a_i\Psi}=C_\alpha(t),
+        &\scp{a_i^*\Psi}{e^{-t\mathbb K}a_i\Psi}=C_t(\alpha),
           \qquad i\in\{1,2\},\\
         &\scp{a_i^*\Psi}{e^{-t\mathbb K}a_j\Psi}=m_0^2,
           \qquad i,j\in\{1,2\},\ i\neq j.
@@ -585,8 +585,8 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
     \begin{align*}
         \scp{c^*\Psi}{e^{-t\mathbb K}c\Psi}
         &=-\frac12\scp{(a_1^*-a_2^*)\Psi}{e^{-t\mathbb K}(a_1-a_2)\Psi}\\
-        &=-\frac12\bigl(2C_\alpha(t)-2m_0^2\bigr)
-        =m_0^2-C_\alpha(t).
+        &=-\frac12\bigl(2C_t(\alpha)-2m_0^2\bigr)
+        =m_0^2-C_t(\alpha).
     \end{align*}
     These scalar products use square-integrable vectors and a bounded semigroup.
 
@@ -618,19 +618,18 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
 \end{lem}
 
 \begin{proof}\prooflabel{proof:ground-susceptibility-decay}{Lemma~\ref*{lem:ground-susceptibility-decay}}
-\unchecked{
 \subproof{sign of the reduced-resolvent matrix element.}
 
-    Fix $\alpha>0$ and write $\varphi\coloneq\widetilde{\varphi}_0(\alpha)$. By Proposition~\ref{item:ground-linear-operator} and~\ref{item:ground-linear-positivity}, the ground eigenvalue is simple and isolated. Let $\Delta>0$ denote its spectral gap. Removing the ground-state contribution with $Q_\alpha$ from \eqref{eq:resolvent}, the spectral theorem gives, for $t\geq0$,
-    \begin{align}\label{eq:ground-centered-decay}
-        \abs{C_\alpha(t)-m_0(\alpha)^2}
-        &=\abs{\scp{a^*\varphi}{e^{-t(\widetilde{h}(\alpha)-\widetilde{E}_0(\alpha))}Q_\alpha a\varphi}}\notag\\
-        &\leq\norm{a^*\varphi}_{\ell^2}\,\norm{a\varphi}_{\ell^2}\,e^{-\Delta t}.
-    \end{align}
-    By \eqref{eq:ground-centered-decay}, the centered correlation is absolutely integrable. The semigroup representation of $R_\alpha$ and the strict correlation inequality \eqref{eq:ground-correlation} of Proposition~\ref{prop:ground-correlation} give
+    Let $\alpha>0$. By Proposition~\ref{item:ground-linear-operator} and~\ref{item:ground-linear-positivity}, the ground eigenvalue of $\widetilde{h}(\alpha)$ is simple and isolated. Let $\Delta(\alpha)>0$ denote its spectral gap. Let $t\geq0$, recalling \eqref{eq:resolvent} and \eqref{eq:ground-correlation},
+    \begin{align*}
+        \abs{C_t(\alpha)-m_0(\alpha)^2}
+        =\abs{\scp{a^*\widetilde{\varphi}_0(\alpha)}{e^{-t(\widetilde{h}(\alpha)-\widetilde{E}_0(\alpha))}Q(\alpha) a\widetilde{\varphi}_0(\alpha)}}
+        \leq\norm{a^*\widetilde{\varphi}_0(\alpha)}_{\ell^2}\,\norm{a\widetilde{\varphi}_0(\alpha)}_{\ell^2}\,e^{-\Delta t}
+    \end{align*}
+    is integrable over $t\geq0$. The semigroup representation of $R(\alpha)$ and the strict correlation inequality \eqref{eq:ground-correlation} of Proposition~\ref{prop:ground-correlation} give
     \begin{align}\label{eq:ground-resolvent-negative}
-        \scp{a^*\varphi}{R_\alpha a\varphi}
-        =\int_0^\infty\bigl(C_\alpha(t)-m_0(\alpha)^2\bigr)\,\mathrm{d}t<0.
+        \scp{a^*\widetilde{\varphi}_0(\alpha)}{R(\alpha) a\widetilde{\varphi}_0(\alpha)}
+        =\int\limits_0^\infty\bigl(C_t(\alpha)-m_0(\alpha)^2\bigr)\,\mathrm{d}t<0.
     \end{align}
 
 \subproof{longitudinal and transverse responses.}
@@ -646,24 +645,23 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
     \end{align*}
     In particular, $M(x)=m_0(x)$ for $x>0$ and $\Im M(\alpha+iy)=y\chi_0(\sqrt{\alpha^2+y^2})$.
 
-    Since $W$ is a gauge rotation of $\Phi$, \eqref{eq:ground-relative-field} applies in both source directions. As in \proofref{proof:ground-linear}, choose the normalized ground vector real analytic in the graph norm along each coordinate, with $\scp{\varphi}{\psi}>0$. At $(\alpha,\ 0)$ both derivatives are then orthogonal to $\varphi$. Differentiating the eigenvalue equation and applying $R_\alpha$ from \eqref{eq:resolvent} gives
+    Since $W$ is a gauge rotation of $\Phi$, \eqref{eq:ground-relative-field} applies in both source directions. As in \proofref{proof:ground-linear}, choose the normalized ground vector real analytic in the graph norm along each coordinate, with $\scp{\widetilde{\varphi}_0(\alpha)}{\psi}>0$. At $(\alpha,\ 0)$ both derivatives are then orthogonal to $\widetilde{\varphi}_0(\alpha)$. Differentiating the eigenvalue equation and applying $R(\alpha)$ from \eqref{eq:resolvent} gives
     \begin{align*}
-        \partial_x\psi=JR_\alpha\Phi\varphi,\qquad
-        \partial_y\psi=JR_\alpha W\varphi.
+        \partial_x\psi=JR(\alpha)\Phi\widetilde{\varphi}_0(\alpha),\qquad
+        \partial_y\psi=JR(\alpha) W\widetilde{\varphi}_0(\alpha).
     \end{align*}
     Since $2\Re M=\scp{\psi}{\Phi\psi}$ and $2\Im M=\scp{\psi}{W\psi}$, differentiation yields
     \begin{align}
         &m_0'(\alpha)=\left.\partial_x\Re M(x)\right|_{x=\alpha}
-          =J\scp{\Phi\varphi}{R_\alpha\Phi\varphi},\label{eq:ground-radial-response}\\
+          =J\scp{\Phi\widetilde{\varphi}_0(\alpha)}{R(\alpha)\Phi\widetilde{\varphi}_0(\alpha)},\label{eq:ground-radial-response}\\
         &\chi_0(\alpha)=\left.\partial_y\Im M(\alpha+iy)\right|_{y=0}
-          =J\scp{W\varphi}{R_\alpha W\varphi}.\label{eq:ground-phase-response}
+          =J\scp{W\widetilde{\varphi}_0(\alpha)}{R(\alpha) W\widetilde{\varphi}_0(\alpha)}.\label{eq:ground-phase-response}
     \end{align}
-    Subtracting \eqref{eq:ground-phase-response} from \eqref{eq:ground-radial-response} and expanding $\Phi$ and $W$, the diagonal terms cancel and the two cross terms are conjugate by self-adjointness of $R_\alpha$. Hence \eqref{eq:ground-resolvent-negative} gives
+    Subtracting \eqref{eq:ground-phase-response} from \eqref{eq:ground-radial-response} and expanding $\Phi$ and $W$, the diagonal terms cancel and the two cross terms are conjugate by self-adjointness of $R(\alpha)$. Hence \eqref{eq:ground-resolvent-negative} gives
     \begin{align}\label{eq:ground-ratio-decrease}
         \chi_0'(\alpha)=\frac{m_0'(\alpha)-\chi_0(\alpha)}{\alpha}
-        =\frac{4J}{\alpha}\Re\scp{a^*\varphi}{R_\alpha a\varphi}<0.
+        =\frac{4J}{\alpha}\Re\scp{a^*\widetilde{\varphi}_0(\alpha)}{R(\alpha) a\widetilde{\varphi}_0(\alpha)}<0.
     \end{align}
-}
 \end{proof}
 
 \subsection{Existence and uniqueness of the nonlinear minimizer}\label{sec:ground-nonlinear-minimizer}
@@ -694,7 +692,7 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
 \par
 \subproof{proof of Theorem~\ref{item:ground-uniqueness}.}
 
-    On $(0,\infty)$, $m_0$ is positive by \eqref{eq:ground-hellmann-feynman} and has nonnegative derivative by \eqref{eq:ground-radial-response}, since $R_\alpha\geq0$. Lemma~\ref{lem:ground-susceptibility-decay} gives $\chi_0'(\alpha)<0$. By coercivity \eqref{eq:ground-coercivity} and the mean value theorem, $\widetilde{E}_0^{\,\prime}(b)>0$ for some $b>0$, so \eqref{eq:ground-hellmann-feynman} gives $m_0(b)<b$.
+    On $(0,\infty)$, $m_0$ is positive by \eqref{eq:ground-hellmann-feynman} and has nonnegative derivative by \eqref{eq:ground-radial-response}, since $R(\alpha)\geq0$. Lemma~\ref{lem:ground-susceptibility-decay} gives $\chi_0'(\alpha)<0$. By coercivity \eqref{eq:ground-coercivity} and the mean value theorem, $\widetilde{E}_0^{\,\prime}(b)>0$ for some $b>0$, so \eqref{eq:ground-hellmann-feynman} gives $m_0(b)<b$.
 
     Apply Lemma~\ref{lem:positive-fixed-point} to $f=m_0$. Let $\alpha_0$ denote its unique positive fixed point when it exists and set $\alpha_0\coloneq0$ otherwise. By the zero-source limit in Lemma~\ref{lem:ground-zero-response},
     \begin{align}\label{eq:ground-minimizer-criterion}
