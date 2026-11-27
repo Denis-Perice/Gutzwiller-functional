@@ -77,10 +77,10 @@
 \paragraph{Linearized energy.}
 
     To analyze the self-consistency of the order parameter, let $\Phi\coloneq a+a^*$. For $\alpha\geq0$, define the linearized mean-field Hamiltonian
-    \begin{align}
+    \begin{align*}
         \widetilde{h}(\alpha) \coloneq V(\mcN)-J\alpha\Phi+J\alpha^2,
         \qquad \mcD\prth{\widetilde{h}(\alpha)}\coloneq\mcD(\mcN^2).
-    \end{align}
+    \end{align*}
     Its quadratic form domain is $\mcD(\mcN)$.
     
     If $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$, Proposition~\ref{prop:ground-linear} and Lemma~\ref{lem:ground-zero-response} show that there exists a unique nonnegative normalized ground state of $\widetilde{h}(\alpha)$ denoted $\widetilde{\varphi}_0(\alpha)$. Here $\widetilde{\varphi}_0(\alpha) \ge 0$ means that its occupation basis coordinates are nonnegative.
@@ -90,24 +90,21 @@
         &m_0(\alpha) \coloneq \braket{\widetilde{\varphi}_0(\alpha), a\widetilde{\varphi}_0(\alpha)},\qquad \alpha > 0 \text{ or } \prth{\alpha = 0\text{ and }\mu-J \notin \mbN},\\
         &\chi_0(\alpha) \coloneq \frac{m_0(\alpha)}{\alpha},\qquad \alpha > 0.
     \end{align*}
-    If $\mu-J \notin \mbN$, then $m_0(0) = 0$, so $\chi_0(0) \coloneq m_0'(0)$ is a continuous extension. If $\mu-j \in \mbN$ we prove in Lemma~\ref{lem:ground-zero-response} that the limits as $\alpha \to 0$ are
+    If $\mu-J \notin \mbN$, then $m_0(0) = 0$, so $\chi_0(0) \coloneq m_0'(0)$ is a continuous extension. If $\mu-J\in \mbN$ we prove in Lemma~\ref{lem:ground-zero-response} that the limits as $\alpha \to 0$ are
     \begin{align*}
         m_0(0) \coloneq \frac{\sqrt{\mu-J+1}}{2},\qquad
         \chi_0(0) \coloneq +\infty. 
     \end{align*}
-    \agent{[4] Use $J$ in $\mu-J$. At an atomic degeneracy define $m_0(0)$ by the right limit of $m_0(\alpha)$. The expectation of $a$ depends on the choice of ground vector at $\alpha=0$.}
-
     Let $\varphi \in \mcD$ be such that $\alpha_\varphi\geq0$. Then \eqref{eq:model-functional} becomes
     \begin{align}
         E_0(\varphi) \label{eq:energy-split}
         =\braket{\varphi, \widetilde{h}(\alpha_\varphi)\varphi}.
     \end{align}
     The scalar energy is
-    \begin{align}
+    \begin{align*}
         \widetilde{E}_0(\alpha)\coloneq\inf\sigma\prth{\widetilde{h}(\alpha)},
         \qquad \alpha\geq0.
-    \end{align}
-    \agent{[5] The displays defining $\widetilde h$ and $\widetilde E_0$ can use \texttt{align*}, as can the uncited self-consistency identities in Theorem~\ref{item:ground-self-consistency}.}
+    \end{align*}
 
 \subsection{Results}
 
@@ -121,9 +118,9 @@
                 \qquad \gamma,\theta\in\mbR.
             \end{align}
         \item\label{item:ground-self-consistency} \textbf{Self-consistency.} $s\mapsto \widetilde{E}_0(\sqrt{s})$ is strictly convex on $[0,\infty)$, and $\alpha_0 \coloneq \braket{\varphi_0, a \varphi_0} \ge 0$ is the unique minimizer of $\widetilde{E}_0$ and satisfies
-            \begin{align}
+            \begin{align*}
                 E_0(\varphi_0)= \widetilde{E}_0(\alpha_0),\qquad \varphi_0 = \widetilde{\varphi}_0(\alpha_0), \qquad m_0(\alpha_0) = \alpha_0.
-            \end{align}
+            \end{align*}
         \item\label{item:ground-phase-transition} \textbf{Phase transition.} The critical hopping is
             \begin{align}\label{eq:lobes}
                 &\mcL_n(x) \coloneq \frac{x(1-x)}{n+1-x},\qquad x\in\sbra{0, 1},\ n\in\mbN \setminus \sett{0}, \nonumber \\
@@ -156,7 +153,6 @@
     \end{theorem}
 
     See \proofref{proof:ground-main}, \proofref{proof:ground-occupation}, and \proofref{proof:ground-critical-exponent}.
-    \agent{[6] For the final sentence of Theorem~\ref{item:ground-critical-exponent}, specify that the exponent is taken in the path parameter on the superfluid side of the crossing.}
 
 \paragraph{Outline of the proofs.}
 \unchecked{
@@ -248,7 +244,6 @@
 
 \paragraph{Overview of the phase transition.}
     Let $\varphi_0$ be the normalized nonnegative minimizer of $E_0$ whose uniqueness is proved in Theorem~\ref{thm:ground-uniqueness}. $\alpha_0=0$ is called the Mott phase and $\alpha_0>0$ the superfluid phase, following the mean-field description in \cite{PhysRevB.40.546,Dynamics_2025,GS_2026}. Let its density be $\rho_0 \coloneq \braket{\varphi_0, \mcN \varphi_0}$.
-    \agent{[7] Theorem~\ref{item:ground-phase-transition} distinguishes vacuum for $\mu\leq0$, a Mott state for $\mu>0$ and $\alpha_0=0$, and a superfluid state for $\alpha_0>0$.}
 
     The phase transition is better understood on a lattice with lattice product states: let $\Lambda$ denote a finite lattice, set
     \begin{align*}
@@ -315,17 +310,13 @@
         a \varphi_{coh}(\alpha) = \alpha \varphi_{coh}(\alpha), \quad \braket{\varphi_{coh}(\alpha), \mcN \varphi_{coh}(\alpha)} = \abs{\alpha}^2.
     \end{align*}
     The corresponding macroscopic state is the Bose--Einstein condensate
-    \begin{align}\label{eq:coh-product}
+    \begin{align*}
         \varphi_{coh}(\alpha)^{\otimes|\Lambda|}
             = e^{-|\Lambda|\abs{\alpha}^2/2} e^{\alpha\sqrt{|\Lambda|}\,a^*(c)} \ket{0}^{\otimes\abs{\Lambda}}.
-    \end{align}
-
-    \agent{[9] The product-state identity is not cited elsewhere. Use \texttt{align*} and omit its label.}
-
+    \end{align*}
     Figure~\ref{fig:ground-state-limits} illustrates the limiting regimes in Proposition~\ref{prop:superfluid-ground-limits}.
-
     \begin{proposition}[Ground-state limits]\label{prop:superfluid-ground-limits}
-        \leavevmode
+        The following $\varphi_0$ limits in items (a)--(c) are in $\ell^2$ norm.
     \thmit{
     \item\label{item:model-coherent-limit} \textbf{Coherent state limit.} Let $\rho>0$. Then
         \begin{align*}
@@ -361,7 +352,6 @@
     \end{proposition}
 
     See \proofref{proof:model-coherent-limit}, \proofref{proof:model-boundary-limit}, \proofref{proof:model-low-density-limit} and \proofref{proof:model-large-density-limit}. $s_n$ in Proposition~\ref{item:model-boundary-limit} is such that the path $\mu=n+s_nJ$ approaches $(0,\ n)$ through the superfluid phase.
-    \agent{[10] Specify before Proposition~\ref{prop:superfluid-ground-limits} that convergence of the state in items (a)--(c) is in $\ell^2$ norm. Item (d) explicitly gives weak convergence.}
     \begin{figure}[H]
         \centering
         \usetikzlibrary{calc}
@@ -448,10 +438,9 @@
     \begin{figure}[H]
         \centering
         \includegraphics[width=\linewidth/2]{../NUMERICS/figures/horizontal_observables\figurethemesuffix.pdf}
-        \caption{Some observables on the horizontal line $\mu=1/2$.}
+        \caption{Observables on the horizontal line $\mu=1/2$. The dashed line marks $J_c(1/2)=1/6$.}
         \label{fig:horizontal-observables}
     \end{figure}
-    \agent{[12] The upper panel shows $\rho_0$, $\alpha_0$, and $\alpha_0^2/\rho_0$. The lower panel shows $\widetilde E_0(\alpha_0)$. The dashed line marks $J_c(1/2)=1/6$.}
 
 \paragraph{An open conjecture: concavity of the response.}
 
