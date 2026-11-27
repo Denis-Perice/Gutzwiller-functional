@@ -256,40 +256,29 @@
     \end{align*}
     The mean-field system is an insulator as $n_0$ bosons are localized on every lattice site.
 
-    For the normalized constant mode $c(x)\coloneq|\Lambda|^{-1/2}$ and the operators
-    \begin{align*}
-        a^*(c)\coloneq\sum_{x\in\Lambda}c(x)a_x^*,\qquad a(c) \coloneq\sum_{x\in\Lambda}\overline{c(x)} a_x,
-    \end{align*}
-    the product structure of $\Psi_\Lambda$ gives $\scp{\Psi_\Lambda}{a_x^*a_y\Psi_\Lambda}=\overline{\alpha_0}\alpha_0$ for $x\ne y$ and $\rho_0$ for $x=y$. Hence the occupation of this mode is
-    \begin{align*}
-        \scp{\Psi_\Lambda}{a^*(c)a(c)\Psi_\Lambda}
-        &=\sum_{x,y\in\Lambda}c(x)\overline{c(y)}
-            \scp{\Psi_\Lambda}{a_x^*a_y\Psi_\Lambda}
-        =\frac1{|\Lambda|}
-            \left(\sum_{x\in\Lambda}\rho_0
-            +\sum_{\substack{x,y\in\Lambda\\x\neq y}}\abs{\alpha_0}^2\right)\\
-        &=\rho_0+(|\Lambda|-1)\abs{\alpha_0}^2.
-    \end{align*}
-    Thus $\alpha_0>0$ gives a macroscopically occupied constant mode, whereas a number-state product has no such occupation. The expected total number of bosons is
-    \begin{align*}
-        \sum_{x\in\Lambda} \braket{\Psi_\Lambda, \mcN_x \Psi_\Lambda} = \abs{\Lambda} \rho_0.
-    \end{align*}
     For $\mu>0$, Theorem~\ref{item:ground-phase-transition} gives $\rho_0>0$. The normalized one-particle density matrix on $\ell^2(\Lambda)$ has entries
     \begin{align*}
-        \gamma_\Lambda(x,y)\coloneq\frac{\scp{\Psi_\Lambda}{a_y^*a_x\Psi_\Lambda}}{\abs{\Lambda}\rho_0}.
+        \gamma_\Lambda^{(1)}(x,y)\coloneq\frac{\scp{\Psi_\Lambda}{a_y^*a_x\Psi_\Lambda}}{\abs{\Lambda}\rho_0}.
     \end{align*}
-    Its trace is one. Since $\ketbra{c}$ has all entries equal to $1/\abs{\Lambda}$, the diagonal and off-diagonal expectations above give
+    For the normalized constant mode $c(x)\coloneq\abs{\Lambda}^{-1/2}$, the product structure of $\Psi_\Lambda$ gives
     \begin{align*}
-        \gamma_\Lambda
-        =\frac{1}{\abs{\Lambda}}\prth{1-\frac{\abs{\alpha_0}^2}{\rho_0}}I
+        \scp{\Psi_\Lambda}{a_y^*a_x\Psi_\Lambda}
+            =\delta_{x, y}(\rho_0 - \abs{\alpha_0}^2) + \abs{\alpha_0}^2
+            = \delta_{x, y}(\rho_0 - \abs{\alpha_0}^2) +\abs{\Lambda}\abs{\alpha_0}^2 \ketbra{c}(x, y).
+    \end{align*}
+    So
+    \begin{align*}
+        \gamma_\Lambda^{(1)}
+        =\frac{1}{\abs{\Lambda}}\prth{1-\frac{\abs{\alpha_0}^2}{\rho_0}}
           +\frac{\abs{\alpha_0}^2}{\rho_0}\ketbra{c}.
     \end{align*}
-    The coefficient of $\ketbra{c}$ is nonnegative, so the constant mode attains the largest eigenvalue. The condensate fraction is therefore
+    The mean-field condensate fraction in the thermodynamic limit is therefore
     \begin{align*}
-        \lambda_{\max}(\gamma_\Lambda)
-            = \frac{1}{\abs{\Lambda}} + \prth{1 - \frac{1}{\abs{\Lambda}}} \frac{\abs{\alpha_0}^2}{\rho_0}
+        \braket{c, \gamma_\Lambda^{(1)} c}
+            = \frac{1}{\abs{\Lambda}}\prth{1-\frac{\abs{\alpha_0}^2}{\rho_0}} + \frac{\abs{\alpha_0}^2}{\rho_0}
             \cvgto_{\abs{\Lambda}\to\infty}  \frac{\abs{\alpha_0}^2}{\rho_0}.
     \end{align*}
+    Thus the constant mode is macroscopically occupied precisely when $\alpha_0>0$.
     \begin{figure}[H]
         \centering
         \begin{minipage}[t]{0.49\linewidth}
@@ -317,7 +306,7 @@
     \begin{align*}
         a \varphi_{coh}(\alpha) = \alpha \varphi_{coh}(\alpha), \quad \braket{\varphi_{coh}(\alpha), \mcN \varphi_{coh}(\alpha)} = \abs{\alpha}^2.
     \end{align*}
-    The corresponding macroscopic state is the Bose--Einstein condensate
+    With $a^*(c)\coloneq\sum\limits_{x\in\Lambda}c(x)a_x^*$, the corresponding macroscopic state is the Bose--Einstein condensate
     \begin{align*}
         \varphi_{coh}(\alpha)^{\otimes|\Lambda|}
             = e^{-|\Lambda|\abs{\alpha}^2/2} e^{\alpha\sqrt{|\Lambda|}\,a^*(c)} \ket{0}^{\otimes\abs{\Lambda}}.
