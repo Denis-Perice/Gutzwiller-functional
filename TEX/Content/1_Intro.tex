@@ -55,6 +55,7 @@
     For $\varphi\in\mcD$, the expectation of $h(\varphi)$ is understood as a quadratic form on $\mcD(\mcN)$. $J(\rho_\varphi-\abs{\alpha_\varphi}^2)$ is the kinetic energy; it is nonnegative by the Cauchy-Schwarz inequality.
 
     We call this the Gutzwiller functional, referring to Gutzwiller's variational ansatz for interacting electrons \cite{Gutzwiller1963} and its application to lattice bosons by Rokhsar and Kotliar \cite{Rokhsar_Kotliar_1991}. Gutzwiller variational states are lattice-site-factorized, this makes the Bose--Hubbard model reduce to the one-site approximation that we study in this paper.
+    \agent{The homogeneous bosonic Gutzwiller ansatz used here is a product of identical one-site states \cite{Rokhsar_Kotliar_1991}. This qualification distinguishes it from the original electronic ansatz in \cite{Gutzwiller1963}.}
 
 \paragraph{Gauge rotations.}
 
@@ -94,6 +95,7 @@
         m_0(0) \coloneq \frac{\sqrt{\mu-J+1}}{2},\qquad
         \chi_0(0) \coloneq +\infty. 
     \end{align*}
+    \agent{Use $J$ in $\mu-J$. At an atomic degeneracy define $m_0(0)$ by the right limit of $m_0(\alpha)$. The expectation of $a$ depends on the choice of ground vector at $\alpha=0$.}
 
     Let $\varphi \in \mcD$ be such that $\alpha_\varphi\geq0$. Then \eqref{eq:model-functional} becomes
     \begin{align}
@@ -105,6 +107,7 @@
         \widetilde{E}_0(\alpha)\coloneq\inf\sigma\prth{\widetilde{h}(\alpha)},
         \qquad \alpha\geq0.
     \end{align}
+    \agent{The displays defining $\widetilde h$ and $\widetilde E_0$ can use \texttt{align*}, as can the uncited self-consistency identities in Theorem~\ref{item:ground-self-consistency}.}
 
 \subsection{Results}
 
@@ -153,6 +156,7 @@
     \end{theorem}
 
     See \proofref{proof:ground-main}, \proofref{proof:ground-occupation}, and \proofref{proof:ground-critical-exponent}.
+    \agent{For the final sentence of Theorem~\ref{item:ground-critical-exponent}, specify that the exponent is taken in the path parameter on the superfluid side of the crossing.}
 
 \paragraph{Outline of the proofs.}
 \unchecked{
@@ -184,6 +188,7 @@
             \draw[arrow] (linear.south) -- (zero.north);
             \draw[arrow] (linear.south east) -- (correlation.north);
             \draw[arrow] (linear.south east) -- (decay.north west);
+            \draw[arrow] (linear.south west) -- (fourth.north east);
             \draw[arrow] (zero.south west) -- (fourth.north);
             \draw[arrow] (correlation.south) -- (decay.north);
 
@@ -219,11 +224,11 @@
         \label{fig:section2-dependencies}
     \end{figure}
 
-    We first establish existence, positivity, and simplicity of the linear ground state for positive sources, then reduce the nonlinear variational problem to the scalar energy $\widetilde{E}_0$. Section~\ref{sec:ground-zero-response} computes the response at zero, including the degenerate case, and gives the cubic expansion when the atomic ground state is simple. In Section~\ref{sec:ground-correlation}, Proposition~\ref{prop:ground-correlation} uses positivity on a doubled Fock space to prove a strict correlation inequality. Lemma~\ref{lem:ground-susceptibility-decay} integrates this inequality and compares the longitudinal and transverse responses to prove $\chi_0'(\alpha)<0$ for $\alpha>0$.
+    Figure~\ref{fig:section2-dependencies} summarizes the proof. We first establish existence, positivity, and simplicity of the linear ground state for positive sources, then reduce the nonlinear variational problem to the scalar energy $\widetilde{E}_0$. Section~\ref{sec:ground-zero-response} computes the response at zero, including the degenerate case, and gives the cubic expansion when the atomic ground state is simple. In Section~\ref{sec:ground-correlation}, Proposition~\ref{prop:ground-correlation} uses positivity on a doubled Fock space to prove a strict correlation inequality. Lemma~\ref{lem:ground-susceptibility-decay} integrates this inequality and compares the longitudinal and transverse responses to prove $\chi_0'(\alpha)<0$ for $\alpha>0$.
 
     In the proof of Theorem~\ref{item:ground-self-consistency}, the Hellmann--Feynman identity then gives strict convexity of $s\mapsto\widetilde{E}_0(\sqrt{s})$. Section~\ref{sec:ground-nonlinear-minimizer} applies the elementary fixed-point criterion of Lemma~\ref{lem:positive-fixed-point} to $m_0$ to identify the unique minimizer in Theorem~\ref{item:ground-uniqueness} and prove convergence of the successive iterations in Theorem~\ref{item:ground-iterations}. The response at zero then determines the phase in Theorem~\ref{item:ground-phase-transition}. Section~\ref{ssec:occupation-decay} proves the occupation-tail bound $C_{J,\mu}^n/(n!)^3$ (see \proofref{proof:ground-occupation}). Section~\ref{ssec:phase-diagram-limits} treats the ground-state, order-parameter, density and condensate-fraction limits in Proposition~\ref{prop:superfluid-ground-limits}, including complete condensation in the low- and large-density limits. Section~\ref{ssec:critical-exponent} establishes the critical exponent (see \proofref{proof:ground-critical-exponent}).
 
-    Perturbation theory at $\alpha = 0$ identifies the local stability threshold of the Mott state, but does not by itself determine the global minimizer. The strict decrease of $\chi_0(\alpha)=m_0(\alpha)/\alpha$ implies that there is at most one positive self-consistent solution and, for $\mu-J\notin\mbN$, makes the local condition $m_0'(0)\leq1$ an exact characterization of the Mott phase; see Theorem~\ref{item:ground-phase-transition}. For $\mu-J\in\mbN$, the positive-source response has a nonzero limit at zero and the ground state is superfluid for every $J>0$. This gives a rigorous determination of the entire zero-temperature mean-field phase diagram, including its boundary.
+    Perturbation theory at $\alpha = 0$ identifies the local stability threshold of the Mott state, but does not by itself determine the global minimizer. The strict decrease of $\chi_0(\alpha)=m_0(\alpha)/\alpha$ implies that there is at most one positive self-consistent solution and, for $\mu-J\notin\mbN$, makes the local condition $m_0'(0)\leq1$ an exact characterization of a zero minimizing order parameter; see Theorem~\ref{item:ground-phase-transition}. For $\mu-J\in\mbN$, the positive-source response has a nonzero limit at zero and the ground state is superfluid for every $J>0$. This gives a rigorous determination of the entire zero-temperature mean-field phase diagram, including its boundary.
 }
 \paragraph{Literature review.}
 
@@ -243,6 +248,7 @@
 
 \paragraph{Overview of the phase transition.}
     Let $\varphi_0$ be the normalized nonnegative minimizer of $E_0$ whose uniqueness is proved in Theorem~\ref{thm:ground-uniqueness}. $\alpha_0=0$ is called the Mott phase and $\alpha_0>0$ the superfluid phase, following the mean-field description in \cite{PhysRevB.40.546,Dynamics_2025,GS_2026}. Let its density be $\rho_0 \coloneq \braket{\varphi_0, \mcN \varphi_0}$.
+    \agent{Theorem~\ref{item:ground-phase-transition} distinguishes vacuum for $\mu\leq0$, a Mott state for $\mu>0$ and $\alpha_0=0$, and a superfluid state for $\alpha_0>0$.}
 
     The phase transition is better understood on a lattice with lattice product states: let $\Lambda$ denote a finite lattice, set
     \begin{align*}
@@ -274,6 +280,7 @@
     \begin{align*}
         \sum_{x\in\Lambda} \braket{\Psi_\Lambda, \mcN_x \Psi_\Lambda} = \abs{\Lambda} \rho_0.
     \end{align*}
+    \agent{To identify the condensate fraction, observe that the one-particle density matrix is $(\rho_0-\abs{\alpha_0}^2)I+|\Lambda|\abs{\alpha_0}^2\ketbra{c}$. Its largest eigenvalue is the constant-mode occupation computed above.}
     If $ \mu > 0$, by Theorem \ref{item:ground-phase-transition}, $\rho_0 > 0$ and we find that the condensate fraction in the thermodynamic limit is given by
     \begin{align*}
         \frac{\scp{\Psi_\Lambda}{a^*(c)a(c)\Psi_\Lambda}}{\abs{\Lambda} \rho_0}
@@ -312,6 +319,8 @@
         \varphi_{coh}(\alpha)^{\otimes|\Lambda|}
             = e^{-|\Lambda|\abs{\alpha}^2/2} e^{\alpha\sqrt{|\Lambda|}\,a^*(c)} \ket{0}^{\otimes\abs{\Lambda}}.
     \end{align}
+
+    \agent{The product-state identity is not cited elsewhere. Use \texttt{align*} and omit its label.}
 
     Figure~\ref{fig:ground-state-limits} illustrates the limiting regimes in Proposition~\ref{prop:superfluid-ground-limits}.
 
@@ -352,6 +361,7 @@
     \end{proposition}
 
     See \proofref{proof:model-coherent-limit}, \proofref{proof:model-boundary-limit}, \proofref{proof:model-low-density-limit} and \proofref{proof:model-large-density-limit}. $s_n$ in Proposition~\ref{item:model-boundary-limit} is such that the path $\mu=n+s_nJ$ approaches $(0,\ n)$ through the superfluid phase.
+    \agent{Specify before Proposition~\ref{prop:superfluid-ground-limits} that convergence of the state in items (a)--(c) is in $\ell^2$ norm. Item (d) explicitly gives weak convergence.}
     \begin{figure}[H]
         \centering
         \usetikzlibrary{calc}
@@ -427,6 +437,7 @@
         \caption{Arrows indicate the parameter paths of Proposition~\ref{prop:superfluid-ground-limits}. For \ref{item:model-boundary-limit}, $(n,\ s_n)\in\sett{(0,\ 1), (1,\ 0)}$ are shown.}
         \label{fig:ground-state-limits}
     \end{figure}
+    \agent{In the yellow legend of Figure~\ref{fig:ground-state-limits}, write $\rho_0\to\infty$. The symbol $\rho$ is the prescribed density on the green path.}
 
 
     Theorem~\ref{item:ground-critical-exponent} gives the critical exponent
@@ -440,6 +451,7 @@
         \caption{Some observables on the horizontal line $\mu=1/2$.}
         \label{fig:horizontal-observables}
     \end{figure}
+    \agent{The upper panel shows $\rho_0$, $\alpha_0$, and $\alpha_0^2/\rho_0$. The lower panel shows $\widetilde E_0(\alpha_0)$. The dashed line marks $J_c(1/2)=1/6$.}
 
 \paragraph{An open conjecture: concavity of the response.}
 
@@ -465,7 +477,7 @@
     \end{align*}
     The analogous concavity property for the ground-state response of $\widetilde{h}(\alpha)$ remains open.
 
-    Figures~\ref{fig:phase-samples} and~\ref{fig:response-energy} provide numerical evidence for the conjecture computed in the number basis \unchecked{$\ket{0},\ldots,\ket{20}$}.
+    Figures~\ref{fig:phase-samples} and~\ref{fig:response-energy} provide numerical evidence for the conjecture computed in the number basis \unchecked{$\ket{0},\ldots,\ket{20}$ for the six indicated values of $J$, at $\mu=1/2$ and $0\leq\alpha\leq1.5$}.
 
     \begin{figure}[H]
         \centering

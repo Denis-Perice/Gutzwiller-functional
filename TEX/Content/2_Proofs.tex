@@ -110,6 +110,7 @@
     with $\widetilde{\varphi}_{-1}\coloneq0$. If a coefficient vanishes, the nonnegative terms on the right force each neighboring coefficient to vanish and induction contradicts normalization. Thus $\abs{\widetilde{\varphi}} > 0$.
 
     \eqref{eq:EL-ground-state} also proves that every ground state occupation coefficient is determined from the vacuum ($n=0$) coefficient. The ground eigenspace is therefore one-dimensional, and $\abs{\widetilde{\varphi}}$ is its unique normalized strictly positive eigenvector.
+    \agent{For a complex eigenvector, the eigenvalue equation gives \eqref{eq:EL-ground-state} with its coefficients in place of their absolute values. At occupation $n$, the coefficient of $\widetilde{\varphi}_{n+1}$ is $J\alpha\sqrt{n+1}>0$, so $\widetilde{\varphi}_0$ determines the entire vector.}
 
 \subproof{proof of Proposition~\ref{item:ground-linear-regularity}.}
 
@@ -118,6 +119,7 @@
         \widetilde{h}(z)\coloneq V(\mcN)-Jz\Phi+Jz^2
     \end{align*}
     is closed on $\mcD(\mcN^2)$ by \cite[Chapter~IV, Theorem~1.1]{KatoPerturbation}. For each $u\in\mcD(\mcN^2)$, the map $z\mapsto\widetilde{h}(z)u$ is polynomial and therefore entire as an $\ell^2$-valued map. Thus the operator family $(\widetilde{h}(z))_{z\in\mbC}$ is analytic of type (A) in the sense of \cite[Chapter~VII, \S2.1]{KatoPerturbation}. Analytic perturbation theory for isolated eigenvalues gives the asserted analyticity and continuity, including continuity at a possibly degenerate ground eigenvalue at $\alpha = 0$; see \cite[Chapter~VII, \S\S1--3]{KatoPerturbation}.
+    \agent{For the graph norm, take a contour around the simple eigenvalue at $\alpha_*>0$. On the contour the resolvent depends analytically on the source as a map from $\ell^2$ into $\mcD(\mcN^2)$ by bounded inversion on the common domain. Its Riesz projection applied to $\widetilde{\varphi}_0(\alpha_*)$ and normalized gives the positive eigenvector locally. At zero, \eqref{eq:lower-bound-h} gives a uniform lower bound, so the ground energy is the minimum of the finitely many continuous branches from the isolated ground eigenspace.}
 
 \subproof{proof of Proposition~\ref{item:ground-linear-response}.}
 
@@ -155,6 +157,7 @@
             &\widetilde{E}_0(\alpha) = \inf_{\varphi\in\mcD} \scp{\varphi}{\widetilde{h}(\alpha)\varphi} \ge \inf_{\varphi\in\mcD}E_0(\varphi), \\
             &\widetilde{E}_0(\alpha) \le \scp{\varphi}{\widetilde{h}(\alpha)\varphi} = E_0(\varphi)+J\abs{\alpha-\alpha_\varphi}^2.
         \end{align*}
+        \agent{Let $\varphi\in\mcD$. Choose $\theta\in\mbR$ so that $e^{-i\theta}\alpha_\varphi=\abs{\alpha_\varphi}$, taking $\theta=0$ if $\alpha_\varphi=0$. For $\psi\coloneq e^{-i\theta\mcN}\varphi$, \eqref{eq:model-gauge-action} gives $\alpha_\psi=\abs{\alpha_\varphi}$ and $E_0(\psi)=E_0(\varphi)$. Hence \eqref{eq:ground-square} gives $\widetilde E_0(\abs{\alpha_\varphi})\leq E_0(\varphi)$. Taking the infimum over $\varphi$ proves the reverse inequality in \eqref{eq:scalar-reduction}.}
         Then minimizing over $\alpha \ge 0$ yields \eqref{eq:scalar-reduction}. By \eqref{eq:lower-bound-h}, the common infimum is finite:
         \begin{align}\label{eq:ground-coercivity}
             \widetilde{E}_0(\alpha)
@@ -184,6 +187,7 @@
     \end{proof}
 
 \subsection{Perturbation theory at \texorpdfstring{$\alpha = 0$}{}}\label{sec:ground-zero-response}
+\agent{Use \texttt{alpha = 0} as the PDF text of the subsection title so the bookmark also identifies the expansion point.}
 
     The following lemma derives the superfluidity criterion $\chi_0(0)>1$ by perturbation theory at $\alpha=0$ \cite{KatoPerturbation}. Following the standard mean-field calculation in the physics literature \cite[Section~III, Eqs.~(26)--(29), (32), and (33)]{vanOosten2001}, \cite[Eqs.~(98)--(100)]{BradlynDosSantosPelster2009}, \cite[Section~II]{KublerEtAl2019}, we expand $\widetilde{E}_0(\alpha)$ to fourth order to prove the critical exponent $1/2$ in Theorem~\ref{item:ground-critical-exponent}.
     \begin{lem}[Response at $\alpha = 0$]\label{lem:ground-zero-response}
@@ -214,6 +218,7 @@
 
 \subproof{$\mu-J\notin\mbN$.}
 
+    \agent{Invoke the parity identity below before the expansion. The simple ground branch is analytic and even, so its third-order coefficient vanishes and the remainder is $\mathcal O(\alpha^4)$.}
     Second order perturbation theory \cite[Chapter~VII, \S1.5, and Chapter~II, \S2.2, Eq.~(2.33)]{KatoPerturbation} gives
     \begin{align*}
         \widetilde{E}_0(\alpha) \asympeq{\alpha\to0} V(n_0) +J\alpha^2 -J^2\alpha^2\sum_{n\in\mbN \setminus\sett{n_0}}\frac{\abs{\braket{n|\Phi|n_0}}^2}{V(n)-V(n_0)} +\mathcal O(\alpha^4).
@@ -248,6 +253,7 @@
 
 \subproof{$\mu-J\in\mbN$.}
 
+    \agent{Specify once that $\alpha\to0$ through positive sources, which selects the eigenvalue branch with slope $-J\sqrt{n_0+1}$.}
     In the ground-state basis $(\ket{n_0},\ \ket{n_0+1})$ of $V(\mcN)$,
     \begin{align}\label{eq:ground-matrix}
         (\braket{k|-J\Phi|\ell})_{k,\ell\in\{n_0,n_0+1\}} = -J\sqrt{n_0+1}
@@ -342,6 +348,7 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
     \begin{align*}
         \Delta_k\coloneq V(n_0+k)-V(n_0), \qquad n_0+k\geq0.
     \end{align*}
+    \agent{Restrict the two occurrences of $k\in\mbZ\setminus\sett{0}$ below to $k\ne0$ with $n_0+k\geq0$. Then \eqref{eq:ground-quartic-resolvent} has exactly the admissible occupation paths in Figure~\ref{fig:ground-quartic-paths}.}
     Because $n_0$ is the unique minimizer of $V$, $\forall k\in\mbZ\setminus\sett{0},\ \Delta_k > 0$. In the following computations terms involving a negative occupation should be omitted. Using
     \begin{align*}
         R_0\ket{n_0}=0,\qquad R_0\ket{n_0+k}=\Delta_k^{-1}\ket{n_0+k},\qquad k\in\mbZ\setminus\sett{0},
@@ -473,11 +480,11 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
         &\Psi\coloneq\varphi\otimes\varphi.
     \end{align*}
     Then $\mathbb K\geq0$ and, by simplicity of the one-site ground state in Proposition~\ref{item:ground-linear-positivity}, $\ker\mathbb K$ is spanned by $\Psi$. Rotate the two modes by setting
-    \begin{align}
+    \begin{align*}
         b\coloneq\frac{a_1+a_2}{\sqrt2},
         \qquad
         c\coloneq-i\,\frac{a_1-a_2}{\sqrt2}.
-    \end{align}
+    \end{align*}
     We shall prove the centered correlation identity and its strict sign,
     \begin{align}\label{eq:ground-centered-correlation}
         m_0^2-C_\alpha(t)
@@ -493,7 +500,7 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
         \ket{n,\ell}_{b,c}
         \coloneq\frac{(b^*)^n(c^*)^\ell}{\sqrt{n!\,\ell!}}\Omega.
     \end{align*}
-    All coefficientwise positivity statements below refer to this basis. Put $N_b\coloneq b^*b$, $N_c\coloneq c^*c$, and $S\coloneq N_b+N_c$. To compute the rotated Hamiltonian, set $\mcN_1\coloneq\mcN\otimes1$ and $\mcN_2\coloneq1\otimes\mcN$. The inverse transformation gives
+    The unitary rotation preserves each finite-dimensional sector of fixed total occupation, so these vectors form an orthonormal basis. Positivity below refers to its coefficients. Put $N_b\coloneq b^*b$, $N_c\coloneq c^*c$, and $S\coloneq N_b+N_c$. To compute the rotated Hamiltonian, set $\mcN_1\coloneq\mcN\otimes1$ and $\mcN_2\coloneq1\otimes\mcN$. The inverse transformation gives
     \begin{align*}
         &a_1=\frac{b+ic}{\sqrt2},\qquad a_2=\frac{b-ic}{\sqrt2},\\
         &\mcN_1=\frac12\bigl(S+i(b^*c-c^*b)\bigr),\qquad
@@ -637,12 +644,12 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
     \end{align*}
     In particular, $M(x)=m_0(x)$ for $x>0$ and $\Im M(\alpha+iy)=y\chi_0(\sqrt{\alpha^2+y^2})$.
 
-    Along each coordinate direction, the relative bounds \eqref{eq:ground-relative-field} give an analytic family on $\mcD(\mcN^2)$. Since the ground eigenvalue at $z=\alpha$ is simple and isolated, we may take $\psi$ locally analytic in the graph norm with $\scp{\varphi}{\psi(z)}>0$ \cite[Chapter~VII, \S1.3, Theorem~1.7]{KatoPerturbation}. At $(x,\ y)=(\alpha,\ 0)$, differentiating the eigenvalue equation and applying $R_\alpha$ from \eqref{eq:resolvent} gives
+    Since $W$ is a gauge rotation of $\Phi$, \eqref{eq:ground-relative-field} applies in both source directions. As in \proofref{proof:ground-linear}, choose the normalized ground vector real analytic in the graph norm along each coordinate, with $\scp{\varphi}{\psi}>0$. At $(\alpha,\ 0)$ both derivatives are then orthogonal to $\varphi$. Differentiating the eigenvalue equation and applying $R_\alpha$ from \eqref{eq:resolvent} gives
     \begin{align*}
         \partial_x\psi=JR_\alpha\Phi\varphi,\qquad
         \partial_y\psi=JR_\alpha W\varphi.
     \end{align*}
-    Here the chosen phase and normalization give both derivatives orthogonal to $\varphi$. Since $2\Re M=\scp{\psi}{\Phi\psi}$ and $2\Im M=\scp{\psi}{W\psi}$, differentiation yields
+    Since $2\Re M=\scp{\psi}{\Phi\psi}$ and $2\Im M=\scp{\psi}{W\psi}$, differentiation yields
     \begin{align}
         &m_0'(\alpha)=\left.\partial_x\Re M(x)\right|_{x=\alpha}
           =J\scp{\Phi\varphi}{R_\alpha\Phi\varphi},\label{eq:ground-radial-response}\\
@@ -695,7 +702,7 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
 
     By Lemma~\ref{lem:ground-reduction}, every normalized ground state $\widetilde{\varphi}$ of $\widetilde{h}(\alpha_0)$ is a nonlinear minimizer and satisfies the self-consistency relation $\alpha_{\widetilde{\varphi}}=\alpha_0$.
 
-    When $\alpha_0>0$, Proposition~\ref{item:ground-linear-positivity} gives a simple ground eigenvalue and a unique normalized positive ground state $\varphi_0\coloneq\widetilde{\varphi}_0(\alpha_0)$. Thus the nonlinear minimizer identified by Lemma~\ref{lem:ground-reduction} satisfies $\braket{n|\varphi_0}>0$ for every $n\in\mbN$. When $\alpha_0=0$, the bound $\chi_0(0)\leq1$ from \eqref{eq:ground-minimizer-criterion} excludes an atomic degeneracy by \eqref{eq:ground-degenerate-response}. By the minimizing-integer characterization in Lemma~\ref{lem:ground-zero-response}, its unique normalized nonnegative ground state is therefore $\varphi_0\coloneq\ket{n_0}$.
+    When $\alpha_0>0$, Proposition~\ref{item:ground-linear-positivity} gives a simple ground eigenvalue and a unique normalized positive ground state $\varphi_0\coloneq\widetilde{\varphi}_0(\alpha_0)$. Thus the nonlinear minimizer identified by Lemma~\ref{lem:ground-reduction} satisfies $\braket{n|\varphi_0}>0$ for every $n\in\mbN$. When $\alpha_0=0$, the bound $\chi_0(0)\leq1$ from \eqref{eq:ground-minimizer-criterion} excludes an atomic degeneracy by \eqref{eq:ground-degenerate-response}. By \eqref{eq:bosons-number} and \eqref{eq:ground-atomic-gaps}, $n_0$ then uniquely minimizes $V$, so $\varphi_0\coloneq\ket{n_0}$ is the unique normalized nonnegative ground state.
 
     Let $\varphi$ be any complex nonlinear minimizer. By the gauge invariance \eqref{eq:model-gauge-action}, choose $\theta\in\mbR$ so that $\psi\coloneq e^{-i\theta\mcN}\varphi$ has $\alpha_\psi\geq0$. Lemma~\ref{lem:ground-reduction} implies that $\alpha_\psi$ minimizes $\widetilde{E}_0$ and that $\psi$ is a ground state of $\widetilde{h}(\alpha_\psi)$. By uniqueness of the minimizing order parameter, $\alpha_\psi=\alpha_0$. The simplicity established above gives $\psi=e^{i\gamma}\varphi_0$ for some $\gamma\in\mbR$, proving \eqref{eq:ground-minimizer-orbit}. Conversely, every vector in that orbit is a minimizer by gauge and global-phase invariance. Since $\varphi_0$ is positive when $\alpha_0>0$ and a number vector when $\alpha_0=0$, it is the only normalized nonnegative vector in the orbit.
 
@@ -712,7 +719,7 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
 
 \subproof{proof of Theorem~\ref{item:ground-phase-transition}.}
 
-    For $\mu>0$, \eqref{eq:ground-minimizer-criterion} and Lemma~\ref{lem:ground-zero-response} give $\alpha_0>0$ exactly when $J>J_c(\mu)$.
+    For $\mu>0$, \eqref{eq:ground-minimizer-criterion} and Lemma~\ref{lem:ground-zero-response} give $\alpha_0>0$ exactly when $J>J_c(\mu)$. If $\mu$ is a positive integer, then $J_c(\mu)=0$ by \eqref{eq:lobes}, so $J>0$ puts this endpoint in the superfluid phase.
     For $\mu\leq0$, \eqref{eq:ground-zero-response} gives $\chi_0(0)=J/(J-\mu)\leq1$ and $n_0=0$, so the minimizer is the vacuum.
     The ground states in the Mott and superfluid cases were identified in the proof of Theorem~\ref{item:ground-uniqueness}. For the occupation bound, see \proofref{proof:ground-occupation}.
 

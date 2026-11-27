@@ -78,7 +78,7 @@
               =JD_\varphi+\frac12\norm{\mcN\varphi}_{\ell^2}^2
                -\left(\rho+\frac12\right)\rho_\varphi.
         \end{align}
-        By \eqref{eq:model-coherent-moments} and \eqref{eq:model-coherent-energy},
+        By \eqref{eq:model-coherent-defect}, \eqref{eq:model-coherent-moments}, and \eqref{eq:model-coherent-energy},
         $D_{\varphi_{coh}(\sqrt{\rho})}=0$ and
         $E_0(\varphi_{coh}(\sqrt{\rho}))=-\rho^2/2$.
         Minimality yields
@@ -173,7 +173,7 @@
 \begin{proof}[Proof of Proposition~\ref{item:model-boundary-limit}]\prooflabel{proof:model-boundary-limit}{Proposition~\ref*{item:model-boundary-limit}}
 
     Let $(J_j,\ \mu_j)\to(J_*,\ \mu_*)$ with $J_j,\mu_j>0$. By \eqref{eq:model-coherent-bounds} with $\rho=\mu_j$, the minimizers $\varphi_j\coloneq\varphi_0(J_j,\mu_j)$ have uniformly bounded number moments $\norm{\mcN\varphi_j}_{\ell^2}$. By \eqref{eq:ground-moment-tail}--\eqref{eq:ground-moment-observables}, a subsequence converges in $\ell^2$ to a nonnegative $\psi\in\mcD$, with $\rho_{\varphi_j}\to\rho_\psi$ and $\alpha_{\varphi_j}\to\alpha_\psi$.
-    Write $E_0^{(J,\ \mu)}$ for the functional in \eqref{eq:model-functional}, also at $J=0$. The factorial moment is lower semi-continuous by Fatou's lemma, and the other terms converge. Thus, for every $\eta\in\mcD$, minimality gives
+    Write $E_0^{(J,\ \mu)}$ for the functional in \eqref{eq:model-functional}, also at $J=0$. The factorial moment is lower semicontinuous by Fatou's lemma, and the other terms converge. Thus, for every $\eta\in\mcD$, minimality gives
     \begin{align}\label{eq:ground-boundary-variational}
         E_0^{(J_*,\ \mu_*)}(\psi)
         \leq\liminf_{j\to\infty} E_0^{(J_j,\ \mu_j)}(\varphi_j)
@@ -192,17 +192,17 @@
 
 \subproof{approach to $(0,\ n)$ along $\mu=n+s_nJ$.}
 
-    For $0<|s_n|J<1$, the lobe equation \eqref{eq:lobes} gives
+    For $0<\abs{s_n}J<1$, \eqref{eq:lobes} gives
     \begin{align*}
         \frac{J_c(n+s_nJ)}{J}=
         \begin{cases}
             \dfrac{s_n(1-s_nJ)}{n+2-s_nJ}<\dfrac{s_n}{n+2}\leq1, & s_n>0,\\[4pt]
-            \dfrac{-s_n(1+s_nJ)}{n-s_nJ}<\dfrac{-s_n}{n}\leq1, & s_n<0.
+            \dfrac{-s_n(1+s_nJ)}{n-s_nJ}<\dfrac{-s_n}{n}\leq1, & s_n<0\quad(n\geq1).
         \end{cases}
     \end{align*}
     If $s_n=0$, then $n\geq1$ and $J_c(n)=0$. Thus every admissible ray is superfluid for small $J>0$, including the endpoint slopes.
 
-    At $(0,\ n)$ only the occupations $n$ and $n+1$ minimize \eqref{eq:convention}. By \eqref{eq:ground-boundary-variational}, every subsequential limit is therefore some $\eta_r$, where $\eta_q\coloneq\sqrt{1-q}\ket n+\sqrt q\ket{n+1}$ for $q\in[0,1]$. Along the ray, \eqref{eq:model-functional} gives $E_0^{(J,\ \mu)}(\varphi)=E_0^{(0,\ n)}(\varphi)+J\big((1-s_n)\rho_\varphi-|\alpha_\varphi|^2\big)$. Since $\eta_q$ minimizes $E_0^{(0,\ n)}$, comparison with $\eta_q$ at $J>0$ gives
+    At $(0,\ n)$ only the occupations $n$ and $n+1$ minimize \eqref{eq:convention}. By \eqref{eq:ground-boundary-variational}, the nonnegative normalized limit $\psi$ lies in their span. For $q\in[0,1]$, set $\eta_q\coloneq\sqrt{1-q}\ket n+\sqrt q\ket{n+1}$. Then $\psi=\eta_r$ for some $r\in[0,1]$. Along the ray, \eqref{eq:model-functional} gives $E_0^{(J,\ \mu)}(\varphi)=E_0^{(0,\ n)}(\varphi)+J\big((1-s_n)\rho_\varphi-|\alpha_\varphi|^2\big)$. Since $\eta_q$ minimizes $E_0^{(0,\ n)}$, comparison with $\eta_q$ at $J>0$ gives
     \begin{align*}
         (1-s_n)\rho_0-\alpha_0^2
         &\leq (1-s_n)(n+q)-(n+1)q(1-q)\\
@@ -241,7 +241,7 @@
         0\leq\frac{JD_{\varphi_0}}t+\frac{\norm{(\mcN-t)\varphi_0}_{\ell^2}^2}{2t}
         \leq\frac{JD_\eta}t+\frac{(L+1)^2}{2t}\cvgto_{\mu\to\infty}0.
     \end{align*}
-    Cauchy--Schwarz gives $|\rho_0-t|\leq\norm{(\mcN-t)\varphi_0}_{\ell^2}$, hence $\rho_0\asympsim{\mu\to\infty}\mu$. As $J$ is fixed and positive, $D_{\varphi_0}/t\to0$ and $\alpha_0^2/\rho_0=1-D_{\varphi_0}/\rho_0\to1$. Finally, for each fixed $K\in\mbN$ and $t>K$,
+    Cauchy--Schwarz gives $|\rho_0-t|\leq\norm{(\mcN-t)\varphi_0}_{\ell^2}$, hence $\rho_0\asympsim{\mu\to\infty}\mu$. As $J$ is fixed and positive, $D_{\varphi_0}/t\to0$ and $\alpha_0^2/\rho_0=1-D_{\varphi_0}/\rho_0\to1$. Since $\alpha_0\geq0$, it follows that $\alpha_0\asympsim{\mu\to\infty}\sqrt{\mu}$. Finally, for each fixed $K\in\mbN$ and $t>K$,
     \begin{align*}
         \norm{\mathds{1}_{\mcN\leq K}\varphi_0}_{\ell^2}
         \leq\frac{\norm{(\mcN-t)\varphi_0}_{\ell^2}}{t-K}\cvgto_{\mu\to\infty}0.
@@ -253,7 +253,7 @@
 
 \begin{proof}[Proof of Theorem~\ref{item:ground-critical-exponent}]\prooflabel{proof:ground-critical-exponent}{Theorem~\ref*{item:ground-critical-exponent}}
     Fix a phase-boundary point $(J_c,\ \mu_c)$ with $J_c>0$. At the vacuum boundary, $\mu_c=0$ gives $\mu_c-J_c<0$. At a positive-occupation lobe boundary, \eqref{eq:lobes} gives $0<J_c<\mu_c-\floor{\mu_c}$, hence $\floor{\mu_c}<\mu_c-J_c<\ceil{\mu_c}$. Thus $\mu_c-J_c\notin\mbN$ in both cases and Lemma~\ref{lem:ground-fourth-order} applies.
-    Put $r\coloneq m_0'(0)-1$ near this point. Near the lobe boundary, $n\coloneq\ceil{\mu_c}$ stays equal to $n_0$, so Lemma~\ref{lem:ground-zero-response} gives \eqref{eq:ground-critical-difference} for $r$. Near the vacuum boundary, \eqref{eq:ground-zero-response} gives $r=\mu/(J-\mu)$. In both cases $r>0$ is precisely the superfluid condition.
+    Put $r\coloneq m_0'(0)-1$ near this point. Near a positive-occupation lobe boundary, $n_0=\ceil{\mu_c}$ throughout a neighborhood of the crossing point, and \eqref{eq:ground-critical-difference} gives $r$. Near the vacuum boundary, \eqref{eq:ground-zero-response} gives $r=\mu/(J-\mu)$. In both cases $r>0$ is precisely the superfluid condition.
 
 \subproof{asymptotic at the fixed point.}
 
@@ -265,7 +265,7 @@
 
 \subproof{horizontal approach and transverse crossings.}
 
-    Fix $\mu=\mu_c\in(n-1,n)$ and write $J_c=J_c(\mu_c)$. At $r=0$, the first equality in \eqref{eq:ground-critical-difference} gives
+    For the horizontal approach to a positive-occupation lobe, fix $\mu=\mu_c>0$ with $\mu_c\notin\mbN$ and set $n\coloneq\ceil{\mu_c}$. Here $J_c=J_c(\mu_c)$. At $r=0$, the first equality in \eqref{eq:ground-critical-difference} gives
     \begin{align*}
         (n-\mu_c+J_c)(\mu_c-J_c-n+1)=J_c(1+\mu_c-J_c).
     \end{align*}
