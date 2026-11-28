@@ -1,97 +1,4 @@
 \section{Phase diagram properties}\label{sec:ground-phase-properties}
-\subsection{Critical exponent and occupation decay}\label{ssec:occupation-decay}
-
-\paragraph{Critical exponent}
-
-\begin{proof}[Proof of Theorem~\ref{item:ground-critical-exponent}]\prooflabel{proof:ground-critical-exponent}{Theorem~\ref*{item:ground-critical-exponent}}
-\unchecked{
-    Fix a phase-boundary point $(J_c,\ \mu_c)$ with $J_c>0$. At the vacuum boundary, $\mu_c=0$ gives $\mu_c-J_c<0$. At a positive-occupation lobe boundary, \eqref{eq:lobes} gives $0<J_c<\mu_c-\floor{\mu_c}$, hence $\floor{\mu_c}<\mu_c-J_c<\ceil{\mu_c}$. Thus $\mu_c-J_c\notin\mbN$ in both cases and Lemma~\ref{lem:ground-fourth-order} applies.
-    Put $r\coloneq m_0'(0)-1$ near this point. Near a positive-occupation lobe boundary, $n_0=\ceil{\mu_c}$ throughout a neighborhood of the crossing point, and \eqref{eq:ground-critical-difference} gives $r$. Near the vacuum boundary, \eqref{eq:ground-zero-response} gives $r=\mu/(J-\mu)$. In both cases $r>0$ is precisely the superfluid condition.
-
-\subproof{asymptotic at the fixed point.}
-
-    On the superfluid side, $\alpha_0>0$ and $m_0(\alpha_0)=\alpha_0$ by Theorem~\ref{item:ground-phase-transition} and~\ref{item:ground-self-consistency}. Equation~\eqref{eq:model-joint-boundary-limit} gives $\alpha_0\to0$. Thus local uniformity in \eqref{eq:ground-fourth-expansion} and continuity of its coefficient give, at $\alpha=\alpha_0$, a strictly positive limit for $r/\alpha_0^2$, or equivalently
-    \begin{align}\label{eq:ground-critical-asymptotic}
-        \alpha_0^2\asympsim{\substack{(J,\ \mu)\to(J_c,\ \mu_c)\\r>0}}
-        \frac{12J_c\,r}{\left.\widetilde E_0^{(4)}(0)\right|_{(J,\ \mu)=(J_c,\ \mu_c)}}.
-    \end{align}
-
-\subproof{horizontal approach and transverse crossings.}
-
-    For the horizontal approach to a positive-occupation lobe, fix $\mu=\mu_c>0$ with $\mu_c\notin\mbN$ and set $n\coloneq\ceil{\mu_c}$. Here $J_c=J_c(\mu_c)$. At $r=0$, the first equality in \eqref{eq:ground-critical-difference} gives
-    \begin{align*}
-        (n-\mu_c+J_c)(\mu_c-J_c-n+1)=J_c(1+\mu_c-J_c).
-    \end{align*}
-    Substitution in \eqref{eq:ground-critical-difference} and \eqref{eq:ground-critical-asymptotic} gives
-    \begin{align*}
-        \alpha_0\asympsim{J\downarrow J_c}
-        \left(\frac{12(2n-\mu_c)}
-            {(1+\mu_c-J_c)\left.\widetilde{E}_0^{(4)}(0)\right|_{J=J_c}}\right)^{1/2}
-        (J-J_c)^{1/2}.
-    \end{align*}
-    Finally, let $t\mapsto(J(t),\ \mu(t))$ be a $C^1$ path through $(J_c,\ \mu_c)$ at $t=0$.
-    At a lobe boundary, \eqref{eq:ground-critical-difference} writes $r$ as a smooth positive factor times $J-J_c(\mu)$. At the vacuum boundary, $r=\mu/(J-\mu)$ is a smooth positive factor times $\mu$. Thus a crossing with nonzero normal velocity has $\frac{\mathrm d}{\mathrm dt}r(J(t),\ \mu(t))|_{t=0}\ne0$. Orienting the path toward the superfluid side, $r(J(t),\ \mu(t))/t$ has a strictly positive limit as $t\downarrow0$. Equation~\eqref{eq:ground-critical-asymptotic} then gives the exponent $1/2$.
-}
-\end{proof}
-
-\paragraph{Occupation decay}
-
-\begin{proof}[Proof of Theorem~\ref{item:ground-phase-transition}]\prooflabel{proof:ground-occupation}{Theorem~\ref*{item:ground-phase-transition}}
-\unchecked{
-    We prove the occupation bound. The phase criterion was established in Section~\ref{sec:ground-nonlinear-minimizer}.
-    For the normalized nonnegative minimizer $\varphi_0$, set
-    \begin{align*}
-        T_m\coloneq\braket{\varphi_0,\mathds{1}_{\mcN\geq m}\varphi_0},
-        \qquad m\in\mbN.
-    \end{align*}
-    Assume $\alpha_0>0$. Theorem~\ref{item:ground-self-consistency} and
-    Proposition~\ref{item:ground-linear-positivity} give
-    $\varphi_0=\widetilde\varphi_0(\alpha_0)>0$. Since $V(n)$ grows quadratically whereas the source term grows as $\sqrt n$, there is a finite integer $M\geq1$ such that
-    \begin{align}\label{eq:ground-tail-threshold}
-        V(n)+J\alpha_0^2-\widetilde{E}_0(\alpha_0)
-        -J\alpha_0(\sqrt n+\sqrt{n+1})
-        \geq\frac14n^2,\qquad n\geq M+1.
-    \end{align}
-    Fix such an $M$ and set
-    \begin{align*}
-        C_{J,\mu}\coloneq\max\left\{1,16J^2\alpha_0^2,M^3\right\}.
-    \end{align*}
-    These choices depend only on the fixed parameters $(J,\ \mu)$. We shall prove
-    \begin{align}\label{eq:ground-tail-recurrence}
-        T_{m+1}\leq\frac{C_{J,\mu}}{(m+1)^3}T_m,\qquad m\in\mbN.
-    \end{align}
-    Iterating \eqref{eq:ground-tail-recurrence} from $T_0=1$ yields
-    \begin{align*}
-        T_n\leq\prod_{m=0}^{n-1}\frac{C_{J,\mu}}{(m+1)^3}
-        =\frac{C_{J,\mu}^n}{(n!)^3},\qquad n\geq1.
-    \end{align*}
-    For $n=0$, equality holds by normalization.
-
-    To prove \eqref{eq:ground-tail-recurrence}, first note that $2|xy|\leq|x|^2+|y|^2$ gives
-    \begin{align*}
-        \abs{\braket{u,\Phi u}}
-        \leq\sum_{n\in\mbN}(\sqrt n+\sqrt{n+1})\abs{\braket{n|u}}^2,
-        \qquad u\in\mcD(\mcN).
-    \end{align*}
-    For $m\geq M$, use the occupation cutoff
-    $w_m\coloneq\mathds{1}_{\mcN\geq m+1}\varphi_0$.
-    Proposition~\ref{item:ground-linear-operator} gives $\varphi_0\in\mcD(\mcN^2)$, and this cutoff preserves that domain. The preceding form bound, \eqref{eq:ground-tail-threshold} and the ground-state equation imply
-    \begin{align*}
-        \frac14(m+1)^2\norm{w_m}_{\ell^2}^2
-        &\leq\braket{w_m,(\widetilde h(\alpha_0)-\widetilde{E}_0(\alpha_0))w_m}\\
-        &=-\braket{w_m,(\widetilde h(\alpha_0)-\widetilde{E}_0(\alpha_0))(\varphi_0-w_m)}\\
-        &=J\alpha_0\sqrt{m+1}\,\braket{m|\varphi_0}\braket{m+1|\varphi_0}\\
-        &\leq J\alpha_0\sqrt{m+1}\,\braket{m|\varphi_0}\norm{w_m}_{\ell^2}.
-    \end{align*}
-    The only hopping edge between the two occupation ranges is $m\leftrightarrow m+1$, which gives the positive boundary term above. Strict positivity of $\varphi_0$ gives $\norm{w_m}_{\ell^2}>0$. Dividing by this norm and squaring yields
-    \begin{align*}
-        T_{m+1}=\norm{w_m}_{\ell^2}^2
-        \leq\frac{16J^2\alpha_0^2}{(m+1)^3}\abs{\braket{m|\varphi_0}}^2
-        \leq\frac{C_{J,\mu}}{(m+1)^3}T_m.
-    \end{align*}
-    This proves \eqref{eq:ground-tail-recurrence} for $m\geq M$. For $0\leq m<M$, it follows from $T_{m+1}\leq T_m$ and $C_{J,\mu}/(m+1)^3\geq1$.
-}
-\end{proof}
 
 \subsection{Phase diagram limits}\label{ssec:phase-diagram-limits}
 \paragraph{Coherent-state limit}
@@ -286,5 +193,38 @@
         \leq\frac{\norm{(\mcN-t)\varphi_0}_{\ell^2}}{t-K}\cvgto_{\mu\to\infty}0.
     \end{align*}
     Finite sums of number states are dense in $\ell^2$ and $\norm{\varphi_0}_{\ell^2}=1$, so $\varphi_0\rightharpoonup0$.
+}
+\end{proof}
+
+\subsection{Critical exponent}\label{ssec:critical-exponent}
+
+\begin{proof}[Proof of Theorem~\ref{item:ground-critical-exponent}]\prooflabel{proof:ground-critical-exponent}{Theorem~\ref*{item:ground-critical-exponent}}
+\unchecked{
+    Fix a phase-boundary point $(J_c,\ \mu_c)$ with $J_c>0$. At the vacuum boundary, $\mu_c=0$ gives $\mu_c-J_c<0$. At a positive-occupation lobe boundary, \eqref{eq:lobes} gives $0<J_c<\mu_c-\floor{\mu_c}$, hence $\floor{\mu_c}<\mu_c-J_c<\ceil{\mu_c}$. Thus $\mu_c-J_c\notin\mbN$ in both cases and Lemma~\ref{lem:ground-fourth-order} applies.
+    Put $r\coloneq m_0'(0)-1$ near this point. Near a positive-occupation lobe boundary, $n_0=\ceil{\mu_c}$ throughout a neighborhood of the crossing point, and \eqref{eq:ground-critical-difference} gives $r$. Near the vacuum boundary, \eqref{eq:ground-zero-response} gives $r=\mu/(J-\mu)$. In both cases $r>0$ is precisely the superfluid condition.
+
+\subproof{asymptotic at the fixed point.}
+
+    On the superfluid side, $\alpha_0>0$ and $m_0(\alpha_0)=\alpha_0$ by Theorem~\ref{item:ground-phase-transition} and~\ref{item:ground-self-consistency}. Equation~\eqref{eq:model-joint-boundary-limit} gives $\alpha_0\to0$. Thus local uniformity in \eqref{eq:ground-fourth-expansion} and continuity of its coefficient give, at $\alpha=\alpha_0$, a strictly positive limit for $r/\alpha_0^2$, or equivalently
+    \begin{align}\label{eq:ground-critical-asymptotic}
+        \alpha_0^2\asympsim{\substack{(J,\ \mu)\to(J_c,\ \mu_c)\\r>0}}
+        \frac{12J_c\,r}{\left.\widetilde E_0^{(4)}(0)\right|_{(J,\ \mu)=(J_c,\ \mu_c)}}.
+    \end{align}
+
+\subproof{horizontal approach and transverse crossings.}
+
+    For the horizontal approach to a positive-occupation lobe, fix $\mu=\mu_c>0$ with $\mu_c\notin\mbN$ and set $n\coloneq\ceil{\mu_c}$. Here $J_c=J_c(\mu_c)$. At $r=0$, the first equality in \eqref{eq:ground-critical-difference} gives
+    \begin{align*}
+        (n-\mu_c+J_c)(\mu_c-J_c-n+1)=J_c(1+\mu_c-J_c).
+    \end{align*}
+    Substitution in \eqref{eq:ground-critical-difference} and \eqref{eq:ground-critical-asymptotic} gives
+    \begin{align*}
+        \alpha_0\asympsim{J\downarrow J_c}
+        \left(\frac{12(2n-\mu_c)}
+            {(1+\mu_c-J_c)\left.\widetilde{E}_0^{(4)}(0)\right|_{J=J_c}}\right)^{1/2}
+        (J-J_c)^{1/2}.
+    \end{align*}
+    Finally, let $t\mapsto(J(t),\ \mu(t))$ be a $C^1$ path through $(J_c,\ \mu_c)$ at $t=0$.
+    At a lobe boundary, \eqref{eq:ground-critical-difference} writes $r$ as a smooth positive factor times $J-J_c(\mu)$. At the vacuum boundary, $r=\mu/(J-\mu)$ is a smooth positive factor times $\mu$. Thus a crossing with nonzero normal velocity has $\frac{\mathrm d}{\mathrm dt}r(J(t),\ \mu(t))|_{t=0}\ne0$. Orienting the path toward the superfluid side, $r(J(t),\ \mu(t))/t$ has a strictly positive limit as $t\downarrow0$. Equation~\eqref{eq:ground-critical-asymptotic} then gives the exponent $1/2$.
 }
 \end{proof}

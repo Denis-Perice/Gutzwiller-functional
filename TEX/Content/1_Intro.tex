@@ -129,10 +129,10 @@
             \item \textbf{Vacuum.} If $\mu \le 0$, then $\varphi_0 = \ket{0}$.
             \item \textbf{Mott insulator.} If $\mu>0$ and $J\leq J_c(\mu)$, then $\mu \notin \mbN$ and $\varphi_0 = \ket{n_0},\ \alpha_0=0$.
             \item \textbf{Superfluid.} If $\mu>0$ and $J>J_c(\mu)$, then $\varphi_0>0,\ \alpha_0>0$, and there exists $C_{J,\mu}\geq1$ such that
-            \begin{align*}
+            \begin{align}\label{eq:occupation-decay}
                 \braket{\varphi_0,\mathds{1}_{\mcN\ge n}\varphi_0}
                 \leq\frac{C_{J,\mu}^n}{(n!)^3},\qquad n\in\mbN.
-            \end{align*}
+            \end{align}
             \end{itemize}
         \item\label{item:ground-iterations} \textbf{Fixed point iterations.} For every $x_0>0$, the successive iterations $x_{n+1}\coloneq m_0(x_n)$, $n\geq0$, converge monotonically to $\alpha_0$.
         \item\label{item:ground-critical-exponent} \textbf{Critical exponent.}
@@ -223,7 +223,7 @@
     
     Section~\ref{sec:ground-correlation} contains the core part of the proof. Proposition~\ref{prop:ground-correlation} uses positivity on a doubled Fock space to prove a strict correlation inequality: The argument is inspired by Miyao's Griffiths correlation inequalities \cite{MiyaoGriffiths}. Lemma~\ref{lem:ground-susceptibility-decay} integrates this inequality and compares the longitudinal and transverse responses to prove $\chi_0'(\alpha)<0$ for $\alpha>0$.
     
-    In the proof of Theorem~\ref{item:ground-self-consistency}, the Hellmann--Feynman identity then gives strict convexity of $s\mapsto\widetilde{E}_0(\sqrt{s})$. Section~\ref{sec:ground-nonlinear-minimizer} applies the elementary fixed-point criterion of Lemma~\ref{lem:positive-fixed-point} to $m_0$ to identify the unique minimizer in Theorem~\ref{item:ground-uniqueness} and prove convergence of the successive iterations in Theorem~\ref{item:ground-iterations}. The response at zero then determines the phase in Theorem~\ref{item:ground-phase-transition}. Section~\ref{ssec:occupation-decay} proves the occupation-tail bound $C_{J,\mu}^n/(n!)^3$ (see \proofref{proof:ground-occupation}). Section~\ref{ssec:phase-diagram-limits} treats the ground-state, order-parameter, density and condensate-fraction limits in Proposition~\ref{prop:superfluid-ground-limits}, including complete condensation in the low- and large-density limits. Section~\ref{ssec:critical-exponent} establishes the critical exponent (see \proofref{proof:ground-critical-exponent}).
+    We prove parts~(a)--(d) of Theorem~\ref{thm:ground-uniqueness} in Section~\ref{sec:ground-nonlinear-minimizer} except for the occupation bound \eqref{eq:occupation-decay}, establish that bound and the critical exponent in Section~\ref{ssec:occupation-decay}, and prove Proposition~\ref{prop:superfluid-ground-limits} in Section~\ref{ssec:phase-diagram-limits}.
 
     Perturbation theory at $\alpha = 0$ identifies the local stability threshold of the Mott state, but does not by itself determine the global minimizer. The strict decrease of $\chi_0(\alpha)=m_0(\alpha)/\alpha$ implies that there is at most one positive self-consistent solution and, for $\mu-J\notin\mbN$, makes the local condition $m_0'(0)\leq1$ an exact characterization of a zero minimizing order parameter; see Theorem~\ref{item:ground-phase-transition}. For $\mu-J\in\mbN$, the positive-source response has a nonzero limit at zero and the ground state is superfluid for every $J>0$. This gives a rigorous determination of the entire zero-temperature mean-field phase diagram, including its boundary.
 }

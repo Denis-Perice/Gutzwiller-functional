@@ -735,7 +735,7 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
 
     The minimizer identified above satisfies $\varphi_0=\widetilde{\varphi}_0(\alpha_0)$ and $\alpha_{\varphi_0}=\alpha_0$. Lemma~\ref{lem:ground-reduction} gives $E_0(\varphi_0)=\widetilde{E}_0(\alpha_0)$, and the definition of $m_0$ gives $m_0(\alpha_0)=\alpha_0$.
 
-\subproof{proof of Theorem~\ref{item:ground-phase-transition}.}
+\subproof{proof of Theorem~\ref{item:ground-phase-transition} except \eqref{eq:occupation-decay}.}
 
     For $\mu>0$, \eqref{eq:ground-minimizer-criterion} and Lemma~\ref{lem:ground-zero-response} give $\alpha_0>0$ exactly when $J>J_c(\mu)$. If $\mu$ is a positive integer, then $J_c(\mu)=0$ by \eqref{eq:lobes}, so $J>0$ puts this endpoint in the superfluid phase.
     For $\mu\leq0$, \eqref{eq:ground-zero-response} gives $\chi_0(0)=J/(J-\mu)\leq1$ and $n_0=0$, so the minimizer is the vacuum.
@@ -747,6 +747,61 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
         &\widetilde{E}_0^{\,\prime\prime}(\alpha_0)=2J\bigl(1-m_0'(\alpha_0)\bigr)>0.
     \end{align*}
     By the response formulas in \proofref{proof:ground-susceptibility-decay}, the longitudinal susceptibility \eqref{eq:ground-radial-response} is the crossing slope $m_0'(\alpha_0)<1$, and the transverse susceptibility \eqref{eq:ground-phase-response} is $\chi_0(\alpha_0)=1$.
+
+\subproof{Proof of \eqref{eq:occupation-decay}.
+}
+    The phase criterion was established in Section~\ref{sec:ground-nonlinear-minimizer}.
+    For the normalized nonnegative minimizer $\varphi_0$, set
+    \begin{align*}
+        T_m\coloneq\braket{\varphi_0,\mathds{1}_{\mcN\geq m}\varphi_0},
+        \qquad m\in\mbN.
+    \end{align*}
+    Assume $\alpha_0>0$. Theorem~\ref{item:ground-self-consistency} and
+    Proposition~\ref{item:ground-linear-positivity} give
+    $\varphi_0=\widetilde\varphi_0(\alpha_0)>0$. Since $V(n)$ grows quadratically whereas the source term grows as $\sqrt n$, there is a finite integer $M\geq1$ such that
+    \begin{align}\label{eq:ground-tail-threshold}
+        V(n)+J\alpha_0^2-\widetilde{E}_0(\alpha_0)
+        -J\alpha_0(\sqrt n+\sqrt{n+1})
+        \geq\frac14n^2,\qquad n\geq M+1.
+    \end{align}
+    Fix such an $M$ and set
+    \begin{align*}
+        C_{J,\mu}\coloneq\max\left\{1,16J^2\alpha_0^2,M^3\right\}.
+    \end{align*}
+    These choices depend only on the fixed parameters $(J,\ \mu)$. We shall prove
+    \begin{align}\label{eq:ground-tail-recurrence}
+        T_{m+1}\leq\frac{C_{J,\mu}}{(m+1)^3}T_m,\qquad m\in\mbN.
+    \end{align}
+    Iterating \eqref{eq:ground-tail-recurrence} from $T_0=1$ yields
+    \begin{align*}
+        T_n\leq\prod_{m=0}^{n-1}\frac{C_{J,\mu}}{(m+1)^3}
+        =\frac{C_{J,\mu}^n}{(n!)^3},\qquad n\geq1.
+    \end{align*}
+    For $n=0$, equality holds by normalization.
+
+    To prove \eqref{eq:ground-tail-recurrence}, first note that $2|xy|\leq|x|^2+|y|^2$ gives
+    \begin{align*}
+        \abs{\braket{u,\Phi u}}
+        \leq\sum_{n\in\mbN}(\sqrt n+\sqrt{n+1})\abs{\braket{n|u}}^2,
+        \qquad u\in\mcD(\mcN).
+    \end{align*}
+    For $m\geq M$, use the occupation cutoff
+    $w_m\coloneq\mathds{1}_{\mcN\geq m+1}\varphi_0$.
+    Proposition~\ref{item:ground-linear-operator} gives $\varphi_0\in\mcD(\mcN^2)$, and this cutoff preserves that domain. The preceding form bound, \eqref{eq:ground-tail-threshold} and the ground-state equation imply
+    \begin{align*}
+        \frac14(m+1)^2\norm{w_m}_{\ell^2}^2
+        &\leq\braket{w_m,(\widetilde h(\alpha_0)-\widetilde{E}_0(\alpha_0))w_m}\\
+        &=-\braket{w_m,(\widetilde h(\alpha_0)-\widetilde{E}_0(\alpha_0))(\varphi_0-w_m)}\\
+        &=J\alpha_0\sqrt{m+1}\,\braket{m|\varphi_0}\braket{m+1|\varphi_0}\\
+        &\leq J\alpha_0\sqrt{m+1}\,\braket{m|\varphi_0}\norm{w_m}_{\ell^2}.
+    \end{align*}
+    The only hopping edge between the two occupation ranges is $m\leftrightarrow m+1$, which gives the positive boundary term above. Strict positivity of $\varphi_0$ gives $\norm{w_m}_{\ell^2}>0$. Dividing by this norm and squaring yields
+    \begin{align*}
+        T_{m+1}=\norm{w_m}_{\ell^2}^2
+        \leq\frac{16J^2\alpha_0^2}{(m+1)^3}\abs{\braket{m|\varphi_0}}^2
+        \leq\frac{C_{J,\mu}}{(m+1)^3}T_m.
+    \end{align*}
+    This proves \eqref{eq:ground-tail-recurrence} for $m\geq M$. For $0\leq m<M$, it follows from $T_{m+1}\leq T_m$ and $C_{J,\mu}/(m+1)^3\geq1$.
 
 \subproof{proof of Theorem~\ref{item:ground-iterations}.}
 
