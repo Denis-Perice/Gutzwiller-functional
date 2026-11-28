@@ -634,16 +634,33 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
 
 \subproof{longitudinal and transverse responses.}
 
-    Put $W\coloneq i(a^*-a)$. For a source $z\coloneq x+iy=re^{i\theta}$ with $r>0$, the Hamiltonian
+    Let $\alpha > 0$, differentiating the eigenvalue equation gives
     \begin{align*}
-        \widehat h(z)\coloneq V(\mcN)-J(x\Phi+yW)+Jr^2
-        =e^{i\theta\mcN}\widetilde h(r)e^{-i\theta\mcN}
+        \prth{\widetilde h(\alpha)-\widetilde E_0(\alpha)}\widetilde{\varphi}_0'(\alpha)
+            = \prth{\widetilde E_0'(\alpha)-2J\alpha+J\Phi}\widetilde{\varphi}_0(\alpha).
     \end{align*}
-    has ground vector $e^{i\theta\mcN}\widetilde{\varphi}_0(r)$. Thus for any normalized ground vector $\psi(z)$, gauge covariance \eqref{eq:model-gauge-action} gives
+    So $\widetilde{\varphi}_0'(\alpha) = J R(\alpha) \Phi \widetilde{\varphi}_0(\alpha)$ since $\widetilde{\varphi}_0'(\alpha)\perp\widetilde{\varphi}_0(\alpha)$ by differentiating the norm.
     \begin{align*}
-        M(z)\coloneq\scp{\psi(z)}{a\psi(z)}=e^{i\theta}m_0(r)=z\chi_0(r).
+        m_0'(\alpha) = 2\Re\braket{\widetilde{\varphi}_0(\alpha), a R(\alpha) \Phi \widetilde{\varphi}_0(\alpha)}
     \end{align*}
-    In particular, $M(x)=m_0(x)$ for $x>0$ and $\Im M(\alpha+iy)=y\chi_0(\sqrt{\alpha^2+y^2})$.
+    In view of applying \eqref{eq:ground-resolvent-negative} we cancel the $a^*$ with a $\pi/2$ gauge rotation.
+    \begin{align*}
+        \frac{d}{d\alpha} \braket{\widetilde{\varphi}_0(\alpha), e^{\frac{i\pi}{2} \mcN}a\widetilde{\varphi}_0(\alpha)e^{-i\frac{\pi}{2} \mcN}}
+            = 
+    \end{align*}
+
+\unchecked{
+    Put $W\coloneq i(a^*-a)$. For a source $z\coloneq x+iy=\alpha e^{i\theta}$ with $\alpha>0$, the Hamiltonian
+    \begin{align*}
+        e^{i\theta\mcN}\widetilde h(\alpha)e^{-i\theta\mcN}
+            = V(\mcN)-J\alpha(e^{-i\theta}a + e^{i\theta}a)+J\alpha^2
+            = V(\mcN)-J(x\Phi+yW)+J\alpha^2
+    \end{align*}
+    has ground vector $e^{i\theta\mcN}\widetilde{\varphi}_0(\alpha)$. Thus for any normalized ground vector $\psi(z)$, gauge covariance \eqref{eq:model-gauge-action} gives
+    \begin{align*}
+        M(z)\coloneq\scp{\psi(z)}{a\psi(z)}=e^{i\theta}m_0(\alpha)=z\chi_0(\alpha).
+    \end{align*}
+    In particular, $M(x)=m_0(x)$ for $x>0$ and $\Im M(x+iy)=y\chi_0(\sqrt{x^2+y^2})$.
 
     Since $W$ is a gauge rotation of $\Phi$, \eqref{eq:ground-relative-field} applies in both source directions. As in \proofref{proof:ground-linear}, choose the normalized ground vector real analytic in the graph norm along each coordinate, with $\scp{\widetilde{\varphi}_0(\alpha)}{\psi}>0$. At $(\alpha,\ 0)$ both derivatives are then orthogonal to $\widetilde{\varphi}_0(\alpha)$. Differentiating the eigenvalue equation and applying $R(\alpha)$ from \eqref{eq:resolvent} gives
     \begin{align*}
@@ -662,6 +679,7 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
         \chi_0'(\alpha)=\frac{m_0'(\alpha)-\chi_0(\alpha)}{\alpha}
         =\frac{4J}{\alpha}\Re\scp{a^*\widetilde{\varphi}_0(\alpha)}{R(\alpha) a\widetilde{\varphi}_0(\alpha)}<0.
     \end{align}
+}
 \end{proof}
 
 \subsection{Existence and uniqueness of the nonlinear minimizer}\label{sec:ground-nonlinear-minimizer}
