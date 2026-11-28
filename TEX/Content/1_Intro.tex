@@ -151,82 +151,83 @@
         }
     \end{theorem}
 
-    See \proofref{proof:ground-main}, \proofref{proof:ground-occupation}, and \proofref{proof:ground-critical-exponent}.
+    See \proofref{proof:ground-main} and \proofref{proof:ground-critical-exponent}.
 
 \paragraph{Outline of the proofs.}
 \unchecked{
     \begin{figure}[H]
         \centering
         \begingroup
-        \hypersetup{linkcolor=myFont,filecolor=myFont}
-        \providecommand{\depLink}[2]{\hyperref[#1]{#2}}
-        \newcommand{\depNum}[1]{\depLink{#1}{\ref*{#1}}}
-        \newcommand{\depName}[3]{\depLink{#1}{\textbf{#2\ref*{#1}}\enspace #3}}
+        \newcommand{\depNum}[1]{\hyperref[#1]{\ref*{#1}}}
+        \newcommand{\depTitle}[3]{\hyperref[#1]{\textbf{#2:} #3}}
+        \newcommand{\depStatement}[3]{%
+            \depTitle{#1}{#2~\ref*{#1}}{\nameref*{#1}}\\
+            \proofref{#3}}
         \begin{tikzpicture}[x=1bp,y=-1bp,text=myFont,
             font=\sffamily\fontsize{9}{11}\selectfont,
-            box/.style={draw=myBlue,rounded corners=3bp,line width=.6bp,
-                        minimum height=21bp,inner xsep=5bp,inner ysep=2bp},
-            result/.style={box,draw=myPurple,minimum width=152bp,anchor=west},
-            arrow/.style={draw=myBlue,line width=.65bp,-{Stealth[length=3.6bp,width=3.2bp]}},
-            inputs/.style={anchor=east,inner sep=1.5bp,font=\sffamily\fontsize{9}{10}\selectfont},
-            heading/.style={anchor=west,inner sep=0pt,font=\sffamily\bfseries\fontsize{10.95}{12}\selectfont}]
+            box/.style={draw=myPurple,rounded corners=3bp,align=center,
+                        minimum height=27bp,inner xsep=5bp,inner ysep=3bp},
+            result/.style={box,draw=myRed,line width=.8bp},
+            arrow/.style={draw=myPink,line width=.65bp,-{Stealth[length=3.5bp,width=3bp]}}]
 
-            \node[box] (linear) at (234,11) {\depName{prop:ground-linear}{Proposition~}{Linear ground state}};
-            \node[box] (reduction) at (71,43) {\depName{lem:ground-reduction}{Lemma~}{Scalar reduction}};
-            \node[box] (zero) at (234,43) {\depName{lem:ground-zero-response}{Lemma~}{Response at zero}};
-            \node[box] (correlation) at (391,43) {\depName{prop:ground-correlation}{Prop.~}{Strict correlation}};
-            \node[box] (fourth) at (71,75) {\depName{lem:ground-fourth-order}{Lemma~}{Cubic response at $\alpha=0$}};
-            \node[box] (decay) at (391,75) {\depName{lem:ground-susceptibility-decay}{Lemma~}{Strict decay of $\chi_0$}};
-            \node[box] (fixedpoint) at (234,75) {\depName{lem:positive-fixed-point}{Lemma~}{Fixed point criterion}};
+            \node[box] (linear) at (219,0)
+                {\depStatement{prop:ground-linear}{Proposition}{proof:ground-linear}};
+            \node[box] (reduction) at (68,44)
+                {\depStatement{lem:ground-reduction}{Lemma}{proof:ground-reduction}};
+            \node[box] (zero) at (219,44)
+                {\depStatement{lem:ground-zero-response}{Lemma}{proof:ground-zero-response}};
+            \node[box] (correlation) at (382,44)
+                {\depStatement{prop:ground-correlation}{Proposition}{proof:ground-correlation}};
+            \node[box] (fourth) at (68,89)
+                {\depStatement{lem:ground-fourth-order}{Lemma}{proof:ground-fourth-order}};
+            \node[box] (fixedpoint) at (219,89)
+                {\depStatement{lem:positive-fixed-point}{Lemma}{proof:positive-fixed-point}};
+            \node[box] (decay) at (382,89)
+                {\depStatement{lem:ground-susceptibility-decay}{Lemma}{proof:ground-susceptibility-decay}};
 
-            \draw[arrow] (linear.south west) -- (reduction.north);
+            \draw[arrow] (linear.west) -| (reduction.north);
             \draw[arrow] (linear.south) -- (zero.north);
-            \draw[arrow] (linear.south east) -- (correlation.north);
-            \draw[arrow] (linear.south east) -- (decay.north west);
-            \draw[arrow] (linear.south west) -- (fourth.north east);
-            \draw[arrow] (zero.south west) -- (fourth.north);
+            \draw[arrow] (linear.east) -| (correlation.north);
+            \draw[arrow] (linear.south west) -- (142,23) -- (142,65) -- (fourth.north);
+            \draw[arrow] (linear.south east) -- (289,23) -- (289,65) -- ([xshift=7bp]decay.north west);
+            \draw[arrow] (zero.south west) -- (fourth.north east);
             \draw[arrow] (correlation.south) -- (decay.north);
 
-            % Each row gives the prerequisites, followed by the main-result item.
-            \newcommand{\depEntry}[5]{%
-                \node[inputs] (from) at (#1+59,#2) {#3};
-                \node[result] (to) at (#1+77,#2) {\depName{#4}{}{#5}};
-                \draw[arrow] (from.east) -- (to.west);}
-            \node[heading] at (0,104) {\depName{thm:ground-uniqueness}{Theorem~}{Uniqueness and phase transition}};
-            \depEntry{0}{124}{\depNum{prop:ground-linear}, \depNum{lem:ground-reduction}, \depNum{lem:ground-zero-response}, \depNum{lem:ground-susceptibility-decay}, \depNum{lem:positive-fixed-point}}
-                {item:ground-uniqueness}{Uniqueness}
-            \depEntry{0}{149}{\depNum{item:ground-uniqueness}, \depNum{prop:ground-linear}, \depNum{lem:ground-reduction}, \depNum{lem:ground-susceptibility-decay}}
-                {item:ground-self-consistency}{Self-consistency}
-            \depEntry{0}{174}{\depNum{item:ground-uniqueness}, \depNum{item:ground-self-consistency}, \depNum{prop:ground-linear}, \depNum{lem:ground-zero-response}, \depNum{lem:ground-susceptibility-decay}}
-                {item:ground-phase-transition}{Phase and occupation tail}
-            \depEntry{240}{124}{\depNum{item:ground-uniqueness}, \depNum{lem:positive-fixed-point}}
-                {item:ground-iterations}{Successive iterations}
-            \depEntry{240}{149}{\depNum{item:ground-self-consistency}, \depNum{item:ground-phase-transition}, \depNum{item:model-boundary-limit}, \depNum{lem:ground-zero-response}, \depNum{lem:ground-fourth-order}}
-                {item:ground-critical-exponent}{Critical exponent}
+            \node[result] (main) at (226,148)
+                {\depTitle{thm:ground-uniqueness}{Theorem~\ref*{thm:ground-uniqueness}(a)--(d)}{\nameref*{thm:ground-uniqueness}}\\
+                 \hyperref[proof:ground-main]{Proof of Theorem~\ref*{thm:ground-uniqueness}(a)--(d)}};
+            \node[result] (limits) at (127,202)
+                {\depTitle{prop:superfluid-ground-limits}{Proposition~\ref*{prop:superfluid-ground-limits}}{\nameref*{prop:superfluid-ground-limits}}\\
+                 \hyperref[ssec:phase-diagram-limits]{Proof in Section~\ref*{ssec:phase-diagram-limits}}};
+            \node[result] (exponent) at (336,202)
+                {\depTitle{item:ground-critical-exponent}{Theorem~\ref*{thm:ground-uniqueness}(e)}{Critical exponent}\\
+                 \hyperref[proof:ground-critical-exponent]{Proof of Theorem~\ref*{thm:ground-uniqueness}(e)}};
 
-            \node[heading] at (0,204) {\depName{prop:superfluid-ground-limits}{Proposition~}{Ground-state limits}};
-            \depEntry{0}{224}{\depNum{item:ground-uniqueness}, \depNum{prop:ground-linear}}
-                {item:model-coherent-limit}{Coherent-state limit}
-            \depEntry{240}{224}{\depNum{item:ground-uniqueness}, \depNum{item:ground-phase-transition}, \depNum{item:model-coherent-limit}}
-                {item:model-boundary-limit}{Mott boundary}
-            \depEntry{0}{249}{\depNum{item:model-coherent-limit}, \depNum{item:model-boundary-limit}}
-                {item:model-low-density-limit}{Low-density limit}
-            \depEntry{240}{249}{\depNum{item:model-coherent-limit}}
-                {item:model-large-density-limit}{Large-density limit}
+            \node (main-inputs) at (226,116)
+                {\depNum{prop:ground-linear}, \depNum{lem:ground-reduction}, \depNum{lem:ground-zero-response},
+                 \depNum{lem:ground-susceptibility-decay}, \depNum{lem:positive-fixed-point}};
+            \node (exponent-inputs) at (381,172)
+                {\depNum{lem:ground-zero-response}, \depNum{lem:ground-fourth-order}};
+            \draw[arrow] (main-inputs.south) -- (main.north);
+            \draw[arrow] (main.south -| limits.north) -- (limits.north);
+            \draw[arrow] (main.south -| exponent.north) -- (exponent.north);
+            \draw[arrow] (limits.east) -- (exponent.west);
+            \draw[arrow] (exponent-inputs.south) -- (exponent.north -| exponent-inputs.south);
         \end{tikzpicture}
         \endgroup
         \caption{Proof dependencies in Sections~\ref{sec:ground-state} and~\ref{sec:ground-phase-properties}.}
         \label{fig:section2-dependencies}
     \end{figure}
+}
 
     We first establish existence, positivity, and simplicity of the linear ground state for positive sources, then reduce the nonlinear variational problem to the scalar energy $\widetilde{E}_0$. Section~\ref{sec:ground-zero-response} computes the response at zero, including the degenerate case, and gives the cubic expansion when the atomic ground state is simple. 
     
     Section~\ref{sec:ground-correlation} contains the core part of the proof. Proposition~\ref{prop:ground-correlation} uses positivity on a doubled Fock space to prove a strict correlation inequality: The argument is inspired by Miyao's Griffiths correlation inequalities \cite{MiyaoGriffiths}. Lemma~\ref{lem:ground-susceptibility-decay} integrates this inequality and compares the longitudinal and transverse responses to prove $\chi_0'(\alpha)<0$ for $\alpha>0$.
     
-    We prove Theorem~\ref{item:ground-uniqueness}--\ref{item:ground-iterations} in Section~\ref{sec:ground-nonlinear-minimizer}. The fixed point criterion of Lemma~\ref{lem:positive-fixed-point} gives monotone convergence of the successive iterations of $m_0$ to $\alpha_0$, and the Hellmann--Feynman identity identifies $\alpha_0$ as the unique minimizer of $\widetilde{E}_0$. To prove the occupation bound \eqref{eq:occupation-decay}, we project the ground-state equation onto occupations above a cutoff and iterate the resulting estimate for the tail probability. Section~\ref{ssec:phase-diagram-limits} proves Proposition~\ref{prop:superfluid-ground-limits}. In Section~\ref{ssec:critical-exponent}, we use the boundary limit from Proposition~\ref{item:model-boundary-limit} to prove the critical exponent in Theorem~\ref{item:ground-critical-exponent}.
+    We prove Theorem~\ref{item:ground-uniqueness}--\ref{item:ground-iterations} in Section~\ref{sec:ground-nonlinear-minimizer}. The preceding results verify the hypotheses of the elementary fixed point criterion in Lemma~\ref{lem:positive-fixed-point}, yielding a unique positive fixed point $\alpha_0$ of $m_0$. The Hellmann--Feynman identity then identifies $\alpha_0$ as the unique minimizer of $\widetilde{E}_0$. To prove the occupation bound \eqref{eq:occupation-decay}, we project the ground-state equation onto occupations above a cutoff and iterate the resulting estimate for the tail probability. Section~\ref{ssec:phase-diagram-limits} proves Proposition~\ref{prop:superfluid-ground-limits}. In Section~\ref{ssec:critical-exponent}, we use the boundary limit from Proposition~\ref{item:model-boundary-limit} to prove the critical exponent in Theorem~\ref{item:ground-critical-exponent}.
 
     Perturbation theory at $\alpha = 0$ identifies the local stability threshold of the Mott state, but does not by itself determine the global minimizer. The strict decrease of $\chi_0(\alpha)=m_0(\alpha)/\alpha$ implies that there is at most one positive self-consistent solution and, for $\mu-J\notin\mbN$, makes the local condition $m_0'(0)\leq1$ an exact characterization of a zero minimizing order parameter; see Theorem~\ref{item:ground-phase-transition}. For $\mu-J\in\mbN$, the positive-source response has a nonzero limit at zero and the ground state is superfluid for every $J>0$. This gives a rigorous determination of the entire zero-temperature mean-field phase diagram, including its boundary.
-}
+
 \paragraph{Literature review.}
 
         \emph{Mean-field phase diagram.} Fisher et al.\ \cite{PhysRevB.40.546}, Rokhsar and Kotliar \cite{Rokhsar_Kotliar_1991}, and van Oosten et al.\ \cite{vanOosten2001} develop the mean-field and Gutzwiller descriptions of the Mott--superfluid transition. We establish global uniqueness of the minimizer of the corresponding one-site functional and justify its phase boundary.

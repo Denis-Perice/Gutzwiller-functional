@@ -139,7 +139,7 @@
         If $\alpha_0$ minimizes $\widetilde{E}_0$, every normalized ground state $\widetilde{\varphi}$ of $\widetilde{h}(\alpha_0)$ minimizes $E_0$ and satisfies $\alpha_{\widetilde{\varphi}}=\alpha_0$. Conversely, if $\varphi$ minimizes $E_0$ and $\alpha_\varphi\geq0$, then $\alpha_\varphi$ minimizes $\widetilde{E}_0$ and $\varphi$ is a ground state of $\widetilde{h}(\alpha_\varphi)$.
     \end{lem}
 
-    \begin{proof}
+    \begin{proof}\prooflabel{proof:ground-reduction}{Lemma~\ref*{lem:ground-reduction}}
         Let $\varphi\in\mcD$ and $\alpha\geq0$. By \eqref{eq:model-functional},
         \begin{align}
             \scp{\varphi}{\widetilde{h}(\alpha)\varphi}
@@ -216,7 +216,7 @@
         \end{align*}
     \end{lem}
 
-\begin{proof}
+\begin{proof}\prooflabel{proof:ground-zero-response}{Lemma~\ref*{lem:ground-zero-response}}
     From \eqref{eq:convention}, $V$ has a positive gap, a degenerate ground state if and only if $\mu-J \in \mbN$, and
     \begin{align}\label{eq:ground-atomic-gaps}
         V(n+1)-V(n)=n+J-\mu,\qquad n\in\mbN.
@@ -338,7 +338,7 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
     The convergence is locally uniform in \((J,\mu)\).
 \end{lem}
 
-\begin{proof}
+\begin{proof}\prooflabel{proof:ground-fourth-order}{Lemma~\ref*{lem:ground-fourth-order}}
 \subproof{fourth-order perturbation theory.}
 
     Recalling \eqref{eq:bosons-number}, since $\braket{n_0|\Phi|n_0}=0$, with the reduced resolvent from \eqref{eq:resolvent}, fourth-order perturbation theory \cite[Chapter~II, \S2.2, Eq.~(2.33), pp.~79--80, and Chapter~VII, \S2.3, Remark~2.10]{KatoPerturbation} gives
@@ -472,7 +472,7 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
             <m_0(\alpha)^2.
         \end{align}
     \end{proposition}
-\begin{proof}
+\begin{proof}\prooflabel{proof:ground-correlation}{Proposition~\ref*{prop:ground-correlation}}
 \unchecked{
     Fix $\alpha>0$ and write $\widetilde{h}\coloneq \widetilde{h}(\alpha)$, $\widetilde{E}_0\coloneq \widetilde{E}_0(\alpha)$, $\varphi\coloneq\widetilde{\varphi}_0(\alpha)$, and $m_0\coloneq m_0(\alpha)$. On $\ell^2\otimes\ell^2$, introduce
     \begin{align*}
@@ -694,7 +694,7 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
     When it exists, this fixed point is unique. Denote it by $p$ in that case and set $p\coloneq0$ otherwise. For every $x_0>0$, the successive iterations $x_{n+1}\coloneq f(x_n)$, $n\geq0$, converge monotonically to $p$.
 \end{lem}
 
-\begin{proof}
+\begin{proof}\prooflabel{proof:positive-fixed-point}{Lemma~\ref*{lem:positive-fixed-point}}
     The ratio $f(x)/x$ is continuous, strictly decreasing, and less than one at $b$. By the intermediate value theorem it takes the value one exactly once if its limit at zero exceeds one, and never otherwise.
 
     Monotonicity of $f$ and the sign of $f(x)/x-1$ give
