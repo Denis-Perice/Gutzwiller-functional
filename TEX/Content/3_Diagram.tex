@@ -1,11 +1,13 @@
 \section{Phase diagram properties}\label{sec:ground-phase-properties}
 
 \subsection{Phase diagram limits}\label{ssec:phase-diagram-limits}
-\paragraph{Coherent-state limit}
 
-\begin{proof}[Proof of Proposition~\ref{item:model-coherent-limit}]\prooflabel{proof:model-coherent-limit}{Proposition~\ref*{item:model-coherent-limit}}
+\begin{proof}[Proof of Proposition~\ref{prop:superfluid-ground-limits}]\prooflabel{proof:superfluid-ground-limits}{Proposition~\ref*{prop:superfluid-ground-limits}}
 \unchecked{
-    \subproof{coherent trial comparison.}
+\par
+\subproof{proof of Proposition~\ref{item:model-coherent-limit} (coherent-state limit).}
+
+\ssubproof{coherent trial comparison.}
     Fix $\rho>0$. Throughout, $E_0$ and its normalized nonnegative minimizer
     $\varphi_0$ are evaluated at $(J,\ \rho)$. When needed, we write
     $\varphi_0(J),\rho_0(J),\alpha_0(J)$ to display this dependence.
@@ -53,8 +55,7 @@
             \leq\frac1J\left(\frac{\rho}{2}+\frac18\right).
     \end{align}
 
-\subproof{compactness under a uniform number-moment bound.}
-
+\ssubproof{compactness under a uniform number-moment bound.}
     The following compactness argument will also be used in the boundary limit. Let $(v_j)_{j\geq1}\subset\mcD$ satisfy $\norm{\mcN v_j}_{\ell^2}\leq B<\infty$ for all $j$. Then
     \begin{align}\label{eq:ground-moment-tail}
         \norm{\mathds{1}_{\mcN>M}v_j}_{\ell^2}^2
@@ -73,8 +74,7 @@
     \end{align}
     If every $v_j$ is nonnegative, so is $\psi$.
 
-\subproof{identification of the limit.}
-
+\ssubproof{identification of the limit.}
     By \eqref{eq:model-coherent-bounds}, the compactness argument \eqref{eq:ground-moment-tail} applies with $B=2\rho+1$. Thus from any sequence $J_j\to\infty$ we can extract a subsequence such that $\varphi_0(J_j)\to\psi$ in $\ell^2$, where $\psi\in\mcD$ is nonnegative. Equations~\eqref{eq:ground-moment-interpolation} and~\eqref{eq:ground-moment-observables} give convergence of the annihilated vectors, densities and order parameters.
     The second estimate in \eqref{eq:model-coherent-bounds} implies
     $D_\psi=0$, hence $a\psi=\alpha_\psi\psi$. Nonnegativity gives
@@ -108,15 +108,11 @@
     converges in $\ell^2$. Equation~\eqref{eq:ground-moment-interpolation} gives
     $\rho_0\to\rho$ and $\alpha_0\to\sqrt\rho$.
     Since $\rho>0$, the density is positive for all sufficiently large $J$, and division gives $\alpha_0^2/\rho_0\to1$.
-}
-\end{proof}
 
-\paragraph{Limits at the phase boundary}
+\subproof{proof of Proposition~\ref{item:model-boundary-limit} (limit at the Mott boundary).}
 
-\begin{proof}[Proof of Proposition~\ref{item:model-boundary-limit}]\prooflabel{proof:model-boundary-limit}{Proposition~\ref*{item:model-boundary-limit}}
-\unchecked{
     Let $(J_j,\ \mu_j)\to(J_*,\ \mu_*)$ with $J_j,\mu_j>0$. By \eqref{eq:model-coherent-bounds} with $\rho=\mu_j$, the minimizers $\varphi_j\coloneq\varphi_0(J_j,\mu_j)$ have uniformly bounded number moments $\norm{\mcN\varphi_j}_{\ell^2}$. By \eqref{eq:ground-moment-tail}--\eqref{eq:ground-moment-observables}, a subsequence converges in $\ell^2$ to a nonnegative $\psi\in\mcD$, with $\rho_{\varphi_j}\to\rho_\psi$ and $\alpha_{\varphi_j}\to\alpha_\psi$.
-    Write $E_0^{(J,\ \mu)}$ for the functional in \eqref{eq:model-functional}, also at $J=0$. The factorial moment is lower semicontinuous by Fatou's lemma, and the other terms converge. Thus, for every $\eta\in\mcD$, minimality gives
+    Write $E_0^{(J,\ \mu)}$ for the functional in \eqref{eq:model-functional}, also at $J=0$. The factorial moment is lower semi-continuous by Fatou's lemma, and the other terms converge. Thus, for every $\eta\in\mcD$, minimality gives
     \begin{align}\label{eq:ground-boundary-variational}
         E_0^{(J_*,\ \mu_*)}(\psi)
         \leq\liminf_{j\to\infty} E_0^{(J_j,\ \mu_j)}(\varphi_j)
@@ -124,8 +120,7 @@
         =E_0^{(J_*,\ \mu_*)}(\eta).
     \end{align}
 
-\subproof{boundary points with $J_*>0$.}
-
+\ssubproof{boundary points with $J_*>0$.}
     At a Mott or vacuum boundary point with $J_*>0$, Theorem~\ref{item:ground-uniqueness} and~\ref{item:ground-phase-transition} identify $\ket{n_0}$ as the unique nonnegative minimizer in \eqref{eq:ground-boundary-variational}, with $n_0$ evaluated at $(J_*,\ \mu_*)$. Since every subsequence has a further subsequence with this limit,
     \begin{align}\label{eq:model-joint-boundary-limit}
         (\varphi_0,\ \alpha_0,\ \rho_0)
@@ -133,7 +128,7 @@
     \end{align}
     At fixed $\mu>0$ with $\mu\notin\mbN$, \eqref{eq:lobes} gives $0<J_c(\mu)<\mu-\floor{\mu}$. Hence \eqref{eq:bosons-number} gives $n_0=\ceil{\mu}>0$ at $J_c(\mu)$, and the limiting condensate fraction is zero.
 
-\subproof{approach to $(0,\ n)$ along $\mu=n+s_nJ$.}
+\ssubproof{approach to $(0,\ n)$ along $\mu=n+s_nJ$.}
     For $0<\abs{s_n}J<1$, \eqref{eq:lobes} gives
     \begin{align*}
         \frac{J_c(n+s_nJ)}{J}=
@@ -151,25 +146,17 @@
         &=(n+1)q^2-(n+s_n)q+n(1-s_n).
     \end{align*}
     By \eqref{eq:ground-moment-observables}, the left side converges to the value of this quadratic at $r$. Hence $r$ is its unique minimizer on $[0,1]$, namely $p=(n+s_n)/(2(n+1))$, also when $p=0$ or $1$. All subsequential limits thus equal $\eta_p$. Its density is $n+p$ and its order parameter is $\sqrt{(n+1)p(1-p)}$. Since $s_0>0$ when $n=0$, we have $n+p>0$, which also gives the condensate-fraction limit.
-}
-\end{proof}
 
-\paragraph{Low-density limit}
+\subproof{proof of Proposition~\ref{item:model-low-density-limit} (low-density limit).}
 
-\begin{proof}[Proof of Proposition~\ref{item:model-low-density-limit}]\prooflabel{proof:model-low-density-limit}{Proposition~\ref*{item:model-low-density-limit}}
-\unchecked{
     Equation~\eqref{eq:model-joint-boundary-limit} at $(J_*,\ 0)$ gives $(\varphi_0,\ \alpha_0,\ \rho_0)\to(\ket0,\ 0,\ 0)$. Taking $\rho=\mu$ in \eqref{eq:model-coherent-comparison} and dropping the nonnegative factorial moment gives
     \begin{align*}
         0\leq JD_{\varphi_0}\leq\mu\rho_0-\tfrac12\mu^2.
     \end{align*}
     Thus $\rho_0>0$ for $\mu>0$, and $0\leq1-\alpha_0^2/\rho_0=D_{\varphi_0}/\rho_0\leq\mu/J\to0$ as $\mu\downarrow0$ and $J\to J_*>0$.
-}
-\end{proof}
 
-\paragraph{Large-density limit}
+\subproof{proof of Proposition~\ref{item:model-large-density-limit} (large-density limit).}
 
-\begin{proof}[Proof of Proposition~\ref{item:model-large-density-limit}]\prooflabel{proof:model-large-density-limit}{Proposition~\ref*{item:model-large-density-limit}}
-\unchecked{
     Fix $J>0$ and put $t\coloneq\mu+1/2$. Completing the square in \eqref{eq:model-coherent-energy} with $\rho=\mu$ gives
     \begin{align}\label{eq:model-large-density-shift}
         E_0(\varphi)+\tfrac12t^2

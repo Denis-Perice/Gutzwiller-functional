@@ -2,7 +2,7 @@
 
     The Bose--Hubbard model describes the competition between hopping and repulsive on-site interactions in a bosonic lattice system. Its mean-field approximation already exhibits a transition between Mott insulating states, with fixed local occupation, and superfluid states, with a nonzero order parameter \cite{PhysRevB.40.546}.
 
-    The main motivation for this paper comes from the rigorous mean-field limits obtained in \cite{Dynamics_2025,GS_2026}. The first work derives the one-site mean-field dynamics from Bose--Hubbard evolution in high dimension, while the second proves convergence of the ground-state energy per site to the minimum of the corresponding functional as the coordination number tends to infinity. In both limits the hopping is averaged over neighboring sites and the on-site interaction is retained. Understanding the minimizers of this effective model, and in particular their uniqueness and phase structure, is therefore a natural next question. Although this approximation reduces the problem to a single site, the resulting variational problem remains nonlinear, nonconvex, and acts on an infinite-dimensional space. Numerically, its minimizers can be computed in a truncated occupation basis, for instance by iterating the self-consistency condition on the order parameter~\cite{SKPR93}, but such computations do not by themselves show that the solution found is the unique global minimizer.
+    The main motivation for this paper comes from the rigorous mean-field limits obtained in \cite{Dynamics_2025,GS_2026}. The first work derives the one-site mean-field dynamics from Bose--Hubbard evolution in high dimension, while the second proves convergence of the ground-state energy per site to the minimum of the corresponding functional as the coordination number tends to infinity. In both limits the hopping is averaged over neighboring sites and the on-site interaction is retained. Understanding the minimizers of this effective model, and in particular their uniqueness and phase structure, is therefore a natural next question. Although this approximation reduces the problem to a single site, the resulting variational problem remains nonlinear, non-convex, and acts on an infinite-dimensional space. Numerically, its minimizers can be computed in a truncated occupation basis, for instance by iterating the self-consistency condition on the order parameter~\cite{SKPR93}, but such computations do not by themselves show that the solution found is the unique global minimizer.
 
     In this work, we prove uniqueness of the mean-field ground state, up to its natural phase symmetries, for a repulsive on-site interaction. The main ingredient is a strict correlation inequality implying that the susceptibility decreases with the source strength. Combined with perturbation theory around the Mott phase, in which the model is solvable, this determines the Mott--superfluid phase boundary and the phase diagram. Convergence of the fixed-point iteration on the order parameter from every positive initial value follows.
 
@@ -198,7 +198,7 @@
                  \hyperref[proof:ground-main]{Proof of Theorem~\ref*{thm:ground-uniqueness}(a)--(d)}};
             \node[result] (limits) at (127,202)
                 {\depTitle{prop:superfluid-ground-limits}{Proposition~\ref*{prop:superfluid-ground-limits}}{\nameref*{prop:superfluid-ground-limits}}\\
-                 \hyperref[ssec:phase-diagram-limits]{Proof in Section~\ref*{ssec:phase-diagram-limits}}};
+                 \proofref{proof:superfluid-ground-limits}};
             \node[result] (exponent) at (336,202)
                 {\depTitle{item:ground-critical-exponent}{Theorem~\ref*{thm:ground-uniqueness}(e)}{Critical exponent}\\
                  \hyperref[proof:ground-critical-exponent]{Proof of Theorem~\ref*{thm:ground-uniqueness}(e)}};
@@ -242,7 +242,7 @@
 
         \emph{Bose--Einstein condensation.} Penrose and Onsager characterize condensation by a macroscopic eigenvalue of the one-particle density matrix \cite{PenroseOnsager1956}. It was observed in trapped rubidium and sodium gases in 1995 \cite{AndersonEtAl1995,DavisEtAl1995}. Lieb and Seiringer prove complete ground-state condensation for a trapped dilute gas in the Gross--Pitaevskii limit \cite{LiebSeiringer2002}. For the three-dimensional continuum hard-sphere gas at sufficiently small fixed density and fixed exclusion distance, recent preprints by OpenAI establish a positive thermodynamic constant-mode fraction in every ground state \cite[Theorem~1.1]{OpenAIHardSpheresGround2026} and in the canonical Gibbs state at some positive temperature independent of the volume \cite[Theorem~1.1]{OpenAIHardSpheresThermal2026}.
 
-\subsection{Context}
+\subsection{Phase diagram phenomenology}
 
 \paragraph{Overview of the phase transition.}
     Let $\varphi_0$ be the normalized nonnegative minimizer of $E_0$ whose uniqueness is proved in Theorem~\ref{thm:ground-uniqueness}. $\alpha_0=0$ is called the Mott phase and $\alpha_0>0$ the superfluid phase, following the mean-field description in \cite{PhysRevB.40.546,Dynamics_2025,GS_2026}. Let its density be $\rho_0 \coloneq \braket{\varphi_0, \mcN \varphi_0}$.
@@ -351,7 +351,7 @@
     }
     \end{proposition}
 
-    See \proofref{proof:model-coherent-limit}, \proofref{proof:model-boundary-limit}, \proofref{proof:model-low-density-limit} and \proofref{proof:model-large-density-limit}. $s_n$ in Proposition~\ref{item:model-boundary-limit} is such that the path $\mu=n+s_nJ$ approaches $(0,\ n)$ through the superfluid phase.
+    See \proofref{proof:superfluid-ground-limits}. $s_n$ in Proposition~\ref{item:model-boundary-limit} is such that the path $\mu=n+s_nJ$ approaches $(0,\ n)$ through the superfluid phase.
     \begin{figure}[H]
         \centering
         \usetikzlibrary{calc}
