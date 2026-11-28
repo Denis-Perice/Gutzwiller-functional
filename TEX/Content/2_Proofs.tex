@@ -612,15 +612,21 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
     for finite $t$, by the spectral theorem. This proves \eqref{eq:ground-centered-correlation}.
 }
 \end{proof}
-
+Recalling \eqref{eq:resolvent}, the lemma below links the derivative of the susceptibility to the correlation estimated in \eqref{eq:ground-correlation}.
 \begin{lem}[Strict decay of the susceptibility]\label{lem:ground-susceptibility-decay}
-    For every $\alpha>0$, $\chi_0'(\alpha)<0$.
+    Let $\alpha>0$,
+    \begin{align}\label{eq:ground-ratio-decrease}
+        \chi_0'(\alpha)
+            =\frac{4J}{\alpha}\scp{\widetilde{\varphi}_0(\alpha)}{aR(\alpha)a\widetilde{\varphi}_0(\alpha)}
+            =\frac{4J}{\alpha} \int\limits_0^\infty\bigl(C_t(\alpha)-m_0(\alpha)^2\bigr)\,\mathrm{d}t
+            < 0.
+    \end{align}
 \end{lem}
 
 \begin{proof}\prooflabel{proof:ground-susceptibility-decay}{Lemma~\ref*{lem:ground-susceptibility-decay}}
 \subproof{sign of the reduced-resolvent matrix element.}
 
-    Let $\alpha>0$. By Proposition~\ref{item:ground-linear-operator} and~\ref{item:ground-linear-positivity}, the ground eigenvalue of $\widetilde{h}(\alpha)$ is simple and isolated. Let $\Delta(\alpha)>0$ denote its spectral gap. Let $t\geq0$, recalling \eqref{eq:resolvent} and \eqref{eq:ground-correlation},
+    By Proposition~\ref{item:ground-linear-operator} and~\ref{item:ground-linear-positivity}, the ground eigenvalue of $\widetilde{h}(\alpha)$ is simple and isolated. Let $\Delta(\alpha)>0$ denote its spectral gap. Let $t\geq0$, recalling \eqref{eq:resolvent} and \eqref{eq:ground-correlation},
     \begin{align*}
         \abs{C_t(\alpha)-m_0(\alpha)^2}
         =\abs{\scp{a^*\widetilde{\varphi}_0(\alpha)}{e^{-t(\widetilde{h}(\alpha)-\widetilde{E}_0(\alpha))}Q(\alpha) a\widetilde{\varphi}_0(\alpha)}}
@@ -632,54 +638,72 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
         =\int\limits_0^\infty\bigl(C_t(\alpha)-m_0(\alpha)^2\bigr)\,\mathrm{d}t<0.
     \end{align}
 
-\subproof{longitudinal and transverse responses.}
+\subproof{computing $\chi_0'(\alpha)$ with a gauge rotation.}
 
-    Let $\alpha > 0$, differentiating the eigenvalue equation gives
+    By Proposition~\ref{item:ground-linear-regularity}, we can differentiate the eigenvalue equation $\prth{\widetilde h(\alpha)-\widetilde E_0(\alpha)}\widetilde{\varphi}_0(\alpha) = 0$ to obtain
     \begin{align*}
         \prth{\widetilde h(\alpha)-\widetilde E_0(\alpha)}\widetilde{\varphi}_0'(\alpha)
             = \prth{\widetilde E_0'(\alpha)-2J\alpha+J\Phi}\widetilde{\varphi}_0(\alpha).
     \end{align*}
-    So $\widetilde{\varphi}_0'(\alpha) = J R(\alpha) \Phi \widetilde{\varphi}_0(\alpha)$ since $\widetilde{\varphi}_0'(\alpha)\perp\widetilde{\varphi}_0(\alpha)$ by differentiating the norm.
+    Since $\widetilde{\varphi}_0$ is real, $\widetilde{\varphi}_0'(\alpha)\perp\widetilde{\varphi}_0(\alpha)$ by differentiating the norm. Applying $R(\alpha)$ gives
     \begin{align*}
-        m_0'(\alpha) = 2\Re\braket{\widetilde{\varphi}_0(\alpha), a R(\alpha) \Phi \widetilde{\varphi}_0(\alpha)}
+        \widetilde{\varphi}_0'(\alpha) = J R(\alpha) \Phi \widetilde{\varphi}_0(\alpha).
     \end{align*}
-    In view of applying \eqref{eq:ground-resolvent-negative} we cancel the $a^*$ with a $\pi/2$ gauge rotation.
-    \begin{align*}
-        \frac{d}{d\alpha} \braket{\widetilde{\varphi}_0(\alpha), e^{\frac{i\pi}{2} \mcN}a\widetilde{\varphi}_0(\alpha)e^{-i\frac{\pi}{2} \mcN}}
-            = 
-    \end{align*}
-
-\unchecked{
-    Put $W\coloneq i(a^*-a)$. For a source $z\coloneq x+iy=\alpha e^{i\theta}$ with $\alpha>0$, the Hamiltonian
-    \begin{align*}
-        e^{i\theta\mcN}\widetilde h(\alpha)e^{-i\theta\mcN}
-            = V(\mcN)-J\alpha(e^{-i\theta}a + e^{i\theta}a)+J\alpha^2
-            = V(\mcN)-J(x\Phi+yW)+J\alpha^2
-    \end{align*}
-    has ground vector $e^{i\theta\mcN}\widetilde{\varphi}_0(\alpha)$. Thus for any normalized ground vector $\psi(z)$, gauge covariance \eqref{eq:model-gauge-action} gives
-    \begin{align*}
-        M(z)\coloneq\scp{\psi(z)}{a\psi(z)}=e^{i\theta}m_0(\alpha)=z\chi_0(\alpha).
-    \end{align*}
-    In particular, $M(x)=m_0(x)$ for $x>0$ and $\Im M(x+iy)=y\chi_0(\sqrt{x^2+y^2})$.
-
-    Since $W$ is a gauge rotation of $\Phi$, \eqref{eq:ground-relative-field} applies in both source directions. As in \proofref{proof:ground-linear}, choose the normalized ground vector real analytic in the graph norm along each coordinate, with $\scp{\widetilde{\varphi}_0(\alpha)}{\psi}>0$. At $(\alpha,\ 0)$ both derivatives are then orthogonal to $\widetilde{\varphi}_0(\alpha)$. Differentiating the eigenvalue equation and applying $R(\alpha)$ from \eqref{eq:resolvent} gives
-    \begin{align*}
-        \partial_x\psi=JR(\alpha)\Phi\widetilde{\varphi}_0(\alpha),\qquad
-        \partial_y\psi=JR(\alpha) W\widetilde{\varphi}_0(\alpha).
-    \end{align*}
-    Since $2\Re M=\scp{\psi}{\Phi\psi}$ and $2\Im M=\scp{\psi}{W\psi}$, differentiation yields
-    \begin{align}
-        &m_0'(\alpha)=\left.\partial_x\Re M(x)\right|_{x=\alpha}
-          =J\scp{\Phi\widetilde{\varphi}_0(\alpha)}{R(\alpha)\Phi\widetilde{\varphi}_0(\alpha)},\label{eq:ground-radial-response}\\
-        &\chi_0(\alpha)=\left.\partial_y\Im M(\alpha+iy)\right|_{y=0}
-          =J\scp{W\widetilde{\varphi}_0(\alpha)}{R(\alpha) W\widetilde{\varphi}_0(\alpha)}.\label{eq:ground-phase-response}
+    Differentiating $m_0(\alpha) = \frac{1}{2}\braket{\widetilde{\varphi}_0(\alpha), \Phi \widetilde{\varphi}_0(\alpha)}$ yields
+    \begin{align}\label{eq:ground-radial-response}
+        m_0'(\alpha) 
+            = J\braket{\widetilde{\varphi}_0(\alpha), \Phi R(\alpha) \Phi \widetilde{\varphi}_0(\alpha)}.
     \end{align}
-    Subtracting \eqref{eq:ground-phase-response} from \eqref{eq:ground-radial-response} and expanding $\Phi$ and $W$, the diagonal terms cancel and the two cross terms are conjugate by self-adjointness of $R(\alpha)$. Hence \eqref{eq:ground-resolvent-negative} gives
-    \begin{align}\label{eq:ground-ratio-decrease}
-        \chi_0'(\alpha)=\frac{m_0'(\alpha)-\chi_0(\alpha)}{\alpha}
-        =\frac{4J}{\alpha}\Re\scp{a^*\widetilde{\varphi}_0(\alpha)}{R(\alpha) a\widetilde{\varphi}_0(\alpha)}<0.
+    To apply \eqref{eq:ground-resolvent-negative}, our goal is to cancel the cross terms $aRa^*,\ a^*Ra$ with a gauge rotation. Let $\theta\in\mbR$,
+    \begin{align*}
+        e^{i\theta\mcN}\widetilde{h}(\alpha) \widetilde{\varphi}_0(\alpha)
+            =\Bigl[V(\mcN)-J\alpha\bigl(e^{-i\theta}a+e^{i\theta}a^*\bigr)+J\alpha^2\Bigr] e^{i\theta\mcN}\widetilde{\varphi}_0(\alpha)
+            =\widetilde E_0(\alpha)e^{i\theta\mcN}\widetilde{\varphi}_0(\alpha).
+    \end{align*}
+    So
+    \begin{align*}
+       \prth{\widetilde h(\alpha)-\widetilde E_0(\alpha)}  e^{i\theta\mathcal N}\widetilde{\varphi}_0(\alpha) 
+            = J\alpha \prth{(e^{-i\theta}-1)a+(e^{i\theta}-1)a^*}e^{i\theta\mcN}\widetilde{\varphi}_0(\alpha).
+    \end{align*}
+    Applying $R(\alpha)$, then differentiating with respect to $\theta$, we obtain
+    \begin{align*}
+        i Q(\alpha)\mcN  e^{i\theta\mathcal N} \widetilde{\varphi}_0(\alpha) 
+            = iJ\alpha R(\alpha)\prth{-a + a^* + \big((e^{-i\theta}-1)a+(e^{i\theta}-1)a^*\big)\mcN} e^{i\theta\mathcal N} \widetilde{\varphi}_0(\alpha).
+    \end{align*}
+    Evaluating at $\theta=0$ gives
+    \begin{align}\label{eq:ground-angular-projection}
+        Q(\alpha)\mcN  \widetilde{\varphi}_0(\alpha) 
+            = J\alpha R(\alpha)\prth{a^*-a} \widetilde{\varphi}_0(\alpha).
     \end{align}
-}
+    To relate this identity to $m_0(\alpha)$, we notice that $(a^* - a)\widetilde{\varphi}_0(\alpha) \in Q(\alpha) \ell^2$ since
+    \begin{align*}
+        \braket{\widetilde{\varphi}_0(\alpha), (a^* - a)\widetilde{\varphi}_0(\alpha)} = m_0(\alpha) - m_0(\alpha) = 0,
+    \end{align*}
+    so with \eqref{eq:ground-angular-projection},
+    \begin{align}\label{eq:m0-intermediate}
+        \braket{\widetilde{\varphi}_0(\alpha), (a - a^*)\mcN  \widetilde{\varphi}_0(\alpha) }
+            = J\alpha \braket{\widetilde{\varphi}_0(\alpha), (a - a^*) R(\alpha)\prth{a^*-a} \widetilde{\varphi}_0(\alpha)}.
+    \end{align}
+    $\braket{\widetilde{\varphi}_0,\mathcal N a\widetilde{\varphi}_0} = \braket{\widetilde{\varphi}_0,a^*\mathcal N\widetilde{\varphi}_0}$ is real since $\widetilde{\varphi}_0(\alpha)\geq0$ so
+    \begin{align*}
+        \braket{\widetilde{\varphi}_0(\alpha), (a - a^*)\mcN  \widetilde{\varphi}_0(\alpha) } 
+            = \braket{\widetilde{\varphi}_0(\alpha), \sbra{a, \mcN}\widetilde{\varphi}_0(\alpha)}        
+            = m_0(\alpha).
+    \end{align*}
+    Therefore \eqref{eq:m0-intermediate} gives
+    \begin{align*}
+        \chi_0(\alpha) = J\braket{\widetilde{\varphi}_0(\alpha), (a - a^*) R(\alpha)\prth{a^*-a} \widetilde{\varphi}_0(\alpha)}.
+    \end{align*}
+    Subtracting this from \eqref{eq:ground-radial-response}, we see that cross terms cancel and diagonal terms are conjugates, giving
+    \begin{align*}
+        \chi_0'(\alpha)
+            &=\frac{m_0'(\alpha)-\chi_0(\alpha)}{\alpha}
+            =\frac{2J}{\alpha}\big(\scp{\widetilde{\varphi}_0(\alpha)}{aR(\alpha)a\widetilde{\varphi}_0(\alpha)}
+                +\scp{\widetilde{\varphi}_0(\alpha)}{a^*R(\alpha)a^*\widetilde{\varphi}_0(\alpha)}\big) \\
+            &=\frac{4J}{\alpha}\scp{\widetilde{\varphi}_0(\alpha)}{aR(\alpha)a\widetilde{\varphi}_0(\alpha)}.
+    \end{align*}
+    Combined with \eqref{eq:ground-resolvent-negative} this concludes the proof of \eqref{eq:ground-ratio-decrease}.
+
 \end{proof}
 
 \subsection{The nonlinear minimizer}\label{sec:ground-nonlinear-minimizer}
