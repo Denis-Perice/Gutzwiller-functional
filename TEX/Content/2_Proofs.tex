@@ -4,7 +4,7 @@
 
     In this section, Proposition~\ref{prop:ground-linear} establishes the spectral properties of $\widetilde{h}(\alpha)$ using Kato's theory~\cite{KatoPerturbation}. Lemma~\ref{lem:ground-reduction} reduces the minimization of $E_0$ to that of $\widetilde{E}_0$ and identifies the corresponding minimizers.
 
-\begin{proposition}[The linear ground state]\label{prop:ground-linear}
+\begin{proposition}[Linear ground state]\label{prop:ground-linear}
     Let $\alpha\geq0$.
 \thmit{
     \item\label{item:ground-linear-operator} $\widetilde{h}(\alpha)$ is self-adjoint on $\mcD(\mcN^2)$ and has compact resolvent, with quadratic form domain $\mcD(\mcN)$. In the sense of quadratic forms,
@@ -130,7 +130,7 @@
     The last equality uses that $\widetilde{\varphi}_0(\alpha)$ has real coefficients; their strict positivity also gives $m_0(\alpha)>0$.
 \end{proof}
 
-    \begin{lem}[Reduction to the scalar energy]\label{lem:ground-reduction}
+    \begin{lem}[Scalar reduction]\label{lem:ground-reduction}
         With the notation from Section~\ref{ssec:model},
         \begin{align}\label{eq:scalar-reduction}
             \inf_{\varphi\in\mcD}E_0(\varphi)
@@ -464,7 +464,7 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
 \subsection{Strict monotonicity of the susceptibility}\label{sec:ground-correlation}
 
     Ginibre's framework \cite{Ginibre1970} relates correlation inequalities to positivity on a doubled space. In Miyao's quantum formulation, the one-site case gives the non-strict form of the bound below \cite[Theorem~6.3 and Remark~6.4]{MiyaoGriffiths} in the $0$-temperature limit. We prove strictness for $J>0$ and $\alpha>0$ and use it in Lemma~\ref{lem:ground-susceptibility-decay} to show that the susceptibility is strictly decreasing.
-    \begin{proposition}[A strict ground-state correlation inequality]\label{prop:ground-correlation}
+    \begin{proposition}[Strict correlation inequality]\label{prop:ground-correlation}
         Let $\alpha>0,\ t\geq0$,
         \begin{align}\label{eq:ground-correlation}
             C_t(\alpha)\coloneq
@@ -748,9 +748,7 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
     \end{align*}
     By the response formulas in \proofref{proof:ground-susceptibility-decay}, the longitudinal susceptibility \eqref{eq:ground-radial-response} is the crossing slope $m_0'(\alpha_0)<1$, and the transverse susceptibility \eqref{eq:ground-phase-response} is $\chi_0(\alpha_0)=1$.
 
-\subproof{Proof of \eqref{eq:occupation-decay}.
-}
-    The phase criterion was established in Section~\ref{sec:ground-nonlinear-minimizer}.
+\subproof{proof of \eqref{eq:occupation-decay}.}\prooflabel{proof:ground-occupation}{the occupation bound~(\ref*{eq:occupation-decay})}
     For the normalized nonnegative minimizer $\varphi_0$, set
     \begin{align*}
         T_m\coloneq\braket{\varphi_0,\mathds{1}_{\mcN\geq m}\varphi_0},
