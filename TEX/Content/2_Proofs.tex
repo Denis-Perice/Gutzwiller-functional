@@ -507,32 +507,25 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
     \end{align*}
     The inverse transformation is
     \begin{align*}
-        &a_1=\frac{b+ic}{\sqrt2},\qquad a_2=\frac{b-ic}{\sqrt2},\\
-        &\mcN_1=\frac12\bigl(\mcN_{tot}+i(b^*c-c^*b)\bigr),\qquad
-        \mcN_2=\frac12\bigl(\mcN_{tot}-i(b^*c-c^*b)\bigr).
+        &a_1=\frac{b+ic}{\sqrt2},\qquad a_2=\frac{b-ic}{\sqrt2},\notag\\
+        &\mcN_1
+            =\frac12(b^*-ic^*)(b+ic)
+            =\frac12\bigl(\mcN_{tot}+i(b^*c-c^*b)\bigr),\\
+        &\mcN_2
+            =\frac12(b^*+ic^*)(b-ic)
+            =\frac12\bigl(\mcN_{tot}-i(b^*c-c^*b)\bigr).
     \end{align*}
-\unchecked{
-    The following computations hold first on finite linear combinations of two-mode number vectors. Since $[b,b^*]=[c,c^*]=1$ and operators belonging to different modes commute,
-    \begin{align*}
-        &(b^*c)(c^*b)=\mcN_b(\mcN_c+1),\\
-        &(c^*b)(b^*c)=\mcN_c(\mcN_b+1).
-    \end{align*}
-    Expanding the square therefore yields
-    \begin{align*}
-        (b^*c-c^*b)^2
-        &=(b^*)^2c^2+(c^*)^2b^2
-          -\mcN_b(\mcN_c+1)-\mcN_c(\mcN_b+1)\\
-        &=(b^*)^2c^2+(c^*)^2b^2-2\mcN_b\mcN_c-\mcN_b-\mcN_c.
-    \end{align*}
-    Adding the squares of $\mcN_1$ and $\mcN_2$ cancels the mixed terms involving $\mcN_{tot}$, so
+    Thus
     \begin{align*}
         \mcN_1^2+\mcN_2^2
-        &=\frac12\bigl(\mcN_{tot}^2-(b^*c-c^*b)^2\bigr)\\
-        &=\frac12\bigl(\mcN_b^2+\mcN_c^2+4\mcN_b\mcN_c+\mcN_b+\mcN_c\\
-        &\hspace{3em}-(b^*)^2c^2-(c^*)^2b^2\bigr).
+            &=\frac12\bigl(\mcN_{tot}^2-(b^*c-c^*b)^2\bigr) \\
+            &= \frac12\bigl(\mcN_{tot}^2-\prth{(b^*)^2c^2+(c^*)^2b^2
+          -\mcN_b(\mcN_c+1)-\mcN_c(\mcN_b+1)}^2\bigr)\\
+            &=\frac12\bigl(\mcN_b^2+\mcN_c^2+4\mcN_b\mcN_c+\mcN_b+\mcN_c-(b^*)^2c^2-(c^*)^2b^2\bigr).
     \end{align*}
-    Finally, $\mcN_1+\mcN_2=\mcN_{tot}$ and
-    $a_1+a_1^*+a_2+a_2^*=\sqrt2(b+b^*)$. Substituting these identities into
+
+\unchecked{
+    Finally $a_1+a_1^*+a_2+a_2^*=\sqrt2(b+b^*)$. Substituting these identities into
     $\mathbb H=V(\mcN_1)+V(\mcN_2)-J\alpha(a_1+a_1^*+a_2+a_2^*)+2J\alpha^2$ gives
     \begin{align}\label{eq:ground-rotated-hamiltonian-zero}
         \mathbb H={}&
