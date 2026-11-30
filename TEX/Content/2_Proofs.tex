@@ -720,7 +720,7 @@ Recalling \eqref{eq:resolvent}, the lemma below links the derivative of the susc
 
 \begin{proof}[Proof of Theorem~\ref{thm:ground-uniqueness}, items~\ref{item:ground-uniqueness}--\ref{item:ground-iterations}]\prooflabel{proof:ground-main}{Theorem~\ref*{item:ground-uniqueness}--\ref*{item:ground-iterations}}
 \leavevmode\par
-\subproof{proof of Theorem~\ref{item:ground-uniqueness}.}
+\subproof{proof of Theorem~\ref{item:ground-uniqueness}.} \label{step:minimizer}
 
 \ssubproof{scalar minimizer.}\label{sstep:scaler-min}
     On $(0,\infty)$, $m_0$ is positive by \eqref{eq:ground-hellmann-feynman} and has nonnegative derivative by \eqref{eq:ground-radial-response}, since $R(\alpha)\geq0$. Lemma~\ref{lem:ground-susceptibility-decay} gives $\chi_0'(\alpha)<0$. By coercivity \eqref{eq:ground-coercivity} and the mean value theorem, $\widetilde{E}_0^{\,\prime}(b)>0$ for some $b>0$, so \eqref{eq:ground-hellmann-feynman} gives $m_0(b)<b$. Thus, we may apply Lemma~\ref{lem:positive-fixed-point} to $m_0$. 
@@ -747,36 +747,34 @@ Recalling \eqref{eq:resolvent}, the lemma below links the derivative of the susc
         \varphi_0 \coloneq \ket{n_0}.\label{eq:p=0}
     \end{align}
 
-\subproof{proof of Theorem~\ref{item:ground-self-consistency}.}
+\subproof{proof of Theorem~\ref{item:ground-self-consistency}.} \label{step:identification}
     By \eqref{eq:ground-hellmann-feynman} and Lemma~\ref{lem:ground-susceptibility-decay}, for $\rho>0$,
     \begin{align*}
         \frac{d}{d\rho}\widetilde{E}_0(\sqrt{\rho})=J\bigl(1-\chi_0(\sqrt{\rho})\bigr),\qquad
         \frac{d^2}{ds^2}\widetilde{E}_0(\sqrt{\rho})=-\frac{J}{2\sqrt{\rho}}\,\chi_0'(\sqrt{\rho})>0.
     \end{align*}
-    Strict convexity is extended on $[0,\infty)$ with the continuity at $\rho=0$ from Proposition~\ref{item:ground-linear-regularity}. From \eqref{eq:p>0} and \eqref{eq:p=0},
+    Strict convexity is extended on $[0,\infty)$ with the continuity at $\rho=0$ from Proposition~\ref{item:ground-linear-regularity}. From Step~\ref{step:minimizer}, \eqref{eq:p>0} and \eqref{eq:p=0},
     \begin{align*}
-        \alpha_0 = \syst{&\braket{\widetilde{\varphi}_0(p), a \widetilde{\varphi}_0(p)} = m(p) = p &\text{if } p>0\\ &\braket{n_0 \mid a \mid n_0} = 0  &\text{if } p=0}
+        \alpha_0 = \syst{\braket{\widetilde{\varphi}_0(p), a \widetilde{\varphi}_0(p)} = m(p) = p, &\text{if } p>0,\\ \braket{n_0 \mid a \mid n_0} = 0,  &\text{if } p=0,}
+    \end{align*}
+    is the unique minimizer of $\widetilde{E}_0$. By Lemma~\ref{lem:ground-reduction}, $E_0(\varphi_0)= \widetilde{E}_0(\alpha_0)$. If $p>0$, then with \eqref{eq:p>0},
+    \begin{align*}
+        \varphi_0 = \widetilde{\varphi}_0(\alpha_0),\qquad m_0(\alpha_0) = \alpha_0.
+    \end{align*} 
+    Otherwise $p=0$ and $\alpha_0 = 0$, then $\mu-J\notin\mbN$ and
+    \begin{align*}
+        \varphi_0 = \ket{n_0} = \widetilde{\varphi}_0(0),\qquad
+        m_0(0) = 0.
     \end{align*}
 
-\unchecked{
-    The minimizer identified above satisfies $\varphi_0=\widetilde{\varphi}_0(\alpha_0)$. Lemma~\ref{lem:ground-reduction} gives $E_0(\varphi_0)=\widetilde{E}_0(\alpha_0)$, and
-    \begin{align*}
-        m_0(\alpha_0) = \braket{\widetilde{\varphi}_0(\alpha_0), a \widetilde{\varphi}_0(\alpha_0)} = \braket{\varphi_0, a\varphi_0} =\alpha_0.
-    \end{align*}
-}
 \subproof{proof of Theorem~\ref{item:ground-phase-transition} except \eqref{eq:occupation-decay}.}
-\unchecked{
-    For $\mu>0$, \eqref{eq:ground-minimizer-criterion} and Lemma~\ref{lem:ground-zero-response} give $\alpha_0>0$ exactly when $J>J_c(\mu)$. If $\mu$ is a positive integer, then $J_c(\mu)=0$ by \eqref{eq:lobes}, so $J>0$ puts this endpoint in the superfluid phase.
-    For $\mu\leq0$, \eqref{eq:ground-zero-response} gives $\chi_0(0)=J/(J-\mu)\leq1$ and $n_0=0$, so the minimizer is the vacuum.
-    The ground states in the Mott and superfluid cases were identified in the proof of Theorem~\ref{item:ground-uniqueness}. For the occupation bound, see \proofref{proof:ground-occupation}.
+    For $\mu>0$, \eqref{eq:ground-minimizer-criterion}, Lemma~\ref{lem:ground-zero-response} and Step~\ref{step:identification} give $\alpha_0>0$ exactly when $J>J_c(\mu)$ with $\varphi_0 > 0$ if $J>J_c(\mu)$ and $\mu-J \notin \mbN,\ \varphi_0 = \ket{n_0}$ if $J\le J_c(\mu)$ .
 
-    At the superfluid fixed point, \eqref{eq:ground-ratio-decrease} and \eqref{eq:ground-hellmann-feynman} give
+    For $\mu\leq0,\ n_0 = 0$ and \eqref{eq:ground-zero-response} gives
     \begin{align*}
-        &m_0'(\alpha_0)-1=\alpha_0\chi_0'(\alpha_0)<0,\\
-        &\widetilde{E}_0^{\,\prime\prime}(\alpha_0)=2J\bigl(1-m_0'(\alpha_0)\bigr)>0.
+        \chi_0(0)=\frac{J}{J-\mu}\leq1.
     \end{align*}
-    By the response formulas in \proofref{proof:ground-susceptibility-decay}, $m_0'(\alpha_0)<1$, and $\chi_0(\alpha_0)=1$.
-}
+    So \eqref{eq:ground-minimizer-criterion}, and Step~\ref{step:identification} give $\varphi_0 = \ket{0}$.
 
 \subproof{proof of \eqref{eq:occupation-decay}.}\prooflabel{proof:ground-occupation}{the occupation bound~(\ref*{eq:occupation-decay})}
 \unchecked{
@@ -835,6 +833,6 @@ Recalling \eqref{eq:resolvent}, the lemma below links the derivative of the susc
 
 \subproof{proof of Theorem~\ref{item:ground-iterations}.}
 
-    In the proof of Theorem~\ref{item:ground-uniqueness} we verified the hypotheses of Lemma~\ref{lem:positive-fixed-point} for $m_0$ and identified $p$ with $\alpha_0$. Hence the successive iterations of $m_0$ from every $x_0>0$ converge monotonically to $\alpha_0$.
+    In Step~\ref{step:minimizer}, we verified the hypotheses of Lemma~\ref{lem:positive-fixed-point} for $m_0$ and identified $p$ with $\alpha_0$ in Step~\Ref{step:identification}.
 
 \end{proof}
