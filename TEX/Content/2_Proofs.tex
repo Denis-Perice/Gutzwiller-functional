@@ -577,35 +577,40 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
           \qquad i,j\in\{1,2\},\ i\neq j.
     \end{align*}
     Thus by \eqref{eq:def-c},
-    \begin{align*}
+    \begin{align}
         0 \le \scp{c^*\Psi}{e^{-t\mathbb K}c\Psi}
             =-\frac12\scp{(a_1^*-a_2^*)\Psi}{e^{-t\mathbb K}(a_1-a_2)\Psi}
-            =m_0^2-C_t(\alpha).
-    \end{align*}
+            =m_0^2-C_t(\alpha). \label{eq:positivity-psi}
+    \end{align}
 
 \subproof{strictness.}
-\unchecked{
-    To obtain strictness, test $\mathbb K\Psi=0$ against a number vector whose coefficient in $\Psi$ vanishes. The resulting finite sum contains only nonpositive off-diagonal terms. Hence every coefficient joined to it by a strictly negative matrix element must vanish. The source and pair-transfer terms in \eqref{eq:ground-rotated-hamiltonian-zero} give the path
+    For $u\in\ell^2\otimes\ell^2$ and $n,m\in\mbN$, denote its coefficients in the basis \eqref{eq:two-mode-occupation} by
     \begin{align*}
-        (0,\ 0)\longleftrightarrow(1,\ 0)
-        \longleftrightarrow(2,\ 0)\longleftrightarrow(0,\ 2).
+        (u)_{n,m}\coloneq\braket{n,m|u}.
     \end{align*}
-    As $\Psi_{0,0}=\abs{\braket{0|\varphi}}^2>0$ and $J,\alpha>0$, this implies $\Psi_{0,2}>0$. The two nonnegative vectors $c^*\Psi$ and $c\Psi$ therefore have a common strictly positive coefficient at $e\coloneq\ket{0,1}$:
-    \begin{align*}
-        (c^*\Psi)_{0,1}=\Psi_{0,0},
-        \qquad
-        (c\Psi)_{0,1}=\sqrt2\,\Psi_{0,2}.
-    \end{align*}
-    Positivity preservation now yields
+    Write $d_{n,m}\coloneq\braket{n,m|\mathbb K|n,m}$. By \eqref{eq:ground-rotated-hamiltonian-zero},
+    \begin{align}
+        &0=(\mathbb K\Psi)_{1,0}
+        =d_{1,0}\Psi_{1,0}-\sqrt{2}\,J\alpha\Psi_{0,0}-2J\alpha\Psi_{2,0},\label{eq:ground-component-1-0}\\
+        &0=(\mathbb K\Psi)_{2,0}
+        =d_{2,0}\Psi_{2,0}-2J\alpha\Psi_{1,0}-\sqrt{6}\,J\alpha\Psi_{3,0}
+          -\frac12\Psi_{0,2},\label{eq:ground-component-2-0}\\
+        &0=(\mathbb K\Psi)_{0,2}
+        =d_{0,2}\Psi_{0,2}-\sqrt{2}\,J\alpha\Psi_{1,2}-\frac12\Psi_{2,0}.\label{eq:ground-component-0-2}
+    \end{align}
+    $\Psi\geq0,\ J\alpha>0, \Psi_{0,0}=\braket{0|\widetilde{\varphi}_0(\alpha)}^2>0$ so \eqref{eq:ground-component-1-0} gives $\Psi_{1,0}>0$. Then \eqref{eq:ground-component-2-0} gives $\Psi_{2,0}>0$, and \eqref{eq:ground-component-0-2} gives $\Psi_{0,2}>0$.
+
+    Using $(c^*\Psi)_{0,1}=\Psi_{0,0},\ (c\Psi)_{0,1}=\sqrt2\,\Psi_{0,2}$, positivity preservation now yields
     \begin{align*}
         \scp{c^*\Psi}{e^{-t\mathbb K}c\Psi}
         &\geq\sqrt2\,\Psi_{0,0}\Psi_{0,2}\,
-          \scp{e}{e^{-t\mathbb K}e}>0.
+          \braket{0,1|e^{-t\mathbb K}|0,1}>0.
     \end{align*}
     The last inequality follows from
-    $\scp{e}{e^{-t\mathbb K}e}=\norm{e^{-t\mathbb K/2}e}_{\ell^2\otimes\ell^2}^2>0$
-    for finite $t$, by the spectral theorem. This proves \eqref{eq:ground-centered-correlation}.
-}
+    \begin{align*}
+        \braket{0,1|e^{-t\mathbb K}|0,1}=\norm{e^{-t\mathbb K/2}\ket{0,1}}_{\ell^2\otimes\ell^2}^2>0
+    \end{align*}
+    by the spectral theorem. With \eqref{eq:positivity-psi}, this proves \eqref{eq:ground-centered-correlation}.
 \end{proof}
 Recalling \eqref{eq:resolvent}, the lemma below links the derivative of the susceptibility to the correlation estimated in \eqref{eq:ground-correlation}.
 \begin{lem}[Strict decay of the susceptibility]\label{lem:ground-susceptibility-decay}
