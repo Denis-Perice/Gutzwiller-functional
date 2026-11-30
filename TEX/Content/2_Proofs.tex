@@ -746,6 +746,7 @@ Recalling \eqref{eq:resolvent}, the lemma below links the derivative of the susc
     \begin{align}
         \varphi_0 \coloneq \ket{n_0}.\label{eq:p=0}
     \end{align}
+    \agents{1. The converse and uniqueness among nonnegative minimizers follow in both cases. Proposed edit: Every state in \eqref{eq:ground-minimizer-orbit} minimizes $E_0$ by \eqref{eq:model-gauge-action} and global phase invariance. If $\varphi\geq0$, then $\alpha_\varphi\geq0$, so we may take $\theta=0$ above. Thus $\varphi=e^{i\gamma}\varphi_0$, and nonnegativity forces $e^{i\gamma}=1$.}
 
 \subproof{proof of Theorem~\ref{item:ground-self-consistency}.} \label{step:identification}
     By \eqref{eq:ground-hellmann-feynman} and Lemma~\ref{lem:ground-susceptibility-decay}, for $\rho>0$,
@@ -753,6 +754,7 @@ Recalling \eqref{eq:resolvent}, the lemma below links the derivative of the susc
         \frac{d}{d\rho}\widetilde{E}_0(\sqrt{\rho})=J\bigl(1-\chi_0(\sqrt{\rho})\bigr),\qquad
         \frac{d^2}{ds^2}\widetilde{E}_0(\sqrt{\rho})=-\frac{J}{2\sqrt{\rho}}\,\chi_0'(\sqrt{\rho})>0.
     \end{align*}
+    \agents{2. In the second derivative, replace $\mathrm d^2/\mathrm ds^2$ by $\mathrm d^2/\mathrm d\rho^2$.}
     Strict convexity is extended on $[0,\infty)$ with the continuity at $\rho=0$ from Proposition~\ref{item:ground-linear-regularity}. From Step~\ref{step:minimizer}, \eqref{eq:p>0} and \eqref{eq:p=0},
     \begin{align*}
         \alpha_0 = \syst{\braket{\widetilde{\varphi}_0(p), a \widetilde{\varphi}_0(p)} = m(p) = p, &\text{if } p>0,\\ \braket{n_0 \mid a \mid n_0} = 0,  &\text{if } p=0,}
@@ -766,6 +768,7 @@ Recalling \eqref{eq:resolvent}, the lemma below links the derivative of the susc
         \varphi_0 = \ket{n_0} = \widetilde{\varphi}_0(0),\qquad
         m_0(0) = 0.
     \end{align*}
+    \agents{3. The reduction lemma already identifies the order parameter in both cases. Proposed edit after the convexity argument: By \eqref{eq:p>0} and \eqref{eq:p=0}, $\varphi_0=\widetilde{\varphi}_0(p)$, with $\mu-J\notin\mbN$ when $p=0$. Since $p$ minimizes $\widetilde E_0$, Lemma~\ref{lem:ground-reduction} gives $\alpha_0=p$ and $E_0(\varphi_0)=\widetilde E_0(p)$. The definition \eqref{eq:chi0} now gives $m_0(p)=\alpha_0$. This also removes the undefined $m(p)$.}
 
 \subproof{proof of Theorem~\ref{item:ground-phase-transition} except \eqref{eq:occupation-decay}.}
     For $\mu>0$, \eqref{eq:ground-minimizer-criterion}, Lemma~\ref{lem:ground-zero-response} and Step~\ref{step:identification} give $\alpha_0>0$ exactly when $J>J_c(\mu)$ with $\varphi_0 > 0$ if $J>J_c(\mu)$ and $\mu-J \notin \mbN,\ \varphi_0 = \ket{n_0}$ if $J\le J_c(\mu)$ .
@@ -833,6 +836,6 @@ Recalling \eqref{eq:resolvent}, the lemma below links the derivative of the susc
 
 \subproof{proof of Theorem~\ref{item:ground-iterations}.}
 
-    In Step~\ref{step:minimizer}, we verified the hypotheses of Lemma~\ref{lem:positive-fixed-point} for $m_0$ and identified $p$ with $\alpha_0$ in Step~\Ref{step:identification}.
+    The conclusion follows from Lemma~\ref{lem:positive-fixed-point} for $m_0$, for which we verified the hypotheses in Step~\ref{step:minimizer}, and identified $p$ with $\alpha_0$ in Step~\Ref{step:identification}.
 
 \end{proof}

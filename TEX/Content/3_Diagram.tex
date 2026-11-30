@@ -194,7 +194,12 @@
 
 \subproof{asymptotic at the fixed point.}
 
-    On the superfluid side, $\alpha_0>0$ and $m_0(\alpha_0)=\alpha_0$ by Theorem~\ref{item:ground-phase-transition} and~\ref{item:ground-self-consistency}. Equation~\eqref{eq:model-joint-boundary-limit} gives $\alpha_0\to0$. Thus local uniformity in \eqref{eq:ground-fourth-expansion} and continuity of its coefficient give, at $\alpha=\alpha_0$, a strictly positive limit for $r/\alpha_0^2$, or equivalently
+    On the superfluid side, $\alpha_0>0$ and $m_0(\alpha_0)=\alpha_0$ by Theorem~\ref{item:ground-phase-transition} and~\ref{item:ground-self-consistency}. Equation~\eqref{eq:model-joint-boundary-limit} gives $\alpha_0\to0$. Since $r=m_0'(0)-1$, the fixed point identity gives
+    \begin{align*}
+        \frac{r}{\alpha_0^2}
+        =\frac{m_0'(0)\alpha_0-m_0(\alpha_0)}{\alpha_0^3}.
+    \end{align*}
+    By the locally uniform limit \eqref{eq:ground-fourth-expansion} and continuity of its positive coefficient,
     \begin{align}\label{eq:ground-critical-asymptotic}
         \alpha_0^2\asympsim{\substack{(J,\ \mu)\to(J_c,\ \mu_c)\\r>0}}
         \frac{12J_c\,r}{\left.\widetilde E_0^{(4)}(0)\right|_{(J,\ \mu)=(J_c,\ \mu_c)}}.
