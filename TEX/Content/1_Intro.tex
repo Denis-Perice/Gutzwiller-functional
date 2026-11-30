@@ -159,9 +159,9 @@
         \centering
         \begingroup
         \newcommand{\depNum}[1]{\hyperref[#1]{\ref*{#1}}}
-        \newcommand{\depTitle}[3]{\hyperref[#1]{\textbf{#2:} #3}}
+        \newcommand{\depTitle}[2]{\textbf{#1:} #2}
         \newcommand{\depStatement}[3]{%
-            \depTitle{#1}{#2~\ref*{#1}}{\nameref*{#1}}\\
+            \depTitle{#2~\ref{#1}}{\nameref*{#1}}\\
             \proofref{#3}}
         \begin{tikzpicture}[x=1bp,y=-1bp,text=myFont,
             font=\sffamily\fontsize{9}{11}\selectfont,
@@ -194,13 +194,13 @@
             \draw[arrow] (correlation.south) -- (decay.north);
 
             \node[result] (main) at (226,148)
-                {\depTitle{thm:ground-uniqueness}{Theorem~\ref*{thm:ground-uniqueness}(a)--(d)}{\nameref*{thm:ground-uniqueness}}\\
+                {\depTitle{Theorem~\ref{thm:ground-uniqueness}(a)--(d)}{\nameref*{thm:ground-uniqueness}}\\
                  \hyperref[proof:ground-main]{Proof of Theorem~\ref*{thm:ground-uniqueness}(a)--(d)}};
             \node[result] (limits) at (127,202)
-                {\depTitle{prop:superfluid-ground-limits}{Proposition~\ref*{prop:superfluid-ground-limits}}{\nameref*{prop:superfluid-ground-limits}}\\
+                {\depTitle{Proposition~\ref{prop:superfluid-ground-limits}}{\nameref*{prop:superfluid-ground-limits}}\\
                  \proofref{proof:superfluid-ground-limits}};
             \node[result] (exponent) at (336,202)
-                {\depTitle{item:ground-critical-exponent}{Theorem~\ref*{thm:ground-uniqueness}(e)}{Critical exponent}\\
+                {\depTitle{Theorem~\hyperref[item:ground-critical-exponent]{\ref*{thm:ground-uniqueness}}(e)}{Critical exponent}\\
                  \hyperref[proof:ground-critical-exponent]{Proof of Theorem~\ref*{thm:ground-uniqueness}(e)}};
 
             \node (main-inputs) at (226,116)

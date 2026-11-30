@@ -720,7 +720,7 @@ Recalling \eqref{eq:resolvent}, the lemma below links the derivative of the susc
 
 \begin{proof}[Proof of Theorem~\ref{thm:ground-uniqueness}, items~\ref{item:ground-uniqueness}--\ref{item:ground-iterations}]\prooflabel{proof:ground-main}{Theorem~\ref*{item:ground-uniqueness}--\ref*{item:ground-iterations}}
 \leavevmode\par
-\subproof{proof of Theorem~\ref{item:ground-uniqueness}.}\label{step:minimization}
+\subproof{proof of Theorem~\ref{item:ground-uniqueness}.}
 
 \ssubproof{scalar minimizer.}\label{sstep:scaler-min}
     On $(0,\infty)$, $m_0$ is positive by \eqref{eq:ground-hellmann-feynman} and has nonnegative derivative by \eqref{eq:ground-radial-response}, since $R(\alpha)\geq0$. Lemma~\ref{lem:ground-susceptibility-decay} gives $\chi_0'(\alpha)<0$. By coercivity \eqref{eq:ground-coercivity} and the mean value theorem, $\widetilde{E}_0^{\,\prime}(b)>0$ for some $b>0$, so \eqref{eq:ground-hellmann-feynman} gives $m_0(b)<b$. Thus, we may apply Lemma~\ref{lem:positive-fixed-point} to $m_0$. 
@@ -739,13 +739,13 @@ Recalling \eqref{eq:resolvent}, the lemma below links the derivative of the susc
     Let $\varphi\in\mcD$ minimize $E_0$. Choose $\theta\in\mbR$ so that $e^{-i\theta}\alpha_\varphi \ge 0$. Lemma~\ref{lem:ground-reduction} and the gauge invariance \eqref{eq:model-gauge-action} imply that $e^{-i\theta}\alpha_\varphi$ minimizes $\widetilde{E}_0$ and that $e^{-i\theta\mcN}\varphi$ is a ground state of $\widetilde{h}(e^{-i\theta}\alpha_\varphi)$. By Step~\ref{sstep:scaler-min}, $e^{-i\theta}\alpha_\varphi=p$.
 
     If $p>0$, by Proposition~\ref{item:ground-linear-positivity}, $e^{-i\theta\mcN}\varphi = e^{i\gamma}\widetilde{\varphi}_0(p)$ for some $\gamma\in\mbR$, proving \eqref{eq:ground-minimizer-orbit} by setting
-    \begin{align*}
-        \varphi_0 \coloneq \widetilde{\varphi}_0(p) > 0.
-    \end{align*}
+    \begin{align}
+        \varphi_0 \coloneq \widetilde{\varphi}_0(p) > 0. \label{eq:p>0}
+    \end{align}
     If $p=0$, then $\alpha_\varphi=0$ and $\varphi$ is a ground state of $\widetilde h(0)=V(\mcN)$. By \eqref{eq:ground-minimizer-criterion}, $\chi_0(0)\leq1$, so \eqref{eq:chi0-bis} excludes $\mu-J\in\mbN$. Thus $n_0$, defined in \eqref{eq:bosons-number}, is the unique minimizer of $V$ and $\varphi = e^{i\gamma}\ket{n_0}$ for some $\gamma\in\mbR$. Noticing that $e^{i\theta\mcN}$ acts as a global phase on $\ket{n_0}$, this proves \eqref{eq:ground-minimizer-orbit} by setting
-    \begin{align*}
-        \varphi_0 \coloneq \ket{n_0}.
-    \end{align*}
+    \begin{align}
+        \varphi_0 \coloneq \ket{n_0}.\label{eq:p=0}
+    \end{align}
 
 \subproof{proof of Theorem~\ref{item:ground-self-consistency}.}
     By \eqref{eq:ground-hellmann-feynman} and Lemma~\ref{lem:ground-susceptibility-decay}, for $\rho>0$,
@@ -753,7 +753,11 @@ Recalling \eqref{eq:resolvent}, the lemma below links the derivative of the susc
         \frac{d}{d\rho}\widetilde{E}_0(\sqrt{\rho})=J\bigl(1-\chi_0(\sqrt{\rho})\bigr),\qquad
         \frac{d^2}{ds^2}\widetilde{E}_0(\sqrt{\rho})=-\frac{J}{2\sqrt{\rho}}\,\chi_0'(\sqrt{\rho})>0.
     \end{align*}
-    Strict convexity is extended on $[0,\infty)$ with the continuity at $\rho=0$ from Proposition~\ref{item:ground-linear-regularity}. From Step~\ref{step:minimization},
+    Strict convexity is extended on $[0,\infty)$ with the continuity at $\rho=0$ from Proposition~\ref{item:ground-linear-regularity}. From \eqref{eq:p>0} and \eqref{eq:p=0},
+    \begin{align*}
+        \alpha_0 = \syst{&\braket{\widetilde{\varphi}_0(p), a \widetilde{\varphi}_0(p)} = m(p) = p &\text{if } p>0\\ &\braket{n_0 \mid a \mid n_0} = 0  &\text{if } p=0}
+    \end{align*}
+
 \unchecked{
     The minimizer identified above satisfies $\varphi_0=\widetilde{\varphi}_0(\alpha_0)$. Lemma~\ref{lem:ground-reduction} gives $E_0(\varphi_0)=\widetilde{E}_0(\alpha_0)$, and
     \begin{align*}
