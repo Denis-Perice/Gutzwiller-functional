@@ -500,13 +500,18 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
         \ket{n,\ell}
         \coloneq\frac{(b^*)^n(c^*)^\ell}{\sqrt{n!\,\ell!}}\ket{0}^{\otimes 2}.
     \end{align*}
-\unchecked{
-    Put $\mcN_b\coloneq b^*b$, $\mcN_c\coloneq c^*c$, and $S\coloneq \mcN_b+\mcN_c$. To compute the rotated Hamiltonian, set $\mcN_1\coloneq\mcN\otimes1$ and $\mcN_2\coloneq1\otimes\mcN$. The inverse transformation gives
+    Put
+    \begin{align*}
+        &\mcN_b\coloneq b^*b,\qquad \mcN_c\coloneq c^*c,\qquad \mcN_1\coloneq\mcN\otimes1,\qquad \mcN_2\coloneq1\otimes\mcN,\\
+        &\mcN_{tot}\coloneq \mcN_b+\mcN_c = \mcN_1 + \mcN_2.
+    \end{align*}
+    The inverse transformation is
     \begin{align*}
         &a_1=\frac{b+ic}{\sqrt2},\qquad a_2=\frac{b-ic}{\sqrt2},\\
-        &\mcN_1=\frac12\bigl(S+i(b^*c-c^*b)\bigr),\qquad
-        \mcN_2=\frac12\bigl(S-i(b^*c-c^*b)\bigr).
+        &\mcN_1=\frac12\bigl(\mcN_{tot}+i(b^*c-c^*b)\bigr),\qquad
+        \mcN_2=\frac12\bigl(\mcN_{tot}-i(b^*c-c^*b)\bigr).
     \end{align*}
+\unchecked{
     The following computations hold first on finite linear combinations of two-mode number vectors. Since $[b,b^*]=[c,c^*]=1$ and operators belonging to different modes commute,
     \begin{align*}
         &(b^*c)(c^*b)=\mcN_b(\mcN_c+1),\\
@@ -519,40 +524,40 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
           -\mcN_b(\mcN_c+1)-\mcN_c(\mcN_b+1)\\
         &=(b^*)^2c^2+(c^*)^2b^2-2\mcN_b\mcN_c-\mcN_b-\mcN_c.
     \end{align*}
-    Adding the squares of $\mcN_1$ and $\mcN_2$ cancels the mixed terms involving $S$, so
+    Adding the squares of $\mcN_1$ and $\mcN_2$ cancels the mixed terms involving $\mcN_{tot}$, so
     \begin{align*}
         \mcN_1^2+\mcN_2^2
-        &=\frac12\bigl(S^2-(b^*c-c^*b)^2\bigr)\\
+        &=\frac12\bigl(\mcN_{tot}^2-(b^*c-c^*b)^2\bigr)\\
         &=\frac12\bigl(\mcN_b^2+\mcN_c^2+4\mcN_b\mcN_c+\mcN_b+\mcN_c\\
         &\hspace{3em}-(b^*)^2c^2-(c^*)^2b^2\bigr).
     \end{align*}
-    Finally, $\mcN_1+\mcN_2=S$ and
+    Finally, $\mcN_1+\mcN_2=\mcN_{tot}$ and
     $a_1+a_1^*+a_2+a_2^*=\sqrt2(b+b^*)$. Substituting these identities into
     $\mathbb H=V(\mcN_1)+V(\mcN_2)-J\alpha(a_1+a_1^*+a_2+a_2^*)+2J\alpha^2$ gives
     \begin{align}\label{eq:ground-rotated-hamiltonian-zero}
         \mathbb H={}&
-        \frac14\bigl(\mcN_b(\mcN_b-1)+\mcN_c(\mcN_c-1)+4\mcN_b\mcN_c\bigr)+(J-\mu)S\notag\\
+        \frac14\bigl(\mcN_b(\mcN_b-1)+\mcN_c(\mcN_c-1)+4\mcN_b\mcN_c\bigr)+(J-\mu)\mcN_{tot}\notag\\
         &-\frac14\bigl((b^*)^2c^2+(c^*)^2b^2\bigr)
         -\sqrt2\,J\alpha(b+b^*)+2J\alpha^2.
     \end{align}
     In particular, all off-diagonal matrix elements are nonpositive.
 
-    We justify the resulting positivity statements at the level of quadratic forms. Since $S=\mcN_1+\mcN_2$, one has
+    We justify the resulting positivity statements at the level of quadratic forms. Since $\mcN_{tot}=\mcN_1+\mcN_2$, one has
     \begin{align*}
-        \frac12S^2\leq\mcN_1^2+\mcN_2^2\leq S^2.
+        \frac12\mcN_{tot}^2\leq\mcN_1^2+\mcN_2^2\leq \mcN_{tot}^2.
     \end{align*}
-    Thus the form domain of $\mathbb K$ is $\mcD(S)$, which is stable under coefficientwise absolute values in the rotated basis. For finite sums, the off-diagonal signs give
+    Thus the form domain of $\mathbb K$ is $\mcD(\mcN_{tot})$, which is stable under coefficientwise absolute values in the rotated basis. For finite sums, the off-diagonal signs give
     \begin{align}\label{eq:ground-modulus-form}
         \norm{\mathbb K^{1/2}\abs{u}}_{\ell^2\otimes\ell^2}^2\leq\norm{\mathbb K^{1/2}u}_{\ell^2\otimes\ell^2}^2,
-        \qquad u\in\mcD(S),
+        \qquad u\in\mcD(\mcN_{tot}),
     \end{align}
-    where the squared norms are the quadratic form of $\mathbb K$. For the extension to $\mcD(S)$, use the total-occupation cutoffs
-    $P_L\coloneq\mathds{1}_{\{S\leq L\}}$, $L\in\mbN$.
-    They have finite-dimensional range and $P_Lu\to u$ in $\prth{\mcD(S),\ \norm{(1+S)\bullet}_{\ell^2\otimes\ell^2}}$. All terms in \eqref{eq:ground-rotated-hamiltonian-zero}, viewed as quadratic forms, are continuous in this norm. In particular, the pair-transfer form obeys
+    where the squared norms are the quadratic form of $\mathbb K$. For the extension to $\mcD(\mcN_{tot})$, use the total-occupation cutoffs
+    $P_L\coloneq\mathds{1}_{\{\mcN_{tot}\leq L\}}$, $L\in\mbN$.
+    They have finite-dimensional range and $P_Lu\to u$ in $\prth{\mcD(\mcN_{tot}),\ \norm{(1+\mcN_{tot})\bullet}_{\ell^2\otimes\ell^2}}$. All terms in \eqref{eq:ground-rotated-hamiltonian-zero}, viewed as quadratic forms, are continuous in this norm. In particular, the pair-transfer form obeys
     \begin{align*}
-        \abs{\scp{b^2u}{c^2u}}\leq\norm{Su}_{\ell^2\otimes\ell^2}^2.
+        \abs{\scp{b^2u}{c^2u}}\leq\norm{\mcN_{tot}u}_{\ell^2\otimes\ell^2}^2.
     \end{align*}
-    Applying the finite-sum inequality to $P_Lu$ and passing to the limit proves \eqref{eq:ground-modulus-form} on $\mcD(S)$.
+    Applying the finite-sum inequality to $P_Lu$ and passing to the limit proves \eqref{eq:ground-modulus-form} on $\mcD(\mcN_{tot})$.
 
 \subproof{positivity preservation.}
 
@@ -561,7 +566,7 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
     so $\abs{\Psi}$ belongs to $\ker\mathbb K$. Simplicity and the positive vacuum coefficient $\scp{\ket{0}^{\otimes 2}}{\Psi}=\abs{\braket{0|\varphi}}^2$ imply that $\Psi$ itself has nonnegative coefficients. Furthermore, for a nonnegative vector $v$ and $\tau>0$, the resolvent $(1+\tau\mathbb K)^{-1}v$ uniquely minimizes
     \begin{align*}
         \norm{u}_{\ell^2\otimes\ell^2}^2+\tau\norm{\mathbb K^{1/2}u}_{\ell^2\otimes\ell^2}^2-2\Re\scp{v}{u},
-        \qquad u\in\mcD(S).
+        \qquad u\in\mcD(\mcN_{tot}).
     \end{align*}
     By \eqref{eq:ground-modulus-form}, taking absolute values cannot increase this expression, so the resolvent preserves positivity. For each fixed $t\geq0$, the spectral theorem gives
     \begin{align*}
@@ -573,7 +578,7 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
 
 \subproof{centered identity and strict overlap at finite time.}
 
-    Since $\Psi\in\mcD(S)$, both $c\Psi$ and $c^*\Psi$ are square integrable; they are nonnegative in the rotated occupation basis. The tensor product factorization of the semigroup and $e^{-t(\widetilde h-\widetilde{E}_0)}\varphi=\varphi$ give the same-copy and mixed terms
+    Since $\Psi\in\mcD(\mcN_{tot})$, both $c\Psi$ and $c^*\Psi$ are square integrable; they are nonnegative in the rotated occupation basis. The tensor product factorization of the semigroup and $e^{-t(\widetilde h-\widetilde{E}_0)}\varphi=\varphi$ give the same-copy and mixed terms
     \begin{align*}
         &\scp{a_i^*\Psi}{e^{-t\mathbb K}a_i\Psi}=C_t(\alpha),
           \qquad i\in\{1,2\},\\
