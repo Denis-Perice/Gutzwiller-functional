@@ -463,7 +463,7 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
 
 \subsection{Strict monotonicity of the susceptibility}\label{sec:ground-correlation}
 
-    Ginibre's framework \cite{Ginibre1970} relates correlation inequalities to positivity on a doubled space. In Miyao's quantum formulation, the one-site case gives the non-strict form of the bound below \cite[Theorem~6.3 and Remark~6.4]{MiyaoGriffiths} in the $0$-temperature limit. We prove strictness for $J>0$ and $\alpha>0$ and use it in Lemma~\ref{lem:ground-susceptibility-decay} to show that the susceptibility is strictly decreasing.
+    Ginibre's framework \cite{Ginibre1970} relates correlation inequalities to positivity on a doubled space. In Miyao's quantum formulation, the one-site case gives the non-strict form of the bound below \cite[Theorem~6.3 and Remark~6.4]{MiyaoGriffiths} in the zero temperature limit. We present a self-contained proof of the strict inequality directly at zero temperature. This result is used in Lemma~\ref{lem:ground-susceptibility-decay} to prove that the susceptibility is strictly decreasing.
     \begin{proposition}[Strict correlation inequality]\label{prop:ground-correlation}
         Let $\alpha>0,\ t\geq0$,
         \begin{align}\label{eq:ground-correlation}
@@ -473,36 +473,35 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
         \end{align}
     \end{proposition}
 \begin{proof}\prooflabel{proof:ground-correlation}{Proposition~\ref*{prop:ground-correlation}}
-\unchecked{
-    Fix $\alpha>0$ and write $\widetilde{h}\coloneq \widetilde{h}(\alpha)$, $\widetilde{E}_0\coloneq \widetilde{E}_0(\alpha)$, $\varphi\coloneq\widetilde{\varphi}_0(\alpha)$, and $m_0\coloneq m_0(\alpha)$. On $\ell^2\otimes\ell^2$, introduce
+    Below, we omit the $\alpha$ dependencies. On $\ell^2\otimes\ell^2$, introduce
     \begin{align*}
         &a_1\coloneq a\otimes1,\qquad a_2\coloneq1\otimes a,\\
         &\mathbb H\coloneq \widetilde{h}\otimes1+1\otimes \widetilde{h},\qquad
         \mathbb K\coloneq\mathbb H-2\widetilde{E}_0,\\
-        &\Psi\coloneq\varphi\otimes\varphi.
+        &\Psi\coloneq\widetilde{\varphi}_0^{\ \otimes 2}.
     \end{align*}
-    Then $\mathbb K\geq0$ and, by simplicity of the one-site ground state in Proposition~\ref{item:ground-linear-positivity}, $\ker\mathbb K$ is spanned by $\Psi$. Rotate the two modes by setting
+    Then $\mathbb K\geq0$ and, by simplicity of the ground state in Proposition~\ref{item:ground-linear-positivity}, $\ker\mathbb K = \text{span}(\Psi)$. Set
     \begin{align*}
         b\coloneq\frac{a_1+a_2}{\sqrt2},
         \qquad
-        c\coloneq-i\,\frac{a_1-a_2}{\sqrt2}.
+        c\coloneq-i\,\frac{a_1-a_2}{\sqrt2},
     \end{align*}
-    We shall prove the centered correlation identity and its strict sign,
+    satisfying the two-mode canonical commutation relations, with shared vacuum $\ket{0}^{\otimes 2}$. We shall prove
     \begin{align}\label{eq:ground-centered-correlation}
         m_0^2-C_t(\alpha)
         =\scp{c^*\Psi}{e^{-t\mathbb K}c\Psi}>0,
         \qquad 0\leq t<\infty.
     \end{align}
-    This gives \eqref{eq:ground-correlation}.
 
 \subproof{rotation and form core.}
 
-    The operators $b,c$ satisfy the two-mode canonical commutation relations and share the vacuum $\Omega\coloneq\ket{0}\otimes\ket{0}$. Their occupation basis is
+    The two mode occupation basis is
     \begin{align*}
-        \ket{n,\ell}_{b,c}
-        \coloneq\frac{(b^*)^n(c^*)^\ell}{\sqrt{n!\,\ell!}}\Omega.
+        \ket{n,\ell}
+        \coloneq\frac{(b^*)^n(c^*)^\ell}{\sqrt{n!\,\ell!}}\ket{0}^{\otimes 2}.
     \end{align*}
-    The unitary rotation preserves each finite-dimensional sector of fixed total occupation, so these vectors form an orthonormal basis. Positivity below refers to its coefficients. Put $N_b\coloneq b^*b$, $N_c\coloneq c^*c$, and $S\coloneq N_b+N_c$. To compute the rotated Hamiltonian, set $\mcN_1\coloneq\mcN\otimes1$ and $\mcN_2\coloneq1\otimes\mcN$. The inverse transformation gives
+\unchecked{
+    Put $\mcN_b\coloneq b^*b$, $\mcN_c\coloneq c^*c$, and $S\coloneq \mcN_b+\mcN_c$. To compute the rotated Hamiltonian, set $\mcN_1\coloneq\mcN\otimes1$ and $\mcN_2\coloneq1\otimes\mcN$. The inverse transformation gives
     \begin{align*}
         &a_1=\frac{b+ic}{\sqrt2},\qquad a_2=\frac{b-ic}{\sqrt2},\\
         &\mcN_1=\frac12\bigl(S+i(b^*c-c^*b)\bigr),\qquad
@@ -510,21 +509,21 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
     \end{align*}
     The following computations hold first on finite linear combinations of two-mode number vectors. Since $[b,b^*]=[c,c^*]=1$ and operators belonging to different modes commute,
     \begin{align*}
-        &(b^*c)(c^*b)=N_b(N_c+1),\\
-        &(c^*b)(b^*c)=N_c(N_b+1).
+        &(b^*c)(c^*b)=\mcN_b(\mcN_c+1),\\
+        &(c^*b)(b^*c)=\mcN_c(\mcN_b+1).
     \end{align*}
     Expanding the square therefore yields
     \begin{align*}
         (b^*c-c^*b)^2
         &=(b^*)^2c^2+(c^*)^2b^2
-          -N_b(N_c+1)-N_c(N_b+1)\\
-        &=(b^*)^2c^2+(c^*)^2b^2-2N_bN_c-N_b-N_c.
+          -\mcN_b(\mcN_c+1)-\mcN_c(\mcN_b+1)\\
+        &=(b^*)^2c^2+(c^*)^2b^2-2\mcN_b\mcN_c-\mcN_b-\mcN_c.
     \end{align*}
     Adding the squares of $\mcN_1$ and $\mcN_2$ cancels the mixed terms involving $S$, so
     \begin{align*}
         \mcN_1^2+\mcN_2^2
         &=\frac12\bigl(S^2-(b^*c-c^*b)^2\bigr)\\
-        &=\frac12\bigl(N_b^2+N_c^2+4N_bN_c+N_b+N_c\\
+        &=\frac12\bigl(\mcN_b^2+\mcN_c^2+4\mcN_b\mcN_c+\mcN_b+\mcN_c\\
         &\hspace{3em}-(b^*)^2c^2-(c^*)^2b^2\bigr).
     \end{align*}
     Finally, $\mcN_1+\mcN_2=S$ and
@@ -532,7 +531,7 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
     $\mathbb H=V(\mcN_1)+V(\mcN_2)-J\alpha(a_1+a_1^*+a_2+a_2^*)+2J\alpha^2$ gives
     \begin{align}\label{eq:ground-rotated-hamiltonian-zero}
         \mathbb H={}&
-        \frac14\bigl(N_b(N_b-1)+N_c(N_c-1)+4N_bN_c\bigr)+(J-\mu)S\notag\\
+        \frac14\bigl(\mcN_b(\mcN_b-1)+\mcN_c(\mcN_c-1)+4\mcN_b\mcN_c\bigr)+(J-\mu)S\notag\\
         &-\frac14\bigl((b^*)^2c^2+(c^*)^2b^2\bigr)
         -\sqrt2\,J\alpha(b+b^*)+2J\alpha^2.
     \end{align}
@@ -559,7 +558,7 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
 
     By \eqref{eq:ground-modulus-form},
     $0\leq\norm{\mathbb K^{1/2}\abs{\Psi}}_{\ell^2\otimes\ell^2}^2\leq\norm{\mathbb K^{1/2}\Psi}_{\ell^2\otimes\ell^2}^2=0$,
-    so $\abs{\Psi}$ belongs to $\ker\mathbb K$. Simplicity and the positive vacuum coefficient $\scp{\Omega}{\Psi}=\abs{\braket{0|\varphi}}^2$ imply that $\Psi$ itself has nonnegative coefficients. Furthermore, for a nonnegative vector $v$ and $\tau>0$, the resolvent $(1+\tau\mathbb K)^{-1}v$ uniquely minimizes
+    so $\abs{\Psi}$ belongs to $\ker\mathbb K$. Simplicity and the positive vacuum coefficient $\scp{\ket{0}^{\otimes 2}}{\Psi}=\abs{\braket{0|\varphi}}^2$ imply that $\Psi$ itself has nonnegative coefficients. Furthermore, for a nonnegative vector $v$ and $\tau>0$, the resolvent $(1+\tau\mathbb K)^{-1}v$ uniquely minimizes
     \begin{align*}
         \norm{u}_{\ell^2\otimes\ell^2}^2+\tau\norm{\mathbb K^{1/2}u}_{\ell^2\otimes\ell^2}^2-2\Re\scp{v}{u},
         \qquad u\in\mcD(S).
@@ -595,7 +594,7 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
         (0,\ 0)\longleftrightarrow(1,\ 0)
         \longleftrightarrow(2,\ 0)\longleftrightarrow(0,\ 2).
     \end{align*}
-    As $\Psi_{0,0}=\abs{\braket{0|\varphi}}^2>0$ and $J,\alpha>0$, this implies $\Psi_{0,2}>0$. The two nonnegative vectors $c^*\Psi$ and $c\Psi$ therefore have a common strictly positive coefficient at $e\coloneq\ket{0,1}_{b,c}$:
+    As $\Psi_{0,0}=\abs{\braket{0|\varphi}}^2>0$ and $J,\alpha>0$, this implies $\Psi_{0,2}>0$. The two nonnegative vectors $c^*\Psi$ and $c\Psi$ therefore have a common strictly positive coefficient at $e\coloneq\ket{0,1}$:
     \begin{align*}
         (c^*\Psi)_{0,1}=\Psi_{0,0},
         \qquad
