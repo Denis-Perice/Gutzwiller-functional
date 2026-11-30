@@ -746,16 +746,14 @@ Recalling \eqref{eq:resolvent}, the lemma below links the derivative of the susc
     \begin{align}
         \varphi_0 \coloneq \ket{n_0}.\label{eq:p=0}
     \end{align}
-    \agents{1. The converse and uniqueness among nonnegative minimizers follow in both cases. Proposed edit: Every state in \eqref{eq:ground-minimizer-orbit} minimizes $E_0$ by \eqref{eq:model-gauge-action} and global phase invariance. If $\varphi\geq0$, then $\alpha_\varphi\geq0$, so we may take $\theta=0$ above. Thus $\varphi=e^{i\gamma}\varphi_0$, and nonnegativity forces $e^{i\gamma}=1$.}
 
 \subproof{proof of Theorem~\ref{item:ground-self-consistency}.} \label{step:identification}
     By \eqref{eq:ground-hellmann-feynman} and Lemma~\ref{lem:ground-susceptibility-decay}, for $\rho>0$,
     \begin{align*}
         \frac{d}{d\rho}\widetilde{E}_0(\sqrt{\rho})=J\bigl(1-\chi_0(\sqrt{\rho})\bigr),\qquad
-        \frac{d^2}{ds^2}\widetilde{E}_0(\sqrt{\rho})=-\frac{J}{2\sqrt{\rho}}\,\chi_0'(\sqrt{\rho})>0.
+        \text{\remove{$\displaystyle\frac{d^2}{d\rho^2}$}}\widetilde{E}_0(\sqrt{\rho})=-\frac{J}{2\sqrt{\rho}}\,\chi_0'(\sqrt{\rho})>0.
     \end{align*}
-    \agents{2. In the second derivative, replace $\mathrm d^2/\mathrm ds^2$ by $\mathrm d^2/\mathrm d\rho^2$.}
-    Strict convexity is extended on $[0,\infty)$ with the continuity at $\rho=0$ from Proposition~\ref{item:ground-linear-regularity}. From Step~\ref{step:minimizer}, \eqref{eq:p>0} and \eqref{eq:p=0},
+    Strict convexity is extended on $[0,\infty)$ with the continuity at $\rho=0$ from Proposition~\ref{item:ground-linear-regularity}. \remove{From Step~\ref{step:minimizer}, \eqref{eq:p>0} and \eqref{eq:p=0},
     \begin{align*}
         \alpha_0 = \syst{\braket{\widetilde{\varphi}_0(p), a \widetilde{\varphi}_0(p)} = m(p) = p, &\text{if } p>0,\\ \braket{n_0 \mid a \mid n_0} = 0,  &\text{if } p=0,}
     \end{align*}
@@ -767,8 +765,8 @@ Recalling \eqref{eq:resolvent}, the lemma below links the derivative of the susc
     \begin{align*}
         \varphi_0 = \ket{n_0} = \widetilde{\varphi}_0(0),\qquad
         m_0(0) = 0.
-    \end{align*}
-    \agents{3. The reduction lemma already identifies the order parameter in both cases. Proposed edit after the convexity argument: By \eqref{eq:p>0} and \eqref{eq:p=0}, $\varphi_0=\widetilde{\varphi}_0(p)$, with $\mu-J\notin\mbN$ when $p=0$. Since $p$ minimizes $\widetilde E_0$, Lemma~\ref{lem:ground-reduction} gives $\alpha_0=p$ and $E_0(\varphi_0)=\widetilde E_0(p)$. The definition \eqref{eq:chi0} now gives $m_0(p)=\alpha_0$. This also removes the undefined $m(p)$.}
+    \end{align*}}
+    \agents{3. The reduction lemma identifies the order parameter in both cases. Proposed EDIT: By \eqref{eq:p>0} and \eqref{eq:p=0}, $\varphi_0=\widetilde{\varphi}_0(p)$, with $\mu-J\notin\mbN$ when $p=0$. Since $p$ minimizes $\widetilde E_0$, Lemma~\ref{lem:ground-reduction} gives $\alpha_0=p$ and $E_0(\varphi_0)=\widetilde E_0(p)$. The definition \eqref{eq:chi0} now gives $m_0(p)=\alpha_0$.}
 
 \subproof{proof of Theorem~\ref{item:ground-phase-transition} except \eqref{eq:occupation-decay}.}
     For $\mu>0$, \eqref{eq:ground-minimizer-criterion}, Lemma~\ref{lem:ground-zero-response} and Step~\ref{step:identification} give $\alpha_0>0$ exactly when $J>J_c(\mu)$ with $\varphi_0 > 0$ if $J>J_c(\mu)$ and $\mu-J \notin \mbN,\ \varphi_0 = \ket{n_0}$ if $J\le J_c(\mu)$ .
@@ -788,13 +786,13 @@ Recalling \eqref{eq:resolvent}, the lemma below links the derivative of the susc
     \end{align*}
     Assume $\alpha_0>0$. Theorem~\ref{item:ground-self-consistency} and
     Proposition~\ref{item:ground-linear-positivity} give
-    $\varphi_0=\widetilde\varphi_0(\alpha_0)>0$. Since $V(n)$ grows quadratically whereas the source term grows as $\sqrt n$, there is a finite integer $M\geq1$ such that
+    $\varphi_0=\widetilde\varphi_0(\alpha_0)>0$. The right-hand side of \eqref{eq:lower-bound-start} is quadratic to leading order in the density. Choose an integer $M\geq1$ such that
     \begin{align}\label{eq:ground-tail-threshold}
-        V(n)+J\alpha_0^2-\widetilde{E}_0(\alpha_0)
-        -J\alpha_0(\sqrt n+\sqrt{n+1})
-        \geq\frac14n^2,\qquad n\geq M+1.
+        J\alpha_0^2+\frac12\rho^2-\prth{\mu-J+\frac12}\rho
+        -2J\alpha_0\sqrt{\rho}-\widetilde E_0(\alpha_0)
+        \geq\frac14\rho^2,\qquad \rho\geq M+1.
     \end{align}
-    Fix such an $M$ and set
+    Set
     \begin{align*}
         C_{J,\mu}\coloneq\max\left\{1,16J^2\alpha_0^2,M^3\right\}.
     \end{align*}
@@ -809,15 +807,7 @@ Recalling \eqref{eq:resolvent}, the lemma below links the derivative of the susc
     \end{align*}
     For $n=0$, equality holds by normalization.
 
-    To prove \eqref{eq:ground-tail-recurrence}, first note that $2|xy|\leq|x|^2+|y|^2$ gives
-    \begin{align*}
-        \abs{\braket{u,\Phi u}}
-        \leq\sum_{n\in\mbN}(\sqrt n+\sqrt{n+1})\abs{\braket{n|u}}^2,
-        \qquad u\in\mcD(\mcN).
-    \end{align*}
-    For $m\geq M$, use the occupation cutoff
-    $w_m\coloneq\mathds{1}_{\mcN\geq m+1}\varphi_0$.
-    Proposition~\ref{item:ground-linear-operator} gives $\varphi_0\in\mcD(\mcN^2)$, and this cutoff preserves that domain. The preceding form bound, \eqref{eq:ground-tail-threshold} and the ground-state equation imply
+    Let $m\geq M$ and $w_m\coloneq\mathds{1}_{\mcN\geq m+1}\varphi_0$. By Proposition~\ref{item:ground-linear-operator}, $\varphi_0\in\mcD(\mcN^2)$, and the cutoff preserves this domain. Since $\varphi_0>0$, $w_m\neq0$. The normalized vector $u\coloneq w_m/\norm{w_m}_{\ell^2}$ is supported on occupations $n\geq m+1$, so $\rho_u\geq m+1$. Applying \eqref{eq:lower-bound-start} to $u$ at $\alpha=\alpha_0$, then \eqref{eq:ground-tail-threshold} at $\rho=\rho_u$, gives the first inequality below. The ground-state equation gives the first equality, and only the hop from $m$ to $m+1$ contributes to the next one.
     \begin{align*}
         \frac14(m+1)^2\norm{w_m}_{\ell^2}^2
         &\leq\braket{w_m,(\widetilde h(\alpha_0)-\widetilde{E}_0(\alpha_0))w_m}\\
@@ -825,7 +815,7 @@ Recalling \eqref{eq:resolvent}, the lemma below links the derivative of the susc
         &=J\alpha_0\sqrt{m+1}\,\braket{m|\varphi_0}\braket{m+1|\varphi_0}\\
         &\leq J\alpha_0\sqrt{m+1}\,\braket{m|\varphi_0}\norm{w_m}_{\ell^2}.
     \end{align*}
-    The only hopping edge between the two occupation ranges is $m\leftrightarrow m+1$, which gives the positive boundary term above. Strict positivity of $\varphi_0$ gives $\norm{w_m}_{\ell^2}>0$. Dividing by this norm and squaring yields
+    Dividing by $\norm{w_m}_{\ell^2}$ and squaring yields
     \begin{align*}
         T_{m+1}=\norm{w_m}_{\ell^2}^2
         \leq\frac{16J^2\alpha_0^2}{(m+1)^3}\abs{\braket{m|\varphi_0}}^2
