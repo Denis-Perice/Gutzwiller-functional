@@ -481,11 +481,11 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
         &\Psi\coloneq\widetilde{\varphi}_0^{\ \otimes 2}.\notag
     \end{align}
     Then $\mathbb K\geq0$ and, by simplicity of the ground state in Proposition~\ref{item:ground-linear-positivity}, $\ker\mathbb K = \text{span}(\Psi)$. Set
-    \begin{align*}
+    \begin{align}
         b\coloneq\frac{a_1+a_2}{\sqrt2},
         \qquad
-        c\coloneq-i\,\frac{a_1-a_2}{\sqrt2},
-    \end{align*}
+        c\coloneq-i\,\frac{a_1-a_2}{\sqrt2}, \label{eq:def-c}
+    \end{align}
     satisfying the two-mode canonical commutation relations, with shared vacuum $\ket{0}^{\otimes 2}$. We shall prove
     \begin{align}\label{eq:ground-centered-correlation}
         m_0^2-C_t(\alpha)
@@ -533,9 +533,6 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
                 -\frac14\prth{{b^*}^2c^2+{c^*}^2b^2}
                 -\sqrt2\,J\alpha(b+b^*)+2J\alpha^2.\label{eq:ground-rotated-hamiltonian-zero}
     \end{align}
-
-\subproof{positivity preservation.}
-
     We notice that all off-diagonal matrix elements are nonpositive. Moreover
     \begin{align*}
         \frac12\mcN_{tot}^2\leq\mcN_1^2+\mcN_2^2\leq \mcN_{tot}^2.
@@ -546,36 +543,45 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
         \qquad u\in\mcD(\mcN_{tot}).
     \end{align}
     Applying this so $\Psi$, we conclude that $\abs{\Psi}\in\ker\mbK$. Simplicity and the positive vacuum coefficient $\abs{\braket{0|\varphi}}^2$ imply that $\Psi = \abs{\Psi}$.
-\unchecked{
-     Furthermore, for a nonnegative vector $v$ and $\tau>0$, the resolvent $(1+\tau\mathbb K)^{-1}v$ uniquely minimizes
-    \begin{align*}
-        \norm{u}_{\ell^2\otimes\ell^2}^2+\tau\norm{\mathbb K^{1/2}u}_{\ell^2\otimes\ell^2}^2-2\Re\scp{v}{u},
-        \qquad u\in\mcD(\mcN_{tot}).
-    \end{align*}
-    By \eqref{eq:ground-modulus-form}, taking absolute values cannot increase this expression, so the resolvent preserves positivity. For each fixed $t\geq0$, the spectral theorem gives
-    \begin{align*}
-        e^{-t\mathbb K}
-        =\operatorname*{s-lim}_{j\to\infty}
-        \prth{1+\frac{t}{j}\mathbb K}^{-j}.
-    \end{align*}
-    Indeed, $(1+tr/j)^{-j}\cvgto_{j\to\infty}e^{-tr}$ for every $r\geq0$, and these functions are bounded by one. Dominated convergence with respect to the spectral measure of each vector proves convergence in the strong operator topology. Each resolvent power preserves coefficientwise positivity, and the cone of nonnegative vectors is norm closed. Thus the semigroup preserves positivity as well.
 
-    Since $\Psi\in\mcD(\mcN_{tot})$, both $c\Psi$ and $c^*\Psi$ are square integrable; they are nonnegative in the rotated occupation basis. The tensor product factorization of the semigroup and $e^{-t(\widetilde h-\widetilde{E}_0)}\varphi=\varphi$ give the same-copy and mixed terms
+\subproof{positivity preservation.}
+    Let $0\le v\in\ell^2\otimes\ell^2$ in the basis \eqref{eq:two-mode-occupation}, let $\tau>0$, and set $w\coloneq(1+\tau\mathbb K)^{-1}v$. For $u\in\mcD(\mcN_{tot})$, set
+    \begin{align*}
+        F_\tau(u)\coloneq\norm{u}_{\ell^2\otimes\ell^2}^2
+        +\tau\norm{\mathbb K^{1/2}u}_{\ell^2\otimes\ell^2}^2-2\Re\scp{v}{u}.
+    \end{align*}
+    Writing $u=w+(u-w)$ in both squared norms gives
+    \begin{align*}
+        F_\tau(u)-F_\tau(w)
+        &=\norm{u-w}_{\ell^2\otimes\ell^2}^2
+          +\tau\norm{\mathbb K^{1/2}(u-w)}_{\ell^2\otimes\ell^2}^2\\
+        &\quad+2\Re\scp{w-v}{u-w}
+          +2\tau\Re\scp{\mathbb K^{1/2}w}{\mathbb K^{1/2}(u-w)}. \\
+        &= \norm{u-w}_{\ell^2\otimes\ell^2}^2
+          +\tau\norm{\mathbb K^{1/2}(u-w)}_{\ell^2\otimes\ell^2}^2
+          + 2\Re\scp{w+\tau\mathbb K w-v}{u-w}\\
+        &= \norm{u-w}_{\ell^2\otimes\ell^2}^2
+        +\tau\norm{\mathbb K^{1/2}(u-w)}_{\ell^2\otimes\ell^2}^2.
+    \end{align*}
+    Thus $w$ is the unique minimizer. Since $v\geq0$, we have $\Re\scp{v}{w}\leq\scp{v}{\abs{w}}$. Together with \eqref{eq:ground-modulus-form} this gives $F_\tau(\abs{w})\leq F_\tau(w)$, hence $w=\abs{w}$. The resolvent therefore preserves coefficientwise nonnegativity. The same follows for the semi-group since for every $t\geq0$ and $u\in\ell^2\otimes\ell^2$, the spectral theorem gives
+    \begin{align*}
+        e^{-t\mathbb K}u
+        =\lim\limits_{j\to\infty}\prth{1+\frac{t}{j}\mathbb K}^{-j}u,
+        \qquad\text{in }\ell^2\otimes\ell^2.
+    \end{align*}
+    Both $c$ and $c^*$ preserve coefficientwise nonnegativity in the occupation basis \eqref{eq:two-mode-occupation}. Since $\Psi\in\mcD(\mcN_{tot})$, wa have $c\Psi,\ c^*\Psi \in \ell^2\otimes\ell^2$ non-negative. By \eqref{eq:H-doubled}, \eqref{eq:ground-correlation}, and the definition of $m_0$ in \eqref{eq:chi0},
     \begin{align*}
         &\scp{a_i^*\Psi}{e^{-t\mathbb K}a_i\Psi}=C_t(\alpha),
           \qquad i\in\{1,2\},\\
         &\scp{a_i^*\Psi}{e^{-t\mathbb K}a_j\Psi}=m_0^2,
           \qquad i,j\in\{1,2\},\ i\neq j.
     \end{align*}
-    Since the scalar product is linear in its second argument, the factors in $c$ and $c^*$ yield
+    Thus by \eqref{eq:def-c},
     \begin{align*}
-        \scp{c^*\Psi}{e^{-t\mathbb K}c\Psi}
-        &=-\frac12\scp{(a_1^*-a_2^*)\Psi}{e^{-t\mathbb K}(a_1-a_2)\Psi}\\
-        &=-\frac12\prth{2C_t(\alpha)-2m_0^2}
-        =m_0^2-C_t(\alpha).
+        0 \le \scp{c^*\Psi}{e^{-t\mathbb K}c\Psi}
+            =-\frac12\scp{(a_1^*-a_2^*)\Psi}{e^{-t\mathbb K}(a_1-a_2)\Psi}
+            =m_0^2-C_t(\alpha).
     \end{align*}
-    These scalar products use square-integrable vectors and a bounded semigroup.
-}
 
 \subproof{strictness.}
 \unchecked{
