@@ -474,12 +474,12 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
     \end{proposition}
 \begin{proof}\prooflabel{proof:ground-correlation}{Proposition~\ref*{prop:ground-correlation}}
     Below, we omit the $\alpha$ dependencies. On $\ell^2\otimes\ell^2$, introduce
-    \begin{align*}
-        &a_1\coloneq a\otimes1,\qquad a_2\coloneq1\otimes a,\\
-        &\mathbb H\coloneq \widetilde{h}\otimes1+1\otimes \widetilde{h},\qquad
-        \mathbb K\coloneq\mathbb H-2\widetilde{E}_0,\\
-        &\Psi\coloneq\widetilde{\varphi}_0^{\ \otimes 2}.
-    \end{align*}
+    \begin{align}
+        &a_1\coloneq a\otimes1,\qquad a_2\coloneq1\otimes a,\notag\\
+        &\mathbb H\coloneq \widetilde{h}\otimes1+1\otimes \widetilde{h},\qquad 
+        \mathbb K\coloneq\mathbb H-2\widetilde{E}_0,\label{eq:H-doubled}\\
+        &\Psi\coloneq\widetilde{\varphi}_0^{\ \otimes 2}.\notag
+    \end{align}
     Then $\mathbb K\geq0$ and, by simplicity of the ground state in Proposition~\ref{item:ground-linear-positivity}, $\ker\mathbb K = \text{span}(\Psi)$. Set
     \begin{align*}
         b\coloneq\frac{a_1+a_2}{\sqrt2},
@@ -493,13 +493,13 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
         \qquad 0\leq t<\infty.
     \end{align}
 
-\subproof{rotation and form core.}
+\subproof{two mode occupations.}
 
     The two mode occupation basis is
-    \begin{align*}
+    \begin{align}
         \ket{n,\ell}
-        \coloneq\frac{(b^*)^n(c^*)^\ell}{\sqrt{n!\,\ell!}}\ket{0}^{\otimes 2}.
-    \end{align*}
+        \coloneq\frac{(b^*)^n(c^*)^\ell}{\sqrt{n!\,\ell!}}\ket{0}^{\otimes 2},\qquad n,m\in\mbN. \label{eq:two-mode-occupation}
+    \end{align}
     Put
     \begin{align*}
         &\mcN_b\coloneq b^*b,\qquad \mcN_c\coloneq c^*c,\qquad \mcN_1\coloneq\mcN\otimes1,\qquad \mcN_2\coloneq1\otimes\mcN,\\
@@ -510,53 +510,44 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
         &a_1=\frac{b+ic}{\sqrt2},\qquad a_2=\frac{b-ic}{\sqrt2},\notag\\
         &\mcN_1
             =\frac12(b^*-ic^*)(b+ic)
-            =\frac12\bigl(\mcN_{tot}+i(b^*c-c^*b)\bigr),\\
+            =\frac12\prth{\mcN_{tot}+i(b^*c-c^*b)},\\
         &\mcN_2
             =\frac12(b^*+ic^*)(b-ic)
-            =\frac12\bigl(\mcN_{tot}-i(b^*c-c^*b)\bigr).
+            =\frac12\prth{\mcN_{tot}-i(b^*c-c^*b)}.
     \end{align*}
     Thus
     \begin{align*}
         \mcN_1^2+\mcN_2^2
-            &=\frac12\bigl(\mcN_{tot}^2-(b^*c-c^*b)^2\bigr) \\
-            &= \frac12\bigl(\mcN_{tot}^2-\prth{(b^*)^2c^2+(c^*)^2b^2
-          -\mcN_b(\mcN_c+1)-\mcN_c(\mcN_b+1)}^2\bigr)\\
-            &=\frac12\bigl(\mcN_b^2+\mcN_c^2+4\mcN_b\mcN_c+\mcN_b+\mcN_c-(b^*)^2c^2-(c^*)^2b^2\bigr).
+            &=\frac12\prth{\mcN_{tot}^2-(b^*c-c^*b)^2} \\
+            &= \frac12\prth{\mcN_b^2+\mcN_c^2+2\mcN_b\mcN_c-\prth{{b^*}^2c^2+{c^*}^2b^2
+          -\mcN_b(\mcN_c+1)-\mcN_c(\mcN_b+1)}^2}\\
+            &=\frac12\prth{\mcN_b^2+\mcN_c^2+4\mcN_b\mcN_c+\mcN_b+\mcN_c-{b^*}^2c^2-{c^*}^2b^2}.
     \end{align*}
-
-\unchecked{
-    Finally $a_1+a_1^*+a_2+a_2^*=\sqrt2(b+b^*)$. Substituting these identities into
-    $\mathbb H=V(\mcN_1)+V(\mcN_2)-J\alpha(a_1+a_1^*+a_2+a_2^*)+2J\alpha^2$ gives
-    \begin{align}\label{eq:ground-rotated-hamiltonian-zero}
-        \mathbb H={}&
-        \frac14\bigl(\mcN_b(\mcN_b-1)+\mcN_c(\mcN_c-1)+4\mcN_b\mcN_c\bigr)+(J-\mu)\mcN_{tot}\notag\\
-        &-\frac14\bigl((b^*)^2c^2+(c^*)^2b^2\bigr)
-        -\sqrt2\,J\alpha(b+b^*)+2J\alpha^2.
+    Combining this with \eqref{eq:widetilde-h}, \eqref{eq:H-doubled},
+    \begin{align}
+        \mathbb H
+            &= V(\mcN_1)+V(\mcN_2)-J\alpha(a_1+a_1^*+a_2+a_2^*)+2J\alpha^2 \notag\\
+            &= \frac12\prth{\mcN_1^2 + \mcN_2^2}+\prth{J-\mu-\frac12}\mcN_{tot}
+                -\sqrt2\,J\alpha(b+b^*)+2J\alpha^2. \notag\\
+            &= \frac14\prth{\mcN_b^2 + \mcN_c^2} + \mcN_b\mcN_c +\prth{J-\mu-\frac14}\mcN_{tot}
+                -\frac14\prth{{b^*}^2c^2+{c^*}^2b^2}
+                -\sqrt2\,J\alpha(b+b^*)+2J\alpha^2.\label{eq:ground-rotated-hamiltonian-zero}
     \end{align}
-    In particular, all off-diagonal matrix elements are nonpositive.
-
-    We justify the resulting positivity statements at the level of quadratic forms. Since $\mcN_{tot}=\mcN_1+\mcN_2$, one has
-    \begin{align*}
-        \frac12\mcN_{tot}^2\leq\mcN_1^2+\mcN_2^2\leq \mcN_{tot}^2.
-    \end{align*}
-    Thus the form domain of $\mathbb K$ is $\mcD(\mcN_{tot})$, which is stable under coefficientwise absolute values in the rotated basis. For finite sums, the off-diagonal signs give
-    \begin{align}\label{eq:ground-modulus-form}
-        \norm{\mathbb K^{1/2}\abs{u}}_{\ell^2\otimes\ell^2}^2\leq\norm{\mathbb K^{1/2}u}_{\ell^2\otimes\ell^2}^2,
-        \qquad u\in\mcD(\mcN_{tot}),
-    \end{align}
-    where the squared norms are the quadratic form of $\mathbb K$. For the extension to $\mcD(\mcN_{tot})$, use the total-occupation cutoffs
-    $P_L\coloneq\mathds{1}_{\{\mcN_{tot}\leq L\}}$, $L\in\mbN$.
-    They have finite-dimensional range and $P_Lu\to u$ in $\prth{\mcD(\mcN_{tot}),\ \norm{(1+\mcN_{tot})\bullet}_{\ell^2\otimes\ell^2}}$. All terms in \eqref{eq:ground-rotated-hamiltonian-zero}, viewed as quadratic forms, are continuous in this norm. In particular, the pair-transfer form obeys
-    \begin{align*}
-        \abs{\scp{b^2u}{c^2u}}\leq\norm{\mcN_{tot}u}_{\ell^2\otimes\ell^2}^2.
-    \end{align*}
-    Applying the finite-sum inequality to $P_Lu$ and passing to the limit proves \eqref{eq:ground-modulus-form} on $\mcD(\mcN_{tot})$.
 
 \subproof{positivity preservation.}
 
-    By \eqref{eq:ground-modulus-form},
-    $0\leq\norm{\mathbb K^{1/2}\abs{\Psi}}_{\ell^2\otimes\ell^2}^2\leq\norm{\mathbb K^{1/2}\Psi}_{\ell^2\otimes\ell^2}^2=0$,
-    so $\abs{\Psi}$ belongs to $\ker\mathbb K$. Simplicity and the positive vacuum coefficient $\scp{\ket{0}^{\otimes 2}}{\Psi}=\abs{\braket{0|\varphi}}^2$ imply that $\Psi$ itself has nonnegative coefficients. Furthermore, for a nonnegative vector $v$ and $\tau>0$, the resolvent $(1+\tau\mathbb K)^{-1}v$ uniquely minimizes
+    We notice that all off-diagonal matrix elements are nonpositive. Moreover
+    \begin{align*}
+        \frac12\mcN_{tot}^2\leq\mcN_1^2+\mcN_2^2\leq \mcN_{tot}^2.
+    \end{align*}
+    Thus the form domain of $\mathbb K$ is $\mcD(\mcN_{tot})$, which is stable under coefficientwise absolute values in the basis \eqref{eq:two-mode-occupation}. The off-diagonal signs in \eqref{eq:ground-rotated-hamiltonian-zero} give
+    \begin{align}\label{eq:ground-modulus-form}
+        \norm{\mathbb K^{1/2}\abs{u}}_{\ell^2\otimes\ell^2}^2\leq\norm{\mathbb K^{1/2}u}_{\ell^2\otimes\ell^2}^2,
+        \qquad u\in\mcD(\mcN_{tot}).
+    \end{align}
+    Applying this so $\Psi$, we conclude that $\abs{\Psi}\in\ker\mbK$. Simplicity and the positive vacuum coefficient $\abs{\braket{0|\varphi}}^2$ imply that $\Psi = \abs{\Psi}$.
+\unchecked{
+     Furthermore, for a nonnegative vector $v$ and $\tau>0$, the resolvent $(1+\tau\mathbb K)^{-1}v$ uniquely minimizes
     \begin{align*}
         \norm{u}_{\ell^2\otimes\ell^2}^2+\tau\norm{\mathbb K^{1/2}u}_{\ell^2\otimes\ell^2}^2-2\Re\scp{v}{u},
         \qquad u\in\mcD(\mcN_{tot}).
@@ -569,8 +560,6 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
     \end{align*}
     Indeed, $(1+tr/j)^{-j}\cvgto_{j\to\infty}e^{-tr}$ for every $r\geq0$, and these functions are bounded by one. Dominated convergence with respect to the spectral measure of each vector proves convergence in the strong operator topology. Each resolvent power preserves coefficientwise positivity, and the cone of nonnegative vectors is norm closed. Thus the semigroup preserves positivity as well.
 
-\subproof{centered identity and strict overlap at finite time.}
-
     Since $\Psi\in\mcD(\mcN_{tot})$, both $c\Psi$ and $c^*\Psi$ are square integrable; they are nonnegative in the rotated occupation basis. The tensor product factorization of the semigroup and $e^{-t(\widetilde h-\widetilde{E}_0)}\varphi=\varphi$ give the same-copy and mixed terms
     \begin{align*}
         &\scp{a_i^*\Psi}{e^{-t\mathbb K}a_i\Psi}=C_t(\alpha),
@@ -582,11 +571,14 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
     \begin{align*}
         \scp{c^*\Psi}{e^{-t\mathbb K}c\Psi}
         &=-\frac12\scp{(a_1^*-a_2^*)\Psi}{e^{-t\mathbb K}(a_1-a_2)\Psi}\\
-        &=-\frac12\bigl(2C_t(\alpha)-2m_0^2\bigr)
+        &=-\frac12\prth{2C_t(\alpha)-2m_0^2}
         =m_0^2-C_t(\alpha).
     \end{align*}
     These scalar products use square-integrable vectors and a bounded semigroup.
+}
 
+\subproof{strictness.}
+\unchecked{
     To obtain strictness, test $\mathbb K\Psi=0$ against a number vector whose coefficient in $\Psi$ vanishes. The resulting finite sum contains only nonpositive off-diagonal terms. Hence every coefficient joined to it by a strictly negative matrix element must vanish. The source and pair-transfer terms in \eqref{eq:ground-rotated-hamiltonian-zero} give the path
     \begin{align*}
         (0,\ 0)\longleftrightarrow(1,\ 0)
@@ -727,37 +719,47 @@ Recalling \eqref{eq:resolvent}, the lemma below links the derivative of the susc
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:ground-uniqueness}, items~\ref{item:ground-uniqueness}--\ref{item:ground-iterations}]\prooflabel{proof:ground-main}{Theorem~\ref*{item:ground-uniqueness}--\ref*{item:ground-iterations}}
-\unchecked{
-\par
+\leavevmode\par
 \subproof{proof of Theorem~\ref{item:ground-uniqueness}.}
 
-    On $(0,\infty)$, $m_0$ is positive by \eqref{eq:ground-hellmann-feynman} and has nonnegative derivative by \eqref{eq:ground-radial-response}, since $R(\alpha)\geq0$. Lemma~\ref{lem:ground-susceptibility-decay} gives $\chi_0'(\alpha)<0$. By coercivity \eqref{eq:ground-coercivity} and the mean value theorem, $\widetilde{E}_0^{\,\prime}(b)>0$ for some $b>0$, so \eqref{eq:ground-hellmann-feynman} gives $m_0(b)<b$.
-
-    Apply Lemma~\ref{lem:positive-fixed-point} to $f=m_0$. Let $\alpha_0$ denote its unique positive fixed point when it exists and set $\alpha_0\coloneq0$ otherwise. By the zero-source limit in Lemma~\ref{lem:ground-zero-response},
+\ssubproof{scalar minimizer.}\label{sstep:scaler-min}
+    On $(0,\infty)$, $m_0$ is positive by \eqref{eq:ground-hellmann-feynman} and has nonnegative derivative by \eqref{eq:ground-radial-response}, since $R(\alpha)\geq0$. Lemma~\ref{lem:ground-susceptibility-decay} gives $\chi_0'(\alpha)<0$. By coercivity \eqref{eq:ground-coercivity} and the mean value theorem, $\widetilde{E}_0^{\,\prime}(b)>0$ for some $b>0$, so \eqref{eq:ground-hellmann-feynman} gives $m_0(b)<b$. Thus, we may apply Lemma~\ref{lem:positive-fixed-point} to $m_0$. 
+    
+    Let $p$ be given by Lemma~\ref{lem:positive-fixed-point}. With the discussion \eqref{eq:chi0}, \eqref{eq:chi0-bis} and Lemma~\ref{lem:ground-zero-response}, 
     \begin{align}\label{eq:ground-minimizer-criterion}
-        \alpha_0>0\quad\Longleftrightarrow\quad\chi_0(0)>1.
+        p>0\quad\Longleftrightarrow\quad\chi_0(0)>1.
     \end{align}
-    Since $\chi_0$ is strictly decreasing, \eqref{eq:ground-hellmann-feynman} gives $\widetilde{E}_0^{\,\prime}(\alpha)=2J\alpha(1-\chi_0(\alpha))<0$ for $0<\alpha<\alpha_0$ and $\widetilde{E}_0^{\,\prime}(\alpha)>0$ for $\alpha>\alpha_0$. By continuity at zero from Proposition~\ref{item:ground-linear-regularity}, $\alpha_0$ is the unique global minimizer of $\widetilde{E}_0$.
+    Since $\chi_0$ is strictly decreasing, \eqref{eq:ground-hellmann-feynman} gives $\widetilde{E}_0^{\,\prime}(\alpha)=2J\alpha(1-\chi_0(\alpha))<0$ for $0<\alpha<p$ and $\widetilde{E}_0^{\,\prime}(\alpha)>0$ for $\alpha>p$. By continuity at zero from Proposition~\ref{item:ground-linear-regularity}, $p$ is the unique global minimizer of $\widetilde{E}_0$.
 
-    By Lemma~\ref{lem:ground-reduction}, every normalized ground state $\widetilde{\varphi}$ of $\widetilde{h}(\alpha_0)$ is a nonlinear minimizer and satisfies the self-consistency relation $\alpha_{\widetilde{\varphi}}=\alpha_0$.
+\ssubproof{existence.}
+    By Lemma~\ref{lem:ground-reduction}, a normalized ground state $\widetilde{\varphi}$ of $\widetilde{h}(p)$ is a minimizer of $E_0$. When $p>0$, Proposition~\ref{item:ground-linear-positivity} gives a unique normalized ground state $\widetilde{\varphi}_0(p)>0$ of $\widetilde{h}(p)$. When $p=0,\ \ket{n_0}$ is a normalized nonnegative ground state of $\widetilde{h}(0)$.
 
-    When $\alpha_0>0$, Proposition~\ref{item:ground-linear-positivity} gives a simple ground eigenvalue and a unique normalized positive ground state $\varphi_0\coloneq\widetilde{\varphi}_0(\alpha_0)$. Thus the nonlinear minimizer identified by Lemma~\ref{lem:ground-reduction} satisfies $\braket{n|\varphi_0}>0$ for every $n\in\mbN$. When $\alpha_0=0$, the bound $\chi_0(0)\leq1$ from \eqref{eq:ground-minimizer-criterion} excludes an atomic degeneracy by \eqref{eq:ground-degenerate-response}. By \eqref{eq:bosons-number} and \eqref{eq:ground-atomic-gaps}, $n_0$ then uniquely minimizes $V$, so $\varphi_0\coloneq\ket{n_0}$ is the unique normalized nonnegative ground state.
 
-    Let $\varphi$ be any complex nonlinear minimizer. By the gauge invariance \eqref{eq:model-gauge-action}, choose $\theta\in\mbR$ so that $\psi\coloneq e^{-i\theta\mcN}\varphi$ has $\alpha_\psi\geq0$. Lemma~\ref{lem:ground-reduction} implies that $\alpha_\psi$ minimizes $\widetilde{E}_0$ and that $\psi$ is a ground state of $\widetilde{h}(\alpha_\psi)$. By uniqueness of the minimizing order parameter, $\alpha_\psi=\alpha_0$. The simplicity established above gives $\psi=e^{i\gamma}\varphi_0$ for some $\gamma\in\mbR$, proving \eqref{eq:ground-minimizer-orbit}. Conversely, every vector in that orbit is a minimizer by gauge and global-phase invariance. Since $\varphi_0$ is positive when $\alpha_0>0$ and a number vector when $\alpha_0=0$, it is the only normalized nonnegative vector in the orbit.
+\ssubproof{uniqueness.}
+    Let $\varphi\in\mcD$ minimize $E_0$. Choose $\theta\in\mbR$ so that $e^{i\theta}\alpha_\varphi \ge 0$. Lemma~\ref{lem:ground-reduction} and the gauge invariance \eqref{eq:model-gauge-action} imply that $e^{i\theta}\alpha_\varphi$ minimizes $\widetilde{E}_0$ and that $e^{i\theta\mcN}\varphi$ is a ground state of $\widetilde{h}(e^{i\theta}\alpha_\varphi)$. By \ref{sstep:scaler-min}, $e^{i\theta}\alpha_\varphi=p$
+
+ \unchecked{
+When $p=0$, the bound $\chi_0(0)\leq1$ from \eqref{eq:ground-minimizer-criterion} excludes an atomic degeneracy by \eqref{eq:ground-degenerate-response}. By \eqref{eq:bosons-number} and \eqref{eq:ground-atomic-gaps}, $n_0$ then uniquely minimizes $V$, so $\varphi_0\coloneq\ket{n_0}$ is the unique normalized nonnegative ground state.
+
+
+    The simplicity established above gives $\psi=e^{i\gamma}\varphi_0$ for some $\gamma\in\mbR$, proving \eqref{eq:ground-minimizer-orbit}. Conversely, every vector in that orbit is a minimizer by gauge and global-phase invariance. Since $\varphi_0$ is positive when $p>0$ and a number vector when $p=0$, it is the only normalized nonnegative vector in the orbit.
+}
 
 \subproof{proof of Theorem~\ref{item:ground-self-consistency}.}
-
-    Let $F(s)\coloneq\widetilde{E}_0(\sqrt{s})$ for $s\geq0$. By \eqref{eq:ground-hellmann-feynman} and Lemma~\ref{lem:ground-susceptibility-decay}, for $s>0$,
+    By \eqref{eq:ground-hellmann-feynman} and Lemma~\ref{lem:ground-susceptibility-decay}, for $\rho>0$,
     \begin{align*}
-        F'(s)=J\bigl(1-\chi_0(\sqrt{s})\bigr),\qquad
-        F''(s)=-\frac{J}{2\sqrt{s}}\,\chi_0'(\sqrt{s})>0.
+        \frac{d}{d\rho}\widetilde{E}_0(\sqrt{\rho})=J\bigl(1-\chi_0(\sqrt{\rho})\bigr),\qquad
+        \frac{d^2}{ds^2}\widetilde{E}_0(\sqrt{\rho})=-\frac{J}{2\sqrt{\rho}}\,\chi_0'(\sqrt{\rho})>0.
     \end{align*}
-    By Proposition~\ref{item:ground-linear-regularity}, $F$ is continuous at zero. For $0\leq u<v<w$, the mean value theorem on $[u,v]$ and $[v,w]$ gives strictly ordered secant slopes since $F'$ is strictly increasing. Hence $F$ is strictly convex on $[0,\infty)$.
-
-    The minimizer identified above satisfies $\varphi_0=\widetilde{\varphi}_0(\alpha_0)$ and $\alpha_{\varphi_0}=\alpha_0$. Lemma~\ref{lem:ground-reduction} gives $E_0(\varphi_0)=\widetilde{E}_0(\alpha_0)$, and the definition of $m_0$ gives $m_0(\alpha_0)=\alpha_0$.
-
+    Strictly convexity is extended on $[0,\infty)$ with the continuity at $\rho=0$ from Proposition~\ref{item:ground-linear-regularity}.
+\unchecked{
+    The minimizer identified above satisfies $\varphi_0=\widetilde{\varphi}_0(\alpha_0)$. Lemma~\ref{lem:ground-reduction} gives $E_0(\varphi_0)=\widetilde{E}_0(\alpha_0)$, and
+    \begin{align*}
+        m_0(\alpha_0) = \braket{\widetilde{\varphi}_0(\alpha_0), a \widetilde{\varphi}_0(\alpha_0)} = \braket{\varphi_0, a\varphi_0} =\alpha_0.
+    \end{align*}
+}
 \subproof{proof of Theorem~\ref{item:ground-phase-transition} except \eqref{eq:occupation-decay}.}
-
+\unchecked{
     For $\mu>0$, \eqref{eq:ground-minimizer-criterion} and Lemma~\ref{lem:ground-zero-response} give $\alpha_0>0$ exactly when $J>J_c(\mu)$. If $\mu$ is a positive integer, then $J_c(\mu)=0$ by \eqref{eq:lobes}, so $J>0$ puts this endpoint in the superfluid phase.
     For $\mu\leq0$, \eqref{eq:ground-zero-response} gives $\chi_0(0)=J/(J-\mu)\leq1$ and $n_0=0$, so the minimizer is the vacuum.
     The ground states in the Mott and superfluid cases were identified in the proof of Theorem~\ref{item:ground-uniqueness}. For the occupation bound, see \proofref{proof:ground-occupation}.
@@ -768,8 +770,10 @@ Recalling \eqref{eq:resolvent}, the lemma below links the derivative of the susc
         &\widetilde{E}_0^{\,\prime\prime}(\alpha_0)=2J\bigl(1-m_0'(\alpha_0)\bigr)>0.
     \end{align*}
     By the response formulas in \proofref{proof:ground-susceptibility-decay}, $m_0'(\alpha_0)<1$, and $\chi_0(\alpha_0)=1$.
+}
 
 \subproof{proof of \eqref{eq:occupation-decay}.}\prooflabel{proof:ground-occupation}{the occupation bound~(\ref*{eq:occupation-decay})}
+\unchecked{
     For the normalized nonnegative minimizer $\varphi_0$, set
     \begin{align*}
         T_m\coloneq\braket{\varphi_0,\mathds{1}_{\mcN\geq m}\varphi_0},
@@ -821,9 +825,10 @@ Recalling \eqref{eq:resolvent}, the lemma below links the derivative of the susc
         \leq\frac{C_{J,\mu}}{(m+1)^3}T_m.
     \end{align*}
     This proves \eqref{eq:ground-tail-recurrence} for $m\geq M$. For $0\leq m<M$, it follows from $T_{m+1}\leq T_m$ and $C_{J,\mu}/(m+1)^3\geq1$.
+}
 
 \subproof{proof of Theorem~\ref{item:ground-iterations}.}
 
     In the proof of Theorem~\ref{item:ground-uniqueness} we verified the hypotheses of Lemma~\ref{lem:positive-fixed-point} for $m_0$ and identified $p$ with $\alpha_0$. Hence the successive iterations of $m_0$ from every $x_0>0$ converge monotonically to $\alpha_0$.
-}
+
 \end{proof}
