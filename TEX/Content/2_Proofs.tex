@@ -497,8 +497,8 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
 
     The two mode occupation basis is
     \begin{align}
-        \ket{n,\ell}
-        \coloneq\frac{(b^*)^n(c^*)^\ell}{\sqrt{n!\,\ell!}}\ket{0}^{\otimes 2},\qquad n,m\in\mbN. \label{eq:two-mode-occupation}
+        \ket{n, m}
+        \coloneq\frac{(b^*)^n(c^*)^m}{\sqrt{n!\,m!}}\ket{0}^{\otimes 2},\qquad \text{$n,m\in\mbN$}. \label{eq:two-mode-occupation}
     \end{align}
     Put
     \begin{align*}
@@ -520,7 +520,7 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
         \mcN_1^2+\mcN_2^2
             &=\frac12\prth{\mcN_{tot}^2-(b^*c-c^*b)^2} \\
             &= \frac12\prth{\mcN_b^2+\mcN_c^2+2\mcN_b\mcN_c-\prth{{b^*}^2c^2+{c^*}^2b^2
-          -\mcN_b(\mcN_c+1)-\mcN_c(\mcN_b+1)}^2}\\
+          -\mcN_b(\mcN_c+1)-\mcN_c(\mcN_b+1)}}\\
             &=\frac12\prth{\mcN_b^2+\mcN_c^2+4\mcN_b\mcN_c+\mcN_b+\mcN_c-{b^*}^2c^2-{c^*}^2b^2}.
     \end{align*}
     Combining this with \eqref{eq:widetilde-h}, \eqref{eq:H-doubled},
@@ -542,7 +542,7 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
         \norm{\mathbb K^{1/2}\abs{u}}_{\ell^2\otimes\ell^2}^2\leq\norm{\mathbb K^{1/2}u}_{\ell^2\otimes\ell^2}^2,
         \qquad u\in\mcD(\mcN_{tot}).
     \end{align}
-    Applying this so $\Psi$, we conclude that $\abs{\Psi}\in\ker\mbK$. Simplicity and the positive vacuum coefficient $\abs{\braket{0|\varphi}}^2$ imply that $\Psi = \abs{\Psi}$.
+    Applying this to $\Psi$, we conclude that $\abs{\Psi}\in\ker\mbK$. Simplicity and the positive vacuum coefficient $\braket{0,0|\Psi}=\braket{0|\widetilde{\varphi}_0}^{2}>0$ imply that $\Psi = \abs{\Psi}$.
 
 \subproof{positivity preservation.}
     Let $0\le v\in\ell^2\otimes\ell^2$ in the basis \eqref{eq:two-mode-occupation}, let $\tau>0$, and set $w\coloneq(1+\tau\mathbb K)^{-1}v$. For $u\in\mcD(\mcN_{tot})$, set
@@ -569,7 +569,11 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
         =\lim\limits_{j\to\infty}\prth{1+\frac{t}{j}\mathbb K}^{-j}u,
         \qquad\text{in }\ell^2\otimes\ell^2.
     \end{align*}
-    Both $c$ and $c^*$ preserve coefficientwise nonnegativity in the occupation basis \eqref{eq:two-mode-occupation}. Since $\Psi\in\mcD(\mcN_{tot})$, wa have $c\Psi,\ c^*\Psi \in \ell^2\otimes\ell^2$ non-negative. By \eqref{eq:H-doubled}, \eqref{eq:ground-correlation}, and the definition of $m_0$ in \eqref{eq:chi0},
+    Since $\Psi\geq0$ and $\Psi\in\mcD(\mcN_{tot})$, both $c\Psi$ and $c^*\Psi$ are nonnegative vectors in $\ell^2\otimes\ell^2$. By \eqref{eq:H-doubled}
+    \begin{align*}
+        e^{-t\mathbb K} = e^{-t(\widetilde h-\widetilde E_0)}\otimes e^{-t(\widetilde h-\widetilde E_0)}.
+    \end{align*}
+    Using the definitions of $C_t(\alpha)$ in \eqref{eq:ground-correlation} and $m_0$ in \eqref{eq:chi0} gives
     \begin{align*}
         &\scp{a_i^*\Psi}{e^{-t\mathbb K}a_i\Psi}=C_t(\alpha),
           \qquad i\in\{1,2\},\\
