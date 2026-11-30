@@ -736,14 +736,20 @@ Recalling \eqref{eq:resolvent}, the lemma below links the derivative of the susc
 
 
 \ssubproof{uniqueness.}
-    Let $\varphi\in\mcD$ minimize $E_0$. Choose $\theta\in\mbR$ so that $e^{i\theta}\alpha_\varphi \ge 0$. Lemma~\ref{lem:ground-reduction} and the gauge invariance \eqref{eq:model-gauge-action} imply that $e^{i\theta}\alpha_\varphi$ minimizes $\widetilde{E}_0$ and that $e^{i\theta\mcN}\varphi$ is a ground state of $\widetilde{h}(e^{i\theta}\alpha_\varphi)$. By \ref{sstep:scaler-min}, $e^{i\theta}\alpha_\varphi=p$
+    Let $\varphi\in\mcD$ minimize $E_0$. Choose $\theta\in\mbR$ so that $e^{-i\theta}\alpha_\varphi \ge 0$. Lemma~\ref{lem:ground-reduction} and the gauge invariance \eqref{eq:model-gauge-action} imply that $e^{-i\theta}\alpha_\varphi$ minimizes $\widetilde{E}_0$ and that $e^{-i\theta\mcN}\varphi$ is a ground state of $\widetilde{h}(e^{-i\theta}\alpha_\varphi)$. By Step~\ref{sstep:scaler-min}, $e^{-i\theta}\alpha_\varphi=p$.
 
- \unchecked{
-When $p=0$, the bound $\chi_0(0)\leq1$ from \eqref{eq:ground-minimizer-criterion} excludes an atomic degeneracy by \eqref{eq:ground-degenerate-response}. By \eqref{eq:bosons-number} and \eqref{eq:ground-atomic-gaps}, $n_0$ then uniquely minimizes $V$, so $\varphi_0\coloneq\ket{n_0}$ is the unique normalized nonnegative ground state.
+    If $p>0$, by Proposition~\ref{item:ground-linear-positivity}, $e^{-i\theta\mcN}\varphi = e^{i\gamma}\widetilde{\varphi}_0(p)$ for some $\gamma\in\mbR$, proving \eqref{eq:ground-minimizer-orbit} by setting
+    \begin{align*}
+        \varphi_0 \coloneq \widetilde{\varphi}_0(p) > 0.
+    \end{align*}
+    If $p=0$, 
+ \unchecked{then $\alpha_\varphi = 0$ and ???
 
-
-    The simplicity established above gives $\psi=e^{i\gamma}\varphi_0$ for some $\gamma\in\mbR$, proving \eqref{eq:ground-minimizer-orbit}. Conversely, every vector in that orbit is a minimizer by gauge and global-phase invariance. Since $\varphi_0$ is positive when $p>0$ and a number vector when $p=0$, it is the only normalized nonnegative vector in the orbit.
-}
+ }
+    so $\varphi = e^{i\gamma}\ket{n_0}$ for some $\gamma\in\mbR$, proving \eqref{eq:ground-minimizer-orbit} by setting
+    \begin{align*}
+        \varphi_0 \coloneq \ket{n_0}.
+    \end{align*}
 
 \subproof{proof of Theorem~\ref{item:ground-self-consistency}.}
     By \eqref{eq:ground-hellmann-feynman} and Lemma~\ref{lem:ground-susceptibility-decay}, for $\rho>0$,

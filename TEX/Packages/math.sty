@@ -43,10 +43,14 @@
 \newcommand{\subproof}[1]{%
     \advance\subproofStep by 1\relax
     \ssubproofStep=0\relax
-    \vspace{0.2cm}\noindent\textit{\uline{Step~\the\subproofStep: #1}}\vspace{0.2cm}}
+    \vspace{0.2cm}\noindent\phantomsection
+    \edef\@currentlabel{\the\subproofStep}%
+    \textit{\uline{Step~\the\subproofStep: #1}}\vspace{0.2cm}}
 \newcommand{\ssubproof}[1]{%
     \par\addvspace{\smallskipamount}\noindent\hspace*{1.5em}%
     \advance\ssubproofStep by 1\relax
+    \phantomsection
+    \edef\@currentlabel{\the\subproofStep.\the\ssubproofStep}%
     \textit{\uline{Step~\the\subproofStep.\the\ssubproofStep: #1}}\nobreak\space\ignorespaces}
 
 \newcommand{\D}{\mathcal{D}}
