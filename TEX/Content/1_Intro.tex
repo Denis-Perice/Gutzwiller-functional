@@ -6,7 +6,7 @@
         + (J - \mu) \sum_{x} \mathcal{N}_x
         + \frac{U}{2} \sum_{x} \mathcal{N}_x (\mathcal{N}_x - 1),
     \end{align}
-    with hopping amplitude $J \in \mbR$, chemical potential $\mu \in \mbR$, and coupling constant $U \in \mbR$, and where $\langle x, y \rangle$ denote nearest neighbors. It is expected that this Bose--Hubbard model exhibits a quantum phase transition: for large $J/U$, one expects a superfluid phase, while for small $J/U$ one expects a Mott insulator phase characterized by a fixed particle number at each site. Tunable Bose--Hubbard Hamiltonians were connected by Jaksch et al.\ \cite{Jaksch1998} to ultracold atoms in optical lattices, and Greiner et al.\ \cite{Greiner2002} have observed the superfluid--Mott-insulator transition experimentally. In this paper, we study the mean-field approximation of $H_{\mathrm{BH}}$, obtained from averaging the kinetic term over neighboring lattice sites. Hence, the mean-field model is still strongly interacting, and indeed exhibits a transition between Mott insulating states, with fixed local occupation, and superfluid states, with a nonzero order parameter \cite{PhysRevB.40.546}.
+    with hopping amplitude $J \in \mbR$, chemical potential $\mu \in \mbR$, and coupling constant $U \in \mbR$, and where $\langle x, y \rangle$ denote nearest neighbors. $H_{\mathrm{BH}}$ acts on the lattice bosonic Fock space. It is expected that this Bose--Hubbard model exhibits a quantum phase transition: for large $J/U$, one expects a superfluid phase, while for small $J/U$ and non-integer $\mu/U$, one expects a Mott insulator phase characterized by a fixed particle number at each site. Tunable Bose--Hubbard Hamiltonians were connected by Jaksch et al.\ \cite{Jaksch1998} to ultracold atoms in optical lattices, and Greiner et al.\ \cite{Greiner2002} have observed the superfluid--Mott-insulator transition experimentally. In this paper, we study the mean-field approximation of $H_{\mathrm{BH}}$, obtained from averaging the kinetic term over neighboring lattice sites. Hence, the mean-field model is still strongly interacting, and indeed exhibits a transition between Mott insulating states, with fixed local occupation, and superfluid states, with a nonzero order parameter \cite{PhysRevB.40.546}.
 
     The main motivation for this paper comes from the rigorous proofs of mean-field limits obtained in \cite{Dynamics_2025,GS_2026}. The first work derives the one-site mean-field dynamics from Bose--Hubbard evolution in high dimension, while the second proves convergence of the ground-state energy per site to the minimum of the corresponding functional as the coordination number tends to infinity. In both limits the hopping is averaged over neighboring sites and the on-site interaction is retained. Understanding the minimizers of this effective model, and in particular their uniqueness and phase structure, is therefore a natural next question. Although this approximation reduces the problem to a single site, the resulting variational problem remains nonlinear, non-convex, and acts on an infinite-dimensional space. Numerically, its minimizers can be computed in a truncated occupation basis, e.g., by iterating the self-consistency condition on the order parameter~\cite{SKPR93}, but such computations do not show that the solution found is the unique global minimizer.
 
@@ -91,7 +91,11 @@
         E_0(\varphi) \label{eq:energy-split}
         =\braket{\varphi, \widetilde{h}(\alpha_\varphi)\varphi}.
     \end{align}
-    The ground state energy of \eqref{eq:widetilde-h} is $\widetilde{E}_0(\alpha)\coloneq\inf\sigma\big(\widetilde{h}(\alpha)\big)$. If $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$, Proposition~\ref{prop:ground-linear} and Lemma~\ref{lem:ground-zero-response} show that there exists a unique nonnegative normalized ground state of $\widetilde{h}(\alpha)$ denoted $\widetilde{\varphi}_0(\alpha)$. Here, nonnegativity $\widetilde{\varphi}_0(\alpha) \ge 0$ means that its occupation basis coordinates are nonnegative.
+    The ground state energy of \eqref{eq:widetilde-h} is
+    \begin{align}
+        \widetilde{E}_0(\alpha)\coloneq\inf\sigma\big(\widetilde{h}(\alpha)\big). \label{eq:linearized-energy}
+    \end{align}
+    If $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$, Proposition~\ref{prop:ground-linear} and Lemma~\ref{lem:ground-zero-response} show that there exists a unique nonnegative normalized ground state of $\widetilde{h}(\alpha)$ denoted $\widetilde{\varphi}_0(\alpha)$. Here, nonnegativity $\widetilde{\varphi}_0(\alpha) \ge 0$ means that its occupation basis coordinates are nonnegative.
 
     It is useful to view $J\Phi$ in \eqref{eq:widetilde-h} as a perturbation of the free Hamiltonian $V(\mcN)$. Then $\alpha$ is the perturbation strength, and thus we define the response (induced order parameter) and the susceptibility
     \begin{align}
@@ -104,18 +108,12 @@
         \chi_0(0) \coloneq +\infty. \label{eq:chi0-bis}
     \end{align}
 
-%    The energy of the linearized mean-field Hamiltonian is
-%    \begin{align*}
-%        \widetilde{E}_0(\alpha)\coloneq\inf\sigma\prth{\widetilde{h}(\alpha)},
-%        \qquad \alpha\geq0.
-%    \end{align*}
-
 \subsection{Results}
 
     Our main results are the following.
     
     \begin{theorem}[Ground state uniqueness and phase transition]\label{thm:ground-uniqueness}
-    Let $E_0(\varphi)$ be the Gutzwiller mean-field energy functional from \eqref{eq:model-functional}, and assume $J>0$ and $\mu\in\mbR$.
+    Let $E_0$ be the Gutzwiller mean-field energy functional from \eqref{eq:model-functional}, and assume $J>0$ and $\mu\in\mbR$.
         \leavevmode
         \thmit{
         \item\label{item:ground-uniqueness} \textbf{Uniqueness.} $E_0$ has a unique nonnegative minimizer $\varphi_0\in\mcD$ and all of its normalized complex minimizers are
@@ -123,7 +121,7 @@
                 e^{i\gamma}e^{i\theta\mcN}\varphi_0,
                 \qquad \gamma,\theta\in\mbR.
             \end{align}
-        \item\label{item:ground-self-consistency} \textbf{Self-consistency.} Let $\widetilde{E}_0$ be the ground state energy of the linearized Hamiltonian \eqref{eq:widetilde-h}. Then $\rho\mapsto \widetilde{E}_0(\sqrt{\rho})$ is strictly convex on $[0,\infty)$, and $\alpha_0 \coloneq \braket{\varphi_0, a \varphi_0} \ge 0$ is the unique minimizer of $\widetilde{E}_0$ and satisfies
+        \item\label{item:ground-self-consistency} \textbf{Self-consistency.} Let $\widetilde{E}_0$ be the ground state energy defined in \eqref{eq:linearized-energy}. Then $\rho\mapsto \widetilde{E}_0(\sqrt{\rho})$ is strictly convex on $[0,\infty)$, and $\alpha_0 \coloneq \braket{\varphi_0, a \varphi_0} \ge 0$ is the unique minimizer of $\widetilde{E}_0$ and satisfies
             \begin{align*}
                 E_0(\varphi_0)= \widetilde{E}_0(\alpha_0),\qquad \varphi_0 = \widetilde{\varphi}_0(\alpha_0), \qquad m_0(\alpha_0) = \alpha_0.
             \end{align*}
@@ -231,7 +229,7 @@
     
     Section~\ref{sec:ground-correlation} contains the core part of the proof. Proposition~\ref{prop:ground-correlation} uses positivity on a doubled Fock space to prove a strict correlation inequality: The argument is inspired by Miyao's Griffiths correlation inequalities \cite{MiyaoGriffiths}. Lemma~\ref{lem:ground-susceptibility-decay} integrates this inequality and compares the longitudinal and transverse responses to prove $\chi_0'(\alpha)<0$ for $\alpha>0$.
     
-    We prove Theorem~\ref{item:ground-uniqueness}--\ref{item:ground-iterations} in Section~\ref{sec:ground-nonlinear-minimizer}. The preceding results verify the hypotheses of the elementary fixed point criterion in Lemma~\ref{lem:positive-fixed-point}, yielding a unique positive fixed point $\alpha_0$ of $m_0$. The Hellmann--Feynman identity then identifies $\alpha_0$ as the unique minimizer of $\widetilde{E}_0$. To prove the occupation bound \eqref{eq:occupation-decay}, we project the ground-state equation onto occupations above a cutoff and iterate the resulting estimate for the tail probability. Section~\ref{ssec:phase-diagram-limits} proves Proposition~\ref{prop:superfluid-ground-limits} about ground state limits from the next subsection. In Section~\ref{ssec:critical-exponent}, we use the boundary limit from Proposition~\ref{item:model-boundary-limit} to prove the critical exponent in Theorem~\ref{item:ground-critical-exponent}.
+    We prove Theorem~\ref{item:ground-uniqueness}--\ref{item:ground-iterations} in Section~\ref{sec:ground-nonlinear-minimizer}. The preceding results verify the hypotheses of the elementary fixed point criterion in Lemma~\ref{lem:positive-fixed-point}, yielding a unique positive fixed point $\alpha_0$ of $m_0$. The Hellmann--Feynman identity then identifies $\alpha_0$ as the unique minimizer of $\widetilde{E}_0$. To prove the occupation bound \eqref{eq:occupation-decay}, we project the ground-state equation onto occupations above a cutoff and iterate the resulting estimate for the tail probability. Section~\ref{ssec:phase-diagram-limits} proves Proposition~\ref{prop:superfluid-ground-limits} about ground state limits from the next Subsection~\ref{ssec:phase-diagram}. In Section~\ref{ssec:critical-exponent}, we use the boundary limit from Proposition~\ref{item:model-boundary-limit} to prove the critical exponent in Theorem~\ref{item:ground-critical-exponent}.
 
     Perturbation theory at $\alpha = 0$ identifies the local stability threshold of the Mott state, but does not determine the global minimizer. The strict decrease of $\chi_0(\alpha)=m_0(\alpha)/\alpha$ implies that there is at most one positive self-consistent solution and, for $\mu-J\notin\mbN$, makes the local condition $m_0'(0)\leq1$ an exact characterization of a zero minimizing order parameter; see Theorem~\ref{item:ground-phase-transition}. For $\mu-J\in\mbN$, the positive-source response has a nonzero limit at zero and the ground state is superfluid for every $J>0$. This gives a rigorous determination of the entire zero-temperature mean-field phase diagram, including its boundary.
 
@@ -247,9 +245,9 @@
 
         \emph{Bose--Einstein condensation.} Penrose and Onsager characterize condensation by a macroscopic eigenvalue of the one-particle density matrix \cite{PenroseOnsager1956}. It was observed in trapped rubidium and sodium gases in 1995 \cite{AndersonEtAl1995,DavisEtAl1995}. Lieb and Seiringer prove complete ground-state condensation for a trapped dilute gas in the Gross--Pitaevskii limit \cite{LiebSeiringer2002}. For the three-dimensional continuum hard-sphere gas at sufficiently small fixed density and fixed exclusion distance, recent preprints by OpenAI establish a positive thermodynamic constant-mode fraction in every ground state \cite[Theorem~1.1]{OpenAIHardSpheresGround2026} and in the canonical Gibbs state at some positive temperature independent of the volume \cite[Theorem~1.1]{OpenAIHardSpheresThermal2026}.
 
-\subsection{Phase diagram phenomenology}
+\subsection{Phase diagram phenomenology}\label{ssec:phase-diagram}
 
-	To complement our main result Theorem~\ref{thm:ground-uniqueness}, let us provide here a more complete discussion of the phase diagram, adding visualizations, a proof of the ground state, its order parameter, its density, and its condensate fraction in various limiting regimes, and stating an open conjecture about the concavity of the response function.
+	To complement our main result Theorem~\ref{thm:ground-uniqueness}, let us provide here a more complete discussion of the phase diagram, adding visualizations, a statement of the ground state, its order parameter, its density, and its condensate fraction in various limiting regimes, and stating an open conjecture about the concavity of the response function.
 
     Let $\varphi_0$ be the normalized nonnegative minimizer of $E_0$ whose uniqueness is proved in Theorem~\ref{thm:ground-uniqueness}. We define the Mott phase by $\alpha_0=0$ and the superfluid phase by $\alpha_0>0$, following the mean-field description in \cite{PhysRevB.40.546,Dynamics_2025,GS_2026}. Let the density be $\rho_0 \coloneq \braket{\varphi_0, \mcN \varphi_0}$. We have plotted the phase diagram in Figure~\ref{fig:phase-diagram}.
 
@@ -324,7 +322,7 @@
     
     One can now consider various limiting regimes in which the ground state can be explicitly determined, and along with it the order parameter, the density, and the condensate fraction. We have illustrated the limiting regimes of the following Proposition~\ref{prop:superfluid-ground-limits} in Figure~\ref{fig:ground-state-limits}.
     \begin{proposition}[Ground-state limits]\label{prop:superfluid-ground-limits}
-        Let $\varphi_0$ be the unique nonnegative minimizer of the Gutzwiller energy functional \eqref{eq:model-functional}, and assume $J>0$ and $\mu\in\mbR$. Then we have the following limits (the $\varphi_0$ limits are in $\ell^2$ norm):
+        Let $\varphi_0$ be the unique nonnegative minimizer of the Gutzwiller energy functional \eqref{eq:model-functional} given by Theorem~\ref{item:ground-uniqueness}, and assume $J>0$ and $\mu\in\mbR$. Then we have the following limits, where the convergence of $\varphi_0$ holds in the $\ell^2$ norm, except in Item~\ref{item:model-large-density-limit}, where convergence holds weakly.
     \thmit{
     \item\label{item:model-coherent-limit} \textbf{Coherent state limit.} Let $\rho>0$. Then
         \begin{align*}
