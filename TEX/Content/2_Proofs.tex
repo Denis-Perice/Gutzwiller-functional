@@ -792,31 +792,48 @@ Recalling \eqref{eq:resolvent}, the lemma below links the derivative of the susc
     So \eqref{eq:ground-minimizer-criterion}, and Step~\ref{step:identification} give $\varphi_0 = \ket{0}$.
 
 \subproof{proof of \eqref{eq:occupation-decay}.}\prooflabel{proof:ground-occupation}{the occupation bound~(\ref*{eq:occupation-decay})}
-    Assume $\mu>0$ and $J>J_c(\mu)$. With $C_{J,\mu}$ as in \eqref{eq:ground-tail-threshold}, we shall prove
+    Assume $\mu>0$ and $J>J_c(\mu)$. We shall prove
     \begin{align}\label{eq:ground-tail-recurrence}
         \braket{\varphi_0,\mathds{1}_{\mcN\geq n+1}\varphi_0}
-        \leq\frac{C_{J,\mu}^3}{(n+1)^3}
+        \leq\left(\frac{\ceil{4\mu+2+4J\sqrt{1+4\mu}}}{n+1}\right)^3
         \braket{\varphi_0,\mathds{1}_{\mcN\geq n}\varphi_0}, \qquad n\in\mbN.
     \end{align}
-    Since $\braket{\varphi_0,\mathds{1}_{\mcN\geq0}\varphi_0} = \norm{\varphi_0}_{\ell^2}^2=1$, iterating \eqref{eq:ground-tail-recurrence} gives
+    Since $\braket{\varphi_0,\mathds{1}_{\mcN\geq0}\varphi_0}=1$, iterating \eqref{eq:ground-tail-recurrence} gives \eqref{eq:occupation-decay}.
+
+\unchecked{
+    By \eqref{eq:coh-state} and the factorial moment \eqref{eq:model-coherent-moments} computed in the proof of Proposition~\ref{prop:ground-linear}, the coherent state of amplitude $\sqrt{\mu}$ has density $\mu$ and energy $-\mu^2/2$. Since $\alpha_0^2\leq\rho_0$ and $\rho_0^2\leq\norm{\mcN\varphi_0}_{\ell^2}^2$, the energy functional \eqref{eq:model-functional} and minimality give
     \begin{align*}
-        \braket{\varphi_0,\mathds{1}_{\mcN\geq n}\varphi_0}
-        \leq\left(\frac{C_{J,\mu}^n}{n!}\right)^3,
-        \qquad n\in\mbN.
-    \end{align*}    
-    Let $n\geq C_{J,\mu}$ and set
-    \begin{align*}
-        \varphi_{>n}\coloneq\mathds{1}_{\mcN>n}\varphi_0,\qquad \rho_{>n} \coloneq \frac{\braket{\varphi_{>n}, \mcN \varphi_{>n}}}{\norm{\varphi_{>n}}_{\ell^2}}.
+        \frac12\rho_0^2-\prth{\mu+\frac12}\rho_0
+        \leq E_0(\varphi_0)
+        \leq E_0\prth{\varphi_{coh}(\sqrt{\mu})}
+        =-\frac{\mu^2}{2}.
     \end{align*}
-    By Step~\ref{step:phase-classification}, $\varphi_0>0$, so $\varphi_{>n}\neq0$. The density $\rho_{>n}$ satisfies $\rho\geq n+1$ by its support.
-\unchecked{ 
+    Hence $(\rho_0-\mu)^2\leq\rho_0$. Solving $\rho_0-\sqrt{\rho_0}\leq\mu$ for $\sqrt{\rho_0}$ yields
+    \begin{align*}
+        \alpha_0\leq\sqrt{\rho_0}\leq\frac{1+\sqrt{1+4\mu}}2\leq\sqrt{1+4\mu}.
+    \end{align*}
+    Thus $2\alpha_0-1\leq\sqrt{1+4\mu}$ and
+    \begin{equation}\label{eq:ground-tail-cutoff-bounds}
+        \begin{aligned}
+            &4\prth{\mu-J+\tfrac12+2J\alpha_0}\leq 4\mu+2+4J\sqrt{1+4\mu},\\
+            &16J^2\alpha_0^2\leq\prth{4J\sqrt{1+4\mu}}^2\leq\ceil{4\mu+2+4J\sqrt{1+4\mu}}^3.
+        \end{aligned}
+    \end{equation}
+    If $n+1\leq\ceil{4\mu+2+4J\sqrt{1+4\mu}}$, then \eqref{eq:ground-tail-recurrence} follows from $\mathds{1}_{\mcN\geq n+1}\leq\mathds{1}_{\mcN\geq n}$. For the remaining integers $n\geq\ceil{4\mu+2+4J\sqrt{1+4\mu}}$, set
+    \begin{align*}
+        \varphi_{>n}\coloneq\mathds{1}_{\mcN>n}\varphi_0.
+    \end{align*}
+    By Step~\ref{step:phase-classification}, $\varphi_0>0$, so $\varphi_{>n}\neq0$. By its support, the normalized cutoff has density
+    \begin{align*}
+        \rho_{>n}\coloneq\frac{\braket{\varphi_{>n},\mcN\varphi_{>n}}}{\norm{\varphi_{>n}}_{\ell^2}^2}\geq n+1.
+    \end{align*}
     Testing $\widetilde h(\alpha_0)$ on the vacuum gives $\widetilde E_0(\alpha_0)\leq J\alpha_0^2$. Thus \eqref{eq:lower-bound-start} gives the following lower bound on the energy difference for the normalized cutoff
     \begin{align*}
-        \frac12\rho^2-\prth{\mu-J+\frac12}\rho-2J\alpha_0\sqrt{\rho}
-        \geq\frac12\rho^2-\frac{C_{J,\mu}}{4}\rho
+        \frac12\rho_{>n}^2-\prth{\mu-J+\frac12}\rho_{>n}-2J\alpha_0\sqrt{\rho_{>n}}
+        \geq\frac12\rho_{>n}^2-\frac n4\rho_{>n}
         \geq\frac14(n+1)^2,
     \end{align*}
-    since $\alpha_0>0$ by Step~\ref{step:phase-classification}, $\sqrt{\rho}\leq\rho$, $\rho\geq C_{J,\mu}$, and \eqref{eq:ground-tail-threshold} gives $\mu-J+\tfrac12+2J\alpha_0\leq C_{J,\mu}/4$. Multiplying by $\norm{\varphi_{>n}}_{\ell^2}^2$ gives the first inequality below. By Step~\ref{step:identification}, $\varphi_0=\widetilde{\varphi}_0(\alpha_0)$, so $(\widetilde h(\alpha_0)-\widetilde E_0(\alpha_0))\varphi_0=0$. Both $\varphi_0$ and its cutoff belong to the operator domain $\mcD(\mcN^2)$ by Proposition~\ref{item:ground-linear-operator}. The first equality follows from this equation, and only the hop from $n$ to $n+1$ contributes to the next one.
+    since $\sqrt{\rho_{>n}}\leq\rho_{>n}$, $\rho_{>n}\geq n+1$, and \eqref{eq:ground-tail-cutoff-bounds} gives $\mu-J+\tfrac12+2J\alpha_0\leq n/4$. Multiplying by $\norm{\varphi_{>n}}_{\ell^2}^2$ gives the first inequality below. By Step~\ref{step:identification}, $\varphi_0=\widetilde{\varphi}_0(\alpha_0)$, so $(\widetilde h(\alpha_0)-\widetilde E_0(\alpha_0))\varphi_0=0$. Both $\varphi_0$ and its cutoff belong to the operator domain $\mcD(\mcN^2)$ by Proposition~\ref{item:ground-linear-operator}. The first equality follows from this equation, and only the hop from $n$ to $n+1$ contributes to the next one.
     \begin{align*}
         \frac14(n+1)^2\norm{\varphi_{>n}}_{\ell^2}^2
         &\leq\braket{\varphi_{>n},(\widetilde h(\alpha_0)-\widetilde{E}_0(\alpha_0))\varphi_{>n}}\\
@@ -824,15 +841,15 @@ Recalling \eqref{eq:resolvent}, the lemma below links the derivative of the susc
         &=J\alpha_0\sqrt{n+1}\,\braket{n|\varphi_0}\braket{n+1|\varphi_0}\\
         &\leq J\alpha_0\sqrt{n+1}\,\braket{n|\varphi_0}\norm{\varphi_{>n}}_{\ell^2}.
     \end{align*}
-    Dividing by $\norm{\varphi_{>n}}_{\ell^2}$ and squaring yields
+    Dividing by $\norm{\varphi_{>n}}_{\ell^2}$, squaring, and using \eqref{eq:ground-tail-cutoff-bounds} yields
     \begin{align*}
         \braket{\varphi_0,\mathds{1}_{\mcN\geq n+1}\varphi_0}
         =\norm{\varphi_{>n}}_{\ell^2}^2
         &\leq\frac{16J^2\alpha_0^2}{(n+1)^3}\abs{\braket{n|\varphi_0}}^2\\
-        &\leq\frac{C_{J,\mu}^3}{(n+1)^3}
+        &\leq\left(\frac{\ceil{4\mu+2+4J\sqrt{1+4\mu}}}{n+1}\right)^3
         \braket{\varphi_0,\mathds{1}_{\mcN\geq n}\varphi_0}.
     \end{align*}
-    This proves \eqref{eq:ground-tail-recurrence} for $n\geq C_{J,\mu}$. For $0\leq n<C_{J,\mu}$, it follows from $\mathds{1}_{\mcN\geq n+1}\leq\mathds{1}_{\mcN\geq n}$ and $(n+1)^3\leq C_{J,\mu}^3$.
+    This proves \eqref{eq:ground-tail-recurrence} for all $n\in\mbN$.
 }
 
 \subproof{proof of Theorem~\ref{item:ground-iterations}.}
