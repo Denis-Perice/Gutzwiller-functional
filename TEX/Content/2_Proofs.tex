@@ -811,7 +811,7 @@ Recalling \eqref{eq:resolvent}, the lemma below links the derivative of the susc
     \begin{align*}
         \frac12\rho_0^2-\prth{\mu+\frac12}\rho_0
         \leq E_0(\varphi_0)
-        =-\frac{\mu^2}{2}.
+        \le-\frac{\mu^2}{2}.
     \end{align*}
     Hence $(\rho_0-\mu)^2\leq\rho_0$. Solving $\rho_0-\sqrt{\rho_0}\leq\mu$ for $\sqrt{\rho_0}$ yields
     \begin{align*}
@@ -847,7 +847,7 @@ Recalling \eqref{eq:resolvent}, the lemma below links the derivative of the susc
         =J\alpha_0\sqrt{n+1}\,\braket{n|\varphi_0}\braket{n+1|\varphi_0} \\
         &\leq J\alpha_0\sqrt{n+1}\,\braket{n|\varphi_0}\norm{\varphi_{>n}}_{\ell^2}.
     \end{align*}
-    Squaring, and using \eqref{eq:ground-tail-cutoff-bounds} yields
+    Dividing by $\norm{\varphi_{>n}}_{\ell^2}$ and squaring gives, by \eqref{eq:ground-tail-cutoff-bounds},
     \begin{align*}
         \braket{\varphi_0,\mathds{1}_{\mcN\geq n+1}\varphi_0}
         =\norm{\varphi_{>n}}_{\ell^2}^2
