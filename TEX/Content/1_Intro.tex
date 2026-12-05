@@ -249,8 +249,25 @@
 
 	To complement our main result Theorem~\ref{thm:ground-uniqueness}, let us provide here a more complete discussion of the phase diagram, adding visualizations, a statement of the ground state, its order parameter, its density, and its condensate fraction in various limiting regimes, and stating an open conjecture about the concavity of the response function.
 
-    Let $\varphi_0$ be the normalized nonnegative minimizer of $E_0$ whose uniqueness is proved in Theorem~\ref{thm:ground-uniqueness}. We define the Mott phase by $\alpha_0=0$ and the superfluid phase by $\alpha_0>0$, following the mean-field description in \cite{PhysRevB.40.546,Dynamics_2025,GS_2026}. Let the density be $\rho_0 \coloneq \braket{\varphi_0, \mcN \varphi_0}$. We have plotted the phase diagram in Figure~\ref{fig:phase-diagram}.
-
+    Let $\varphi_0$ be the normalized nonnegative minimizer of $E_0$ whose uniqueness is proved in Theorem~\ref{thm:ground-uniqueness}. We define the Mott phase by $\alpha_0=0$ and the superfluid phase by $\alpha_0>0$, following the mean-field description in \cite{PhysRevB.40.546,Dynamics_2025,GS_2026}. Let the density be $\rho_0 \coloneq \braket{\varphi_0, \mcN \varphi_0}$.
+    \begin{figure}[H]
+        \centering
+        \begin{minipage}[t]{0.49\linewidth}
+            \vspace{0pt}
+            \centering
+            \includegraphics[width=\linewidth]{../NUMERICS/figures/phase_diagram\figurethemesuffix.pdf}
+            \captionsetup{justification=raggedright}
+            \caption{Mean-field phase diagram: Mott insulator (MI), superfluid (SF), and vacuum. Grey curves show level curves $\rho_0\in \frac{\mbN}{4}$. The lobe boundaries are given by $\mcL_n$ as in \eqref{eq:lobes}.}
+        \end{minipage}\hfill
+        \begin{minipage}[t]{0.49\linewidth}
+            \vspace{0pt}
+            \centering
+            \includegraphics[width=\linewidth]{../NUMERICS/figures/condensate_fraction\figurethemesuffix.pdf}
+            \captionsetup{justification=raggedright}
+            \caption{Condensate fraction $\alpha_0^2/\rho_0$; grey denotes vacuum, where it is undefined.}
+            \label{fig:condensate-fraction}
+        \end{minipage}
+    \end{figure}
     The phase transition and in particular the condensate fraction are better understood by considering a finite lattice $\Lambda$. Then considering only the homogeneous Gutzwiller product state
     \begin{align*}
         \Psi_\Lambda\coloneq\varphi_0^{\otimes|\Lambda|},
@@ -285,27 +302,7 @@
             = \frac{1}{\abs{\Lambda}}\prth{1-\frac{\abs{\alpha_0}^2}{\rho_0}} + \frac{\abs{\alpha_0}^2}{\rho_0}
             \cvgto_{\abs{\Lambda}\to\infty}  \frac{\abs{\alpha_0}^2}{\rho_0}.
     \end{align*}
-    Thus the constant mode is macroscopically occupied precisely when $\alpha_0>0$.
-    \begin{figure}[H]
-        \centering
-        \begin{minipage}[t]{0.49\linewidth}
-            \vspace{0pt}
-            \centering
-            \includegraphics[width=\linewidth]{../NUMERICS/figures/phase_diagram\figurethemesuffix.pdf}
-            \captionsetup{justification=raggedright}
-            \caption{Mean-field phase diagram: Mott insulator (MI), superfluid (SF), and vacuum. Grey curves show level curves $\rho_0\in \frac{\mbN}{4}$. The lobe boundaries are given by $\mcL_n$ as in \eqref{eq:lobes}.}
-            \label{fig:phase-diagram}
-        \end{minipage}\hfill
-        \begin{minipage}[t]{0.49\linewidth}
-            \vspace{0pt}
-            \centering
-            \includegraphics[width=\linewidth]{../NUMERICS/figures/condensate_fraction\figurethemesuffix.pdf}
-            \captionsetup{justification=raggedright}
-            \caption{Condensate fraction $\alpha_0^2/\rho_0$; grey denotes vacuum, where it is undefined.}
-            \label{fig:condensate-fraction}
-        \end{minipage}
-    \end{figure}
-    The condensate fraction shown in Figure~\ref{fig:condensate-fraction} converges to $1$ in some limits of Proposition~\ref{prop:superfluid-ground-limits} below. For $\alpha\in\mbC$, define the coherent state
+    Thus the constant mode is macroscopically occupied precisely when $\alpha_0>0$. The condensate fraction shown in Figure~\ref{fig:condensate-fraction} converges to $1$ in some limits of Proposition~\ref{prop:superfluid-ground-limits} below. For $\alpha\in\mbC$, define the coherent state
     \begin{align}\label{eq:coh-state}
         &\varphi_{coh}(\alpha)\coloneq e^{-\abs{\alpha}^2/2}
             e^{\alpha a^*}\ket0.
@@ -358,17 +355,6 @@
     \end{proposition}
 
     The proofs are given in Section~\ref{ssec:phase-diagram-limits}, see \proofref{proof:superfluid-ground-limits}. The quantity $s_n$ in Proposition~\ref{item:model-boundary-limit} is such that the path $\mu=n+s_nJ$ approaches $(0,\ n)$ through the superfluid phase.
-
-    \begin{remark}
-        Let $\mu>0$, the occupation number in the coherent state $\varphi_{coh}(\sqrt{\mu})$ of Proposition~\ref{item:model-coherent-limit} has a Poisson distribution of mean $\mu$, with tail
-        \begin{align*}
-            \braket{\varphi_{coh}(\sqrt{\mu}),\mathds{1}_{\mcN\geq n}\varphi_{coh}(\sqrt{\mu})}
-            =e^{-\mu}\sum_{k=n}^{\infty}\frac{\mu^k}{k!}
-            \asympsim{n\to\infty}e^{-\mu}\frac{\mu^n}{n!}.
-        \end{align*}
-        The factor $(n!)^{-3}$ in \eqref{eq:occupation-decay} gives a faster decay for the occupation tail of the superfluid ground state. Thus $\varphi_{coh}(\sqrt{\mu})$ is never the exact ground state at finite $J>J_c(\mu)$, even though Proposition~\ref{item:model-coherent-limit} gives convergence to it in $\ell^2$ as $J\to\infty$, where the bound in \eqref{eq:occupation-decay} is no longer uniform.
-    \end{remark}
-
     \begin{figure}[H]
         \centering
         \usetikzlibrary{calc}
@@ -444,8 +430,15 @@
         \caption{Parameter paths of Proposition~\ref{prop:superfluid-ground-limits}. For \ref{item:model-boundary-limit}, $(n,\ s_n)\in\sett{(0,\ 1), (1,\ 0)}$ are shown.}
         \label{fig:ground-state-limits}
     \end{figure}
-
-
+    \begin{remark}
+        Let $\mu>0$, the occupation number in the coherent state $\varphi_{coh}(\sqrt{\mu})$ of Proposition~\ref{item:model-coherent-limit} has a Poisson distribution of mean $\mu$, with tail
+        \begin{align*}
+            \braket{\varphi_{coh}(\sqrt{\mu}),\mathds{1}_{\mcN\geq n}\varphi_{coh}(\sqrt{\mu})}
+            =e^{-\mu}\sum_{k=n}^{\infty}\frac{\mu^k}{k!}
+            \asympsim{n\to\infty}e^{-\mu}\frac{\mu^n}{n!}.
+        \end{align*}
+        The factor $(n!)^{-3}$ in \eqref{eq:occupation-decay} gives a faster decay for the occupation tail of the superfluid ground state. Thus $\varphi_{coh}(\sqrt{\mu})$ is never the exact ground state at finite $J>J_c(\mu)$, even though Proposition~\ref{item:model-coherent-limit} gives convergence to it in $\ell^2$ as $J\to\infty$, where the bound in \eqref{eq:occupation-decay} is no longer uniform.
+    \end{remark}
     Theorem~\ref{item:ground-critical-exponent} gives the critical exponent
     of $\alpha_0$ at strict crossings of the phase boundary,
     including the horizontal slice $\mu=1/2$ shown in
@@ -453,7 +446,7 @@
 
     \begin{figure}[H]
         \centering
-        \includegraphics[width=\linewidth/2]{../NUMERICS/figures/horizontal_observables\figurethemesuffix.pdf}
+        \includegraphics[height=7.7cm]{../NUMERICS/figures/horizontal_observables\figurethemesuffix.pdf}
         \caption{Observables on the horizontal line $\mu=1/2$. The dashed line marks $J_c(1/2)=1/6$.}
         \label{fig:horizontal-observables}
     \end{figure}

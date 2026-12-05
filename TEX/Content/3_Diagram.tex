@@ -104,14 +104,14 @@
     Thus $\rho_\psi=\rho$, $\alpha_\psi=\sqrt\rho$, and
     $\psi=\varphi_{coh}(\sqrt{\rho})$. Every sequence tending
     to infinity has a subsequence with this same limit, so the whole family
-    converges in $\ell^2$. Equation~\eqref{eq:ground-moment-interpolation} gives
+    converges in $\ell^2$. Equation~\eqref{eq:ground-moment-observables} gives
     $\rho_0\to\rho$ and $\alpha_0\to\sqrt\rho$.
     Since $\rho>0$, the density is positive for all sufficiently large $J$, and division gives $\alpha_0^2/\rho_0\to1$.
 }
 
 \subproof{proof of Proposition~\ref{item:model-boundary-limit} (limit at the Mott boundary).}
 \unchecked{
-    Let $(J_j,\ \mu_j)\to(J_*,\ \mu_*)$ with $J_j,\mu_j>0$. By \eqref{eq:model-coherent-bounds} with $\rho=\mu_j$, the minimizers $\varphi_j\coloneq\varphi_0(J_j,\mu_j)$ have uniformly bounded number moments $\norm{\mcN\varphi_j}_{\ell^2}$. By \eqref{eq:ground-moment-tail}--\eqref{eq:ground-moment-observables}, a subsequence converges in $\ell^2$ to a nonnegative $\psi\in\mcD$, with $\rho_{\varphi_j}\to\rho_\psi$ and $\alpha_{\varphi_j}\to\alpha_\psi$.
+    Let $(J_j,\ \mu_j)\to(J_*,\ \mu_*)$ with $J_j>0$, and let $\varphi_j\coloneq\varphi_0(J_j,\ \mu_j)$. For $\mu_j>0$, \eqref{eq:model-coherent-bounds} with $\rho=\mu_j$ gives $\norm{\mcN\varphi_j}_{\ell^2}\leq2\mu_j+1$. For $\mu_j\leq0$, Theorem~\ref{item:ground-phase-transition} gives $\varphi_j=\ket0$. Thus the number moments are uniformly bounded. By \eqref{eq:ground-moment-tail}--\eqref{eq:ground-moment-observables}, a subsequence converges in $\ell^2$ to a nonnegative $\psi\in\mcD$, with $\rho_{\varphi_j}\to\rho_\psi$ and $\alpha_{\varphi_j}\to\alpha_\psi$.
     Write $E_0^{(J,\ \mu)}$ for the functional in \eqref{eq:model-functional}, also at $J=0$. The factorial moment is lower semi-continuous by Fatou's lemma, and the other terms converge. Thus, for every $\eta\in\mcD$, minimality gives
     \begin{align}\label{eq:ground-boundary-variational}
         E_0^{(J_*,\ \mu_*)}(\psi)
@@ -189,8 +189,8 @@
 
 \begin{proof}[Proof of Theorem~\ref{item:ground-critical-exponent}]\prooflabel{proof:ground-critical-exponent}{Theorem~\ref*{item:ground-critical-exponent}}
 \unchecked{
-    Fix a phase-boundary point $(J_c,\ \mu_c)$ with $J_c>0$. At the vacuum boundary, $\mu_c=0$ gives $\mu_c-J_c<0$. At a positive-occupation lobe boundary, \eqref{eq:lobes} gives $0<J_c<\mu_c-\floor{\mu_c}$, hence $\floor{\mu_c}<\mu_c-J_c<\ceil{\mu_c}$. Thus $\mu_c-J_c\notin\mbN$ in both cases and Lemma~\ref{lem:ground-fourth-order} applies.
-    Put $r\coloneq m_0'(0)-1$ near this point. Near a positive-occupation lobe boundary, $n_0=\ceil{\mu_c}$ throughout a neighborhood of the crossing point, and \eqref{eq:ground-critical-difference} gives $r$. Near the vacuum boundary, \eqref{eq:ground-zero-response} gives $r=\mu/(J-\mu)$. In both cases $r>0$ is precisely the superfluid condition.
+    Let $(J_*,\ \mu_*)$ be a phase-boundary point with $J_*>0$. At the vacuum boundary, $\mu_*=0$ gives $\mu_*-J_*<0$. At a positive-occupation lobe boundary, \eqref{eq:lobes} gives $0<J_*=J_c(\mu_*)<\mu_*-\floor{\mu_*}$, hence $\floor{\mu_*}<\mu_*-J_*<\ceil{\mu_*}$. Thus $\mu_*-J_*\notin\mbN$ in both cases and Lemma~\ref{lem:ground-fourth-order} applies in a neighborhood of the point.
+    Write $r(J,\ \mu)\coloneq m_0'(0)-1$. Near a lobe boundary, $n_0=\ceil{\mu_*}$ is constant and \eqref{eq:ground-critical-difference} expresses $r$ as a smooth positive factor times $J-J_c(\mu)$. Near the vacuum boundary, \eqref{eq:ground-zero-response} gives $r=\mu/(J-\mu)$. In both cases $r=0$ on the boundary and $r>0$ on the superfluid side.
 
 \subproof{asymptotic at the fixed point.}
 
@@ -201,24 +201,33 @@
     \end{align*}
     By the locally uniform limit \eqref{eq:ground-fourth-expansion} and continuity of its positive coefficient,
     \begin{align}\label{eq:ground-critical-asymptotic}
-        \alpha_0^2\asympsim{\substack{(J,\ \mu)\to(J_c,\ \mu_c)\\r>0}}
-        \frac{12J_c\,r}{\left.\widetilde E_0^{(4)}(0)\right|_{(J,\ \mu)=(J_c,\ \mu_c)}}.
+        \alpha_0^2\asympsim{\substack{(J,\ \mu)\to(J_*,\ \mu_*)\\r>0}}
+        \frac{12J_*\,r}{\left.\widetilde E_0^{(4)}(0)\right|_{(J,\ \mu)=(J_*,\ \mu_*)}}.
     \end{align}
 
 \subproof{horizontal approach and transverse crossings.}
 
-    For the horizontal approach to a positive-occupation lobe, fix $\mu=\mu_c>0$ with $\mu_c\notin\mbN$ and set $n\coloneq\ceil{\mu_c}$. Here $J_c=J_c(\mu_c)$. At $r=0$, the first equality in \eqref{eq:ground-critical-difference} gives
+    Fix $\mu=\mu_*>0$ with $\mu_*\notin\mbN$, so $J_*=J_c(\mu_*)$, and let $n\coloneq\ceil{\mu_*}$. At $r(J_*,\ \mu_*)=0$, the first equality in \eqref{eq:ground-critical-difference} gives
     \begin{align*}
-        (n-\mu_c+J_c)(\mu_c-J_c-n+1)=J_c(1+\mu_c-J_c).
+        (n+J_*-\mu_*)(\mu_*-J_*-n+1)=J_*(1+\mu_*-J_*).
     \end{align*}
-    Substitution in \eqref{eq:ground-critical-difference} and \eqref{eq:ground-critical-asymptotic} gives
+    Hence the last equality in \eqref{eq:ground-critical-difference} yields
     \begin{align*}
-        \alpha_0\asympsim{J\downarrow J_c}
-        \left(\frac{12(2n-\mu_c)}
-            {(1+\mu_c-J_c)\left.\widetilde{E}_0^{(4)}(0)\right|_{J=J_c}}\right)^{1/2}
-        (J-J_c)^{1/2}.
+        \frac{r(J,\ \mu_*)}{J-J_*}
+        \cvgto_{J\downarrow J_*}\frac{2n-\mu_*}{J_*(1+\mu_*-J_*)}.
     \end{align*}
-    Finally, let $t\mapsto(J(t),\ \mu(t))$ be a $C^1$ path through $(J_c,\ \mu_c)$ at $t=0$.
-    At a lobe boundary, \eqref{eq:ground-critical-difference} writes $r$ as a smooth positive factor times $J-J_c(\mu)$. At the vacuum boundary, $r=\mu/(J-\mu)$ is a smooth positive factor times $\mu$. Thus a crossing with nonzero normal velocity has $\frac{\mathrm d}{\mathrm dt}r(J(t),\ \mu(t))|_{t=0}\ne0$. Orienting the path toward the superfluid side, $r(J(t),\ \mu(t))/t$ has a strictly positive limit as $t\downarrow0$. Equation~\eqref{eq:ground-critical-asymptotic} then gives the exponent $1/2$.
+    Substituting this limit into \eqref{eq:ground-critical-asymptotic} and taking the positive square root gives
+    \begin{align*}
+        \alpha_0\asympsim{J\downarrow J_*}
+        \left(\frac{12(2n-\mu_*)}
+            {(1+\mu_*-J_*)\left.\widetilde{E}_0^{(4)}(0)\right|_{J=J_*}}\right)^{1/2}
+        (J-J_*)^{1/2}.
+    \end{align*}
+    Finally, let $t\mapsto(J(t),\ \mu(t))$ be a $C^1$ path through $(J_*,\ \mu_*)$ at $t=0$ and set $g(t)\coloneq r(J(t),\ \mu(t))$. Since $r$ is a smooth positive multiple of the local defining function $J-J_c(\mu)$ at a lobe and of $\mu$ at the vacuum boundary, nonzero normal velocity gives $g'(0)\ne0$. On the superfluid side, $g(t)>0$ and $g(t)/\abs{t}\to\abs{g'(0)}$. Equation~\eqref{eq:ground-critical-asymptotic} therefore gives
+    \begin{align*}
+        \frac{\alpha_0}{\sqrt{\abs{t}}}
+        \cvgto_{\substack{t\to0\\g(t)>0}}
+        \left(\frac{12J_*\abs{g'(0)}}{\left.\widetilde E_0^{(4)}(0)\right|_{(J,\ \mu)=(J_*,\ \mu_*)}}\right)^{1/2}>0.
+    \end{align*}
 }
 \end{proof}
