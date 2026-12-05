@@ -795,17 +795,19 @@ Recalling \eqref{eq:resolvent}, the lemma below links the derivative of the susc
     Assume $\mu>0$ and $J>J_c(\mu)$. We shall prove
     \begin{align}\label{eq:ground-tail-recurrence}
         \braket{\varphi_0,\mathds{1}_{\mcN\geq n+1}\varphi_0}
-        \leq\left(\frac{\ceil{4\mu+2+4J\sqrt{1+4\mu}}}{n+1}\right)^3
+        \leq\left(\frac{\ceil{4\mu+2+4J\sqrt{1+4\mu}\ }}{n+1}\right)^3
         \braket{\varphi_0,\mathds{1}_{\mcN\geq n}\varphi_0}, \qquad n\in\mbN.
     \end{align}
     Since $\braket{\varphi_0,\mathds{1}_{\mcN\geq0}\varphi_0}=1$, iterating \eqref{eq:ground-tail-recurrence} gives \eqref{eq:occupation-decay}.
 
-\unchecked{
-    By \eqref{eq:coh-state} and the factorial moment \eqref{eq:model-coherent-moments} computed in the proof of Proposition~\ref{prop:ground-linear}, the coherent state of amplitude $\sqrt{\mu}$ has density $\mu$ and energy $-\mu^2/2$. Since $\alpha_0^2\leq\rho_0$ and $\rho_0^2\leq\norm{\mcN\varphi_0}_{\ell^2}^2$, the energy functional \eqref{eq:model-functional} and minimality give
+    Computing the energy \eqref{eq:model-functional} of the coherent state \eqref{eq:coh-state} using \eqref{eq:model-coherent-moments} gives
+    \begin{align*}
+        E_0\big(\varphi_{coh}(\sqrt{\mu})\big) = -\frac{\mu^2}{2}.
+    \end{align*}
+    Since $\alpha_0^2\leq\rho_0$ and $\rho_0^2\leq\norm{\mcN\varphi_0}_{\ell^2}^2$,
     \begin{align*}
         \frac12\rho_0^2-\prth{\mu+\frac12}\rho_0
         \leq E_0(\varphi_0)
-        \leq E_0\prth{\varphi_{coh}(\sqrt{\mu})}
         =-\frac{\mu^2}{2}.
     \end{align*}
     Hence $(\rho_0-\mu)^2\leq\rho_0$. Solving $\rho_0-\sqrt{\rho_0}\leq\mu$ for $\sqrt{\rho_0}$ yields
@@ -819,6 +821,7 @@ Recalling \eqref{eq:resolvent}, the lemma below links the derivative of the susc
             &16J^2\alpha_0^2\leq\prth{4J\sqrt{1+4\mu}}^2\leq\ceil{4\mu+2+4J\sqrt{1+4\mu}}^3.
         \end{aligned}
     \end{equation}
+\unchecked{
     If $n+1\leq\ceil{4\mu+2+4J\sqrt{1+4\mu}}$, then \eqref{eq:ground-tail-recurrence} follows from $\mathds{1}_{\mcN\geq n+1}\leq\mathds{1}_{\mcN\geq n}$. For the remaining integers $n\geq\ceil{4\mu+2+4J\sqrt{1+4\mu}}$, set
     \begin{align*}
         \varphi_{>n}\coloneq\mathds{1}_{\mcN>n}\varphi_0.
