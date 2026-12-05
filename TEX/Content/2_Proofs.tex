@@ -795,7 +795,7 @@ Recalling \eqref{eq:resolvent}, the lemma below links the derivative of the susc
     Assume $\mu>0$ and $J>J_c(\mu)$. We shall prove
     \begin{align}\label{eq:ground-tail-recurrence}
         \braket{\varphi_0,\mathds{1}_{\mcN\geq n+1}\varphi_0}
-        \leq\left(\frac{\ceil{4\mu+2+4J\sqrt{1+4\mu}\ }}{n+1}\right)^3
+        \leq\prth{\frac{\Bigl\lceil 4\mu+2+4J\sqrt{1+4\mu}\Bigr\rceil}{n+1}}^3
         \braket{\varphi_0,\mathds{1}_{\mcN\geq n}\varphi_0}, \qquad n\in\mbN.
     \end{align}
     Since $\braket{\varphi_0,\mathds{1}_{\mcN\geq0}\varphi_0}=1$, iterating \eqref{eq:ground-tail-recurrence} gives \eqref{eq:occupation-decay}.
@@ -818,22 +818,24 @@ Recalling \eqref{eq:resolvent}, the lemma below links the derivative of the susc
     \begin{equation}\label{eq:ground-tail-cutoff-bounds}
         \begin{aligned}
             &4\prth{\mu-J+\tfrac12+2J\alpha_0}\leq 4\mu+2+4J\sqrt{1+4\mu},\\
-            &16J^2\alpha_0^2\leq\prth{4J\sqrt{1+4\mu}}^2\leq\ceil{4\mu+2+4J\sqrt{1+4\mu}}^3.
+            &16J^2\alpha_0^2\leq\prth{4J\sqrt{1+4\mu}}^2
+            \leq\Bigl\lceil 4\mu+2+4J\sqrt{1+4\mu}\Bigr\rceil^2\leq\Bigl\lceil 4\mu+2+4J\sqrt{1+4\mu}\Bigr\rceil^3.
         \end{aligned}
     \end{equation}
-\unchecked{
-    If $n+1\leq\ceil{4\mu+2+4J\sqrt{1+4\mu}}$, then \eqref{eq:ground-tail-recurrence} follows from $\mathds{1}_{\mcN\geq n+1}\leq\mathds{1}_{\mcN\geq n}$. For the remaining integers $n\geq\ceil{4\mu+2+4J\sqrt{1+4\mu}}$, set
+    If $n+1\leq\Bigl\lceil 4\mu+2+4J\sqrt{1+4\mu}\Bigr\rceil$, then \eqref{eq:ground-tail-recurrence} follows from $\mathds{1}_{\mcN\geq n+1}\leq\mathds{1}_{\mcN\geq n}$. Otherwise, set
     \begin{align*}
-        \varphi_{>n}\coloneq\mathds{1}_{\mcN>n}\varphi_0.
+        \varphi_{>n}\coloneq\mathds{1}_{\mcN>n}\varphi_0, \qquad n\geq\Bigl\lceil 4\mu+2+4J\sqrt{1+4\mu}\Bigr\rceil.
     \end{align*}
     By Step~\ref{step:phase-classification}, $\varphi_0>0$, so $\varphi_{>n}\neq0$. By its support, the normalized cutoff has density
     \begin{align*}
         \rho_{>n}\coloneq\frac{\braket{\varphi_{>n},\mcN\varphi_{>n}}}{\norm{\varphi_{>n}}_{\ell^2}^2}\geq n+1.
     \end{align*}
-    Testing $\widetilde h(\alpha_0)$ on the vacuum gives $\widetilde E_0(\alpha_0)\leq J\alpha_0^2$. Thus \eqref{eq:lower-bound-start} gives the following lower bound on the energy difference for the normalized cutoff
+\unchecked{
+    
+    Testing $\widetilde h(\alpha_0)$ on the vacuum gives $\widetilde E_0(\alpha_0)\leq J\alpha_0^2$. With \eqref{eq:lower-bound-start},
     \begin{align*}
-        \frac12\rho_{>n}^2-\prth{\mu-J+\frac12}\rho_{>n}-2J\alpha_0\sqrt{\rho_{>n}}
-        \geq\frac12\rho_{>n}^2-\frac n4\rho_{>n}
+        \frac12{\rho_{>n}}^2-\prth{\mu-J+\frac12}\rho_{>n}-2J\alpha_0\sqrt{\rho_{>n}}
+        \geq\frac12{\rho_{>n}}^2-\frac n4\rho_{>n}
         \geq\frac14(n+1)^2,
     \end{align*}
     since $\sqrt{\rho_{>n}}\leq\rho_{>n}$, $\rho_{>n}\geq n+1$, and \eqref{eq:ground-tail-cutoff-bounds} gives $\mu-J+\tfrac12+2J\alpha_0\leq n/4$. Multiplying by $\norm{\varphi_{>n}}_{\ell^2}^2$ gives the first inequality below. By Step~\ref{step:identification}, $\varphi_0=\widetilde{\varphi}_0(\alpha_0)$, so $(\widetilde h(\alpha_0)-\widetilde E_0(\alpha_0))\varphi_0=0$. Both $\varphi_0$ and its cutoff belong to the operator domain $\mcD(\mcN^2)$ by Proposition~\ref{item:ground-linear-operator}. The first equality follows from this equation, and only the hop from $n$ to $n+1$ contributes to the next one.
@@ -849,7 +851,7 @@ Recalling \eqref{eq:resolvent}, the lemma below links the derivative of the susc
         \braket{\varphi_0,\mathds{1}_{\mcN\geq n+1}\varphi_0}
         =\norm{\varphi_{>n}}_{\ell^2}^2
         &\leq\frac{16J^2\alpha_0^2}{(n+1)^3}\abs{\braket{n|\varphi_0}}^2\\
-        &\leq\left(\frac{\ceil{4\mu+2+4J\sqrt{1+4\mu}}}{n+1}\right)^3
+        &\leq\left(\frac{\Bigl\lceil 4\mu+2+4J\sqrt{1+4\mu}\Bigr\rceil}{n+1}\right)^3
         \braket{\varphi_0,\mathds{1}_{\mcN\geq n}\varphi_0}.
     \end{align*}
     This proves \eqref{eq:ground-tail-recurrence} for all $n\in\mbN$.
