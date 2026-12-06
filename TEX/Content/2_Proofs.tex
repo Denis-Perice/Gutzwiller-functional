@@ -782,7 +782,7 @@ Recalling \eqref{eq:resolvent}, the lemma below links the derivative of the susc
         m_0(0) = 0.
     \end{align*}
 
-\subproof{proof of Theorem~\ref{item:ground-phase-transition} except \eqref{eq:occupation-decay}.}
+\subproof{proof of Theorem~\ref{item:ground-phase-transition} except \eqref{eq:occupation-decay}.}\label{step:phase-classification}
     For $\mu>0$, \eqref{eq:ground-minimizer-criterion}, Lemma~\ref{lem:ground-zero-response} and Step~\ref{step:identification} give $\alpha_0>0$ exactly when $J>J_c(\mu)$ with $\varphi_0 > 0$ if $J>J_c(\mu)$ and $\mu-J \notin \mbN,\ \varphi_0 = \ket{n_0}$ if $J\le J_c(\mu)$ .
 
     For $\mu\leq0,\ n_0 = 0$ and \eqref{eq:ground-zero-response} gives
@@ -792,51 +792,69 @@ Recalling \eqref{eq:resolvent}, the lemma below links the derivative of the susc
     So \eqref{eq:ground-minimizer-criterion}, and Step~\ref{step:identification} give $\varphi_0 = \ket{0}$.
 
 \subproof{proof of \eqref{eq:occupation-decay}.}\prooflabel{proof:ground-occupation}{the occupation bound~(\ref*{eq:occupation-decay})}
-\unchecked{
-    For the normalized nonnegative minimizer $\varphi_0$, set
-    \begin{align*}
-        T_m\coloneq\braket{\varphi_0,\mathds{1}_{\mcN\geq m}\varphi_0},
-        \qquad m\in\mbN.
-    \end{align*}
-    Assume $\alpha_0>0$. Theorem~\ref{item:ground-self-consistency} and
-    Proposition~\ref{item:ground-linear-positivity} give
-    $\varphi_0=\widetilde\varphi_0(\alpha_0)>0$. The right-hand side of \eqref{eq:lower-bound-start} is quadratic to leading order in the density. Choose an integer $M\geq1$ such that
-    \begin{align}\label{eq:ground-tail-threshold}
-        J\alpha_0^2+\frac12\rho^2-\prth{\mu-J+\frac12}\rho
-        -2J\alpha_0\sqrt{\rho}-\widetilde E_0(\alpha_0)
-        \geq\frac14\rho^2,\qquad \rho\geq M+1.
-    \end{align}
-    Set
-    \begin{align*}
-        C_{J,\mu}\coloneq\max\left\{1,16J^2\alpha_0^2,M^3\right\}.
-    \end{align*}
-    These choices depend only on the fixed parameters $(J,\ \mu)$. We shall prove
+    Assume $\mu>0$ and $J>J_c(\mu)$. We shall prove
     \begin{align}\label{eq:ground-tail-recurrence}
-        T_{m+1}\leq\frac{C_{J,\mu}}{(m+1)^3}T_m,\qquad m\in\mbN.
+        \braket{\varphi_0,\mathds{1}_{\mcN\geq n+1}\varphi_0}
+        \leq\prth{\frac{\Bigl\lceil 4\mu+2+4J\sqrt{1+4\mu}\Bigr\rceil}{n+1}}^3
+        \braket{\varphi_0,\mathds{1}_{\mcN\geq n}\varphi_0}, \qquad n\in\mbN.
     \end{align}
-    Iterating \eqref{eq:ground-tail-recurrence} from $T_0=1$ yields
+    Since $\braket{\varphi_0,\mathds{1}_{\mcN\geq0}\varphi_0}=1$, iterating \eqref{eq:ground-tail-recurrence} gives \eqref{eq:occupation-decay}. If $n+1\leq\Bigl\lceil 4\mu+2+4J\sqrt{1+4\mu}\Bigr\rceil$, then \eqref{eq:ground-tail-recurrence} follows from $\mathds{1}_{\mcN\geq n+1}\leq\mathds{1}_{\mcN\geq n}$. Otherwise, set
     \begin{align*}
-        T_n\leq\prod_{m=0}^{n-1}\frac{C_{J,\mu}}{(m+1)^3}
-        =\frac{C_{J,\mu}^n}{(n!)^3},\qquad n\geq1.
+        \varphi_{>n}\coloneq\mathds{1}_{\mcN>n}\varphi_0, \qquad n\geq\Bigl\lceil 4\mu+2+4J\sqrt{1+4\mu}\Bigr\rceil.
     \end{align*}
-    For $n=0$, equality holds by normalization.
 
-    Let $m\geq M$ and $w_m\coloneq\mathds{1}_{\mcN\geq m+1}\varphi_0$. By Proposition~\ref{item:ground-linear-operator}, $\varphi_0\in\mcD(\mcN^2)$, and the cutoff preserves this domain. Since $\varphi_0>0$, $w_m\neq0$. The normalized vector $u\coloneq w_m/\norm{w_m}_{\ell^2}$ is supported on occupations $n\geq m+1$, so $\rho_u\geq m+1$. Applying \eqref{eq:lower-bound-start} to $u$ at $\alpha=\alpha_0$, then \eqref{eq:ground-tail-threshold} at $\rho=\rho_u$, gives the first inequality below. The ground-state equation gives the first equality, and only the hop from $m$ to $m+1$ contributes to the next one.
+    Computing the energy \eqref{eq:model-functional} of the coherent state \eqref{eq:coh-state} using \eqref{eq:model-coherent-moments} gives
     \begin{align*}
-        \frac14(m+1)^2\norm{w_m}_{\ell^2}^2
-        &\leq\braket{w_m,(\widetilde h(\alpha_0)-\widetilde{E}_0(\alpha_0))w_m}\\
-        &=-\braket{w_m,(\widetilde h(\alpha_0)-\widetilde{E}_0(\alpha_0))(\varphi_0-w_m)}\\
-        &=J\alpha_0\sqrt{m+1}\,\braket{m|\varphi_0}\braket{m+1|\varphi_0}\\
-        &\leq J\alpha_0\sqrt{m+1}\,\braket{m|\varphi_0}\norm{w_m}_{\ell^2}.
+        E_0\big(\varphi_{coh}(\sqrt{\mu})\big) = -\frac{\mu^2}{2}.
     \end{align*}
-    Dividing by $\norm{w_m}_{\ell^2}$ and squaring yields
+    Since $\alpha_0^2\leq\rho_0$ and $\rho_0^2\leq\norm{\mcN\varphi_0}_{\ell^2}^2$,
     \begin{align*}
-        T_{m+1}=\norm{w_m}_{\ell^2}^2
-        \leq\frac{16J^2\alpha_0^2}{(m+1)^3}\abs{\braket{m|\varphi_0}}^2
-        \leq\frac{C_{J,\mu}}{(m+1)^3}T_m.
+        \frac12\rho_0^2-\prth{\mu+\frac12}\rho_0
+        \leq E_0(\varphi_0)
+        \le-\frac{\mu^2}{2}.
     \end{align*}
-    This proves \eqref{eq:ground-tail-recurrence} for $m\geq M$. For $0\leq m<M$, it follows from $T_{m+1}\leq T_m$ and $C_{J,\mu}/(m+1)^3\geq1$.
-}
+    Hence $(\rho_0-\mu)^2\leq\rho_0$. Solving $\rho_0-\sqrt{\rho_0}\leq\mu$ for $\sqrt{\rho_0}$ yields
+    \begin{align*}
+        \alpha_0\leq\sqrt{\rho_0}\leq\frac{1+\sqrt{1+4\mu}}2\leq\sqrt{1+4\mu}.
+    \end{align*}
+    Thus $2\alpha_0-1\leq\sqrt{1+4\mu}$ and
+    \begin{equation}\label{eq:ground-tail-cutoff-bounds}
+        \begin{aligned}
+            &4\prth{\mu-J+\tfrac12+2J\alpha_0}\leq 4\mu+2+4J\sqrt{1+4\mu} \le n,\\
+            &16J^2\alpha_0^2\leq\prth{4J\sqrt{1+4\mu}}^2
+            \leq\Bigl\lceil 4\mu+2+4J\sqrt{1+4\mu}\Bigr\rceil^2\leq\Bigl\lceil 4\mu+2+4J\sqrt{1+4\mu}\Bigr\rceil^3.
+        \end{aligned}
+    \end{equation}
+    By Step~\ref{step:phase-classification}, $\varphi_0>0$, so $\varphi_{>n}\neq0$. By its support, the normalized cutoff has density
+    \begin{align*}
+        \rho_{>n}\coloneq\frac{\braket{\varphi_{>n},\mcN\varphi_{>n}}}{\norm{\varphi_{>n}}_{\ell^2}^2}\geq n+1.
+    \end{align*}
+    Testing $\widetilde h(\alpha_0)$ on the vacuum gives $\widetilde E_0(\alpha_0)\leq J\alpha_0^2$. With \eqref{eq:lower-bound-start} at $\alpha=\alpha_0$ applied to $\varphi_{>n}/\norm{\varphi_{>n}}_{\ell^2}$, $\sqrt{\rho_{>n}}\leq\rho_{>n}$ and \eqref{eq:ground-tail-cutoff-bounds}, this gives
+    \begin{align*}
+        \frac{\braket{\varphi_{>n},\big(\widetilde h(\alpha_0)-\widetilde E_0(\alpha_0)\big)\varphi_{>n}}}
+            {\norm{\varphi_{>n}}_{\ell^2}^2}
+        &\geq\frac12{\rho_{>n}}^2-\prth{\mu-J+\frac12}\rho_{>n}-2J\alpha_0\sqrt{\rho_{>n}}\\
+        &\geq\frac12{\rho_{>n}}^2-\frac n4\rho_{>n}
+        = \frac{1}{4}\rho_{>n}(2 \rho_{>n} - n)
+        \geq\frac14(n+1)^2.
+    \end{align*}
+    By Step~\ref{step:identification}, $\varphi_0=\widetilde{\varphi}_0(\alpha_0)$, so
+    \begin{align*}
+        \frac14(n+1)^2\norm{\varphi_{>n}}_{\ell^2}^2
+        &\leq\braket{\varphi_{>n},\big(\widetilde h(\alpha_0)-\widetilde{E}_0(\alpha_0)\big)\varphi_{>n}}
+        =-\braket{\varphi_{>n},\big(\widetilde h(\alpha_0)-\widetilde{E}_0(\alpha_0)\big)(\varphi_0-\varphi_{>n})}\\
+        &= - \braket{\varphi_0, \mathds{1}_{\mcN >n} \widetilde{h}(\alpha_0)\mathds{1}_{\mcN \leq n} \varphi_0}
+        =J\alpha_0\sqrt{n+1}\,\braket{n|\varphi_0}\braket{n+1|\varphi_0} \\
+        &\leq J\alpha_0\sqrt{n+1}\,\braket{n|\varphi_0}\norm{\varphi_{>n}}_{\ell^2}.
+    \end{align*}
+    Dividing by $\norm{\varphi_{>n}}_{\ell^2}$ and squaring gives, by \eqref{eq:ground-tail-cutoff-bounds},
+    \begin{align*}
+        \braket{\varphi_0,\mathds{1}_{\mcN\geq n+1}\varphi_0}
+        =\norm{\varphi_{>n}}_{\ell^2}^2
+        \leq\frac{16J^2\alpha_0^2}{(n+1)^3}\abs{\braket{n|\varphi_0}}^2
+        \leq\left(\frac{\Bigl\lceil 4\mu+2+4J\sqrt{1+4\mu}\Bigr\rceil}{n+1}\right)^3
+        \braket{\varphi_0,\mathds{1}_{\mcN\geq n}\varphi_0}.
+    \end{align*}
 
 \subproof{proof of Theorem~\ref{item:ground-iterations}.}
 
