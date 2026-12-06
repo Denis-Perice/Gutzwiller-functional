@@ -1,22 +1,29 @@
 \section{Introduction}
 
-    The Bose--Hubbard model describes the competition between hopping and repulsive on-site interactions in a bosonic lattice system. In the homogeneous setting, it is usually defined by the Hamiltonian
-    \begin{align}
+    The Bose--Hubbard Hamiltonian describes the competition between hopping and repulsive on-site interactions in a bosonic system. It reads   \begin{align}
         H_{\mathrm{BH}} \coloneq - J \sum_{\langle x, y \rangle} \prth{a_x^* a_y + a_y^* a_x}
         + (J - \mu) \sum_{x} \mathcal{N}_x
         + \frac{U}{2} \sum_{x} \mathcal{N}_x (\mathcal{N}_x - 1),
     \end{align}
-    with hopping amplitude $J \in \mbR$, chemical potential $\mu \in \mbR$, and coupling constant $U \in \mbR$, and where $\langle x, y \rangle$ denote nearest neighbors. $H_{\mathrm{BH}}$ acts on the lattice bosonic Fock space. It is expected that this Bose--Hubbard model exhibits a quantum phase transition: for large $J/U$, one expects a superfluid phase, while for small $J/U$ and non-integer $\mu/U$, one expects a Mott insulator phase characterized by a fixed particle number at each site. Tunable Bose--Hubbard Hamiltonians were connected by Jaksch et al.\ \cite{Jaksch1998} to ultracold atoms in optical lattices, and Greiner et al.\ \cite{Greiner2002} have observed the superfluid--Mott-insulator transition experimentally. In this paper, we study the mean-field approximation of $H_{\mathrm{BH}}$, obtained from averaging the kinetic term over neighboring lattice sites. Hence, the mean-field model is still strongly interacting, and indeed exhibits a transition between Mott insulating states, with fixed local occupation, and superfluid states, with a nonzero order parameter \cite{PhysRevB.40.546}.
+    with hopping amplitude $J \in \mbR$, chemical potential $\mu \in \mbR$, and coupling constant $U \in \mbR$, and where $\langle x, y \rangle$ denote nearest neighbors. $H_{\mathrm{BH}}$ acts on the lattice bosonic Fock space. It is widely expected that this Hamiltonian exhibits a quantum phase transition in its ground state: for large $J/U$, one expects a superfluid phase, while for small $J/U$ and non-integer $\mu/U$, one expects a Mott insulator phase characterized by a fixed particle number at each site. In the case of $J=0$ or $U=0$, the model is exactly solvable and the corresponding solutions corroborate these expectations, but away from these axis the model is strongly interacting and extremely difficulty to analyze.
+    
+   The Bose--Hubbard Hamiltonian have been early target of quantum simulation via ultracold atoms in optical lattices starting with \cite{Jaksch1998} and reviewed in \cite{bloch2008many}. In particular, Greiner et al.\ \cite{Greiner2002} first observed the superfluid--Mott-insulator transition experimentally over 20 years ago. With the advent of quantum-information, Bose--Hubbard systems are now extensively  used to experimentally probe other highly correlated many-body phenomena such as entanglement \cite{Wei2023BraneParity,Karamlou2024ProbingEntanglement,Weckesser2025RydbergDressed}.
+   
+   
+   In this paper, we study the mean-field approximation of $H_{\mathrm{BH}}$, obtained from averaging the kinetic term over neighboring lattice sites. This is known as the \textit{nonlinear Gutzwiller functional} and we adopt this terminology here as well. (This is also known as dynamical mean-field theory, but we avoid this term here to avoid confusion with the fact that we are studying equilibrium properties.)
+   Importantly, the Gutzwiller functional does   \textit{not} arise from $\frac{1}{N}$ scaling of the interaction. Consequently, it is  \textit{strongly interacting} and rich enough to numerically exhibit a transition between Mott insulating state \cite{PhysRevB.40.546}.
 
-    The main motivation for this paper comes from the rigorous proofs of mean-field limits obtained in \cite{Dynamics_2025,GS_2026}. The first work derives the one-site mean-field dynamics from Bose--Hubbard evolution in high dimension, while the second proves convergence of the ground-state energy per site to the minimum of the corresponding functional as the coordination number tends to infinity. In both limits the hopping is averaged over neighboring sites and the on-site interaction is retained. Understanding the minimizers of this effective model, and in particular their uniqueness and phase structure, is therefore a natural next question. Although this approximation reduces the problem to a single site, the resulting variational problem remains nonlinear, non-convex, and acts on an infinite-dimensional space. Numerically, its minimizers can be computed in a truncated occupation basis, e.g., by iterating the self-consistency condition on the order parameter~\cite{SKPR93}, but such computations do not show that the solution found is the unique global minimizer.
+    The main motivation for this paper comes from the rigorous derivation of the Gutzwiller mean-field description in  \cite{Dynamics_2025,GS_2026}. The first work derives mean-field dynamics in high-dimension. More relevant for us here is \cite{GS_2026} which proves the convergence of the many-body ground-state energy per site to the minimum of the Gutzwiller functional as the coordination number tends to infinity, which can be physically realized in $\mathbb Z^3$ with increasing interaction range. In both limits, the hopping is averaged over neighboring sites and the on-site interaction is retained. Understanding the minimizers of the resulting Gutzwiller functional, and in particular their uniqueness and phase structure, is therefore a natural next question that directly connects back to the many-body problem via \cite{GS_2026} . Although this approximation reduces the problem to a single site, the resulting variational problem remains nonlinear, non-convex, and acts on an infinite-dimensional space. Numerically, its minimizers can be computed in a truncated occupation basis, e.g., by iterating the self-consistency condition on the order parameter~\cite{SKPR93}, but such computations do not show that the solution found is the unique global minimizer.
 
-    In this work, we prove uniqueness of the mean-field ground state, up to its natural phase symmetries, for a repulsive on-site interaction. The main ingredient is a strict correlation inequality implying that the susceptibility decreases with the source strength. Combined with perturbation theory around the Mott phase, in which the model is solvable, this determines the Mott--superfluid phase boundary and the phase diagram. Convergence of the fixed-point iteration on the order parameter from every positive initial value follows.
-
-\subsection{Model}\label{ssec:model}
+  A key challenge in the analysis of nonconvex nonlinear variational problems is uniqueness of the minimizer modulo symmetries. Beyond convexity, there are simply few general techniques available to achieve this and so uniqueness tends to be open especially for Hartree-type functionals \cite{FrohlichLenzmann2004Hartree,GuoZeng2020LiebYau,ChironPacherie2023TwoVortex}.  For our main result, \textit{we prove uniqueness of the minimizer modulo symmetries}. Our approach starts  by using a Legendre transform to linearize the dependence of the Gutzwiller functional on the order parameter at the cost of an additional minimization. We note that a similar argument was recently employed in  a different nonlinear functional relevant to the BCS theory of superconductivity by the second author and Roos \cite{lemm2026first}. Combining the Legendre transformation  with standard Perron-Frobenius arguments reduces the problem to uniqueness of the optimal order parameter. We obtain this from monotonicity of the  susceptibility as a function of source strength. This monotonicity follows from a strict bosonic analog of a Griffiths correlation inequality which we obtain from a refinement of beautiful arguments by Miyao \cite{MiyaoGriffiths}.
+    
+    As an application, we can use the uniqueness to enable non-degenerate perturbation theory around the Mott phase, in which the model is solvable, to rigorously determine the Mott--superfluid phase boundary and the phase diagram. Thus uniqueness is both, an analytically challenging and physically impactful central result in the  study of the Gutzwiller functional Convergence of the fixed-point iteration on the order parameter from every positive initial value follows and provides justification to standard numerical schemes. We also study the shape of mean-field minimizers in different asymptotic regimes. In particular, we show that at large hopping $J$ and $\mu=\rho$ minimizers are approximately given by coherent states, which provides a more concrete manifestation of superfluidity beyond the non-vanishing order parameter.
+    
+\subsection{The Gutzwiller mean-field theory}\label{ssec:model}
 
 %\paragraph{Mean-field energy functional.}
     
-    Let us set up the mean-field model in detail. We work on the one-site bosonic Fock space $\ell^2 \coloneq L^2(\mbN,\mbC)$ with counting measure, where $\mbN\coloneq\{0,1,\ldots\}$, with number basis $(\ket{n} \coloneq (\delta_{nm})_{m\in\mbN})_{n\in\mbN}$ and scalar product linear in its second argument. The standard annihilation and creation operators, defined by
+    Let us set up the Gutzwiller mean-field model in detail. We work on the one-site bosonic Fock space $\ell^2 \coloneq L^2(\mbN,\mbC)$ with counting measure, where $\mbN\coloneq\{0,1,\ldots\}$, with number basis $(\ket{n} \coloneq (\delta_{nm})_{m\in\mbN})_{n\in\mbN}$ and scalar product linear in its second argument. The standard annihilation and creation operators, defined by
     \begin{align*}
         &a \ket{0} \coloneq 0, \qquad \forall n \in \mbN \setminus  \{0\},\ a \ket{n} \coloneq \sqrt{n}\,\ket{n-1}, \\
         &\forall n \in \mbN,\ a^* \ket{n} \coloneq \sqrt{n+1}\,\ket{n+1},
@@ -50,7 +57,7 @@
     \end{align*}
     It acts nonlinearly on states through the state dependence of the order parameter. The dependence on the state through $\alpha_\varphi$ is analogous to the self-consistent potential in Hartree theory \cite[Section~1]{lewin2015}, where the state dependence appears in the density. In the present setting, the density is the mean occupation number $\rho_\varphi\coloneq\braket{\varphi,\mcN\varphi}$.
     
-    The nonlinear mean-field energy functional is
+    The \textit{Gutzwiller mean-field energy functional} is
     \begin{align}\label{eq:model-functional}
         E_0(\varphi)
             \coloneq \braket{\varphi, h(\varphi) \varphi}
@@ -155,7 +162,9 @@
             the phase boundary at $J>0$ with nonzero normal velocity.
         }
     \end{theorem}
-
+    
+    The uniqueness part (a) removes the central mathematical obstacle and enables the finer study of phase transitions in parts (b)-(e) that we conduct afterwards. Indeed, in this nonlinear mean-field model, one can give a surprisingly complete, rigorous description of the phase transition down to refined features such as the critical exponents which are ordinarily beyond the scope of rigorous tools.
+    
     The proof are given in Sections~\ref{sec:ground-nonlinear-minimizer} and \ref{ssec:critical-exponent}, see \proofref{proof:ground-main} and \proofref{proof:ground-critical-exponent}.
 
 \paragraph{Outline of the proofs.}
