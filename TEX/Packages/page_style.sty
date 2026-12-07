@@ -20,37 +20,58 @@
 
 \newsavebox{\fitplot@caption}
 \newsavebox{\fitplot@figure}
+\newsavebox{\fitplot@image}
 \newlength{\fitplot@height}
-\newlength{\fitplot@reserve}
-% \fitplot[minimum plot height]{image}{caption}{label}
-\newcommand{\fitplot}[4][3cm]{%
+\newif\iffitplot@fillspage
+\pgfkeys{
+    /fitplot/.is family, /fitplot,
+    figure/.store in=\fitplot@file,
+    legend/.store in=\fitplot@legend,
+    label/.store in=\fitplot@label,
+    minheight/.store in=\fitplot@minheight,
+    maxheight/.store in=\fitplot@maxheight
+}
+% minheight controls when to start a fresh page; maxheight caps the image alone.
+\newcommand{\fitplot}[1]{%
     \par\begingroup
-    \setlength{\fitplot@height}{\dimexpr\pagegoal-\pagetotal-\pagedepth\relax}%
-    \ifdim\fitplot@height>\textheight
-        \setlength{\fitplot@height}{\textheight}%
+    \pgfkeys{/fitplot/.cd,minheight=3cm,maxheight=\textheight,#1}%
+    \sbox{\fitplot@image}{%
+        \includegraphics[width=\linewidth,height=\fitplot@maxheight,keepaspectratio]{\fitplot@file}}%
+    \ifdim\fitplot@minheight>\ht\fitplot@image
+        \edef\fitplot@minheight{\the\ht\fitplot@image}%
+    \fi
+    % Charge the leading gap on this page; TeX discards it at the top of a fresh page.
+    \vskip\intextsep
+    \penalty\@M
+    \setlength{\fitplot@height}{\textheight}%
+    \ifdim\pagegoal<\maxdimen
+        \setlength{\fitplot@height}{\dimexpr
+            \pagegoal-\pagetotal-\pagedepth+\pageshrink\relax}%
     \fi
     \setbox\fitplot@figure=\vbox{%
         \hsize=\linewidth
         \@parboxrestore
         \captionsetup{type=figure,position=bottom}%
         % Keep the hyperlink at the top and the actual caption with its label.
-        \setbox\fitplot@caption=\vbox{\caption{#3}\label{#4}}%
-        \setlength{\fitplot@reserve}{\dimexpr
-            \ht\fitplot@caption+\dp\fitplot@caption+2\intextsep\relax}%
-        \ifdim\fitplot@height<\dimexpr#1+\fitplot@reserve\relax
-            % Break on the outer page, after this box is built and before it is placed.
-            \ifdim\fitplot@height<\textheight \aftergroup\newpage\fi
+        \setbox\fitplot@caption=\vbox{%
+            \expandafter\caption\expandafter{\fitplot@legend}%
+            \label{\fitplot@label}}%
+        \ifdim\fitplot@height<\dimexpr\fitplot@minheight+\ht\fitplot@caption+\dp\fitplot@caption\relax
+            \ifdim\pagegoal<\maxdimen \aftergroup\newpage\fi
             \setlength{\fitplot@height}{\textheight}%
         \fi
-        \addtolength{\fitplot@height}{-\fitplot@reserve}%
-        \hbox to\linewidth{\hfil
-            \includegraphics[width=\linewidth,height=\fitplot@height,keepaspectratio]{#2}%
-            \hfil}%
+        \addtolength{\fitplot@height}{\dimexpr-\ht\fitplot@caption-\dp\fitplot@caption\relax}%
+        \ifdim\fitplot@height<\ht\fitplot@image
+            \setbox\fitplot@image=\hbox{\resizebox{!}{\fitplot@height}{\usebox{\fitplot@image}}}%
+            % Use the exact allocated height for page breaking despite graphicx rounding.
+            \ht\fitplot@image=\fitplot@height
+            \aftergroup\fitplot@fillspagetrue
+        \fi
+        \hbox to\linewidth{\hfil\box\fitplot@image\hfil}%
         \nointerlineskip\box\fitplot@caption
     }%
-    \vskip\intextsep
     \nointerlineskip\box\fitplot@figure
-    \vskip\intextsep
+    \iffitplot@fillspage \newpage \else \vskip\intextsep \fi
     \endgroup
 }
 
