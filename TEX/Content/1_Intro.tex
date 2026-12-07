@@ -165,7 +165,7 @@
     
     The uniqueness part (a) removes the central mathematical obstacle and enables the finer study of phase transitions in parts (b)-(e) that we conduct afterwards. Indeed, in this nonlinear mean-field model, one can give a surprisingly complete, rigorous description of the phase transition down to refined features such as the critical exponents which are ordinarily beyond the scope of rigorous tools.
     
-    The proof are given in Sections~\ref{sec:ground-nonlinear-minimizer} and \ref{ssec:critical-exponent}, see \proofref{proof:ground-main} and \proofref{proof:ground-critical-exponent}.
+    The {\color{blue}proofs} are given in Sections~\ref{sec:ground-nonlinear-minimizer} and \ref{ssec:critical-exponent}, see \proofref{proof:ground-main} and \proofref{proof:ground-critical-exponent}.
 
 \paragraph{Outline of the proofs.}
 \unchecked{
@@ -248,7 +248,14 @@
 
         \emph{Lattice effects and fluctuations.} Strong-coupling expansions \cite{FreericksMonien1996}, the review \cite{Krutitsky2016}, and the recent strong-coupling random-phase approximation \cite{DupuisBhatejaRancon2025} study lattice phase diagrams, excitations, and critical behavior. Our theorem concerns the static one-site functional; it does not identify the exact phase boundary at fixed finite lattice dimension.
 
-        \emph{Infinite-range hopping.} Bru and Dorlas \cite{BD03} derive an exact variational formula for the pressure of the infinite-range-hopping Bose--Hubbard model. Their uniqueness argument for the positive finite-temperature solution assumes concavity of the source response; here, at zero temperature, the weaker strict decrease of $m_0(\alpha)/\alpha$ suffices.
+        \emph{Infinite-range hopping.} Bru and Dorlas \cite{BD03} derive an exact variational formula for the pressure of the infinite-range-hopping Bose--Hubbard model. {\color{blue} An alternative derivation of this formula,
+based on a $C^*$-algebraic approach, was subsequently obtained
+by Adams and Dorlas \cite{AdamsDorlas2007}.
+The uniqueness argument of Bru and Dorlas for the positive
+finite-temperature solution relies on the assumed concavity
+of the source response. Here, at zero temperature, we prove
+that the weaker property of strict decrease of
+$m_0(\alpha)/\alpha$ suffices to establish uniqueness.}
 
         \emph{Rigorous lattice phase transitions.} Aizenman et al.\ \cite{AizenmanEtAl2004} prove condensation and a Mott regime for a hard-core lattice gas with a periodic potential; Fernández et al.\ \cite{FernandezFrohlichUeltschi2006} locate Mott and non-Mott regions perturbatively in a related hard-core model. These results concern spatially correlated lattice systems, whereas we analyze the one-site variational problem.
 
@@ -468,7 +475,13 @@
 	\end{align*}
 	\end{conjecture*}
 
-    This is the zero-temperature counterpart of the concavity property considered by Bru and Dorlas \cite[Section~2, p.~180]{BD03}. They assume concavity of the finite-temperature source response to infer uniqueness of its positive self-consistent solution.
+   
+
+    This is the zero-temperature counterpart of the concavity property considered by Bru and Dorlas \cite[Section~2, p.~180]{BD03}  {\color{blue} and subsequently
+by Dorlas, Pastur and Zagrebnov
+\cite[Remark~2.2]{DorlasPasturZagrebnov2006}
+in the context of the disordered infinite-range-hopping
+Bose--Hubbard model}. They assume concavity of the finite-temperature source response to infer uniqueness of its positive self-consistent solution.
 
     For $\mu-J\notin\mbN$, the cubic expansion in Lemma~\ref{lem:ground-fourth-order} and analyticity of the response give strict concavity near $\alpha=0$, but for general $\alpha>0$ both the authors and LLMs (as of 14/10/2026) were unsuccessful in solving this question. Lemma~\ref{lem:ground-susceptibility-decay} establishes the strict decrease of $\chi_0(\alpha)=m_0(\alpha)/\alpha$. 
 

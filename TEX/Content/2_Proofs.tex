@@ -670,10 +670,10 @@ Recalling \eqref{eq:resolvent}, the lemma below links the derivative of the susc
             = J\alpha \prth{(e^{-i\theta}-1)a+(e^{i\theta}-1)a^*}e^{i\theta\mcN}\widetilde{\varphi}_0(\alpha).
     \end{align*}
     Applying $R(\alpha)$, then differentiating with respect to $\theta$, we obtain
-    \begin{align*}
+    {\color{blue} There were missing terms highlighted in red below \begin{align*}
         i Q(\alpha)\mcN  e^{i\theta\mathcal N} \widetilde{\varphi}_0(\alpha) 
-            = iJ\alpha R(\alpha)\prth{-a + a^* + \big((e^{-i\theta}-1)a+(e^{i\theta}-1)a^*\big)\mcN} e^{i\theta\mathcal N} \widetilde{\varphi}_0(\alpha).
-    \end{align*}
+            = iJ\alpha R(\alpha)\prth{- {\color{red} e^{-i\theta}}a + {\color{red} e^{i\theta}}a^* + \big((e^{-i\theta}-1)a+(e^{i\theta}-1)a^*\big)\mcN} e^{i\theta\mathcal N} \widetilde{\varphi}_0(\alpha).
+    \end{align*}}
     Evaluating at $\theta=0$ gives
     \begin{align}\label{eq:ground-angular-projection}
         Q(\alpha)\mcN  \widetilde{\varphi}_0(\alpha) 
@@ -770,7 +770,7 @@ Recalling \eqref{eq:resolvent}, the lemma below links the derivative of the susc
     \end{align*}
     Strict convexity is extended on $[0,\infty)$ with the continuity at $\rho=0$ from Proposition~\ref{item:ground-linear-regularity}. From Step~\ref{step:minimizer}, \eqref{eq:p>0} and \eqref{eq:p=0},
     \begin{align*}
-        \alpha_0 = \syst{\braket{\widetilde{\varphi}_0(p), a \widetilde{\varphi}_0(p)} = m(p) = p, &\text{if } p>0,\\ \braket{n_0 \mid a \mid n_0} = 0,  &\text{if } p=0,}
+        \alpha_0 = \syst{\braket{\widetilde{\varphi}_0(p), a \widetilde{\varphi}_0(p)} = {\color{blue}m_0(p)} = p, &\text{if } p>0,\\ \braket{n_0 \mid a \mid n_0} = 0,  &\text{if } p=0,}
     \end{align*}
     is the unique minimizer of $\widetilde{E}_0$. By Lemma~\ref{lem:ground-reduction}, $E_0(\varphi_0)= \widetilde{E}_0(\alpha_0)$. If $p=\alpha_0>0$, then with \eqref{eq:p>0},
     \begin{align*}
@@ -783,7 +783,8 @@ Recalling \eqref{eq:resolvent}, the lemma below links the derivative of the susc
     \end{align*}
 
 \subproof{proof of Theorem~\ref{item:ground-phase-transition} except \eqref{eq:occupation-decay}.}\label{step:phase-classification}
-    For $\mu>0$, \eqref{eq:ground-minimizer-criterion}, Lemma~\ref{lem:ground-zero-response} and Step~\ref{step:identification} give $\alpha_0>0$ exactly when $J>J_c(\mu)$ with $\varphi_0 > 0$ if $J>J_c(\mu)$ and $\mu-J \notin \mbN,\ \varphi_0 = \ket{n_0}$ if $J\le J_c(\mu)$ .
+{\color{blue} For \(\mu>0\), \eqref{eq:ground-minimizer-criterion},  Lemma~\ref{lem:ground-zero-response} and Step~\ref{step:identification} imply that if \(J>J_c(\mu)\), then \(\alpha_0>0\) and \(\varphi_0>0\). If \(J\leq J_c(\mu)\), then \(\mu-J\notin\mathbb N\) and \(\varphi_0=|n_0\rangle\).}
+   
 
     For $\mu\leq0,\ n_0 = 0$ and \eqref{eq:ground-zero-response} gives
     \begin{align*}
