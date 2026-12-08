@@ -344,8 +344,8 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
     Recalling \eqref{eq:bosons-number}, since $\braket{n_0|\Phi|n_0}=0$, with the reduced resolvent from \eqref{eq:resolvent}, fourth-order perturbation theory \cite[Chapter~II, \S2.2, Eq.~(2.33), pp.~79--80, and Chapter~VII, \S2.3, Remark~2.10]{KatoPerturbation} gives
     \begin{align}\label{eq:ground-quartic-resolvent}
         \frac{\widetilde{E}_0^{(4)}(0)}{24J^4}
-        =\braket{n_0|\Phi R_0\Phi|n_0}\braket{n_0|\Phi R_0^2\Phi|n_0}
-        -\braket{n_0|\Phi R_0\Phi R_0\Phi R_0\Phi|n_0}.
+        =\braket{n_0|\Phi R(0)\Phi|n_0}\braket{n_0|\Phi R(0)^2\Phi|n_0}
+        -\braket{n_0|\Phi R(0)\Phi R(0)\Phi R(0)\Phi|n_0}.
     \end{align}
     Let $k \in\mbZ\setminus\sett{0}$ such that $n_0+k \ge 0$. Define the gap
     \begin{align*}
@@ -353,9 +353,9 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
     \end{align*}
     Because $n_0$ is the unique minimizer of $V,\ \Delta_k > 0$. Using
     \begin{align*}
-        R_0\ket{n_0}=0,\qquad R_0\ket{n_0+k}=\Delta_k^{-1}\ket{n_0+k},
+        R(0)\ket{n_0}=0,\qquad R(0)\ket{n_0+k}=\Delta_k^{-1}\ket{n_0+k},
     \end{align*}
-    we obtain
+    we obtain for $n_0 \ge 2$,
     \begin{figure}[H]
         \centering
         \setlength{\belowdisplayskip}{0pt}
@@ -383,7 +383,7 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
         \newcommand{\quarticChain}[2]{%
             \quarticPanel{.83cm}{#2}{(-.91,0) (-.455,#1) (0,{2*#1}) (.455,#1) (.91,0)}{%
                 \foreach \x/\k in {-.53/1,0/2,.53/1}
-                    \node[resolvent, yshift={#1*6pt}] at (\x,{#1*\k}) {$R_0$};
+                    \node[resolvent, yshift={#1*6pt}] at (\x,{#1*\k}) {$R(0)$};
             }%
         }
         \begin{equation}\label{eq:ground-quartic-coefficient}
@@ -399,10 +399,10 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
                     \foreach \k/\occupation in {2/{n_0+2},1/{n_0+1},0/{n_0},-1/{n_0-1},-2/{n_0-2}}
                         \node[anchor=west, inner sep=0pt, font=\scriptsize] at (0,\k) {$\occupation$};
                 \end{tikzpicture}
-                &&\quarticLoop{1}{rising}{R_0}
-                &&\quarticLoop{-1}{falling}{R_0}
-                &&\quarticLoop{1}{rising}{R_0^2}
-                &&\quarticLoop{-1}{falling}{R_0^2}
+                &&\quarticLoop{1}{rising}{R(0)}
+                &&\quarticLoop{-1}{falling}{R(0)}
+                &&\quarticLoop{1}{rising}{R(0)^2}
+                &&\quarticLoop{-1}{falling}{R(0)^2}
                 &&\quarticChain{1}{rising}
                 &&\quarticChain{-1}{falling}
             \end{array}
@@ -634,7 +634,7 @@ Recalling \eqref{eq:resolvent}, the lemma below links the derivative of the susc
     \begin{align*}
         \abs{C_t(\alpha)-m_0(\alpha)^2}
         =\abs{\scp{a^*\widetilde{\varphi}_0(\alpha)}{e^{-t(\widetilde{h}(\alpha)-\widetilde{E}_0(\alpha))}Q(\alpha) a\widetilde{\varphi}_0(\alpha)}}
-        \leq\norm{a^*\widetilde{\varphi}_0(\alpha)}_{\ell^2}\,\norm{a\widetilde{\varphi}_0(\alpha)}_{\ell^2}\,e^{-\Delta t}
+        \leq\norm{a^*\widetilde{\varphi}_0(\alpha)}_{\ell^2}\,\norm{a\widetilde{\varphi}_0(\alpha)}_{\ell^2}\,e^{-\Delta(\alpha) t}
     \end{align*}
     is integrable over $t\geq0$. The semigroup representation of $R(\alpha)$ and the strict correlation inequality \eqref{eq:ground-correlation} of Proposition~\ref{prop:ground-correlation} give
     \begin{align}\label{eq:ground-resolvent-negative}
@@ -670,10 +670,10 @@ Recalling \eqref{eq:resolvent}, the lemma below links the derivative of the susc
             = J\alpha \prth{(e^{-i\theta}-1)a+(e^{i\theta}-1)a^*}e^{i\theta\mcN}\widetilde{\varphi}_0(\alpha).
     \end{align*}
     Applying $R(\alpha)$, then differentiating with respect to $\theta$, we obtain
-    {\color{blue} There were missing terms highlighted in red below \begin{align*}
+    \begin{align*}
         i Q(\alpha)\mcN  e^{i\theta\mathcal N} \widetilde{\varphi}_0(\alpha) 
-            = iJ\alpha R(\alpha)\prth{- {\color{red} e^{-i\theta}}a + {\color{red} e^{i\theta}}a^* + \big((e^{-i\theta}-1)a+(e^{i\theta}-1)a^*\big)\mcN} e^{i\theta\mathcal N} \widetilde{\varphi}_0(\alpha).
-    \end{align*}}
+            = iJ\alpha R(\alpha)\prth{- e^{-i\theta}a + e^{i\theta}a^* + \big((e^{-i\theta}-1)a+(e^{i\theta}-1)a^*\big)\mcN} e^{i\theta\mathcal N} \widetilde{\varphi}_0(\alpha).
+    \end{align*}
     Evaluating at $\theta=0$ gives
     \begin{align}\label{eq:ground-angular-projection}
         Q(\alpha)\mcN  \widetilde{\varphi}_0(\alpha) 
@@ -688,7 +688,7 @@ Recalling \eqref{eq:resolvent}, the lemma below links the derivative of the susc
         \braket{\widetilde{\varphi}_0(\alpha), (a - a^*)\mcN  \widetilde{\varphi}_0(\alpha) }
             = J\alpha \braket{\widetilde{\varphi}_0(\alpha), (a - a^*) R(\alpha)\prth{a^*-a} \widetilde{\varphi}_0(\alpha)}.
     \end{align}
-    $\braket{\widetilde{\varphi}_0,\mathcal N a\widetilde{\varphi}_0} = \braket{\widetilde{\varphi}_0,a^*\mathcal N\widetilde{\varphi}_0}$ is real since $\widetilde{\varphi}_0(\alpha)\geq0$ so
+    $\braket{\widetilde{\varphi}_0(\alpha),\mathcal N a\widetilde{\varphi}_0(\alpha)} = \braket{\widetilde{\varphi}_0(\alpha),a^*\mathcal N\widetilde{\varphi}_0(\alpha)}$ is real since $\widetilde{\varphi}_0(\alpha)\geq0$ so
     \begin{align*}
         \braket{\widetilde{\varphi}_0(\alpha), (a - a^*)\mcN  \widetilde{\varphi}_0(\alpha) } 
             = \braket{\widetilde{\varphi}_0(\alpha), \sbra{a, \mcN}\widetilde{\varphi}_0(\alpha)}        
@@ -770,7 +770,7 @@ Recalling \eqref{eq:resolvent}, the lemma below links the derivative of the susc
     \end{align*}
     Strict convexity is extended on $[0,\infty)$ with the continuity at $\rho=0$ from Proposition~\ref{item:ground-linear-regularity}. From Step~\ref{step:minimizer}, \eqref{eq:p>0} and \eqref{eq:p=0},
     \begin{align*}
-        \alpha_0 = \syst{\braket{\widetilde{\varphi}_0(p), a \widetilde{\varphi}_0(p)} = {\color{blue}m_0(p)} = p, &\text{if } p>0,\\ \braket{n_0 \mid a \mid n_0} = 0,  &\text{if } p=0,}
+        \alpha_0 = \syst{\braket{\widetilde{\varphi}_0(p), a \widetilde{\varphi}_0(p)} = m_0(p) = p, &\text{if } p>0,\\ \braket{n_0 \mid a \mid n_0} = 0,  &\text{if } p=0,}
     \end{align*}
     is the unique minimizer of $\widetilde{E}_0$. By Lemma~\ref{lem:ground-reduction}, $E_0(\varphi_0)= \widetilde{E}_0(\alpha_0)$. If $p=\alpha_0>0$, then with \eqref{eq:p>0},
     \begin{align*}
@@ -783,8 +783,7 @@ Recalling \eqref{eq:resolvent}, the lemma below links the derivative of the susc
     \end{align*}
 
 \subproof{proof of Theorem~\ref{item:ground-phase-transition} except \eqref{eq:occupation-decay}.}\label{step:phase-classification}
-{\color{blue} For \(\mu>0\), \eqref{eq:ground-minimizer-criterion},  Lemma~\ref{lem:ground-zero-response} and Step~\ref{step:identification} imply that if \(J>J_c(\mu)\), then \(\alpha_0>0\) and \(\varphi_0>0\). If \(J\leq J_c(\mu)\), then \(\mu-J\notin\mathbb N\) and \(\varphi_0=|n_0\rangle\).}
-   
+    For $\mu>0$, \eqref{eq:ground-minimizer-criterion}, Lemma~\ref{lem:ground-zero-response} and Step~\ref{step:identification} imply that if \(J>J_c(\mu)\), then \(\alpha_0>0\) and \(\varphi_0>0\). If \(J\leq J_c(\mu)\), then \(\mu-J\notin\mathbb N\) and \(\varphi_0=|n_0\rangle\).
 
     For $\mu\leq0,\ n_0 = 0$ and \eqref{eq:ground-zero-response} gives
     \begin{align*}
