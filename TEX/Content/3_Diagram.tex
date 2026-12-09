@@ -59,7 +59,7 @@
         &\norm{(a-\alpha_0)\varphi_0}_{\ell^2}^2 \leq\frac1J\left(\frac{\mu}{2}+\frac18\right). \label{eq:model-coherent-bounds-2}
     \end{align}
 
-\ssubproof{identification of the limit.}
+\ssubproof{identifying $\varphi_{coh}(\sqrt{\mu})$ as the limit.}
     Let $J_j\to\infty$, denote $\varphi_j \coloneq \varphi_0$ taken at $(\mu, J_j)$. The operators $(\mcN+1)^{-1}$ and $a(\mcN+1)^{-1}$ are compact. By \eqref{eq:model-coherent-bounds}, Lemma~\ref{lem:compactness} applies with $k=1$ and gives $\varphi \in \ell^2$ such that, along a subsequence,
     \begin{align}\label{eq:ground-moment-observables}
         \varphi_j \cvgto_{j\to\infty} \varphi, \qquad
@@ -89,78 +89,121 @@
 
 \subproof{proof of Proposition~\ref{item:model-boundary-limit} (limit at the Mott boundary).}
 
-\unchecked{
-    Let $(J_j,\ \mu_j)\to(J_*,\ \mu_*)$ with $J_j>0$, and let $\varphi_j\coloneq\varphi_0(J_j,\ \mu_j)$. For $\mu_j>0$, \eqref{eq:model-coherent-bounds} at $\mu=\mu_j$ gives $\norm{\mcN\varphi_j}_{\ell^2}\leq2\mu_j+1$. For $\mu_j\leq0$, Theorem~\ref{item:ground-phase-transition} gives $\varphi_j=\ket0$. Thus the number moments are uniformly bounded. Applying Lemma~\ref{lem:compactness} with $k=1$ and the same two compact operators as in \eqref{eq:ground-moment-observables} gives, along a subsequence, $\varphi_j\to\varphi$ in $\ell^2$ for some $\varphi\in\mcD$, $\rho_{\varphi_j}\to\rho_\varphi$, and $\alpha_{\varphi_j}\to\alpha_\varphi$. The limit is nonnegative by coefficientwise convergence.
-    Write $E_0^{(J,\ \mu)}$ for the functional in \eqref{eq:model-functional}, also at $J=0$. The factorial moment is lower semi-continuous by Fatou's lemma, and the other terms converge. Thus, for every $\eta\in\mcD$, minimality gives
-    \begin{align}\label{eq:ground-boundary-variational}
-        E_0^{(J_*,\ \mu_*)}(\varphi)
-        \leq\liminf_{j\to\infty} E_0^{(J_j,\ \mu_j)}(\varphi_j)
-        \leq\lim_{j\to\infty} E_0^{(J_j,\ \mu_j)}(\eta)
-        =E_0^{(J_*,\ \mu_*)}(\eta).
-    \end{align}
-
-\ssubproof{boundary points with $J_*>0$.}
-    At a Mott or vacuum boundary point with $J_*>0$, Theorem~\ref{item:ground-uniqueness} and~\ref{item:ground-phase-transition} identify $\ket{n_0}$ as the unique nonnegative minimizer in \eqref{eq:ground-boundary-variational}, with $n_0$ evaluated at $(J_*,\ \mu_*)$. Since every subsequence has a further subsequence with this limit,
-    \begin{align}\label{eq:model-joint-boundary-limit}
-        (\varphi_0,\ \alpha_0,\ \rho_0)
-        \cvgto_{(J,\ \mu)\to(J_*,\ \mu_*)}\bigl(\ket{n_0},\ 0,\ n_0\bigr).
-    \end{align}
-    At fixed $\mu>0$ with $\mu\notin\mbN$, \eqref{eq:lobes} gives $0<J_c(\mu)<\mu-\floor{\mu}$. Hence \eqref{eq:bosons-number} gives $n_0=\ceil{\mu}>0$ at $J_c(\mu)$, and the limiting condensate fraction is zero.
-
-\ssubproof{approach to $(0,\ n)$ along $\mu=n+s_nJ$.}
-    For $0<\abs{s_n}J<1$, \eqref{eq:lobes} gives
+    We consider the paths in Proposition~\ref{item:model-boundary-limit},
     \begin{align*}
-        \frac{J_c(n+s_nJ)}{J}=
+        &J_j\downarrow J_c(\mu),\qquad \mu_j=\mu>0,\quad \mu\notin\mbN,\\
+        &J_j\downarrow0,\qquad \mu_j=n+s_nJ_j,\quad n\in\mbN.
+    \end{align*}
+    Let $\varphi_j \coloneq \varphi_0$ taken at $(J_j,\ \mu_j)$. As $\mu_j>0$ for all sufficiently large $j$, by \eqref{eq:model-coherent-bounds}, Lemma~\ref{lem:compactness} applies with $k=1$ and gives the convergences to $\varphi\ge 0$ in \eqref{eq:ground-moment-observables} along a subsequence. By lower semicontinuity, $\varphi$ minimizes $E_{mf}$ at the limiting parameters.
+
+\ssubproof{$\mu\notin\mbN$.}
+    Since $0<J_c(\mu)<\mu-\floor{\mu}$ by \eqref{eq:Jc-bound}, \eqref{eq:bosons-number} gives $n_0=\ceil{\mu}$ at for large enough $j$. Theorem~\ref{item:ground-uniqueness} and~\ref{item:ground-phase-transition} therefore give $\varphi=\ket{\ceil{\mu}}$ for every subsequential limit. Hence $\varphi_j\to\ket{\ceil{\mu}}$ in $\ell^2$. By \eqref{eq:ground-moment-observables}, $\alpha_{\varphi_j}\to0$ and $\rho_{\varphi_j}\to\ceil{\mu}>0$, so $\alpha_{\varphi_j}^2/\rho_{\varphi_j}\to0$.
+
+\ssubproof{$\mu_j=n+s_nJ_j$.}
+
+\unchecked{
+
+    For $0<\abs{s_n}J_j<1$, the lobe equation \eqref{eq:lobes} gives
+    \begin{align*}
+        \frac{J_c(\mu_j)}{J_j}=
         \begin{cases}
-            \dfrac{s_n(1-s_nJ)}{n+2-s_nJ}<\dfrac{s_n}{n+2}\leq1, & s_n>0,\\[4pt]
-            \dfrac{-s_n(1+s_nJ)}{n-s_nJ}<\dfrac{-s_n}{n}\leq1, & s_n<0\quad(n\geq1).
+            \dfrac{s_n(1-s_nJ_j)}{n+2-s_nJ_j}<\dfrac{s_n}{n+2}\leq1, & s_n>0,\\[4pt]
+            \dfrac{-s_n(1+s_nJ_j)}{n-s_nJ_j}<\dfrac{-s_n}{n}\leq1, & s_n<0,\ n\geq1.
         \end{cases}
     \end{align*}
-    If $s_n=0$, then $n\geq1$ and $J_c(n)=0$. Thus every admissible ray is superfluid for small $J>0$, including the endpoint slopes.
+    If $s_n=0$, then $n\geq1$ and $J_c(n)=0$. Thus every ray in the statement lies in the superfluid phase for sufficiently small $J_j>0$, including the endpoint slopes.
 
-    At $(0,\ n)$ only the occupations $n$ and $n+1$ minimize \eqref{eq:convention}. By \eqref{eq:ground-boundary-variational}, the nonnegative normalized limit $\varphi$ lies in their span. For $q\in[0,1]$, set $\eta_q\coloneq\sqrt{1-q}\ket n+\sqrt q\ket{n+1}$. Then $\varphi=\eta_r$ for some $r\in[0,1]$. Along the ray, \eqref{eq:model-functional} gives $E_0^{(J,\ \mu)}(\varphi)=E_0^{(0,\ n)}(\varphi)+J\big((1-s_n)\rho_\varphi-|\alpha_\varphi|^2\big)$. Since $\eta_q$ minimizes $E_0^{(0,\ n)}$, comparison with $\eta_q$ at $J>0$ gives
+    At $(0,\ n)$ only $n$ and $n+1$ minimize $V$ in \eqref{eq:convention}. For $q\in[0,1]$, set
     \begin{align*}
-        (1-s_n)\rho_0-\alpha_0^2
-        &\leq (1-s_n)(n+q)-(n+1)q(1-q)\\
-        &=(n+1)q^2-(n+s_n)q+n(1-s_n).
+        \eta_q\coloneq\sqrt{1-q}\ket n+\sqrt q\ket{n+1},\qquad
+        \rho_{\eta_q}=n+q,\qquad \alpha_{\eta_q}=\sqrt{(n+1)q(1-q)}.
     \end{align*}
-    By \eqref{eq:ground-moment-observables}, the left side converges to the value of this quadratic at $r$. Hence $r$ is its unique minimizer on $[0,1]$, namely $p=(n+s_n)/(2(n+1))$, also when $p=0$ or $1$. All subsequential limits thus equal $\eta_p$. Its density is $n+p$ and its order parameter is $\sqrt{(n+1)p(1-p)}$. Since $s_0>0$ when $n=0$, we have $n+p>0$, which also gives the condensate-fraction limit.
+
+    By nonnegativity, $\varphi=\eta_r$ for some $r\in[0,1]$. Along the ray, \eqref{eq:model-functional} gives, for $\eta\in\mcD$,
+    \begin{align*}
+        E_0^{(J_j,\ \mu_j)}(\eta)
+        =E_0^{(0,\ n)}(\eta)+J_j\bigl((1-s_n)\rho_\eta-\abs{\alpha_\eta}^2\bigr).
+    \end{align*}
+    Compare $\varphi_j$ with $\eta_p$, where $p$ is given in Proposition~\ref{item:model-boundary-limit}. Since $\eta_p$ minimizes $E_0^{(0,\ n)}$, minimality at $J_j>0$ gives
+    \begin{align*}
+        (1-s_n)(\rho_{\varphi_j}-\rho_{\eta_p})
+        \leq \abs{\alpha_{\varphi_j}}^2-\abs{\alpha_{\eta_p}}^2.
+    \end{align*}
+
+    Passing to the limit by \eqref{eq:ground-moment-observables} and using $2(n+1)p=n+s_n$, we obtain
+    \begin{align*}
+        0&\geq(1-s_n)(r-p)-(n+1)\bigl(r(1-r)-p(1-p)\bigr)
+        =(n+1)(r-p)^2.
+    \end{align*}
+    Thus $r=p$ for every subsequential limit, also when $p=0$ or $p=1$. The state converges to $\eta_p$, so $\rho_0\to n+p$ and $\alpha_0\to\sqrt{(n+1)p(1-p)}$ by \eqref{eq:ground-moment-observables}. Since $s_0>0$ when $n=0$, we have $n+p>0$ and division gives the stated condensate fraction.
 }
 
 \subproof{proof of Proposition~\ref{item:model-low-density-limit} (low-density limit).}
 \unchecked{
-    Equation~\eqref{eq:model-joint-boundary-limit} at $(J_*,\ 0)$ gives $(\varphi_0,\ \alpha_0,\ \rho_0)\to(\ket0,\ 0,\ 0)$. Dropping the nonnegative factorial moment gives
+    Fix $J>0$ and take $J_j=J$, $\mu_j\downarrow0$. Theorem~\ref{item:ground-phase-transition} identifies it as $\ket0$. Hence $\varphi_0\to\ket0$, and \eqref{eq:ground-moment-observables} gives $\alpha_0\to0$ and $\rho_0\to0$.
+
+    To compute the condensate fraction, use $\mcN(\mcN-1)\geq0$ in \eqref{eq:model-functional} and the coherent trial comparison \eqref{eq:coh-comparison}. For $\mu>0$,
     \begin{align*}
-        0\leq J\norm{(a-\alpha_0)\varphi_0}_{\ell^2}^2\leq\mu\rho_0-\tfrac12\mu^2.
+        0\leq J(\rho_0-\alpha_0^2)
+        \leq E_0(\varphi_0)+\mu\rho_0
+        \leq\mu\rho_0-\frac{\mu^2}{2}.
     \end{align*}
-    Thus $\rho_0>0$ for $\mu>0$, and $0\leq1-\alpha_0^2/\rho_0=D_{\varphi_0}/\rho_0\leq\mu/J\to0$ as $\mu\downarrow0$ and $J\to J_*>0$.
+    Thus $\rho_0\geq\mu/2>0$. Dividing by $J\rho_0$ gives
+    \begin{align*}
+        0\leq 1-\frac{\alpha_0^2}{\rho_0}\leq\frac{\mu}{J}\cvgto_{\mu\downarrow0}0.
+    \end{align*}
 }
 
 \subproof{proof of Proposition~\ref{item:model-large-density-limit} (large-density limit).}
 \unchecked{
-    Fix $J>0$ and put $t\coloneq\mu+1/2$,
+\ssubproof{trial state comparison.}
+    Fix $J>0$ and let $t\coloneq\mu+1/2$. Completing the square in \eqref{eq:model-functional} gives
     \begin{align}\label{eq:model-large-density-shift}
-        E_0(\varphi)+\tfrac12t^2
-        =JD_\varphi+\tfrac12\norm{(\mcN-t)\varphi}_{\ell^2}^2,\qquad \varphi\in\mcD.
+        E_0(\varphi)+\frac{t^2}{2}
+        =J\bigl(\rho_\varphi-\abs{\alpha_\varphi}^2\bigr)
+        +\frac12\norm{(\mcN-t)\varphi}_{\ell^2}^2,\qquad \varphi\in\mcD.
     \end{align}
-    Take $m\coloneq\floor{t+1/2}$ and $L\coloneq\floor{t^{1/4}}$. For $t$ large enough that $m\geq L\geq1$, the normalized trial state $\eta\coloneq(2L+1)^{-1/2}\sum_{k=m-L}^{m+L}\ket k$ satisfies
+
+    Let $m\coloneq\floor{t+1/2}$ and $L\coloneq\floor{t^{1/4}}$. For $t$ large enough that $m\geq L\geq1$, take the normalized trial state
     \begin{align*}
-        &\rho_\eta=m,\qquad
-        \alpha_\eta=\frac{1}{2L+1}\sum_{k=m-L+1}^{m+L}\sqrt k
-            \geq\frac{2L}{2L+1}\sqrt{m-L},\\
-        &\norm{(\mcN-t)\eta}_{\ell^2}^2\leq(L+1)^2.
+        \eta\coloneq\frac{1}{\sqrt{2L+1}}\sum_{n=m-L}^{m+L}\ket n.
     \end{align*}
-    Since $m/t\to1$, $L\to\infty$ and $L^2/t\to0$, the first line gives $0\leq D_\eta/t\leq m/t-(2L/(2L+1))^2(m-L)/t\to0$. By minimality in \eqref{eq:model-large-density-shift},
+    Its support gives $\rho_\eta=m$ by symmetry and $\norm{(\mcN-t)\eta}_{\ell^2}\leq L+1$. In the occupation basis,
     \begin{align*}
-        0\leq\frac{J\norm{(a-\alpha_0)\varphi_0}_{\ell^2}^2}t+\frac{\norm{(\mcN-t)\varphi_0}_{\ell^2}^2}{2t}
-        \leq\frac{JD_\eta}t+\frac{(L+1)^2}{2t}\cvgto_{\mu\to\infty}0.
+        \alpha_\eta
+        =\frac{1}{2L+1}\sum_{n=m-L+1}^{m+L}\sqrt n
+        \geq\frac{2L}{2L+1}\sqrt{m-L}.
     \end{align*}
-    Cauchy--Schwarz gives $|\rho_0-t|\leq\norm{(\mcN-t)\varphi_0}_{\ell^2}$, hence $\rho_0\asympsim{\mu\to\infty}\mu$. As $J$ is fixed and positive, $D_{\varphi_0}/t\to0$ and $\alpha_0^2/\rho_0=1-D_{\varphi_0}/\rho_0\to1$. Since $\alpha_0\geq0$, it follows that $\alpha_0\asympsim{\mu\to\infty}\sqrt{\mu}$. Finally, for each fixed $K\in\mbN$ and $t>K$,
+    Hence
+    \begin{align*}
+        0\leq\rho_\eta-\alpha_\eta^2
+        \leq m-\left(\frac{2L}{2L+1}\right)^2(m-L)
+        \leq L+\frac{2m}{2L+1}.
+    \end{align*}
+
+    By minimality of $\varphi_0$ in \eqref{eq:model-large-density-shift},
+    \begin{align}\label{eq:large-density-comparison}
+        0&\leq\frac{J(\rho_0-\alpha_0^2)}{t}
+             +\frac{\norm{(\mcN-t)\varphi_0}_{\ell^2}^2}{2t}\notag\\
+        &\leq\frac{J}{t}\left(L+\frac{2m}{2L+1}\right)
+             +\frac{(L+1)^2}{2t}\cvgto_{\mu\to\infty}0,
+    \end{align}
+    since $m/t\to1$, $L\to\infty$, and $L^2/t\to0$.
+
+\ssubproof{limits of the observables and the state.}
+    Cauchy--Schwarz gives $\abs{\rho_0-t}\leq\norm{(\mcN-t)\varphi_0}_{\ell^2}$. Since both terms on the left of \eqref{eq:large-density-comparison} are nonnegative and $J$ is fixed, it follows that
+    \begin{align*}
+        \frac{\rho_0}{t}\cvgto_{\mu\to\infty}1,\qquad
+        \frac{\rho_0-\alpha_0^2}{t}\cvgto_{\mu\to\infty}0.
+    \end{align*}
+    Thus $\rho_0\asympsim{\mu\to\infty}\mu$ and $\alpha_0^2/\rho_0\to1$. Taking the nonnegative square root gives $\alpha_0\asympsim{\mu\to\infty}\sqrt{\mu}$.
+
+    For fixed $K\in\mbN$ and $t>K$, \eqref{eq:large-density-comparison} gives
     \begin{align*}
         \norm{\mathds{1}_{\mcN\leq K}\varphi_0}_{\ell^2}
         \leq\frac{\norm{(\mcN-t)\varphi_0}_{\ell^2}}{t-K}\cvgto_{\mu\to\infty}0.
     \end{align*}
-    Finite sums of number states are dense in $\ell^2$ and $\norm{\varphi_0}_{\ell^2}=1$, so $\varphi_0\rightharpoonup0$.
+    Since $\norm{\varphi_0}_{\ell^2}=1$ and finite sums of number states are dense in $\ell^2$, we conclude that $\varphi_0\wlim\displaylimits_{\mu\to\infty}0$.
 }
 \end{proof}
 
@@ -168,45 +211,43 @@
 
 \begin{proof}[Proof of Theorem~\ref{item:ground-critical-exponent}]\prooflabel{proof:ground-critical-exponent}{Theorem~\ref*{item:ground-critical-exponent}}
 \unchecked{
-    Let $(J_*,\ \mu_*)$ be a phase-boundary point with $J_*>0$. At the vacuum boundary, $\mu_*=0$ gives $\mu_*-J_*<0$. At a positive-occupation lobe boundary, \eqref{eq:lobes} gives $0<J_*=J_c(\mu_*)<\mu_*-\floor{\mu_*}$, hence $\floor{\mu_*}<\mu_*-J_*<\ceil{\mu_*}$. Thus $\mu_*-J_*\notin\mbN$ in both cases and Lemma~\ref{lem:ground-fourth-order} applies in a neighborhood of the point.
-    Write $r(J,\ \mu)\coloneq m_0'(0)-1$. Near a lobe boundary, $n_0=\ceil{\mu_*}$ is constant and \eqref{eq:ground-critical-difference} expresses $r$ as a smooth positive factor times $J-J_c(\mu)$. Near the vacuum boundary, \eqref{eq:ground-zero-response} gives $r=\mu/(J-\mu)$. In both cases $r=0$ on the boundary and $r>0$ on the superfluid side.
+\subproof{cubic response at the boundary.}
+    At a lobe boundary with $J=J_c(\mu)>0$, \eqref{eq:lobes} gives $\floor{\mu}<\mu-J_c(\mu)<\ceil{\mu}$. At the vacuum boundary, $\mu=0<J$. Thus $\mu-J\notin\mbN$ in both cases.
 
-\subproof{asymptotic at the fixed point.}
-
-    On the superfluid side, $\alpha_0>0$ and $m_0(\alpha_0)=\alpha_0$ by Theorem~\ref{item:ground-phase-transition} and~\ref{item:ground-self-consistency}. Equation~\eqref{eq:model-joint-boundary-limit} gives $\alpha_0\to0$. Since $r=m_0'(0)-1$, the fixed point identity gives
-    \begin{align*}
-        \frac{r}{\alpha_0^2}
-        =\frac{m_0'(0)\alpha_0-m_0(\alpha_0)}{\alpha_0^3}.
-    \end{align*}
-    By the locally uniform limit \eqref{eq:ground-fourth-expansion} and continuity of its positive coefficient,
+    On the superfluid side, $m_0(\alpha_0)=\alpha_0>0$ by Theorem~\ref{item:ground-self-consistency} and~\ref{item:ground-phase-transition}. Substituting this identity in \eqref{eq:ground-fourth-expansion} gives
     \begin{align}\label{eq:ground-critical-asymptotic}
-        \alpha_0^2\asympsim{\substack{(J,\ \mu)\to(J_*,\ \mu_*)\\r>0}}
-        \frac{12J_*\,r}{\left.\widetilde E_0^{(4)}(0)\right|_{(J,\ \mu)=(J_*,\ \mu_*)}}.
+        \frac{\chi_0(0)-1}{\alpha_0^2}
+        =\frac{m_0'(0)\alpha_0-m_0(\alpha_0)}{\alpha_0^3}
+        \asympeq{\alpha_0\to0}\frac{\widetilde E_0^{(4)}(0)}{12J}+o(1),
     \end{align}
+    locally uniformly in $(J,\ \mu)$ near each such boundary point.
 
-\subproof{horizontal approach and transverse crossings.}
+\subproof{fixed chemical potential.}
+    Fix $\mu>0$, $\mu\notin\mbN$, and let $J\downarrow J_c(\mu)$. Proposition~\ref{item:model-boundary-limit} gives $\alpha_0\to0$, and $n_0=\ceil{\mu}$ near $J_c(\mu)$. At $J=J_c(\mu)$, $\chi_0(0)=1$ by Lemma~\ref{lem:ground-zero-response}, so the first equality in \eqref{eq:ground-critical-difference} gives
+    \begin{align*}
+        (n_0+J_c(\mu)-\mu)(\mu-J_c(\mu)-n_0+1)=J_c(\mu)(1+\mu-J_c(\mu)).
+    \end{align*}
+    By the last equality in \eqref{eq:ground-critical-difference}, \eqref{eq:ground-critical-asymptotic} and continuity of the fourth derivative,
+    \begin{align*}
+        \frac{\alpha_0^2}{J-J_c(\mu)}
+        &=\frac{\alpha_0^2}{\chi_0(0)-1}
+          \frac{2n_0-\mu}{(n_0+J-\mu)(\mu-J-n_0+1)}\\
+        &\cvgto_{J\downarrow J_c(\mu)}
+          \frac{12(2\ceil{\mu}-\mu)}
+               {(1+\mu-J_c(\mu))\left.\widetilde E_0^{(4)}(0)\right|_{J=J_c(\mu)}}.
+    \end{align*}
+    Taking the positive square root gives the stated equivalence.
 
-    Fix $\mu=\mu_*>0$ with $\mu_*\notin\mbN$, so $J_*=J_c(\mu_*)$, and let $n\coloneq\ceil{\mu_*}$. At $r(J_*,\ \mu_*)=0$, the first equality in \eqref{eq:ground-critical-difference} gives
-    \begin{align*}
-        (n+J_*-\mu_*)(\mu_*-J_*-n+1)=J_*(1+\mu_*-J_*).
-    \end{align*}
-    Hence the last equality in \eqref{eq:ground-critical-difference} yields
-    \begin{align*}
-        \frac{r(J,\ \mu_*)}{J-J_*}
-        \cvgto_{J\downarrow J_*}\frac{2n-\mu_*}{J_*(1+\mu_*-J_*)}.
-    \end{align*}
-    Substituting this limit into \eqref{eq:ground-critical-asymptotic} and taking the positive square root gives
-    \begin{align*}
-        \alpha_0\asympsim{J\downarrow J_*}
-        \left(\frac{12(2n-\mu_*)}
-            {(1+\mu_*-J_*)\left.\widetilde{E}_0^{(4)}(0)\right|_{J=J_*}}\right)^{1/2}
-        (J-J_*)^{1/2}.
-    \end{align*}
-    Finally, let $t\mapsto(J(t),\ \mu(t))$ be a $C^1$ path through $(J_*,\ \mu_*)$ at $t=0$ and set $g(t)\coloneq r(J(t),\ \mu(t))$. Since $r$ is a smooth positive multiple of the local defining function $J-J_c(\mu)$ at a lobe and of $\mu$ at the vacuum boundary, nonzero normal velocity gives $g'(0)\ne0$. On the superfluid side, $g(t)>0$ and $g(t)/\abs{t}\to\abs{g'(0)}$. Equation~\eqref{eq:ground-critical-asymptotic} therefore gives
+\subproof{transverse crossings.}
+    Let a $C^1$ path $t\mapsto(J(t),\ \mu(t))$ cross the phase boundary transversely at $t=0$, with $J(0)>0$. Along any sequence $t_j\to0$ on the superfluid side, take $J_j=J(t_j)$ and $\mu_j=\mu(t_j)>0$. By Theorem~\ref{item:ground-uniqueness} and~\ref{item:ground-phase-transition}, every subsequential limit is the unique nonnegative number-state minimizer at $(J(0),\ \mu(0))$. Hence $\alpha_0\to0$ by \eqref{eq:ground-moment-observables}.
+
+    Set $g(t)\coloneq\chi_0(0)-1$ at $(J(t),\ \mu(t))$. Near a lobe boundary, \eqref{eq:ground-critical-difference} expresses $g(t)$ as a smooth positive multiple of $J(t)-J_c(\mu(t))$. Near the vacuum boundary, \eqref{eq:ground-zero-response} gives $g(t)=\mu(t)/(J(t)-\mu(t))$.
+
+    Thus $g(0)=0$ and transversality gives $g'(0)\neq0$. On the superfluid side $g(t)>0$, so $g(t)/\abs{t}\to\abs{g'(0)}$ for either orientation. By \eqref{eq:ground-critical-asymptotic},
     \begin{align*}
         \frac{\alpha_0}{\sqrt{\abs{t}}}
         \cvgto_{\substack{t\to0\\g(t)>0}}
-        \left(\frac{12J_*\abs{g'(0)}}{\left.\widetilde E_0^{(4)}(0)\right|_{(J,\ \mu)=(J_*,\ \mu_*)}}\right)^{1/2}>0.
+        \left(\frac{12J(0)\abs{g'(0)}}{\left.\widetilde E_0^{(4)}(0)\right|_{t=0}}\right)^{1/2}>0.
     \end{align*}
 }
 \end{proof}
