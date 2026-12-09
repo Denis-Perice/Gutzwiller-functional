@@ -5,7 +5,7 @@
     \begin{align*}
         \sup_{j\in\mbN}\norm{\mcN^k\varphi_j}_{\ell^2}<\infty.
     \end{align*}
-    Then, there exists a subsequence, still denoted by $(\varphi_j)$, and a normalized $\varphi\in\mcD(\mcN^k)$ such that for every $\mcK$ compact on $\ell^2$,
+    Then there exists a subsequence, still denoted by $(\varphi_j)$, and a normalized $\varphi\in\mcD(\mcN^k)$ such that for every $\mcK$ compact on $\ell^2$,
     \begin{align*}
         \norm{\mcK(\mcN+1)^k(\varphi_j-\varphi)}_{\ell^2}\cvgto_{j\to\infty}0.
     \end{align*}
@@ -22,7 +22,7 @@
     \begin{align*}
         (\mcN+1)^k\varphi_j\wlim\displaylimits_{j\to\infty} u \in \ell^2.
     \end{align*}
-    Set $\varphi\coloneq(\mcN+1)^{-k}u\in\mcD(\mcN^k)$. Let be $K$ compact on $\ell^2$, then, strongly in $\ell^2$,
+    Set $\varphi\coloneq(\mcN+1)^{-k}u\in\mcD(\mcN^k)$. Let $\mcK$ be a compact operator on $\ell^2$, then, strongly in $\ell^2$,
     \begin{align*}
         \mcK (\mcN+1)^k\varphi_j\cvgto_{j\to\infty} \mcK u = \mcK (\mcN+1)^k\varphi.
     \end{align*}
@@ -54,54 +54,46 @@
         \leq\frac{\mu}{2}+\frac18.
     \end{align*}
     Consequently,
-    \begin{align}\label{eq:model-coherent-bounds}
-        \norm{\mcN\varphi_0}_{\ell^2}\leq2\mu+1,\qquad 
-        \norm{(a-\alpha_0)\varphi_0}_{\ell^2}^2
-            \leq\frac1J\left(\frac{\mu}{2}+\frac18\right).
+    \begin{align}
+        &\norm{\mcN\varphi_0}_{\ell^2}\leq2\mu+1, \label{eq:model-coherent-bounds}\\
+        &\norm{(a-\alpha_0)\varphi_0}_{\ell^2}^2 \leq\frac1J\left(\frac{\mu}{2}+\frac18\right). \label{eq:model-coherent-bounds-2}
     \end{align}
 
-\unchecked{
 \ssubproof{identification of the limit.}
-    Let $J_j\to\infty$ at fixed $\mu>0$ and write $\varphi_j\coloneq\varphi_0(J_j,\ \mu)$. By \eqref{eq:model-coherent-bounds}, Lemma~\ref{lem:compactness} applies with $k=1$. The operators $(\mcN+1)^{-1}$ and $\mcN^{1/2}(\mcN+1)^{-1}$ are compact since their diagonal entries $1/(n+1)$ and $\sqrt n/(n+1)$ tend to zero. Taking the first for $\mcK$ gives $\varphi_j\to\psi$ in $\ell^2$ along a subsequence, with $\psi\in\mcD$ and $\psi\geq0$ by coefficientwise convergence. Taking the second on the same subsequence gives
+    Let $J_j\to\infty$, denote $\varphi_j \coloneq \varphi_0$ taken at $(\mu, J_j)$. The operators $(\mcN+1)^{-1}$ and $a(\mcN+1)^{-1}$ are compact. By \eqref{eq:model-coherent-bounds}, Lemma~\ref{lem:compactness} applies with $k=1$ and gives $\varphi \in \ell^2$ such that, along a subsequence,
     \begin{align}\label{eq:ground-moment-observables}
-        &\norm{a(\varphi_j-\psi)}_{\ell^2}
-         =\norm{\mcN^{1/2}(\varphi_j-\psi)}_{\ell^2}\cvgto_{j\to\infty}0,\notag\\
-        &\rho_{\varphi_j}=\norm{a\varphi_j}_{\ell^2}^2\cvgto_{j\to\infty}\rho_\psi,\qquad
-        \alpha_{\varphi_j}=\scp{\varphi_j}{a\varphi_j}\cvgto_{j\to\infty}\alpha_\psi.
+        \varphi_j \cvgto_{j\to\infty} \varphi, \qquad
+        a\varphi_j \cvgto_{j\to\infty} a\varphi, \qquad
+        \rho_{\varphi_j}=\norm{a\varphi_j}_{\ell^2}^2\cvgto_{j\to\infty}\rho_\varphi,\qquad
+        \alpha_{\varphi_j}=\scp{\varphi_j}{a\varphi_j}\cvgto_{j\to\infty}\alpha_\varphi.
     \end{align}
-    Passing to the limit in the second estimate of \eqref{eq:model-coherent-bounds} gives $a\psi=\alpha_\psi\psi$. Nonnegativity gives
-    $\alpha_\psi\geq0$. In the occupation basis,
+    Passing to the limit in \eqref{eq:model-coherent-bounds-2} gives $a\varphi=\alpha_\varphi\varphi$. Nonnegativity gives
+    $\alpha_\varphi\geq0$. In the occupation basis,
     \begin{align*}
-        \sqrt{n+1}\,\braket{n+1|\psi}
-            =\alpha_\psi\braket{n|\psi},\qquad n\in\mbN.
+        \sqrt{n+1}\,\braket{n+1|\varphi}
+            =\alpha_\varphi\braket{n|\varphi},\qquad n\in\mbN.
     \end{align*}
-    This recurrence and normalization determine
-    $\psi=\varphi_{coh}(\alpha_\psi)$. By \eqref{eq:model-coherent-moments},
-    $\rho_\psi=\alpha_\psi^2$ and
-    $\norm{\mcN\psi}_{\ell^2}^2=\rho_\psi^2+\rho_\psi$.
-
-    By \eqref{eq:coh-comparison}, convergence of the densities and lower semicontinuity give
+    This recurrence and normalization determine $\varphi=\varphi_{coh}(\alpha_\varphi)$. By \eqref{eq:model-coherent-moments} and $\rho_\varphi=\alpha_\varphi^2$,
     \begin{align*}
-        \frac12(\rho_\psi-\mu)^2-\frac{\mu^2}{2}
-            &=\frac12\norm{\mcN\psi}_{\ell^2}^2
-                -\left(\mu+\frac12\right)\rho_\psi\\
-            &\leq\liminf_{j\to\infty}
-                \left[
-                \frac12\norm{\mcN\varphi_j}_{\ell^2}^2
-                -\left(\mu+\frac12\right)\rho_{\varphi_j}
-                \right]
+        E_0(\varphi) = -\mu \rho_\varphi + \frac{1}{2}\rho_\varphi^2 = \frac12\norm{\mcN\varphi}_{\ell^2}^2 -\left(\mu+\frac12\right)\rho_\varphi.
+    \end{align*}
+    By lower semicontinuity, \eqref{eq:ground-moment-observables} and \eqref{eq:coh-comparison}
+    \begin{align*}
+        -\mu \rho_\varphi + \frac{1}{2}\rho_\varphi^2
+            \leq\liminf_{j\to\infty}
+                \prth{\frac12\norm{\mcN\varphi_j}_{\ell^2}^2-\left(\mu+\frac12\right)\rho_{\varphi_j}}
+            \le\liminf_{j\to\infty} E_0(\varphi_j)
             \leq-\frac{\mu^2}{2}.
     \end{align*}
-    Thus $\rho_\psi=\mu$, $\alpha_\psi=\sqrt{\mu}$, and $\psi=\varphi_{coh}(\sqrt{\mu})$. Every sequence $J_j\to\infty$ has a subsequence with these same limits. Hence the state converges in $\ell^2$, $\alpha_0\to\sqrt{\mu}$ and $\rho_0\to\mu$. Since $\mu>0$, division gives $\alpha_0^2/\rho_0\to1$.
-}
+    Thus $(\rho_\varphi - \mu)^2 \le 0$, i.e. $\rho_\varphi=\mu$, $\alpha_\varphi=\sqrt{\mu}$, and $\varphi=\varphi_{coh}(\sqrt{\mu})$. Every sequence $J_j\to\infty$ has a subsequence with these same limits. Hence the state converges in $\ell^2$, $\alpha_0\to\sqrt{\mu}$ and $\rho_0\to\mu$. Since $\mu>0$, $\alpha_0^2/\rho_0\to1$.
 
 \subproof{proof of Proposition~\ref{item:model-boundary-limit} (limit at the Mott boundary).}
 
 \unchecked{
-    Let $(J_j,\ \mu_j)\to(J_*,\ \mu_*)$ with $J_j>0$, and let $\varphi_j\coloneq\varphi_0(J_j,\ \mu_j)$. For $\mu_j>0$, \eqref{eq:model-coherent-bounds} at $\mu=\mu_j$ gives $\norm{\mcN\varphi_j}_{\ell^2}\leq2\mu_j+1$. For $\mu_j\leq0$, Theorem~\ref{item:ground-phase-transition} gives $\varphi_j=\ket0$. Thus the number moments are uniformly bounded. Applying Lemma~\ref{lem:compactness} with $k=1$ and the same two compact operators as in \eqref{eq:ground-moment-observables} gives, along a subsequence, $\varphi_j\to\psi$ in $\ell^2$ for some $\psi\in\mcD$, $\rho_{\varphi_j}\to\rho_\psi$, and $\alpha_{\varphi_j}\to\alpha_\psi$. The limit is nonnegative by coefficientwise convergence.
+    Let $(J_j,\ \mu_j)\to(J_*,\ \mu_*)$ with $J_j>0$, and let $\varphi_j\coloneq\varphi_0(J_j,\ \mu_j)$. For $\mu_j>0$, \eqref{eq:model-coherent-bounds} at $\mu=\mu_j$ gives $\norm{\mcN\varphi_j}_{\ell^2}\leq2\mu_j+1$. For $\mu_j\leq0$, Theorem~\ref{item:ground-phase-transition} gives $\varphi_j=\ket0$. Thus the number moments are uniformly bounded. Applying Lemma~\ref{lem:compactness} with $k=1$ and the same two compact operators as in \eqref{eq:ground-moment-observables} gives, along a subsequence, $\varphi_j\to\varphi$ in $\ell^2$ for some $\varphi\in\mcD$, $\rho_{\varphi_j}\to\rho_\varphi$, and $\alpha_{\varphi_j}\to\alpha_\varphi$. The limit is nonnegative by coefficientwise convergence.
     Write $E_0^{(J,\ \mu)}$ for the functional in \eqref{eq:model-functional}, also at $J=0$. The factorial moment is lower semi-continuous by Fatou's lemma, and the other terms converge. Thus, for every $\eta\in\mcD$, minimality gives
     \begin{align}\label{eq:ground-boundary-variational}
-        E_0^{(J_*,\ \mu_*)}(\psi)
+        E_0^{(J_*,\ \mu_*)}(\varphi)
         \leq\liminf_{j\to\infty} E_0^{(J_j,\ \mu_j)}(\varphi_j)
         \leq\lim_{j\to\infty} E_0^{(J_j,\ \mu_j)}(\eta)
         =E_0^{(J_*,\ \mu_*)}(\eta).
@@ -126,7 +118,7 @@
     \end{align*}
     If $s_n=0$, then $n\geq1$ and $J_c(n)=0$. Thus every admissible ray is superfluid for small $J>0$, including the endpoint slopes.
 
-    At $(0,\ n)$ only the occupations $n$ and $n+1$ minimize \eqref{eq:convention}. By \eqref{eq:ground-boundary-variational}, the nonnegative normalized limit $\psi$ lies in their span. For $q\in[0,1]$, set $\eta_q\coloneq\sqrt{1-q}\ket n+\sqrt q\ket{n+1}$. Then $\psi=\eta_r$ for some $r\in[0,1]$. Along the ray, \eqref{eq:model-functional} gives $E_0^{(J,\ \mu)}(\varphi)=E_0^{(0,\ n)}(\varphi)+J\big((1-s_n)\rho_\varphi-|\alpha_\varphi|^2\big)$. Since $\eta_q$ minimizes $E_0^{(0,\ n)}$, comparison with $\eta_q$ at $J>0$ gives
+    At $(0,\ n)$ only the occupations $n$ and $n+1$ minimize \eqref{eq:convention}. By \eqref{eq:ground-boundary-variational}, the nonnegative normalized limit $\varphi$ lies in their span. For $q\in[0,1]$, set $\eta_q\coloneq\sqrt{1-q}\ket n+\sqrt q\ket{n+1}$. Then $\varphi=\eta_r$ for some $r\in[0,1]$. Along the ray, \eqref{eq:model-functional} gives $E_0^{(J,\ \mu)}(\varphi)=E_0^{(0,\ n)}(\varphi)+J\big((1-s_n)\rho_\varphi-|\alpha_\varphi|^2\big)$. Since $\eta_q$ minimizes $E_0^{(0,\ n)}$, comparison with $\eta_q$ at $J>0$ gives
     \begin{align*}
         (1-s_n)\rho_0-\alpha_0^2
         &\leq (1-s_n)(n+q)-(n+1)q(1-q)\\
