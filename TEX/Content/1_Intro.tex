@@ -239,20 +239,23 @@
             \node[result] (main) at (226,148)
                 {\depTitle{Theorem~\ref{thm:ground-uniqueness}(a)--(d)}{\nameref*{thm:ground-uniqueness}}\\
                  \hyperref[proof:ground-main]{Proof of Theorem~\ref*{thm:ground-uniqueness}(a)--(d)}};
-            \node[result] (limits) at (127,202)
+            \node[box] (compactness) at (111,191)
+                {\depStatement{lem:compactness}{Lemma}{proof:compactness}};
+            \node[result] (limits) at (127,235)
                 {\depTitle{Proposition~\ref{prop:superfluid-ground-limits}}{\nameref*{prop:superfluid-ground-limits}}\\
                  \proofref{proof:superfluid-ground-limits}};
-            \node[result] (exponent) at (336,202)
+            \node[result] (exponent) at (336,235)
                 {\depTitle{Theorem~\hyperref[item:ground-critical-exponent]{\ref*{thm:ground-uniqueness}}(e)}{Critical exponent}\\
                  \hyperref[proof:ground-critical-exponent]{Proof of Theorem~\ref*{thm:ground-uniqueness}(e)}};
 
             \node (main-inputs) at (226,116)
                 {\depNum{prop:ground-linear}, \depNum{lem:ground-reduction}, \depNum{lem:ground-zero-response},
                  \depNum{lem:ground-susceptibility-decay}, \depNum{lem:positive-fixed-point}};
-            \node (exponent-inputs) at (381,172)
+            \node (exponent-inputs) at (381,203)
                 {\depNum{lem:ground-zero-response}, \depNum{lem:ground-fourth-order}};
             \draw[arrow] (main-inputs.south) -- (main.north);
-            \draw[arrow] (main.south -| limits.north) -- (limits.north);
+            \draw[arrow] ([xshift=45bp]main.south) -- (271,213) -| ([xshift=-8bp]limits.north east);
+            \draw[arrow] (compactness.south) -- (limits.north -| compactness.south);
             \draw[arrow] (main.south -| exponent.north) -- (exponent.north);
             \draw[arrow] (limits.east) -- (exponent.west);
             \draw[arrow] (exponent-inputs.south) -- (exponent.north -| exponent-inputs.south);
