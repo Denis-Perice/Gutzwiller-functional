@@ -100,26 +100,30 @@
     Since $0<J_c(\mu)<\mu-\floor{\mu}$ by \eqref{eq:Jc-bound}, \eqref{eq:bosons-number} gives $n_0=\ceil{\mu}$ at for large enough $j$. Theorem~\ref{item:ground-uniqueness} and~\ref{item:ground-phase-transition} therefore give $\varphi=\ket{\ceil{\mu}}$ for every subsequential limit. Hence $\varphi_j\to\ket{\ceil{\mu}}$ in $\ell^2$. By \eqref{eq:ground-moment-observables}, $\alpha_{\varphi_j}\to0$ and $\rho_{\varphi_j}\to\ceil{\mu}>0$, so $\alpha_{\varphi_j}^2/\rho_{\varphi_j}\to0$.
 
 \ssubproof{$\mu_j=n+s_nJ_j$.}
-
-\unchecked{
-
-    For large enough $j$, $0<\abs{s_n}J_j<1$, and the lobe equation \eqref{eq:lobes} gives
+    If $s_n\neq0$, then $0<\abs{s_n}J_j<1$ for large enough $j$, and the lobe equation \eqref{eq:lobes} gives
     \begin{align*}
         \frac{J_c(\mu_j)}{J_j}=
         \begin{cases}
             \dfrac{s_n(1-s_nJ_j)}{n+2-s_nJ_j}<\dfrac{s_n}{n+2}\leq1, & s_n>0,\\[4mm]
-            \dfrac{-s_n(1+s_nJ_j)}{n-s_nJ_j}<\dfrac{-s_n}{n}\leq1, & s_n<0,\ n\geq1.
+            \dfrac{-s_n(1+s_nJ_j)}{n-s_nJ_j}<\dfrac{-s_n}{n}\leq1, & s_n<0,\ n\geq1,
         \end{cases}
     \end{align*}
-    If $s_n=0$, then $n\geq1$ and $J_c(n)=0$. Thus every ray in the statement lies in the superfluid phase for sufficiently small $J_j>0$, including the endpoint slopes.
-
-    At $(0,\ n)$ only $n$ and $n+1$ minimize $V$ in \eqref{eq:convention}. For $q\in[0,1]$, set
+    the two strict inequalities reducing respectively to
     \begin{align*}
-        \eta_q\coloneq\sqrt{1-q}\ket n+\sqrt q\ket{n+1},\qquad
-        \rho_{\eta_q}=n+q,\qquad \alpha_{\eta_q}=\sqrt{(n+1)q(1-q)}.
+        &(n+2)(1-s_nJ_j)<n+2-s_nJ_j \iff (n+1)s_nJ_j>0,\\
+        &n(1+s_nJ_j)<n-s_nJ_j \iff (n+1)s_nJ_j<0.
+    \end{align*}
+    If $s_n=0$, then $n\geq1$ and $J_c(n)=0$. Thus every path lies in the superfluid phase for sufficiently small $J_j>0$.
+
+    At $(J, \mu) = (0,\ n)$ only $n$ and $n+1$ minimize $V$ in \eqref{eq:convention}. By nonnegativity, there exists $r \in \sbra{0, 1}$ such that
+    \begin{align*}
+        \varphi=\sqrt{1-r}\ket n+\sqrt r\ket{n+1},\qquad
+        \rho_\varphi=n+r,\qquad
+        \alpha_\varphi=\sqrt{(n+1)r(1-r)}.
     \end{align*}
 
-    By nonnegativity, $\varphi=\eta_r$ for some $r\in[0,1]$. Along the ray, \eqref{eq:model-functional} gives, for $\eta\in\mcD$,
+\unchecked{
+    Along the ray, \eqref{eq:model-functional} gives, for $\eta\in\mcD$,
     \begin{align*}
         E_0^{(J_j,\ \mu_j)}(\eta)
         =E_0^{(0,\ n)}(\eta)+J_j\bigl((1-s_n)\rho_\eta-\abs{\alpha_\eta}^2\bigr).
