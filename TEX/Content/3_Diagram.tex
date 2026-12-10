@@ -94,7 +94,7 @@
         &J_j\downarrow J_c(\mu),\qquad \mu_j=\mu>0,\quad \mu\notin\mbN,\\
         &J_j\downarrow0,\qquad \mu_j=n+s_nJ_j,\quad n\in\mbN.
     \end{align*}
-    Let $\varphi_j \coloneq \varphi_0$ taken at $(J_j,\ \mu_j)$. As $\mu_j>0$ for all sufficiently large $j$, by \eqref{eq:model-coherent-bounds}, Lemma~\ref{lem:compactness} applies with $k=1$ and gives the convergences to $\varphi\ge 0$ as in \eqref{eq:ground-moment-observables} along a subsequence. By lower semicontinuity of $E_{mf}$ (as in \eqref{eq:lower-semicontinuity}), $\varphi$ minimizes $E_{mf}$ at the limiting parameters.
+    Let $\varphi_j \coloneq \varphi_0$ taken at $(J_j,\ \mu_j)$. As $\mu_j>0$ for all sufficiently large $j$, by \eqref{eq:model-coherent-bounds}, Lemma~\ref{lem:compactness} applies with $k=1$ and gives the convergences to $\varphi\ge 0$ as in \eqref{eq:ground-moment-observables} along a subsequence. By lower semicontinuity of $E_0$ (as in \eqref{eq:lower-semicontinuity}), $\varphi$ minimizes $E_0$ at the limiting parameters.
 
 \ssubproof{$\mu\notin\mbN$.}
     Since $0<J_c(\mu)<\mu-\floor{\mu}$ by \eqref{eq:Jc-bound}, \eqref{eq:bosons-number} gives $n_0=\ceil{\mu}$ (taken at $(J_j, \mu)$) for all sufficiently large $j$. Theorem~\ref{item:ground-uniqueness} and~\ref{item:ground-phase-transition} therefore give $\varphi=\ket{\ceil{\mu}}$ for every subsequential limit. Hence $\varphi_j\to\ket{\ceil{\mu}}$ in $\ell^2$. By \eqref{eq:ground-moment-observables}, $\alpha_{\varphi_j}\to0$ and $\rho_{\varphi_j}\to\ceil{\mu}>0$, so $\alpha_{\varphi_j}^2/\rho_{\varphi_j}\to0$.
@@ -152,9 +152,10 @@
     Thus $r=p$ for every subsequential limit. Hence $\varphi_j\to\sqrt{1-p}\ket n+\sqrt p\ket{n+1}$ in $\ell^2$. By \eqref{eq:ground-moment-observables}, $\rho_{\varphi_j}\to n+p$ and $\alpha_{\varphi_j}\to\sqrt{(n+1)p(1-p)}$. Since $n+p>0$ (for $n=0$, $p=s_0/2>0$), division gives the stated condensate fraction.
 
 \subproof{proof of Proposition~\ref{item:model-low-density-limit} (low-density limit).}
-    Fix $J>0$ and take $\mu_j\downarrow0$. Theorem~\ref{item:ground-phase-transition} identifies the limiting ground state as $\ket0$. Hence $\varphi_0\to\ket0$, and as in \eqref{eq:ground-moment-observables}, $\alpha_0\to0$ and $\rho_0\to0$.
 
-    To compute the condensate fraction, use $\mcN(\mcN-1)\geq0$ in \eqref{eq:model-functional} and the coherent trial comparison \eqref{eq:coh-comparison}. For $\mu>0$,
+    Fix $J>0$ and take $\mu_j\downarrow0$ with $\mu_j > 0$. By \eqref{eq:model-coherent-bounds}, Lemma~\ref{lem:compactness} applies with $k=1$, giving a subsequence converging in $\ell^2$. Lower semicontinuity of $E_0$ and Theorem~\ref{item:ground-phase-transition} identify the limiting ground state as $\ket0$. Hence $\varphi_0\to\ket0$, and as in \eqref{eq:ground-moment-observables}, $\alpha_0\to0$ and $\rho_0\to0$.
+
+    To compute the condensate fraction, use $\mcN(\mcN-1)\geq0$ in \eqref{eq:model-functional} and \eqref{eq:coh-comparison}. For $\mu>0$,
     \begin{align*}
         0\leq J(\rho_0-\alpha_0^2)
         \leq E_0(\varphi_0)+\mu\rho_0
@@ -250,7 +251,8 @@
     Taking the positive square root gives the stated equivalence.
 
 \subproof{transverse crossings.}
-    Let a $C^1$ path $t\mapsto(J(t),\ \mu(t))$ cross the phase boundary transversely at $t=0$, with $J(0)>0$. Along any sequence $t_j\to0$ on the superfluid side, take $J_j=J(t_j)$ and $\mu_j=\mu(t_j)>0$. By Theorem~\ref{item:ground-uniqueness} and~\ref{item:ground-phase-transition}, every subsequential limit is the unique nonnegative number-state minimizer at $(J(0),\ \mu(0))$. Hence $\alpha_0\to0$ by \eqref{eq:ground-moment-observables}.
+    Let a $C^1$ path $t\mapsto(J(t),\ \mu(t))$ cross the phase boundary transversely at $t=0$, with $J(0)>0$. Along any sequence $t_j\to0$ on the superfluid side, take $J_j=J(t_j)$ and $\mu_j=\mu(t_j)>0$.
+    Since $\mu_j\to\mu(0)$, \eqref{eq:model-coherent-bounds} bounds $\norm{\mcN\varphi_j}_{\ell^2}$ uniformly for the minimizers $\varphi_j$ at $(J_j,\ \mu_j)$. Lemma~\ref{lem:compactness} with $k=1$ gives the convergences in \eqref{eq:ground-moment-observables} along a subsequence. As in the proof of Proposition~\ref{item:model-boundary-limit}, every such limit minimizes the energy at $(J(0),\ \mu(0))$. By Theorem~\ref{item:ground-uniqueness} and~\ref{item:ground-phase-transition}, this minimizer is a number state, so $\alpha_0\to0$.
 
     Set $g(t)\coloneq\chi_0(0)-1$ at $(J(t),\ \mu(t))$. Near a lobe boundary, \eqref{eq:ground-critical-difference} expresses $g(t)$ as a smooth positive multiple of $J(t)-J_c(\mu(t))$. Near the vacuum boundary, \eqref{eq:ground-zero-response} gives $g(t)=\mu(t)/(J(t)-\mu(t))$.
 
