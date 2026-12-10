@@ -116,31 +116,41 @@
     If $s_n=0$, then $n\geq1$ and $J_c(n)=0$. Thus every path lies in the superfluid phase for sufficiently small $J_j>0$.
 
     At $(J, \mu) = (0,\ n)$ only $n$ and $n+1$ minimize $V$ in \eqref{eq:convention}. By nonnegativity, there exists $r \in \sbra{0, 1}$ such that
-    \begin{align*}
+    \begin{align}
         \varphi=\sqrt{1-r}\ket n+\sqrt r\ket{n+1},\qquad
         \rho_\varphi=n+r,\qquad
-        \alpha_\varphi=\sqrt{(n+1)r(1-r)}.
+        \alpha_\varphi=\sqrt{(n+1)r(1-r)}. \label{eq:varphi-lim-r}
+    \end{align}
+    For $k\in\mbN$,
+    \begin{align*}
+        \frac{k(k-1)}2-nk+\frac{n(n+1)}2
+        =\frac{k^2-(2n+1)k+n(n+1)}2
+        =\frac{(k-n)(k-n-1)}2.
     \end{align*}
+    At $(J_j,\ \mu_j)$, inserting $\mu_j=n+s_nJ_j$ in \eqref{eq:model-functional} gives, for $\eta\in\mcD$,
+    \begin{align*}
+        E_0(\eta)+\frac{n(n+1)}2
+        =\frac12\sum_{k\geq0}(k-n)(k-n-1)\abs{\braket{k|\eta}}^2
+        +J_j\prth{(1-s_n)\rho_\eta-\abs{\alpha_\eta}^2}.
+    \end{align*}
+    The sum is nonnegative and vanishes for $\eta_p\coloneq\sqrt{1-p}\ket n+\sqrt p\ket{n+1}$, with $p\in\sbra{0, 1}$. Then
+    \begin{align*}
+        J_j\prth{(1-s_n)\rho_{\varphi_j}-\abs{\alpha_{\varphi_j}}^2}
+        \leq E_0(\varphi_j)+\frac{n(n+1)}2
+        &\leq E_0(\eta_p)+\frac{n(n+1)}2\\
+        &=J_j\big((1-s_n)(n+p)-(n+1)p(1-p)\big).
+    \end{align*}
+    Passing to the limit by \eqref{eq:ground-moment-observables} and using \eqref{eq:varphi-lim-r}, we obtain
+    \begin{align*}
+        0\geq(1-s_n)(r-p)-(n+1)\big(r(1-r)-p(1-p)\big)
+         =(r-p)\big((n+1)(r+p)-n-s_n\big)
+    \end{align*}
+    We chose $p\coloneq \frac{n+s_n}{2(n+1)}$ as in proposition \ref{item:model-boundary-limit} so that $\big((n+1)(r+p)-n-s_n\big) = (n+1)(r-p)$ and
+    \begin{align*}
+        0\geq (n+1)(r-p)^2.
+    \end{align*}
+    Thus $r=p$ for every subsequential limit. Hence $\varphi_j\to\sqrt{1-p}\ket n+\sqrt p\ket{n+1}$ in $\ell^2$. By \eqref{eq:ground-moment-observables}, $\rho_{\varphi_j}\to n+p$ and $\alpha_{\varphi_j}\to\sqrt{(n+1)p(1-p)}$. Since $n+p>0$ (for $n=0$, $p=s_0/2>0$), division gives the stated condensate fraction.
 
-\unchecked{
-    Along the ray, \eqref{eq:model-functional} gives, for $\eta\in\mcD$,
-    \begin{align*}
-        E_0^{(J_j,\ \mu_j)}(\eta)
-        =E_0^{(0,\ n)}(\eta)+J_j\bigl((1-s_n)\rho_\eta-\abs{\alpha_\eta}^2\bigr).
-    \end{align*}
-    Compare $\varphi_j$ with $\eta_p$, where $p$ is given in Proposition~\ref{item:model-boundary-limit}. Since $\eta_p$ minimizes $E_0^{(0,\ n)}$, minimality at $J_j>0$ gives
-    \begin{align*}
-        (1-s_n)(\rho_{\varphi_j}-\rho_{\eta_p})
-        \leq \abs{\alpha_{\varphi_j}}^2-\abs{\alpha_{\eta_p}}^2.
-    \end{align*}
-
-    Passing to the limit by \eqref{eq:ground-moment-observables} and using $2(n+1)p=n+s_n$, we obtain
-    \begin{align*}
-        0&\geq(1-s_n)(r-p)-(n+1)\bigl(r(1-r)-p(1-p)\bigr)
-        =(n+1)(r-p)^2.
-    \end{align*}
-    Thus $r=p$ for every subsequential limit, also when $p=0$ or $p=1$. The state converges to $\eta_p$, so $\rho_0\to n+p$ and $\alpha_0\to\sqrt{(n+1)p(1-p)}$ by \eqref{eq:ground-moment-observables}. Since $s_0>0$ when $n=0$, we have $n+p>0$ and division gives the stated condensate fraction.
-}
 
 \subproof{proof of Proposition~\ref{item:model-low-density-limit} (low-density limit).}
 \unchecked{
