@@ -77,14 +77,14 @@
     \begin{align*}
         E_0(\varphi) = -\mu \rho_\varphi + \frac{1}{2}\rho_\varphi^2 = \frac12\norm{\mcN\varphi}_{\ell^2}^2 -\left(\mu+\frac12\right)\rho_\varphi.
     \end{align*}
-    By lower semicontinuity, \eqref{eq:ground-moment-observables} and \eqref{eq:coh-comparison}
-    \begin{align*}
-        -\mu \rho_\varphi + \frac{1}{2}\rho_\varphi^2
+    By lower semicontinuity of the weak limit, \eqref{eq:ground-moment-observables} and \eqref{eq:coh-comparison},
+    \begin{align}
+        E_0(\varphi) = -\mu \rho_\varphi + \frac{1}{2}\rho_\varphi^2
             \leq\liminf_{j\to\infty}
                 \prth{\frac12\norm{\mcN\varphi_j}_{\ell^2}^2-\left(\mu+\frac12\right)\rho_{\varphi_j}}
             \le\liminf_{j\to\infty} E_0(\varphi_j)
-            \leq-\frac{\mu^2}{2}.
-    \end{align*}
+            \leq-\frac{\mu^2}{2}. \label{eq:lower-semicontinuity}
+    \end{align}
     Thus $(\rho_\varphi - \mu)^2 \le 0$, i.e. $\rho_\varphi=\mu$, $\alpha_\varphi=\sqrt{\mu}$, and $\varphi=\varphi_{coh}(\sqrt{\mu})$. Every sequence $J_j\to\infty$ has a subsequence with these same limits. Hence the state converges in $\ell^2$, $\alpha_0\to\sqrt{\mu}$ and $\rho_0\to\mu$. Since $\mu>0$, $\alpha_0^2/\rho_0\to1$.
 
 \subproof{proof of Proposition~\ref{item:model-boundary-limit} (limit at the Mott boundary).}
@@ -94,10 +94,10 @@
         &J_j\downarrow J_c(\mu),\qquad \mu_j=\mu>0,\quad \mu\notin\mbN,\\
         &J_j\downarrow0,\qquad \mu_j=n+s_nJ_j,\quad n\in\mbN.
     \end{align*}
-    Let $\varphi_j \coloneq \varphi_0$ taken at $(J_j,\ \mu_j)$. As $\mu_j>0$ for all sufficiently large $j$, by \eqref{eq:model-coherent-bounds}, Lemma~\ref{lem:compactness} applies with $k=1$ and gives the convergences to $\varphi\ge 0$ in \eqref{eq:ground-moment-observables} along a subsequence. By lower semicontinuity, $\varphi$ minimizes $E_{mf}$ at the limiting parameters.
+    Let $\varphi_j \coloneq \varphi_0$ taken at $(J_j,\ \mu_j)$. As $\mu_j>0$ for all sufficiently large $j$, by \eqref{eq:model-coherent-bounds}, Lemma~\ref{lem:compactness} applies with $k=1$ and gives the convergences to $\varphi\ge 0$ as in \eqref{eq:ground-moment-observables} along a subsequence. By lower semicontinuity of $E_{mf}$ (as in \eqref{eq:lower-semicontinuity}), $\varphi$ minimizes $E_{mf}$ at the limiting parameters.
 
 \ssubproof{$\mu\notin\mbN$.}
-    Since $0<J_c(\mu)<\mu-\floor{\mu}$ by \eqref{eq:Jc-bound}, \eqref{eq:bosons-number} gives $n_0=\ceil{\mu}$ at for large enough $j$. Theorem~\ref{item:ground-uniqueness} and~\ref{item:ground-phase-transition} therefore give $\varphi=\ket{\ceil{\mu}}$ for every subsequential limit. Hence $\varphi_j\to\ket{\ceil{\mu}}$ in $\ell^2$. By \eqref{eq:ground-moment-observables}, $\alpha_{\varphi_j}\to0$ and $\rho_{\varphi_j}\to\ceil{\mu}>0$, so $\alpha_{\varphi_j}^2/\rho_{\varphi_j}\to0$.
+    Since $0<J_c(\mu)<\mu-\floor{\mu}$ by \eqref{eq:Jc-bound}, \eqref{eq:bosons-number} gives $n_0=\ceil{\mu}$ (taken at $(J_j, \mu)$) for all sufficiently large $j$. Theorem~\ref{item:ground-uniqueness} and~\ref{item:ground-phase-transition} therefore give $\varphi=\ket{\ceil{\mu}}$ for every subsequential limit. Hence $\varphi_j\to\ket{\ceil{\mu}}$ in $\ell^2$. By \eqref{eq:ground-moment-observables}, $\alpha_{\varphi_j}\to0$ and $\rho_{\varphi_j}\to\ceil{\mu}>0$, so $\alpha_{\varphi_j}^2/\rho_{\varphi_j}\to0$.
 
 \ssubproof{$\mu_j=n+s_nJ_j$.}
     If $s_n\neq0$, then $0<\abs{s_n}J_j<1$ for large enough $j$, and the lobe equation \eqref{eq:lobes} gives
@@ -143,14 +143,13 @@
     Passing to the limit by \eqref{eq:ground-moment-observables} and using \eqref{eq:varphi-lim-r}, we obtain
     \begin{align*}
         0\geq(1-s_n)(r-p)-(n+1)\big(r(1-r)-p(1-p)\big)
-         =(r-p)\big((n+1)(r+p)-n-s_n\big)
+         =(r-p)\big((n+1)(r+p)-n-s_n\big).
     \end{align*}
-    We chose $p\coloneq \frac{n+s_n}{2(n+1)}$ as in proposition \ref{item:model-boundary-limit} so that $\big((n+1)(r+p)-n-s_n\big) = (n+1)(r-p)$ and
+    We choose $p\coloneq \frac{n+s_n}{2(n+1)}$ as in Proposition~\ref{item:model-boundary-limit} so that $\big((n+1)(r+p)-n-s_n\big) = (n+1)(r-p)$ and
     \begin{align*}
         0\geq (n+1)(r-p)^2.
     \end{align*}
     Thus $r=p$ for every subsequential limit. Hence $\varphi_j\to\sqrt{1-p}\ket n+\sqrt p\ket{n+1}$ in $\ell^2$. By \eqref{eq:ground-moment-observables}, $\rho_{\varphi_j}\to n+p$ and $\alpha_{\varphi_j}\to\sqrt{(n+1)p(1-p)}$. Since $n+p>0$ (for $n=0$, $p=s_0/2>0$), division gives the stated condensate fraction.
-
 
 \subproof{proof of Proposition~\ref{item:model-low-density-limit} (low-density limit).}
 \unchecked{
