@@ -152,8 +152,7 @@
     Thus $r=p$ for every subsequential limit. Hence $\varphi_j\to\sqrt{1-p}\ket n+\sqrt p\ket{n+1}$ in $\ell^2$. By \eqref{eq:ground-moment-observables}, $\rho_{\varphi_j}\to n+p$ and $\alpha_{\varphi_j}\to\sqrt{(n+1)p(1-p)}$. Since $n+p>0$ (for $n=0$, $p=s_0/2>0$), division gives the stated condensate fraction.
 
 \subproof{proof of Proposition~\ref{item:model-low-density-limit} (low-density limit).}
-\unchecked{
-    Fix $J>0$ and take $J_j=J$, $\mu_j\downarrow0$. Theorem~\ref{item:ground-phase-transition} identifies it as $\ket0$. Hence $\varphi_0\to\ket0$, and \eqref{eq:ground-moment-observables} gives $\alpha_0\to0$ and $\rho_0\to0$.
+    Fix $J>0$ and take $\mu_j\downarrow0$. Theorem~\ref{item:ground-phase-transition} identifies the limiting ground state as $\ket0$. Hence $\varphi_0\to\ket0$, and as in \eqref{eq:ground-moment-observables}, $\alpha_0\to0$ and $\rho_0\to0$.
 
     To compute the condensate fraction, use $\mcN(\mcN-1)\geq0$ in \eqref{eq:model-functional} and the coherent trial comparison \eqref{eq:coh-comparison}. For $\mu>0$,
     \begin{align*}
@@ -161,11 +160,10 @@
         \leq E_0(\varphi_0)+\mu\rho_0
         \leq\mu\rho_0-\frac{\mu^2}{2}.
     \end{align*}
-    Thus $\rho_0\geq\mu/2>0$. Dividing by $J\rho_0$ gives
+    Thus $\rho_0\geq\mu/2>0$. Dividing by $J\rho_0$ in $J(\rho_0-\alpha_0^2) \le \mu\rho_0$ gives
     \begin{align*}
         0\leq 1-\frac{\alpha_0^2}{\rho_0}\leq\frac{\mu}{J}\cvgto_{\mu\downarrow0}0.
     \end{align*}
-}
 
 \subproof{proof of Proposition~\ref{item:model-large-density-limit} (large-density limit).}
 \unchecked{
