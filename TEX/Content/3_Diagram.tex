@@ -167,53 +167,60 @@
     \end{align*}
 
 \subproof{proof of Proposition~\ref{item:model-large-density-limit} (large-density limit).}
-\unchecked{
-\ssubproof{trial state comparison.}
-    Fix $J>0$ and let $t\coloneq\mu+1/2$. Completing the square in \eqref{eq:model-functional} gives
-    \begin{align}\label{eq:model-large-density-shift}
-        E_0(\varphi)+\frac{t^2}{2}
-        =J\bigl(\rho_\varphi-\abs{\alpha_\varphi}^2\bigr)
-        +\frac12\norm{(\mcN-t)\varphi}_{\ell^2}^2,\qquad \varphi\in\mcD.
-    \end{align}
 
-    Let $m\coloneq\floor{t+1/2}$ and $L\coloneq\floor{t^{1/4}}$. For $t$ large enough that $m\geq L\geq1$, take the normalized trial state
+\ssubproof{trial state comparison.}
+    Completing the square in \eqref{eq:model-functional} gives
+    \begin{align}\label{eq:model-large-density-shift}
+        E_0(\varphi)+\frac12\left(\mu+\tfrac12\right)^2
+        =J\bigl(\rho_\varphi-\abs{\alpha_\varphi}^2\bigr)
+        +\frac12\norm{\bigl(\mcN-\mu-\tfrac12\bigr)\varphi}_{\ell^2}^2,\qquad \varphi\in\mcD.
+    \end{align}
+    For any integer $1\leq k\leq\floor{\mu+1}$, take the normalized trial state
     \begin{align*}
-        \eta\coloneq\frac{1}{\sqrt{2L+1}}\sum_{n=m-L}^{m+L}\ket n.
+        \eta\coloneq\frac{1}{\sqrt{2k+1}}\sum_{n=-k}^{k}\ket{\floor{\mu+1}+n}.
     \end{align*}
-    Its support gives $\rho_\eta=m$ by symmetry and $\norm{(\mcN-t)\eta}_{\ell^2}\leq L+1$. In the occupation basis,
+    Then $\rho_\eta=\floor{\mu+1}$, and the support of $\eta$ gives
     \begin{align*}
-        \alpha_\eta
-        =\frac{1}{2L+1}\sum_{n=m-L+1}^{m+L}\sqrt n
-        \geq\frac{2L}{2L+1}\sqrt{m-L}.
+        &\bigl\|(\mathcal N-\mu-\tfrac12)\eta\bigr\|_{\ell^2}
+            \leq k+\left|\lfloor\mu+1\rfloor-\mu-\tfrac12\right|
+            \leq k+\tfrac12. \\
+        &\alpha_\eta
+            =\frac{1}{2k+1}\sum_{n=1-k}^{k}\sqrt{\floor{\mu+1}+n}
+            \geq\frac{2k}{2k+1}\sqrt{\floor{\mu+1}-k}.
     \end{align*}
     Hence
     \begin{align*}
         0\leq\rho_\eta-\alpha_\eta^2
-        \leq m-\left(\frac{2L}{2L+1}\right)^2(m-L)
-        \leq L+\frac{2m}{2L+1}.
+        \leq\floor{\mu+1}-\left(\frac{2k}{2k+1}\right)^2\bigl(\floor{\mu+1}-k\bigr)
+        \leq k+\floor{\mu+1}\frac{4k+1}{(2k+1)^2}
+        \leq k+\frac{2\floor{\mu+1}}{2k+1}.
     \end{align*}
-
     By minimality of $\varphi_0$ in \eqref{eq:model-large-density-shift},
     \begin{align}\label{eq:large-density-comparison}
-        0&\leq\frac{J(\rho_0-\alpha_0^2)}{t}
-             +\frac{\norm{(\mcN-t)\varphi_0}_{\ell^2}^2}{2t}\notag\\
-        &\leq\frac{J}{t}\left(L+\frac{2m}{2L+1}\right)
-             +\frac{(L+1)^2}{2t}\cvgto_{\mu\to\infty}0,
+        0\leq\frac{J(\rho_0-\alpha_0^2)}{\mu+\tfrac12}
+             +\frac{\norm{\bigl(\mcN-\mu-\tfrac12\bigr)\varphi_0}_{\ell^2}^2}{2\mu+1}
+        \leq\frac{J}{\mu+\tfrac12}\left(k+\frac{2\floor{\mu+1}}{2k+1}\right)
+             +\frac{\prth{k+\frac{1}{2}}^2}{2\mu+1}.
     \end{align}
-    since $m/t\to1$, $L\to\infty$, and $L^2/t\to0$.
+\unchecked{
+    For each fixed $k\geq1$, $\floor{\mu+1}/(\mu+\tfrac12)\to1$ as $\mu\to\infty$, so the limit superior of the left-hand side of \eqref{eq:large-density-comparison} is at most $2J/(2k+1)$. Letting $k\to\infty$ gives convergence to zero.
 
 \ssubproof{limits of the observables and the state.}
-    Cauchy--Schwarz gives $\abs{\rho_0-t}\leq\norm{(\mcN-t)\varphi_0}_{\ell^2}$. Since both terms on the left of \eqref{eq:large-density-comparison} are nonnegative and $J$ is fixed, it follows that
+    Cauchy--Schwarz gives
     \begin{align*}
-        \frac{\rho_0}{t}\cvgto_{\mu\to\infty}1,\qquad
-        \frac{\rho_0-\alpha_0^2}{t}\cvgto_{\mu\to\infty}0.
+        \abs{\rho_0-\mu-\tfrac12}\leq\norm{\bigl(\mcN-\mu-\tfrac12\bigr)\varphi_0}_{\ell^2}.
+    \end{align*}
+    Since both terms on the left of \eqref{eq:large-density-comparison} are nonnegative and $J$ is fixed, it follows that
+    \begin{align*}
+        \frac{\rho_0}{\mu+\tfrac12}\cvgto_{\mu\to\infty}1,\qquad
+        \frac{\rho_0-\alpha_0^2}{\mu+\tfrac12}\cvgto_{\mu\to\infty}0.
     \end{align*}
     Thus $\rho_0\asympsim{\mu\to\infty}\mu$ and $\alpha_0^2/\rho_0\to1$. Taking the nonnegative square root gives $\alpha_0\asympsim{\mu\to\infty}\sqrt{\mu}$.
 
-    For fixed $K\in\mbN$ and $t>K$, \eqref{eq:large-density-comparison} gives
+    For fixed $K\in\mbN$ and $\mu+\tfrac12>K$, \eqref{eq:large-density-comparison} gives
     \begin{align*}
         \norm{\mathds{1}_{\mcN\leq K}\varphi_0}_{\ell^2}
-        \leq\frac{\norm{(\mcN-t)\varphi_0}_{\ell^2}}{t-K}\cvgto_{\mu\to\infty}0.
+        \leq\frac{\norm{\bigl(\mcN-\mu-\tfrac12\bigr)\varphi_0}_{\ell^2}}{\mu+\tfrac12-K}\cvgto_{\mu\to\infty}0.
     \end{align*}
     Since $\norm{\varphi_0}_{\ell^2}=1$ and finite sums of number states are dense in $\ell^2$, we conclude that $\varphi_0\wlim\displaylimits_{\mu\to\infty}0$.
 }
