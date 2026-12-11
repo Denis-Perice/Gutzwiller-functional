@@ -191,13 +191,11 @@
             the phase boundary at $J>0$ with nonzero normal velocity.
         }
     \end{theorem}
-    
-    The uniqueness result in part (a) removes the central mathematical obstacle and enables the finer study of phase transitions in parts (b)--(e) that we conduct afterwards. Indeed, in this nonlinear mean-field model, one can give a surprisingly complete, rigorous description of the phase transition down to refined features such as the critical exponents, which are ordinarily beyond the scope of rigorous tools.
-    
     The proofs are given in Sections~\ref{sec:ground-nonlinear-minimizer} and \ref{ssec:critical-exponent}, see \proofref{proof:ground-main} and \proofref{proof:ground-critical-exponent}.
 
+    The uniqueness result in part (a) removes the central mathematical obstacle and enables the finer study of phase transitions in parts (b)--(e) that we conduct afterwards. Indeed, in this nonlinear mean-field model, one can give a surprisingly complete, rigorous description of the phase transition down to refined features such as the critical exponents, which are ordinarily beyond the scope of rigorous tools. Theorem~\ref{item:ground-critical-exponent} identifies the mean-field transition as second order, since the order parameter $\alpha_0$ is continuous but not differentiable at $J=J_c(\mu)$.
+
 \paragraph{Outline of the proofs.}
-\unchecked{
     \begin{figure}[H]
         \centering
         \begingroup
@@ -211,6 +209,7 @@
             box/.style={draw=myPurple,rounded corners=3bp,align=center,
                         minimum height=27bp,inner xsep=5bp,inner ysep=3bp},
             result/.style={box,draw=myRed,line width=.8bp},
+            theorem result/.style={result,fill=myRed!18!myPage},
             arrow/.style={draw=myPink,line width=.65bp,-{Stealth[length=3.5bp,width=3bp]}}]
 
             \node[box] (linear) at (219,0)
@@ -236,25 +235,25 @@
             \draw[arrow] (zero.south west) -- (fourth.north east);
             \draw[arrow] (correlation.south) -- (decay.north);
 
-            \node[result] (main) at (226,148)
+            \node[theorem result] (main) at (226,158)
                 {\depTitle{Theorem~\ref{thm:ground-uniqueness}(a)--(d)}{\nameref*{thm:ground-uniqueness}}\\
                  \hyperref[proof:ground-main]{Proof of Theorem~\ref*{thm:ground-uniqueness}(a)--(d)}};
-            \node[box] (compactness) at (111,191)
+            \node[box] (compactness) at (111,201)
                 {\depStatement{lem:compactness}{Lemma}{proof:compactness}};
-            \node[result] (limits) at (127,235)
+            \node[result] (limits) at (127,245)
                 {\depTitle{Proposition~\ref{prop:superfluid-ground-limits}}{\nameref*{prop:superfluid-ground-limits}}\\
                  \proofref{proof:superfluid-ground-limits}};
-            \node[result] (exponent) at (336,235)
+            \node[theorem result] (exponent) at (336,245)
                 {\depTitle{Theorem~\hyperref[item:ground-critical-exponent]{\ref*{thm:ground-uniqueness}}(e)}{Critical exponent}\\
                  \hyperref[proof:ground-critical-exponent]{Proof of Theorem~\ref*{thm:ground-uniqueness}(e)}};
 
-            \node (main-inputs) at (226,116)
-                {\depNum{prop:ground-linear}, \depNum{lem:ground-reduction}, \depNum{lem:ground-zero-response},
+            \node (main-inputs) at (226,126)
+                {Proposition~\depNum{prop:ground-linear},\enspace Lemmas~\depNum{lem:ground-reduction}, \depNum{lem:ground-zero-response},
                  \depNum{lem:ground-susceptibility-decay}, \depNum{lem:positive-fixed-point}};
-            \node (exponent-inputs) at (381,203)
-                {\depNum{lem:ground-zero-response}, \depNum{lem:ground-fourth-order}};
+            \node (exponent-inputs) at (381,213)
+                {Lemmas~\depNum{lem:ground-zero-response}, \depNum{lem:ground-fourth-order}};
             \draw[arrow] (main-inputs.south) -- (main.north);
-            \draw[arrow] ([xshift=45bp]main.south) -- (271,213) -| ([xshift=-8bp]limits.north east);
+            \draw[arrow] ([xshift=45bp]main.south) -- (271,223) -| ([xshift=-8bp]limits.north east);
             \draw[arrow] (compactness.south) -- (limits.north -| compactness.south);
             \draw[arrow] (main.south -| exponent.north) -- (exponent.north);
             \draw[arrow] (limits.east) -- (exponent.west);
@@ -264,8 +263,6 @@
         \caption{Proof dependencies in Sections~\ref{sec:ground-state} and~\ref{sec:ground-phase-properties}.}
         \label{fig:section2-dependencies}
     \end{figure}
-}
-
     We first establish existence, positivity, and simplicity of the linear ground state for positive sources, then reduce the nonlinear variational problem to the scalar energy $\widetilde{E}_0$. Section~\ref{sec:ground-zero-response} computes the response at zero, including the degenerate case, and gives the cubic expansion when the atomic ground state is simple. 
     
     Section~\ref{sec:ground-correlation} contains the core part of the proof. Proposition~\ref{prop:ground-correlation} uses positivity on a doubled Fock space to prove a strict correlation inequality: The argument is inspired by Miyao's Griffiths correlation inequalities \cite{MiyaoGriffiths}. Lemma~\ref{lem:ground-susceptibility-decay} integrates this inequality and compares the longitudinal and transverse responses to prove $\chi_0'(\alpha)<0$ for $\alpha>0$.
@@ -482,6 +479,8 @@
             \asympsim{n\to\infty}e^{-\mu}\frac{\mu^n}{n!}.
         \end{align*}
         The factor $(n!)^{-3}$ in \eqref{eq:occupation-decay} gives a faster decay for the occupation tail of the superfluid ground state. Thus $\varphi_{coh}(\sqrt{\mu})$ is never the exact ground state at finite $J>J_c(\mu)$, even though Proposition~\ref{item:model-coherent-limit} gives convergence to it in $\ell^2$ as $J\to\infty$, where the bound in \eqref{eq:occupation-decay} is no longer uniform.
+
+        The energy domain $\mcD$ requires only a finite second occupation moment. The factorial tail in \eqref{eq:occupation-decay} gives $\varphi_0\in\mcD(\mcN^k)$ for every $k>0$. Such gains in regularity are common in variational problems. For example, ground states of the Hartree functional belong to the Laplacian domain $H^2$ and can be shown to be smooth, see \cite[Theorem~3 and Proposition~4.1]{MorozVanSchaftingen2013} for the Coulomb case in $\mbR^3$.
     \end{remark}
     \begin{remark}
         At $(J,\ \mu)=(0,\ n)$, $n\in\mbN$, the ground space is spanned by $\ket n$ and $\ket{n+1}$. Up to phase symmetries, every ground state is approached along a superfluid path of Proposition~\ref{item:model-boundary-limit} (except for the vacuum at $(0,\ 0)$). The slope of the path determines the limiting weights of $\ket n$ and $\ket{n+1}$, the occupations of the Mott lobes below and above $\mu=n$, respectively (with the vacuum below $\mu=0$).
