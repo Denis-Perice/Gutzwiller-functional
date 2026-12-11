@@ -175,19 +175,19 @@
         =J\bigl(\rho_\varphi-\abs{\alpha_\varphi}^2\bigr)
         +\frac12\norm{\bigl(\mcN-\mu-\tfrac12\bigr)\varphi}_{\ell^2}^2,\qquad \varphi\in\mcD.
     \end{align}
-    For any integer $1\leq k\leq\floor{\mu+1}$, take the normalized trial state
+    Let $k\in \mbN$ and $\mu$ large enough so that $k\le \floor{\mu+1}$. Take the normalized trial state
     \begin{align*}
         \eta\coloneq\frac{1}{\sqrt{2k+1}}\sum_{n=-k}^{k}\ket{\floor{\mu+1}+n}.
     \end{align*}
     Then $\rho_\eta=\floor{\mu+1}$, and the support of $\eta$ gives
-    \begin{align*}
+    \begin{align}
         &\bigl\|(\mathcal N-\mu-\tfrac12)\eta\bigr\|_{\ell^2}
             \leq k+\left|\lfloor\mu+1\rfloor-\mu-\tfrac12\right|
-            \leq k+\tfrac12. \\
+            \leq k+\tfrac12. \label{eq:N-mu-bound}\\
         &\alpha_\eta
             =\frac{1}{2k+1}\sum_{n=1-k}^{k}\sqrt{\floor{\mu+1}+n}
-            \geq\frac{2k}{2k+1}\sqrt{\floor{\mu+1}-k}.
-    \end{align*}
+            \geq\frac{2k}{2k+1}\sqrt{\floor{\mu+1}-k}. \notag
+    \end{align}
     Hence
     \begin{align*}
         0\leq\rho_\eta-\alpha_\eta^2
@@ -195,17 +195,25 @@
         \leq k+\floor{\mu+1}\frac{4k+1}{(2k+1)^2}
         \leq k+\frac{2\floor{\mu+1}}{2k+1}.
     \end{align*}
-    By minimality of $\varphi_0$ in \eqref{eq:model-large-density-shift},
+    With minimality of $\varphi_0$ in \eqref{eq:model-large-density-shift} and \eqref{eq:N-mu-bound},
     \begin{align}\label{eq:large-density-comparison}
         0\leq\frac{J(\rho_0-\alpha_0^2)}{\mu+\tfrac12}
              +\frac{\norm{\bigl(\mcN-\mu-\tfrac12\bigr)\varphi_0}_{\ell^2}^2}{2\mu+1}
         \leq\frac{J}{\mu+\tfrac12}\left(k+\frac{2\floor{\mu+1}}{2k+1}\right)
              +\frac{\prth{k+\frac{1}{2}}^2}{2\mu+1}.
     \end{align}
-\unchecked{
-    For each fixed $k\geq1$, $\floor{\mu+1}/(\mu+\tfrac12)\to1$ as $\mu\to\infty$, so the limit superior of the left-hand side of \eqref{eq:large-density-comparison} is at most $2J/(2k+1)$. Letting $k\to\infty$ gives convergence to zero.
+    Taking the superior limit as $\mu\to\infty$,
+    \begin{align*}
+        0\leq\limsup_{\mu\to\infty}\left(
+            \frac{J(\rho_0-\alpha_0^2)}{\mu+\tfrac12}
+            +\frac{\norm{\bigl(\mcN-\mu-\tfrac12\bigr)\varphi_0}_{\ell^2}^2}{2\mu+1}
+        \right)\leq\frac{2J}{2k+1}.
+    \end{align*}
+    Taking $k\to\infty$, one has $\limsup\limits_{\mu\to\infty}\dfrac{\norm{\bigl(\mcN-\mu-\tfrac12\bigr)\varphi_0}_{\ell^2}^2}{2\mu+1} = 0$.
 
 \ssubproof{limits of the observables and the state.}
+\unchecked{
+
     Cauchy--Schwarz gives
     \begin{align*}
         \abs{\rho_0-\mu-\tfrac12}\leq\norm{\bigl(\mcN-\mu-\tfrac12\bigr)\varphi_0}_{\ell^2}.
