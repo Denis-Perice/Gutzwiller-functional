@@ -96,7 +96,7 @@
     \end{align*}
     Let $\varphi_j \coloneq \varphi_0$ taken at $(J_j,\ \mu_j)$. As $\mu_j>0$ for all sufficiently large $j$, by \eqref{eq:model-coherent-bounds}, Lemma~\ref{lem:compactness} applies with $k=1$ and gives the convergences to $\varphi\ge 0$ as in \eqref{eq:ground-moment-observables} along a subsequence. By lower semicontinuity of $E_0$ (as in \eqref{eq:lower-semicontinuity}), $\varphi$ minimizes $E_0$ at the limiting parameters.
 
-\ssubproof{$\mu\notin\mbN$.}
+\ssubproof{$\mu\notin\mbN$.}\label{sstep:prop-2b-2.1}
     Since $0<J_c(\mu)<\mu-\floor{\mu}$ by \eqref{eq:Jc-bound}, \eqref{eq:bosons-number} gives $n_0=\ceil{\mu}$ (taken at $(J_j, \mu)$) for all sufficiently large $j$. Theorem~\ref{item:ground-uniqueness} and~\ref{item:ground-phase-transition} therefore give $\varphi=\ket{\ceil{\mu}}$ for every subsequential limit. Hence $\varphi_j\to\ket{\ceil{\mu}}$ in $\ell^2$. By \eqref{eq:ground-moment-observables}, $\alpha_{\varphi_j}\to0$ and $\rho_{\varphi_j}\to\ceil{\mu}>0$, so $\alpha_{\varphi_j}^2/\rho_{\varphi_j}\to0$.
 
 \ssubproof{$\mu_j=n+s_nJ_j$.}
@@ -237,45 +237,50 @@
 \subsection{Critical exponent}\label{ssec:critical-exponent}
 
 \begin{proof}[Proof of Theorem~\ref{item:ground-critical-exponent}]\prooflabel{proof:ground-critical-exponent}{Theorem~\ref*{item:ground-critical-exponent}}
+\leavevmode\par
+\subproof{Horizontal crossing.} Let $\mu>0$, $\mu\notin\mbN$. Proposition~\ref{item:model-boundary-limit} gives $\alpha_0\to0$ as $J\downarrow J_c(\mu)$.
 
-    Let $\mu>0$, $\mu\notin\mbN$, Proposition~\ref{item:model-boundary-limit} gives $\alpha_0\cvgto\limits_{J\downarrow J_c(\mu)}0$
+    Step~\ref{sstep:prop-2b-2.1} yields $\epsilon > 0$ such that for every $J \in \sbra{J_c(\mu), J_c(\mu) + \epsilon}$, $n_0=\ceil{\mu}$. By \ref{sstep:prop-2b-2.1}, we also have $\floor{\mu}<\mu - J_c(\mu) <\ceil{\mu}$, thus $\epsilon$ can be chosen small enough so that $\mu-J\notin\mbN$.
 
-\unchecked{
-\subproof{cubic response at the boundary.}
-    
-     \eqref{eq:Jc-bound} gives $\floor{\mu}<\mu-J_c(\mu)<\ceil{\mu}$, thus $\mu-J\notin\mbN$. 
-
-    On the superfluid side, $m_0(\alpha_0)=\alpha_0>0$ by Theorem~\ref{item:ground-self-consistency} and~\ref{item:ground-phase-transition}. Substituting this identity in \eqref{eq:ground-fourth-expansion} gives
+    Then, $m_0(\alpha_0)=\alpha_0>0$ by Theorem~\ref{item:ground-self-consistency} and~\ref{item:ground-phase-transition}. Applying Lemma~\ref{lem:ground-fourth-order},
     \begin{align}\label{eq:ground-critical-asymptotic}
         \frac{\chi_0(0)-1}{\alpha_0^2}
         =\frac{m_0'(0)\alpha_0-m_0(\alpha_0)}{\alpha_0^3}
-        \asympeq{\alpha_0\to0}\frac{\widetilde E_0^{(4)}(0)}{12J}+o(1),
+        \cvgto_{J\downarrow J_c(\mu)}
+        \frac{\left.\widetilde E_0^{(4)}(0)\right|_{J=J_c(\mu)}}{12J_c(\mu)}>0.
     \end{align}
-    locally uniformly in $(J,\ \mu)$ near each such boundary point.
-
-\subproof{fixed chemical potential.}
-     and let, and $n_0=\ceil{\mu}$ near $J_c(\mu)$. At $J=J_c(\mu)$, $\chi_0(0)=1$ by Lemma~\ref{lem:ground-zero-response}, so the first equality in \eqref{eq:ground-critical-difference} gives
+    At $J=J_c(\mu)$, $\chi_0(0)=1$ by Lemma~\ref{lem:ground-zero-response}, so the first equality in \eqref{eq:ground-critical-difference} gives
     \begin{align*}
-        (n_0+J_c(\mu)-\mu)(\mu-J_c(\mu)-n_0+1)=J_c(\mu)(1+\mu-J_c(\mu)).
+        (n_0+J_c(\mu)-\mu)(\mu-J_c(\mu)-n_0+1)=J_c(\mu)(\mu-J_c(\mu)+1).
     \end{align*}
-    By the last equality in \eqref{eq:ground-critical-difference}, \eqref{eq:ground-critical-asymptotic} and continuity of the fourth derivative,
+    Using the last equality in \eqref{eq:ground-critical-difference}, taking the limit with \eqref{eq:ground-critical-asymptotic}, and applying the preceding identity gives
     \begin{align*}
         \frac{\alpha_0^2}{J-J_c(\mu)}
-        &=\frac{\alpha_0^2}{\chi_0(0)-1}
-          \frac{2n_0-\mu}{(n_0+J-\mu)(\mu-J-n_0+1)}\\
+        & =\frac{2n_0-\mu}{(n_0+J-\mu)(\mu-J-n_0+1)}
+          \frac{\alpha_0^2}{\chi_0(0)-1}\\
         &\cvgto_{J\downarrow J_c(\mu)}
-          \frac{12(2\ceil{\mu}-\mu)}
+          \frac{2n_0-\mu}{(n_0+J_c(\mu)-\mu)(\mu-J_c(\mu)-n_0+1)}
+          \frac{12J_c(\mu)}{\left.\widetilde E_0^{(4)}(0)\right|_{J=J_c(\mu)}}\\
+        &=\frac{12(2\ceil{\mu}-\mu)}
                {(1+\mu-J_c(\mu))\left.\widetilde E_0^{(4)}(0)\right|_{J=J_c(\mu)}}.
     \end{align*}
-    Taking the positive square root gives the stated equivalence.
+    Taking the square root gives \eqref{eq:ground-critical-equivalence}.
 
 \subproof{transverse crossings.}
+\unchecked{
     Let a $C^1$ path $t\mapsto(J(t),\ \mu(t))$ cross the phase boundary transversely at $t=0$, with $J(0)>0$. Along any sequence $t_j\to0$ on the superfluid side, take $J_j=J(t_j)$ and $\mu_j=\mu(t_j)>0$.
     Since $\mu_j\to\mu(0)$, \eqref{eq:model-coherent-bounds} bounds $\norm{\mcN\varphi_j}_{\ell^2}$ uniformly for the minimizers $\varphi_j$ at $(J_j,\ \mu_j)$. Lemma~\ref{lem:compactness} with $k=1$ gives the convergences in \eqref{eq:ground-moment-observables} along a subsequence. As in the proof of Proposition~\ref{item:model-boundary-limit}, every such limit minimizes the energy at $(J(0),\ \mu(0))$. By Theorem~\ref{item:ground-uniqueness} and~\ref{item:ground-phase-transition}, this minimizer is a number state, so $\alpha_0\to0$.
 
-    Set $g(t)\coloneq\chi_0(0)-1$ at $(J(t),\ \mu(t))$. Near a lobe boundary, \eqref{eq:ground-critical-difference} expresses $g(t)$ as a smooth positive multiple of $J(t)-J_c(\mu(t))$. Near the vacuum boundary, \eqref{eq:ground-zero-response} gives $g(t)=\mu(t)/(J(t)-\mu(t))$.
+    Set $g(t)\coloneq\chi_0(0)-1$ at $(J(t),\ \mu(t))$. Near a lobe boundary, \eqref{eq:ground-critical-difference} expresses $g(t)$ as a smooth positive multiple of $J(t)-J_c(\mu(t))$. At the vacuum boundary $\mu(0)=0<J(0)$, so near this boundary \eqref{eq:ground-zero-response} gives $g(t)=\mu(t)/(J(t)-\mu(t))$.
 
-    Thus $g(0)=0$ and transversality gives $g'(0)\neq0$. On the superfluid side $g(t)>0$, so $g(t)/\abs{t}\to\abs{g'(0)}$ for either orientation. By \eqref{eq:ground-critical-asymptotic},
+    At a lobe boundary, $\mu(0)-J(0)\notin\mbN$ by Theorem~\ref{item:ground-phase-transition}. This also holds at the vacuum boundary since $\mu(0)=0<J(0)$. Using $m_0(\alpha_0)=\alpha_0$ on the superfluid side, local uniformity in \eqref{eq:ground-fourth-expansion} and continuity of the fourth derivative give
+    \begin{align*}
+        \frac{g(t)}{\alpha_0^2}
+        =\frac{m_0'(0)\alpha_0-m_0(\alpha_0)}{\alpha_0^3}
+        \cvgto_{\substack{t\to0\\g(t)>0}}
+        \frac{\left.\widetilde E_0^{(4)}(0)\right|_{(J,\ \mu)=(J(0),\ \mu(0))}}{12J(0)}>0.
+    \end{align*}
+    Since $g(0)=0$ and $g'(0)\neq0$ by transversality, $g(t)/\abs{t}\to\abs{g'(0)}$ on the superfluid side for either orientation. Hence
     \begin{align*}
         \frac{\alpha_0}{\sqrt{\abs{t}}}
         \cvgto_{\substack{t\to0\\g(t)>0}}
