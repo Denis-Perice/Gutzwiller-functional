@@ -168,7 +168,6 @@
 
 \subproof{proof of Proposition~\ref{item:model-large-density-limit} (large-density limit).}
 
-\ssubproof{trial state comparison.}
     Completing the square in \eqref{eq:model-functional} gives
     \begin{align}\label{eq:model-large-density-shift}
         E_0(\varphi)+\frac12\left(\mu+\tfrac12\right)^2
@@ -209,30 +208,30 @@
             +\frac{\norm{\bigl(\mcN-\mu-\tfrac12\bigr)\varphi_0}_{\ell^2}^2}{2\mu+1}
         \right)\leq\frac{2J}{2k+1}.
     \end{align*}
-    Taking $k\to\infty$, one has $\limsup\limits_{\mu\to\infty}\dfrac{\norm{\bigl(\mcN-\mu-\tfrac12\bigr)\varphi_0}_{\ell^2}^2}{2\mu+1} = 0$. Let $m>0$, this gives
+    Taking $k\to\infty$, one has
+    \begin{align}\label{eq:mu-sup-lim}
+        \limsup\limits_{\mu\to\infty}\dfrac{\norm{\bigl(\mcN-\mu-\tfrac12\bigr)\varphi_0}_{\ell^2}^2}{2\mu+1} = 0
+    \end{align}
+    Let $m\in\mbN$, for $\mu > m$,
     \begin{align*}
         \norm{\mathds{1}_{\mcN\leq m}\varphi_0}_{\ell^2}^2
+        \leq \sum_{n=0}^m \prth{\frac{\mu+\frac{1}{2}-n}{\mu+\frac{1}{2}-m}}^2\braket{n\mid\varphi_0}^2
         \leq\frac{2\mu+1}{(\mu+\tfrac12-m)^2}
              \frac{\norm{\bigl(\mcN-\mu-\tfrac12\bigr)\varphi_0}_{\ell^2}^2}{2\mu+1}
         \cvgto_{\mu\to\infty}0.
     \end{align*}
-    This proves $\varphi_0\rightharpoonup0$.
-\ssubproof{limits of the observables and the state.}
-\unchecked{
-
-    Cauchy--Schwarz gives
+    This proves $\varphi_0\wlim\displaylimits\limits_{\mu\to\infty}0$. Then, Cauchy--Schwarz gives
     \begin{align*}
-        \abs{\rho_0-\mu-\tfrac12}\leq\norm{\bigl(\mcN-\mu-\tfrac12\bigr)\varphi_0}_{\ell^2}.
+        \abs{\rho_0-\mu-\tfrac12}
+            = \abs{\braket{\varphi_0,\prth{\mathcal N-\mu-\tfrac12}\varphi_0}}
+            \leq\norm{\bigl(\mcN-\mu-\tfrac12\bigr)\varphi_0}_{\ell^2}.
     \end{align*}
-    Since both terms on the left of \eqref{eq:large-density-comparison} are nonnegative and $J$ is fixed, it follows that
+    With \eqref{eq:mu-sup-lim} and \eqref{eq:large-density-comparison},
     \begin{align*}
         \frac{\rho_0}{\mu+\tfrac12}\cvgto_{\mu\to\infty}1,\qquad
         \frac{\rho_0-\alpha_0^2}{\mu+\tfrac12}\cvgto_{\mu\to\infty}0.
     \end{align*}
-    Thus $\rho_0\asympsim{\mu\to\infty}\mu$ and $\alpha_0^2/\rho_0\to1$. Taking the nonnegative square root gives $\alpha_0\asympsim{\mu\to\infty}\sqrt{\mu}$.
-
-    
-}
+    Thus $\rho_0\asympsim{\mu\to\infty}\mu$, $\alpha_0\asympsim{\mu\to\infty}\sqrt{\mu}$ and $\alpha_0^2/\rho_0\to1$.
 \end{proof}
 
 \subsection{Critical exponent}\label{ssec:critical-exponent}
