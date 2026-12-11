@@ -209,8 +209,14 @@
             +\frac{\norm{\bigl(\mcN-\mu-\tfrac12\bigr)\varphi_0}_{\ell^2}^2}{2\mu+1}
         \right)\leq\frac{2J}{2k+1}.
     \end{align*}
-    Taking $k\to\infty$, one has $\limsup\limits_{\mu\to\infty}\dfrac{\norm{\bigl(\mcN-\mu-\tfrac12\bigr)\varphi_0}_{\ell^2}^2}{2\mu+1} = 0$.
-
+    Taking $k\to\infty$, one has $\limsup\limits_{\mu\to\infty}\dfrac{\norm{\bigl(\mcN-\mu-\tfrac12\bigr)\varphi_0}_{\ell^2}^2}{2\mu+1} = 0$. Let $m>0$, this gives
+    \begin{align*}
+        \norm{\mathds{1}_{\mcN\leq m}\varphi_0}_{\ell^2}^2
+        \leq\frac{2\mu+1}{(\mu+\tfrac12-m)^2}
+             \frac{\norm{\bigl(\mcN-\mu-\tfrac12\bigr)\varphi_0}_{\ell^2}^2}{2\mu+1}
+        \cvgto_{\mu\to\infty}0.
+    \end{align*}
+    This proves $\varphi_0\rightharpoonup0$.
 \ssubproof{limits of the observables and the state.}
 \unchecked{
 
@@ -225,12 +231,7 @@
     \end{align*}
     Thus $\rho_0\asympsim{\mu\to\infty}\mu$ and $\alpha_0^2/\rho_0\to1$. Taking the nonnegative square root gives $\alpha_0\asympsim{\mu\to\infty}\sqrt{\mu}$.
 
-    For fixed $K\in\mbN$ and $\mu+\tfrac12>K$, \eqref{eq:large-density-comparison} gives
-    \begin{align*}
-        \norm{\mathds{1}_{\mcN\leq K}\varphi_0}_{\ell^2}
-        \leq\frac{\norm{\bigl(\mcN-\mu-\tfrac12\bigr)\varphi_0}_{\ell^2}}{\mu+\tfrac12-K}\cvgto_{\mu\to\infty}0.
-    \end{align*}
-    Since $\norm{\varphi_0}_{\ell^2}=1$ and finite sums of number states are dense in $\ell^2$, we conclude that $\varphi_0\wlim\displaylimits_{\mu\to\infty}0$.
+    
 }
 \end{proof}
 
