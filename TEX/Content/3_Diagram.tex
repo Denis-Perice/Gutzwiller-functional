@@ -240,9 +240,9 @@
 \leavevmode\par
 \subproof{Horizontal crossing.} Let $\mu>0$, $\mu\notin\mbN$. Proposition~\ref{item:model-boundary-limit} gives $\alpha_0\to0$ as $J\downarrow J_c(\mu)$.
 
-    Step~\ref{sstep:prop-2b-2.1} yields $\epsilon > 0$ such that for every $J \in \sbra{J_c(\mu), J_c(\mu) + \epsilon}$, $n_0=\ceil{\mu}$. By \ref{sstep:prop-2b-2.1}, we also have $\floor{\mu}<\mu - J_c(\mu) <\ceil{\mu}$, thus $\epsilon$ can be chosen small enough so that $\mu-J\notin\mbN$.
+    Step~\ref{sstep:prop-2b-2.1} yields $\epsilon > 0$ such that for every $J \in \sbra{J_c(\mu), J_c(\mu) + \epsilon}$, $n_0=\ceil{\mu}$. We also have $\floor{\mu}<\mu - J_c(\mu) <\ceil{\mu}$, thus $\epsilon$ can be chosen small enough so that $\mu-J\notin\mbN$.
 
-    Then, $m_0(\alpha_0)=\alpha_0>0$ by Theorem~\ref{item:ground-self-consistency} and~\ref{item:ground-phase-transition}. Applying Lemma~\ref{lem:ground-fourth-order},
+    Then, $m_0(\alpha_0)=\alpha_0>0$ by Theorem~\ref{item:ground-self-consistency} and~\ref{item:ground-phase-transition}. Using Lemma~\ref{lem:ground-fourth-order}, its local uniformity result and the continuity of $E_0^{(4)}$,
     \begin{align}\label{eq:ground-critical-asymptotic}
         \frac{\chi_0(0)-1}{\alpha_0^2}
         =\frac{m_0'(0)\alpha_0-m_0(\alpha_0)}{\alpha_0^3}
@@ -267,24 +267,33 @@
     Taking the square root gives \eqref{eq:ground-critical-equivalence}.
 
 \subproof{transverse crossings.}
-\unchecked{
-    Let a $C^1$ path $t\mapsto(J(t),\ \mu(t))$ cross the phase boundary transversely at $t=0$, with $J(0)>0$. Along any sequence $t_j\to0$ on the superfluid side, take $J_j=J(t_j)$ and $\mu_j=\mu(t_j)>0$.
-    Since $\mu_j\to\mu(0)$, \eqref{eq:model-coherent-bounds} bounds $\norm{\mcN\varphi_j}_{\ell^2}$ uniformly for the minimizers $\varphi_j$ at $(J_j,\ \mu_j)$. Lemma~\ref{lem:compactness} with $k=1$ gives the convergences in \eqref{eq:ground-moment-observables} along a subsequence. As in the proof of Proposition~\ref{item:model-boundary-limit}, every such limit minimizes the energy at $(J(0),\ \mu(0))$. By Theorem~\ref{item:ground-uniqueness} and~\ref{item:ground-phase-transition}, this minimizer is a number state, so $\alpha_0\to0$.
+    Let $t\mapsto(J(t),\ \mu(t))$ be a $C^1$ path such that, after reversing $t$ if necessary,
+    \begin{align*}
+        &\mu(0)>0,\qquad \mu(0)\notin\mbN,\qquad J(0)=J_c(\mu(0)),\\
+        &J(t)<J_c(\mu(t)) \qquad \text{for } t<0,\\
+        &J(t)>J_c(\mu(t)) \qquad \text{for } t>0,\\
+        &J'(0)-J_c'(\mu(0))\mu'(0)>0  \qquad \text{(transversality)}.
+    \end{align*}
+    By the same compactness and lower semicontinuity argument as in the proof of Proposition~\ref{item:model-boundary-limit}, $\alpha_0\cvgto\limits_{t\downarrow0}0$.
 
-    Set $g(t)\coloneq\chi_0(0)-1$ at $(J(t),\ \mu(t))$. Near a lobe boundary, \eqref{eq:ground-critical-difference} expresses $g(t)$ as a smooth positive multiple of $J(t)-J_c(\mu(t))$. At the vacuum boundary $\mu(0)=0<J(0)$, so near this boundary \eqref{eq:ground-zero-response} gives $g(t)=\mu(t)/(J(t)-\mu(t))$.
+    \agents{2. By continuity, $\mu(t)$ and $\mu(t)-J(t)$ stay in $\bigl(\floor{\mu(0)},\ \ceil{\mu(0)}\bigr)$ near $0$. Hence $n_0=\ceil{\mu(0)}$ and $0<\mu(t)<n_0$, as required by \eqref{eq:ground-critical-difference}. The positive factor along the path is $C^1$. As in Step 1, mention continuity of the fourth derivative in the cubic limit.}
+    Set $g(t)\coloneq\chi_0(0)-1$ at $(J(t),\ \mu(t))$. By \eqref{eq:ground-critical-difference}, $g(t)$ is a smooth positive multiple of $J(t)-J_c(\mu(t))$. Thus $g(0)=0$, $g'(0)>0$ and
+    \begin{align}\label{eq:ground-transverse-linear-limit}
+        \frac{g(t)}{t}\cvgto_{t\downarrow0}g'(0).
+    \end{align}
 
-    At a lobe boundary, $\mu(0)-J(0)\notin\mbN$ by Theorem~\ref{item:ground-phase-transition}. This also holds at the vacuum boundary since $\mu(0)=0<J(0)$. Using $m_0(\alpha_0)=\alpha_0$ on the superfluid side, local uniformity in \eqref{eq:ground-fourth-expansion} and continuity of the fourth derivative give
+    By Theorem~\ref{item:ground-phase-transition}, $\mu(0)-J(0)\notin\mbN$, and for $t>0$, $\alpha_0>0$. Using $m_0(\alpha_0)=\alpha_0$ from Theorem~\ref{item:ground-self-consistency}, the locally uniform limit \eqref{eq:ground-fourth-expansion} gives
     \begin{align*}
         \frac{g(t)}{\alpha_0^2}
         =\frac{m_0'(0)\alpha_0-m_0(\alpha_0)}{\alpha_0^3}
-        \cvgto_{\substack{t\to0\\g(t)>0}}
+        \cvgto_{t\downarrow0}
         \frac{\left.\widetilde E_0^{(4)}(0)\right|_{(J,\ \mu)=(J(0),\ \mu(0))}}{12J(0)}>0.
     \end{align*}
-    Since $g(0)=0$ and $g'(0)\neq0$ by transversality, $g(t)/\abs{t}\to\abs{g'(0)}$ on the superfluid side for either orientation. Hence
+    With \eqref{eq:ground-transverse-linear-limit} this gives
     \begin{align*}
-        \frac{\alpha_0}{\sqrt{\abs{t}}}
-        \cvgto_{\substack{t\to0\\g(t)>0}}
-        \left(\frac{12J(0)\abs{g'(0)}}{\left.\widetilde E_0^{(4)}(0)\right|_{t=0}}\right)^{1/2}>0.
+        \frac{\alpha_0}{\sqrt{t}}
+        = \sqrt{\frac{\alpha_0^2}{g(t)}~\frac{g(t)}{t}}
+        \cvgto_{t\downarrow0}
+        \left(\frac{12J(0)g'(0)}{\left.\widetilde E_0^{(4)}(0)\right|_{t=0}}\right)^{1/2}>0.
     \end{align*}
-}
 \end{proof}
