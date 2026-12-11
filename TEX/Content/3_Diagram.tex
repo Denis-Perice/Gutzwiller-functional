@@ -194,14 +194,14 @@
         \leq k+\floor{\mu+1}\frac{4k+1}{(2k+1)^2}
         \leq k+\frac{2\floor{\mu+1}}{2k+1}.
     \end{align*}
-    With minimality of $\varphi_0$ in \eqref{eq:model-large-density-shift} and \eqref{eq:N-mu-bound},
+    By minimality of $\varphi_0$ in \eqref{eq:model-large-density-shift} and \eqref{eq:N-mu-bound},
     \begin{align}\label{eq:large-density-comparison}
         0\leq\frac{J(\rho_0-\alpha_0^2)}{\mu+\tfrac12}
              +\frac{\norm{\bigl(\mcN-\mu-\tfrac12\bigr)\varphi_0}_{\ell^2}^2}{2\mu+1}
         \leq\frac{J}{\mu+\tfrac12}\left(k+\frac{2\floor{\mu+1}}{2k+1}\right)
              +\frac{\prth{k+\frac{1}{2}}^2}{2\mu+1}.
     \end{align}
-    Taking the superior limit as $\mu\to\infty$,
+    Taking $\mu\to\infty$,
     \begin{align*}
         0\leq\limsup_{\mu\to\infty}\left(
             \frac{J(\rho_0-\alpha_0^2)}{\mu+\tfrac12}
@@ -210,9 +210,9 @@
     \end{align*}
     Taking $k\to\infty$, one has
     \begin{align}\label{eq:mu-sup-lim}
-        \limsup\limits_{\mu\to\infty}\dfrac{\norm{\bigl(\mcN-\mu-\tfrac12\bigr)\varphi_0}_{\ell^2}^2}{2\mu+1} = 0
+        \limsup\limits_{\mu\to\infty}\frac{J(\rho_0-\alpha_0^2)}{\mu+\tfrac12},\qquad \limsup\limits_{\mu\to\infty}\dfrac{\norm{\bigl(\mcN-\mu-\tfrac12\bigr)\varphi_0}_{\ell^2}^2}{2\mu+1} = 0
     \end{align}
-    Let $m\in\mbN$, for $\mu > m$,
+    Let $m\in\mbN$. For $\mu > m$,
     \begin{align*}
         \norm{\mathds{1}_{\mcN\leq m}\varphi_0}_{\ell^2}^2
         \leq \sum_{n=0}^m \prth{\frac{\mu+\frac{1}{2}-n}{\mu+\frac{1}{2}-m}}^2\braket{n\mid\varphi_0}^2
@@ -220,13 +220,13 @@
              \frac{\norm{\bigl(\mcN-\mu-\tfrac12\bigr)\varphi_0}_{\ell^2}^2}{2\mu+1}
         \cvgto_{\mu\to\infty}0.
     \end{align*}
-    This proves $\varphi_0\wlim\displaylimits\limits_{\mu\to\infty}0$. Then, Cauchy--Schwarz gives
+    By density, this proves $\varphi_0\wlim\displaylimits\limits_{\mu\to\infty}0$. Then, Cauchy--Schwarz gives
     \begin{align*}
         \abs{\rho_0-\mu-\tfrac12}
             = \abs{\braket{\varphi_0,\prth{\mathcal N-\mu-\tfrac12}\varphi_0}}
             \leq\norm{\bigl(\mcN-\mu-\tfrac12\bigr)\varphi_0}_{\ell^2}.
     \end{align*}
-    With \eqref{eq:mu-sup-lim} and \eqref{eq:large-density-comparison},
+    With \eqref{eq:mu-sup-lim},
     \begin{align*}
         \frac{\rho_0}{\mu+\tfrac12}\cvgto_{\mu\to\infty}1,\qquad
         \frac{\rho_0-\alpha_0^2}{\mu+\tfrac12}\cvgto_{\mu\to\infty}0.
@@ -237,9 +237,13 @@
 \subsection{Critical exponent}\label{ssec:critical-exponent}
 
 \begin{proof}[Proof of Theorem~\ref{item:ground-critical-exponent}]\prooflabel{proof:ground-critical-exponent}{Theorem~\ref*{item:ground-critical-exponent}}
+
+    Let $\mu>0$, $\mu\notin\mbN$, Proposition~\ref{item:model-boundary-limit} gives $\alpha_0\cvgto\limits_{J\downarrow J_c(\mu)}0$
+
 \unchecked{
 \subproof{cubic response at the boundary.}
-    At a lobe boundary with $J=J_c(\mu)>0$, \eqref{eq:lobes} gives $\floor{\mu}<\mu-J_c(\mu)<\ceil{\mu}$. At the vacuum boundary, $\mu=0<J$. Thus $\mu-J\notin\mbN$ in both cases.
+    
+     \eqref{eq:Jc-bound} gives $\floor{\mu}<\mu-J_c(\mu)<\ceil{\mu}$, thus $\mu-J\notin\mbN$. 
 
     On the superfluid side, $m_0(\alpha_0)=\alpha_0>0$ by Theorem~\ref{item:ground-self-consistency} and~\ref{item:ground-phase-transition}. Substituting this identity in \eqref{eq:ground-fourth-expansion} gives
     \begin{align}\label{eq:ground-critical-asymptotic}
@@ -250,7 +254,7 @@
     locally uniformly in $(J,\ \mu)$ near each such boundary point.
 
 \subproof{fixed chemical potential.}
-    Fix $\mu>0$, $\mu\notin\mbN$, and let $J\downarrow J_c(\mu)$. Proposition~\ref{item:model-boundary-limit} gives $\alpha_0\to0$, and $n_0=\ceil{\mu}$ near $J_c(\mu)$. At $J=J_c(\mu)$, $\chi_0(0)=1$ by Lemma~\ref{lem:ground-zero-response}, so the first equality in \eqref{eq:ground-critical-difference} gives
+     and let, and $n_0=\ceil{\mu}$ near $J_c(\mu)$. At $J=J_c(\mu)$, $\chi_0(0)=1$ by Lemma~\ref{lem:ground-zero-response}, so the first equality in \eqref{eq:ground-critical-difference} gives
     \begin{align*}
         (n_0+J_c(\mu)-\mu)(\mu-J_c(\mu)-n_0+1)=J_c(\mu)(1+\mu-J_c(\mu)).
     \end{align*}
