@@ -240,9 +240,9 @@
 \leavevmode\par
 \subproof{Horizontal crossing.} Let $\mu>0$, $\mu\notin\mbN$. Proposition~\ref{item:model-boundary-limit} gives $\alpha_0\to0$ as $J\downarrow J_c(\mu)$.
 
-    Step~\ref{sstep:prop-2b-2.1} yields $\epsilon > 0$ such that for every $J \in \sbra{J_c(\mu), J_c(\mu) + \epsilon}$, $n_0=\ceil{\mu}$. We also have $\floor{\mu}<\mu - J_c(\mu) <\ceil{\mu}$, thus $\epsilon$ can be chosen small enough so that $\mu-J\notin\mbN$.
+    Step~\ref{sstep:prop-2b-2.1} yields $\epsilon > 0$ such that for every $J \in \sbra{J_c(\mu), J_c(\mu) + \epsilon}$, $n_0=\ceil{\mu}$. We also have $\floor{\mu}<\mu - J_c(\mu) <\ceil{\mu}$. Thus $\epsilon$ can be chosen small enough so that $\mu-J\notin\mbN$.
 
-    Then, $m_0(\alpha_0)=\alpha_0>0$ by Theorem~\ref{item:ground-self-consistency} and~\ref{item:ground-phase-transition}. Using Lemma~\ref{lem:ground-fourth-order}, its local uniformity result and the continuity of $E_0^{(4)}$,
+    Then $m_0(\alpha_0)=\alpha_0>0$ by Theorem~\ref{item:ground-self-consistency} and~\ref{item:ground-phase-transition}. Using Lemma~\ref{lem:ground-fourth-order}, its local uniformity result and the continuity of $\widetilde E_0^{(4)}(0)$,
     \begin{align}\label{eq:ground-critical-asymptotic}
         \frac{\chi_0(0)-1}{\alpha_0^2}
         =\frac{m_0'(0)\alpha_0-m_0(\alpha_0)}{\alpha_0^3}
@@ -276,13 +276,19 @@
     \end{align*}
     By the same compactness and lower semicontinuity argument as in the proof of Proposition~\ref{item:model-boundary-limit}, $\alpha_0\cvgto\limits_{t\downarrow0}0$.
 
-    \agents{2. By continuity, $\mu(t)$ and $\mu(t)-J(t)$ stay in $\bigl(\floor{\mu(0)},\ \ceil{\mu(0)}\bigr)$ near $0$. Hence $n_0=\ceil{\mu(0)}$ and $0<\mu(t)<n_0$, as required by \eqref{eq:ground-critical-difference}. The positive factor along the path is $C^1$. As in Step 1, mention continuity of the fourth derivative in the cubic limit.}
-    Set $g(t)\coloneq\chi_0(0)-1$ at $(J(t),\ \mu(t))$. By \eqref{eq:ground-critical-difference}, $g(t)$ is a smooth positive multiple of $J(t)-J_c(\mu(t))$. Thus $g(0)=0$, $g'(0)>0$ and
+    As in Step~\ref{sstep:prop-2b-2.1}, $\floor{\mu(0)}<\mu(0)-J(0)<\mu(0)<\ceil{\mu(0)}$. By continuity and \eqref{eq:bosons-number}, $n_0=\ceil{\mu(0)}$ and $0<\mu(t)<n_0$ for $t$ near $0$. Set
+    \begin{align*}
+        g(t)\coloneq\prth{\chi_0(0)-1}_{\mid(J, \mu) = (J(t),\ \mu(t))}.
+    \end{align*}
+    By \eqref{eq:ground-critical-difference}, near $t=0$,
+    \begin{align*}
+        g(t)=\frac{\bigl(2\ceil{\mu(0)}-\mu(t)\bigr)}{\bigl(\ceil{\mu(0)}+J(t)-\mu(t)\bigr)\bigl(\mu(t)-J(t)-\ceil{\mu(0)}+1\bigr)}\bigl(J(t)-J_c(\mu(t))\bigr).
+    \end{align*}
+    The prefactor is positive and $C^1$ so $g(0)=0$, $g'(0)>0$ and
     \begin{align}\label{eq:ground-transverse-linear-limit}
         \frac{g(t)}{t}\cvgto_{t\downarrow0}g'(0).
     \end{align}
-
-    By Theorem~\ref{item:ground-phase-transition}, $\mu(0)-J(0)\notin\mbN$, and for $t>0$, $\alpha_0>0$. Using $m_0(\alpha_0)=\alpha_0$ from Theorem~\ref{item:ground-self-consistency}, the locally uniform limit \eqref{eq:ground-fourth-expansion} gives
+    Theorem~\ref{item:ground-self-consistency} and~\ref{item:ground-phase-transition} give $m_0(\alpha_0)=\alpha_0>0$ for $t>0$. Using Lemma~\ref{lem:ground-fourth-order},
     \begin{align*}
         \frac{g(t)}{\alpha_0^2}
         =\frac{m_0'(0)\alpha_0-m_0(\alpha_0)}{\alpha_0^3}
