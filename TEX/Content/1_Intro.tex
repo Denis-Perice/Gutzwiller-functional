@@ -7,42 +7,22 @@
         + \frac{U}{2} \sum_{x} \mathcal{N}_x (\mathcal{N}_x - 1),
     \end{align}
     with hopping amplitude $J\in\mbR$, chemical potential $\mu\in\mbR$, and coupling constant $U\in\mbR$, where $\langle x,y\rangle$ denotes nearest neighbors. $H_{\mathrm{BH}}$ acts on the bosonic Fock space over the lattice.
-    It is widely expected that this Hamiltonian exhibits a quantum phase transition in its ground state: for large $J/U$, one expects a superfluid phase, while for small $J/U$ and non-integer $\mu/U$, one expects a Mott insulator phase characterized by a fixed particle number at each site.  At $J=0$ the sites decouple, and at $U=0$ the Hamiltonian is diagonal in the occupation basis of the one-particle hopping modes, the corresponding ground states corroborate the phase transition expectations. Away from these axes, the model is strongly interacting and extremely difficult to analyze.
+    It is widely expected that this Hamiltonian exhibits a quantum phase transition in its ground state: for large $J/U$, one expects a superfluid phase, while for small $J/U$ and non-integer $\mu/U$, one expects a Mott insulator phase characterized by vanishing compressibility (i.e., $\langle N_x\rangle$ does not vary in $\mu$).  At $J=0$ the sites decouple, and at $U=0$ the Hamiltonian is diagonal in the occupation basis of the one-particle hopping modes, the corresponding ground states corroborate the phase transition expectations. Away from these axes, the model is strongly interacting and little is known rigorously about phase transitions except at special points \cite{AizenmanEtAl2004,FernandezFrohlichUeltschi2006}.
 
-    \comment{1.
-        At $U=0$ a grand-canonical ground state need not exist. Mott phase for a translation invariant ground state at filling $n$ is characterized by $\braket{\mcN_0}=n$ inside a Lobe. For two lattice sites, $U=1$, $\mu=1/2$, \eqref{eq:bose-hubbard} reads
-        \begin{align*}
-            H_{\mathrm{BH}}
-            =J(\mcN_1+\mcN_2)-J(a_1^*a_2+a_2^*a_1)
-            +\tfrac12\sum_{x=1}^2\mcN_x(\mcN_x-2).
-        \end{align*}
-        In the basis $(\ket{2, 0}, \ket{1, 1}, \ket{0, 2})$,
-        \begin{align*}
-            \left.H_{\mathrm{BH}}\right|_{\mcN_1+\mcN_2=2}
-            =\begin{pmatrix}
-                2J & -\sqrt{2}J & 0 \\
-                -\sqrt{2}J & 2J-1 & -\sqrt{2}J \\
-                0 & -\sqrt{2}J & 2J
-            \end{pmatrix}.
-        \end{align*}
-        First order perturbation theory gives
-        \begin{align*}
-            \ket{\Psi_J}\asympeq{J\to0}\ket{1, 1}
-            +\sqrt{2}J\prth{\ket{2, 0}+\ket{0, 2}}+\mathcal O(J^2).
-        \end{align*}
-    }
+
     
     The Bose--Hubbard Hamiltonian has been an early target of quantum simulation via ultracold atoms in optical lattices starting with \cite{Jaksch1998} and reviewed in \cite{bloch2008many}. In particular, Greiner et al.\ \cite{Greiner2002} first observed the superfluid--Mott-insulator transition experimentally over 20 years ago.
-    With the advent of quantum information, Bose--Hubbard systems are now extensively used to probe other highly correlated many-body phenomena such as entanglement \cite{Wei2023BraneParity,Karamlou2024ProbingEntanglement,Weckesser2025RydbergDressed}.
-    \comment{2. Only \cite{Karamlou2024ProbingEntanglement} directly measured entanglement. \cite{Wei2023BraneParity} measures brane parity across the superfluid--Mott transition , \cite{Weckesser2025RydbergDressed} observe density ordering induced by extended-range repulsion.}
+    With the advent of quantum information, Bose--Hubbard systems are now extensively used to probe other highly correlated many-body phenomena \cite{Wei2023BraneParity,Karamlou2024ProbingEntanglement,Weckesser2025RydbergDressed}.
    
-    In this paper, we study the mean-field approximation of $H_{\mathrm{BH}}$, obtained by averaging the kinetic term over neighboring lattice sites. This is known as the \textit{nonlinear Gutzwiller functional}, and we adopt this terminology here as well (this is also known as dynamical mean-field theory, but we avoid this term here because we are studying equilibrium properties). Importantly, the Gutzwiller functional does \textit{not} arise from $\frac{1}{N}$ scaling of the interaction. Consequently, it is \textit{strongly interacting} and rich enough to exhibit a transition between Mott insulating and superfluid states in numerical studies \cite{PhysRevB.40.546}.
+    In this paper, we study the mean-field approximation of $H_{\mathrm{BH}}$, obtained by averaging the kinetic term over neighboring lattice sites. This is known as the \textit{nonlinear Gutzwiller functional}, and we adopt this terminology here as well. It is closely related to dynamical mean-field theory \cite{} \textcolor{blue}{Marius: Please add your go-to references here}. Importantly, the Gutzwiller functional does \textit{not} arise from $\frac{1}{N}$ scaling of the interaction. Consequently, it is \textit{strongly interacting} and rich enough to exhibit a transition between Mott insulating and superfluid states \cite{PhysRevB.40.546,Rokhsar_Kotliar_1991,vanOosten2001}.
 
     The main motivation for this paper comes from the rigorous derivation of the Gutzwiller mean-field description in \cite{Dynamics_2025,GS_2026}. The first work derives mean-field dynamics in high dimensions. More relevant here is \cite{GS_2026}, which proves the convergence of the many-body ground-state energy per site to the minimum of the Gutzwiller functional as the coordination number tends to infinity, which can be physically realized in $\mathbb Z^3$ with increasing hopping range. In both limits, the hopping is averaged over neighboring sites and the on-site interaction is retained. For this scaling, the hopping amplitude in \eqref{eq:bose-hubbard} is normalized to $J/d$ on a regular graph of degree $d$.
     Understanding the minimizers of the resulting Gutzwiller functional, and in particular their uniqueness and phase structure, is therefore a natural next question that directly connects back to the many-body problem via \cite{GS_2026}. Although this approximation reduces the problem to a single site, the resulting variational problem remains nonlinear, non-convex, and infinite-dimensional. Numerically, its minimizers can be computed in a truncated occupation basis, e.g., by iterating the self-consistency condition on the order parameter~\cite{SKPR93}, but such computations do not show that the solution found is the unique global minimizer.
 
-    A key challenge in the analysis of non-convex nonlinear variational problems is uniqueness of the minimizer modulo symmetries. Beyond convexity, there are simply few general techniques available to achieve this, and so uniqueness tends to be open, especially for Hartree-type functionals \cite{FrohlichLenzmann2004Hartree,GuoZeng2020LiebYau,ChironPacherie2023TwoVortex}.
-    \comment{3. \cite[Problem~3]{FrohlichLenzmann2004Hartree} poses the uniqueness problem for Hartree ground states with general interactions. \cite[Theorem~1.1]{GuoZeng2020LiebYau} proves uniqueness modulo symmetries for boson-star ground states at small mass. \cite{ChironPacherie2023TwoVortex} proves the same for two-dimensional Gross--Pitaevskii minimizers at large fixed momentum.} For our main result, \textit{we prove uniqueness of the minimizer modulo symmetries}. Our approach starts by using a Legendre transform to linearize the dependence of the Gutzwiller functional on the order parameter at the cost of an additional minimization. We note that a similar argument was recently employed in a different nonlinear functional relevant to the BCS theory of superconductivity by the second author and Roos \cite{lemm2026first}. Combining the Legendre transformation with standard Perron--Frobenius arguments reduces the problem to uniqueness of the optimal order parameter. We obtain this from monotonicity of the susceptibility as a function of source strength. This monotonicity follows from a strict bosonic analog of a Griffiths correlation inequality which we obtain from a refinement of beautiful arguments by Miyao \cite{MiyaoGriffiths}.
+    A key challenge in the analysis of non-convex nonlinear variational problems is uniqueness of the minimizer modulo symmetries. This was also highlighted as a key open problem in the paper by Bru and Dorlas  on the Gutzwiller functional \cite{BD03} (see also \cite{AdamsDorlas2007} for a $C^*$-algebraic analog) which served as inspiration for our work. Beyond convexity, there are simply few general techniques available to achieve uniqueness. For example, uniqueness for non-convex Hartree-type functionals is only available in special cases  \cite{FrohlichLenzmann2004Hartree,GuoZeng2020LiebYau,ChironPacherie2023TwoVortex}, e.g., under additional symmetries.
+    
+    
+  For our main result, \textit{we prove uniqueness of the minimizer modulo symmetries}. Our approach starts by using a Legendre transform to linearize the dependence of the Gutzwiller functional on the order parameter at the cost of an additional minimization. We note that a similar argument was recently employed in a different nonlinear functional relevant to the BCS theory of superconductivity by the second author and Roos \cite{lemm2026first}. Combining the Legendre transformation with standard Perron--Frobenius arguments reduces the problem to uniqueness of the optimal order parameter. We obtain this from monotonicity of the susceptibility as a function of source strength. This monotonicity follows from a strict bosonic analog of a Griffiths correlation inequality which we obtain from a refinement of beautiful arguments by Miyao \cite{MiyaoGriffiths}.
     
     As an application, we can use uniqueness to enable non-degenerate perturbation theory around the Mott phase, in which the model is solvable, to rigorously determine the Mott--superfluid phase boundary and the phase diagram. Thus uniqueness is a central result that is both analytically challenging and physically impactful in the study of the Gutzwiller functional. Convergence of the fixed-point iteration on the order parameter from every positive initial value follows and provides justification for standard numerical schemes. We also study the shape of mean-field minimizers in different asymptotic regimes. In particular, we show that at large hopping $J$ and $\mu=\rho$, minimizers are approximately given by coherent states, which provides a more concrete manifestation of superfluidity beyond the non-vanishing order parameter.
     
@@ -193,7 +173,12 @@
     \end{theorem}
     The proofs are given in Sections~\ref{sec:ground-nonlinear-minimizer} and \ref{ssec:critical-exponent}, see \proofref{proof:ground-main} and \proofref{proof:ground-critical-exponent}.
 
-    The uniqueness result in part (a) removes the central mathematical obstacle and enables the finer study of phase transitions in parts (b)--(e) that we conduct afterwards. Indeed, in this nonlinear mean-field model, one can give a surprisingly complete, rigorous description of the phase transition down to refined features such as the critical exponents, which are ordinarily beyond the scope of rigorous tools. Theorem~\ref{item:ground-critical-exponent} identifies the mean-field transition as second order, since the order parameter $\alpha_0$ is continuous but not differentiable at $J=J_c(\mu)$.
+    The uniqueness result in part (a) removes the central mathematical obstacle and enables the finer study of phase transitions in parts (b)--(e) that we conduct afterwards. 
+    
+Bru and Dorlas \cite{BD03} gave a conditional argument for uniqueness of the positive finite-temperature solution assuming the concavity of the source response. Here, at zero temperature, we establish the slightly weaker property of strict decrease of $m_0(\alpha)/\alpha$ and show that it suffices to establish uniqueness.
+
+    
+    Indeed, in this nonlinear mean-field model, one can give a surprisingly complete, rigorous description of the phase transition down to refined features such as the critical exponents, which are ordinarily beyond the scope of rigorous tools. Theorem~\ref{item:ground-critical-exponent} identifies the mean-field transition as second order, since the order parameter $\alpha_0$ is continuous but not differentiable at $J=J_c(\mu)$.
 
 \paragraph{Outline of the proofs.}
     \begin{figure}[H]
@@ -271,17 +256,6 @@
 
     Perturbation theory at $\alpha = 0$ identifies the local stability threshold of the Mott state, but does not determine the global minimizer. The strict decrease of $\chi_0(\alpha)=m_0(\alpha)/\alpha$ implies that there is at most one positive self-consistent solution and, for $\mu-J\notin\mbN$, makes the local condition $m_0'(0)\leq1$ an exact characterization of a zero minimizing order parameter; see Theorem~\ref{item:ground-phase-transition}. For $\mu-J\in\mbN$, the positive-source response has a nonzero limit at zero and the ground state is superfluid for every $J>0$. This gives a rigorous determination of the entire zero-temperature mean-field phase diagram, including its boundary.
 
-\paragraph{Literature review.}
-
-        \emph{Mean-field phase diagram.} Fisher et al.\ \cite{PhysRevB.40.546}, Rokhsar and Kotliar \cite{Rokhsar_Kotliar_1991}, and van Oosten et al.\ \cite{vanOosten2001} develop the mean-field and Gutzwiller descriptions of the Mott--superfluid transition. We establish global uniqueness of the minimizer of the corresponding one-site functional and justify its phase boundary.
-
-        \emph{Lattice effects and fluctuations.} Strong-coupling expansions \cite{FreericksMonien1996}, the review \cite{Krutitsky2016}, and the recent strong-coupling random-phase approximation \cite{DupuisBhatejaRancon2025} study lattice phase diagrams, excitations, and critical behavior. Our theorem concerns the static one-site functional; it does not identify the exact phase boundary at fixed finite lattice dimension.
-
-        \emph{Infinite-range hopping.} Bru and Dorlas \cite{BD03} derive an exact variational formula for the pressure of the infinite-range-hopping Bose--Hubbard model. An alternative derivation of this formula, based on a $C^*$-algebraic approach, was subsequently obtained by Adams and Dorlas \cite{AdamsDorlas2007}. The uniqueness argument of Bru and Dorlas for the positive finite-temperature solution relies on the assumed concavity of the source response. Here, at zero temperature, we prove that the weaker property of strict decrease of $m_0(\alpha)/\alpha$ suffices to establish uniqueness.
-
-        \emph{Rigorous lattice phase transitions.} Aizenman et al.\ \cite{AizenmanEtAl2004} prove condensation and a Mott regime for a hard-core lattice gas with a periodic potential; Fernández et al.\ \cite{FernandezFrohlichUeltschi2006} locate Mott and non-Mott regions perturbatively in a related hard-core model. These results concern spatially correlated lattice systems, whereas we analyze the one-site variational problem.
-
-        \emph{Bose--Einstein condensation.} Penrose and Onsager characterize condensation by a macroscopic eigenvalue of the one-particle density matrix \cite{PenroseOnsager1956}. It was observed in trapped rubidium and sodium gases in 1995 \cite{AndersonEtAl1995,DavisEtAl1995}. Lieb and Seiringer prove complete ground-state condensation for a trapped dilute gas in the Gross--Pitaevskii limit \cite{LiebSeiringer2002}. For the three-dimensional continuum hard-sphere gas at sufficiently small fixed density and fixed exclusion distance, recent preprints by OpenAI establish a positive thermodynamic constant-mode fraction in every ground state \cite[Theorem~1.1]{OpenAIHardSpheresGround2026} and in the canonical Gibbs state at some positive temperature independent of the volume \cite[Theorem~1.1]{OpenAIHardSpheresThermal2026}.
 
 \subsection{Phase diagram phenomenology}\label{ssec:phase-diagram}
 
