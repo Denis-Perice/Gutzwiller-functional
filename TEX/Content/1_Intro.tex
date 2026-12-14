@@ -7,28 +7,24 @@
         + \frac{U}{2} \sum_{x} \mathcal{N}_x (\mathcal{N}_x - 1),
     \end{align}
     with hopping amplitude $J\in\mbR$, chemical potential $\mu\in\mbR$, and coupling constant $U\in\mbR$, where $\langle x,y\rangle$ denotes nearest neighbors. $H_{\mathrm{BH}}$ acts on the bosonic Fock space over the lattice.
-    It is widely expected that this Hamiltonian exhibits a quantum phase transition in its ground state: for large $J/U$, one expects a superfluid phase, while for small $J/U$ and non-integer $\mu/U$, one expects a Mott insulator phase characterized by vanishing compressibility (i.e., $\langle N_x\rangle$ does not vary in $\mu$).  At $J=0$ the sites decouple, and at $U=0$ the Hamiltonian is diagonal in the occupation basis of the one-particle hopping modes, the corresponding ground states corroborate the phase transition expectations. Away from these axes, the model is strongly interacting and little is known rigorously about phase transitions except at special points \cite{AizenmanEtAl2004,FernandezFrohlichUeltschi2006}.
-
-
+    It is widely expected that this Hamiltonian exhibits a quantum phase transition in its ground state: for large $J/U$, one expects a superfluid phase, while for small $J/U$ and non-integer $\mu/U$, one expects a Mott insulator phase characterized by vanishing compressibility (i.e., $\braket{\mcN_x}$ is locally constant as a function of $\mu$). At $J=0$ the sites decouple, while at $U=0$ and $\mu \le 0$ the Hamiltonian is diagonal in the occupation basis of the one-particle hopping modes, the corresponding ground states corroborate the phase transition expectations. Away from these axes, the model is strongly interacting and little is known rigorously about its phase transitions. Rigorous results have been obtained for related hard-core models \cite{AizenmanEtAl2004,FernandezFrohlichUeltschi2006}.
     
     The Bose--Hubbard Hamiltonian has been an early target of quantum simulation via ultracold atoms in optical lattices starting with \cite{Jaksch1998} and reviewed in \cite{bloch2008many}. In particular, Greiner et al.\ \cite{Greiner2002} first observed the superfluid--Mott-insulator transition experimentally over 20 years ago.
     With the advent of quantum information, Bose--Hubbard systems are now extensively used to probe other highly correlated many-body phenomena \cite{Wei2023BraneParity,Karamlou2024ProbingEntanglement,Weckesser2025RydbergDressed}.
    
-    In this paper, we study the mean-field approximation of $H_{\mathrm{BH}}$, obtained by averaging the kinetic term over neighboring lattice sites. This is known as the \textit{nonlinear Gutzwiller functional}, and we adopt this terminology here as well. It is closely related to dynamical mean-field theory \cite{} \textcolor{blue}{Marius: Please add your go-to references here}. Importantly, the Gutzwiller functional does \textit{not} arise from $\frac{1}{N}$ scaling of the interaction. Consequently, it is \textit{strongly interacting} and rich enough to exhibit a transition between Mott insulating and superfluid states \cite{PhysRevB.40.546,Rokhsar_Kotliar_1991,vanOosten2001}.
+    In this paper, we study the mean-field approximation of $H_{\mathrm{BH}}$, obtained by averaging the kinetic term over neighboring lattice sites. This is known as the \textit{nonlinear Gutzwiller functional}, and we adopt this terminology here as well. It is closely related to dynamical mean-field theory \cite{Anders2011}. Importantly, the Gutzwiller functional does \textit{not} arise from $\frac{1}{N}$ scaling of the interaction. Consequently, it is \textit{strongly interacting} and rich enough to exhibit a transition between Mott insulating and superfluid states \cite{PhysRevB.40.546,Rokhsar_Kotliar_1991,vanOosten2001}.
 
     The main motivation for this paper comes from the rigorous derivation of the Gutzwiller mean-field description in \cite{Dynamics_2025,GS_2026}. The first work derives mean-field dynamics in high dimensions. More relevant here is \cite{GS_2026}, which proves the convergence of the many-body ground-state energy per site to the minimum of the Gutzwiller functional as the coordination number tends to infinity, which can be physically realized in $\mathbb Z^3$ with increasing hopping range. In both limits, the hopping is averaged over neighboring sites and the on-site interaction is retained. For this scaling, the hopping amplitude in \eqref{eq:bose-hubbard} is normalized to $J/d$ on a regular graph of degree $d$.
     Understanding the minimizers of the resulting Gutzwiller functional, and in particular their uniqueness and phase structure, is therefore a natural next question that directly connects back to the many-body problem via \cite{GS_2026}. Although this approximation reduces the problem to a single site, the resulting variational problem remains nonlinear, non-convex, and infinite-dimensional. Numerically, its minimizers can be computed in a truncated occupation basis, e.g., by iterating the self-consistency condition on the order parameter~\cite{SKPR93}, but such computations do not show that the solution found is the unique global minimizer.
 
-    A key challenge in the analysis of non-convex nonlinear variational problems is uniqueness of the minimizer modulo symmetries. This was also highlighted as a key open problem in the paper by Bru and Dorlas  on the Gutzwiller functional \cite{BD03} (see also \cite{AdamsDorlas2007} for a $C^*$-algebraic analog) which served as inspiration for our work. Beyond convexity, there are simply few general techniques available to achieve uniqueness. For example, uniqueness for non-convex Hartree-type functionals is only available in special cases  \cite{FrohlichLenzmann2004Hartree,GuoZeng2020LiebYau,ChironPacherie2023TwoVortex}, e.g., under additional symmetries.
+    A key challenge in the analysis of non-convex nonlinear variational problems is uniqueness of the minimizer modulo symmetries. This was also highlighted as a key open problem in the paper by Bru and Dorlas on the Gutzwiller functional \cite{BD03} (see also \cite{AdamsDorlas2007} for a $C^*$-algebraic analog) which served as inspiration for our work. Beyond convexity, there are simply few general techniques available to achieve uniqueness. For instance, uniqueness of Hartree ground states remains open for general interactions \cite[Problem~3]{FrohlichLenzmann2004Hartree}. Related uniqueness results have been obtained in special cases, for example for boson stars at small mass \cite{GuoZeng2020LiebYau} and for Gross--Pitaevskii minimizers at large prescribed momentum \cite{ChironPacherie2023TwoVortex}.
     
     
-  For our main result, \textit{we prove uniqueness of the minimizer modulo symmetries}. Our approach starts by using a Legendre transform to linearize the dependence of the Gutzwiller functional on the order parameter at the cost of an additional minimization. We note that a similar argument was recently employed in a different nonlinear functional relevant to the BCS theory of superconductivity by the second author and Roos \cite{lemm2026first}. Combining the Legendre transformation with standard Perron--Frobenius arguments reduces the problem to uniqueness of the optimal order parameter. We obtain this from monotonicity of the susceptibility as a function of source strength. This monotonicity follows from a strict bosonic analog of a Griffiths correlation inequality which we obtain from a refinement of beautiful arguments by Miyao \cite{MiyaoGriffiths}.
+    As our main result, \textit{we prove uniqueness of the minimizer modulo symmetries}. Our approach starts by using a Legendre transform to linearize the dependence of the Gutzwiller functional on the order parameter at the cost of an additional minimization. We note that a similar argument was recently employed in a different nonlinear functional relevant to the BCS theory of superconductivity by the second author and Roos \cite{lemm2026first}. Combining the Legendre transformation with standard Perron--Frobenius arguments reduces the problem to uniqueness of the optimal order parameter. We obtain this from monotonicity of the susceptibility as a function of source strength. This monotonicity follows from a strict bosonic analog of a Griffiths correlation inequality which we obtain from a refinement of beautiful arguments by Miyao \cite{MiyaoGriffiths}.
     
     As an application, we can use uniqueness to enable non-degenerate perturbation theory around the Mott phase, in which the model is solvable, to rigorously determine the Mott--superfluid phase boundary and the phase diagram. Thus uniqueness is a central result that is both analytically challenging and physically impactful in the study of the Gutzwiller functional. Convergence of the fixed-point iteration on the order parameter from every positive initial value follows and provides justification for standard numerical schemes. We also study the shape of mean-field minimizers in different asymptotic regimes. In particular, we show that at large hopping $J$ and $\mu=\rho$, minimizers are approximately given by coherent states, which provides a more concrete manifestation of superfluidity beyond the non-vanishing order parameter.
     
 \subsection{The Gutzwiller mean-field theory}\label{ssec:model}
-
-%\paragraph{Mean-field energy functional.}
     
     Let us set up the Gutzwiller mean-field model in detail. We work on the one-site bosonic Fock space $\ell^2 \coloneq L^2(\mbN,\mbC)$ with counting measure, where $\mbN\coloneq\{0,1,\ldots\}$, with number basis $(\ket{n} \coloneq (\delta_{nm})_{m\in\mbN})_{n\in\mbN}$ and scalar product linear in its second argument. The standard annihilation and creation operators, defined by
     \begin{align*}
@@ -78,12 +74,9 @@
     \end{align*}
     We call $E_0(\varphi)$ the Gutzwiller functional, referring to Gutzwiller's variational ansatz for interacting electrons \cite{Gutzwiller1963} and its application to lattice bosons by Rokhsar and Kotliar \cite{Rokhsar_Kotliar_1991}. In the homogeneous bosonic ansatz, the trial state is a product of identical one-site states, so the Bose--Hubbard model reduces to the one-site energy \eqref{eq:model-functional}.
 
-%\paragraph{Gauge rotations.}
-
 	The Gutzwiller functional $E_0(\varphi)$ is invariant under gauge rotations. To see this, note that for $\varphi \in \mcD,\ \theta \in \mbR$ we have
     \begin{align*}
         \braket{e^{i\theta\mcN}\varphi, a e^{i\theta\mcN}\varphi} 
-        %= \braket{\varphi, e^{-i\theta\mcN} a e^{i\theta\mcN}\varphi}
         = \braket{\varphi, e^{-i\theta\mcN} e^{i\theta(\mcN+1)}a \varphi}
         =  e^{i\theta}\braket{\varphi, a \varphi},
     \end{align*}
@@ -93,9 +86,7 @@
         \qquad
         E_0(e^{i\theta\mcN}\varphi)=E_0(\varphi),
     \end{align}
-    where the invariance of $E_0(\varphi)$ follows since $e^{i\theta\mcN}$ commutes with $V(\mcN)$ and preserves $\abs{\alpha_\varphi}$. This allows restricting the study of $E_0(\varphi)$ to $\alpha_\varphi \ge 0$. %Global phase changes also preserve the energy.
-
-%\paragraph{Linearized energy.}
+    where the invariance of $E_0(\varphi)$ follows since $e^{i\theta\mcN}$ commutes with $V(\mcN)$ and preserves $\abs{\alpha_\varphi}$. This allows restricting the study of $E_0(\varphi)$ to $\alpha_\varphi \ge 0$.
 
     To analyze the self-consistency of the order parameter, we linearize $h(\varphi)$. For any $\alpha\geq0$, and for $\Phi\coloneq a+a^*$, define the linearized mean-field Hamiltonian
     \begin{align}
@@ -171,16 +162,16 @@
             the phase boundary at $J>0$ with nonzero normal velocity.
         }
     \end{theorem}
-    The proofs are given in Sections~\ref{sec:ground-nonlinear-minimizer} and \ref{ssec:critical-exponent}, see \proofref{proof:ground-main} and \proofref{proof:ground-critical-exponent}.
-
-    The uniqueness result in part (a) removes the central mathematical obstacle and enables the finer study of phase transitions in parts (b)--(e) that we conduct afterwards. 
-    
-Bru and Dorlas \cite{BD03} gave a conditional argument for uniqueness of the positive finite-temperature solution assuming the concavity of the source response. Here, at zero temperature, we establish the slightly weaker property of strict decrease of $m_0(\alpha)/\alpha$ and show that it suffices to establish uniqueness.
-
-    
-    Indeed, in this nonlinear mean-field model, one can give a surprisingly complete, rigorous description of the phase transition down to refined features such as the critical exponents, which are ordinarily beyond the scope of rigorous tools. Theorem~\ref{item:ground-critical-exponent} identifies the mean-field transition as second order, since the order parameter $\alpha_0$ is continuous but not differentiable at $J=J_c(\mu)$.
+    The proofs are given in Sections~\ref{sec:ground-nonlinear-minimizer} and \ref{ssec:critical-exponent}, see \proofref{proof:ground-main} and \proofref{proof:ground-critical-exponent}. The uniqueness result in part (a) removes the central mathematical obstacle and enables the finer study of phase transitions in parts (b)--(e). Indeed, in this nonlinear mean-field model, one can give a surprisingly complete, rigorous description of the phase transition down to refined features such as the critical exponents, which are ordinarily beyond the scope of rigorous tools. Theorem~\ref{item:ground-critical-exponent} identifies the mean-field transition as second order, since the order parameter $\alpha_0$ is continuous but not differentiable at $J=J_c(\mu)$.
 
 \paragraph{Outline of the proofs.}
+    We first establish existence, positivity, and simplicity of the linear ground state for positive sources, then reduce the nonlinear variational problem to the scalar energy $\widetilde{E}_0$. Section~\ref{sec:ground-zero-response} computes the response at zero, including the degenerate case, and gives the cubic expansion when the atomic ground state is simple. 
+    
+    Section~\ref{sec:ground-correlation} contains the core part of the proof. Proposition~\ref{prop:ground-correlation} uses positivity on a doubled Fock space to prove a strict correlation inequality: The argument is inspired by Miyao's Griffiths correlation inequalities \cite{MiyaoGriffiths}. Lemma~\ref{lem:ground-susceptibility-decay} integrates this inequality and compares the longitudinal and transverse responses to prove $\chi_0'(\alpha)<0$ for $\alpha>0$.
+    
+    We prove Theorem~\ref{item:ground-uniqueness}--\ref{item:ground-iterations} in Section~\ref{sec:ground-nonlinear-minimizer}. The preceding results verify the hypotheses of the elementary fixed point criterion in Lemma~\ref{lem:positive-fixed-point}, yielding a unique positive fixed point $\alpha_0$ of $m_0$ in the superfluid phase and no positive fixed point otherwise. The Hellmann--Feynman identity then identifies $\alpha_0$ as the unique minimizer of $\widetilde{E}_0$. To prove the occupation bound \eqref{eq:occupation-decay}, we project the ground-state equation onto occupations above a cutoff and iterate the resulting estimate for the tail probability. Section~\ref{ssec:phase-diagram-limits} proves Proposition~\ref{prop:superfluid-ground-limits} about ground state limits from the next Subsection~\ref{ssec:phase-diagram}. In Section~\ref{ssec:critical-exponent}, we use the boundary limit from Proposition~\ref{item:model-boundary-limit} to prove the critical exponent in Theorem~\ref{item:ground-critical-exponent}.
+
+    Perturbation theory at $\alpha = 0$ identifies the local stability threshold of the Mott state, but does not determine the global minimizer. The strict decrease of $\chi_0(\alpha)=m_0(\alpha)/\alpha$ implies that there is at most one positive self-consistent solution and, for $\mu-J\notin\mbN$, makes the local condition $m_0'(0)\leq1$ an exact characterization of a zero minimizing order parameter; see Theorem~\ref{item:ground-phase-transition}. For $\mu-J\in\mbN$, the positive-source response has a nonzero limit at zero and the ground state is superfluid for every $J>0$. This gives a rigorous determination of the entire zero-temperature mean-field phase diagram, including its boundary.
     \begin{figure}[H]
         \centering
         \begingroup
@@ -220,27 +211,29 @@ Bru and Dorlas \cite{BD03} gave a conditional argument for uniqueness of the pos
             \draw[arrow] (zero.south west) -- (fourth.north east);
             \draw[arrow] (correlation.south) -- (decay.north);
 
-            \node[theorem result] (main) at (226,158)
+            \node[theorem result] (main) at (267,140)
                 {\depTitle{Theorem~\ref{thm:ground-uniqueness}(a)--(d)}{\nameref*{thm:ground-uniqueness}}\\
-                 \hyperref[proof:ground-main]{Proof of Theorem~\ref*{thm:ground-uniqueness}(a)--(d)}};
-            \node[box] (compactness) at (111,201)
+                \hyperref[proof:ground-main]{Proof of Theorem~\ref*{thm:ground-uniqueness}(a)--(d)}};
+            \node[box,anchor=west,inner xsep=2.5bp] (compactness) at (-5,185)
                 {\depStatement{lem:compactness}{Lemma}{proof:compactness}};
-            \node[result] (limits) at (127,245)
+            \node[result,anchor=west,inner xsep=2.5bp] (limits) at ([xshift=8bp]compactness.east)
                 {\depTitle{Proposition~\ref{prop:superfluid-ground-limits}}{\nameref*{prop:superfluid-ground-limits}}\\
-                 \proofref{proof:superfluid-ground-limits}};
-            \node[theorem result] (exponent) at (336,245)
+                \proofref{proof:superfluid-ground-limits}};
+            \node[theorem result,anchor=west,inner xsep=2.5bp] (exponent) at ([xshift=8bp]limits.east)
                 {\depTitle{Theorem~\hyperref[item:ground-critical-exponent]{\ref*{thm:ground-uniqueness}}(e)}{Critical exponent}\\
-                 \hyperref[proof:ground-critical-exponent]{Proof of Theorem~\ref*{thm:ground-uniqueness}(e)}};
+                \hyperref[proof:ground-critical-exponent]{Proof of Theorem~\ref*{thm:ground-uniqueness}(e)}};
 
-            \node (main-inputs) at (226,126)
-                {Proposition~\depNum{prop:ground-linear},\enspace Lemmas~\depNum{lem:ground-reduction}, \depNum{lem:ground-zero-response},
-                 \depNum{lem:ground-susceptibility-decay}, \depNum{lem:positive-fixed-point}};
-            \node (exponent-inputs) at (381,213)
+            \node[anchor=east,align=center] (main-inputs) at ([xshift=-26bp]main.west)
+                {Proposition~\depNum{prop:ground-linear},\\
+                Lemmas~\depNum{lem:ground-reduction}, \depNum{lem:ground-zero-response},
+                \depNum{lem:ground-susceptibility-decay}, \depNum{lem:positive-fixed-point}};
+            \node (exponent-inputs) at (438,140)
                 {Lemmas~\depNum{lem:ground-zero-response}, \depNum{lem:ground-fourth-order}};
-            \draw[arrow] (main-inputs.south) -- (main.north);
-            \draw[arrow] ([xshift=45bp]main.south) -- (271,223) -| ([xshift=-8bp]limits.north east);
-            \draw[arrow] (compactness.south) -- (limits.north -| compactness.south);
-            \draw[arrow] (main.south -| exponent.north) -- (exponent.north);
+
+            \draw[arrow] (main-inputs.east) -- (main.west);
+            \draw[arrow] (main.south -| limits.north) -- (limits.north);
+            \draw[arrow] (compactness.east) -- (limits.west);
+            \draw[arrow] ([xshift=-30bp]exponent.north |- main.south) -- ([xshift=-30bp]exponent.north);
             \draw[arrow] (limits.east) -- (exponent.west);
             \draw[arrow] (exponent-inputs.south) -- (exponent.north -| exponent-inputs.south);
         \end{tikzpicture}
@@ -248,14 +241,6 @@ Bru and Dorlas \cite{BD03} gave a conditional argument for uniqueness of the pos
         \caption{Proof dependencies in Sections~\ref{sec:ground-state} and~\ref{sec:ground-phase-properties}.}
         \label{fig:section2-dependencies}
     \end{figure}
-    We first establish existence, positivity, and simplicity of the linear ground state for positive sources, then reduce the nonlinear variational problem to the scalar energy $\widetilde{E}_0$. Section~\ref{sec:ground-zero-response} computes the response at zero, including the degenerate case, and gives the cubic expansion when the atomic ground state is simple. 
-    
-    Section~\ref{sec:ground-correlation} contains the core part of the proof. Proposition~\ref{prop:ground-correlation} uses positivity on a doubled Fock space to prove a strict correlation inequality: The argument is inspired by Miyao's Griffiths correlation inequalities \cite{MiyaoGriffiths}. Lemma~\ref{lem:ground-susceptibility-decay} integrates this inequality and compares the longitudinal and transverse responses to prove $\chi_0'(\alpha)<0$ for $\alpha>0$.
-    
-    We prove Theorem~\ref{item:ground-uniqueness}--\ref{item:ground-iterations} in Section~\ref{sec:ground-nonlinear-minimizer}. The preceding results verify the hypotheses of the elementary fixed point criterion in Lemma~\ref{lem:positive-fixed-point}, yielding a unique positive fixed point $\alpha_0$ of $m_0$. The Hellmann--Feynman identity then identifies $\alpha_0$ as the unique minimizer of $\widetilde{E}_0$. To prove the occupation bound \eqref{eq:occupation-decay}, we project the ground-state equation onto occupations above a cutoff and iterate the resulting estimate for the tail probability. Section~\ref{ssec:phase-diagram-limits} proves Proposition~\ref{prop:superfluid-ground-limits} about ground state limits from the next Subsection~\ref{ssec:phase-diagram}. In Section~\ref{ssec:critical-exponent}, we use the boundary limit from Proposition~\ref{item:model-boundary-limit} to prove the critical exponent in Theorem~\ref{item:ground-critical-exponent}.
-
-    Perturbation theory at $\alpha = 0$ identifies the local stability threshold of the Mott state, but does not determine the global minimizer. The strict decrease of $\chi_0(\alpha)=m_0(\alpha)/\alpha$ implies that there is at most one positive self-consistent solution and, for $\mu-J\notin\mbN$, makes the local condition $m_0'(0)\leq1$ an exact characterization of a zero minimizing order parameter; see Theorem~\ref{item:ground-phase-transition}. For $\mu-J\in\mbN$, the positive-source response has a nonzero limit at zero and the ground state is superfluid for every $J>0$. This gives a rigorous determination of the entire zero-temperature mean-field phase diagram, including its boundary.
-
 
 \subsection{Phase diagram phenomenology}\label{ssec:phase-diagram}
 
@@ -269,7 +254,7 @@ Bru and Dorlas \cite{BD03} gave a conditional argument for uniqueness of the pos
             \centering
             \includegraphics[width=\linewidth]{../NUMERICS/figures/phase_diagram\figurethemesuffix.pdf}
             \captionsetup{justification=raggedright}
-            \caption{Mean-field phase diagram: Mott insulator (MI), superfluid (SF), and vacuum. Grey curves show level curves $\rho_0\in \frac{\mbN}{4}$. The lobe boundaries are given by $\mcL_n$ as in \eqref{eq:lobes}.}
+            \caption{Mean-field phase diagram: Mott insulator (MI), superfluid (SF). Grey curves show level curves $\rho_0\in \frac{\mbN}{4}$.}
             \label{fig:mean-field-phase-diagram}
         \end{minipage}\hfill
         \begin{minipage}[t]{0.49\linewidth}
@@ -277,7 +262,7 @@ Bru and Dorlas \cite{BD03} gave a conditional argument for uniqueness of the pos
             \centering
             \includegraphics[width=\linewidth]{../NUMERICS/figures/condensate_fraction\figurethemesuffix.pdf}
             \captionsetup{justification=raggedright}
-            \caption{Condensate fraction $\alpha_0^2/\rho_0$; grey denotes vacuum, where it is undefined.}
+            \caption{Condensate fraction $\alpha_0^2/\rho_0$; grey denotes vacuum, where it is undefined. The lobe boundaries are given by $\mcL_n$ as in \eqref{eq:lobes}.}
             \label{fig:condensate-fraction}
         \end{minipage}
     \end{figure}
@@ -309,7 +294,7 @@ Bru and Dorlas \cite{BD03} gave a conditional argument for uniqueness of the pos
         =\frac{1}{\abs{\Lambda}}\prth{1-\frac{\abs{\alpha_0}^2}{\rho_0}}
           +\frac{\abs{\alpha_0}^2}{\rho_0}\ketbra{c}.
     \end{align*}
-    The mean-field condensate fraction in the thermodynamic limit is therefore
+    The mean-field condensate fraction in the thermodynamic limit is
     \begin{align*}
         \braket{c, \gamma_\Lambda^{(1)} c}
             = \frac{1}{\abs{\Lambda}}\prth{1-\frac{\abs{\alpha_0}^2}{\rho_0}} + \frac{\abs{\alpha_0}^2}{\rho_0}
@@ -373,7 +358,7 @@ Bru and Dorlas \cite{BD03} gave a conditional argument for uniqueness of the pos
     \begin{figure}[H]
         \centering
         \usetikzlibrary{calc}
-        \resizebox{12cm}{!}{%
+        \resizebox{10cm}{!}{%
             \begin{tikzpicture}[x=1cm,y=1cm,text=myFont,
                 patharrow/.style={-{Stealth[length=3.5mm,width=2.5mm]},line width=1.8pt},
                 limit arrow/.style={-{Stealth[length=2mm,width=1.4mm]},line width=1.1pt,
@@ -468,21 +453,17 @@ Bru and Dorlas \cite{BD03} gave a conditional argument for uniqueness of the pos
         figure={../NUMERICS/figures/horizontal_observables\figurethemesuffix.pdf},
         legend={Observables on the horizontal line $\mu=1/2$. The dashed line marks $J_c(1/2)=1/6$.},
         label={fig:horizontal-observables},
-        maxheight=9cm,
+        maxheight=8cm,
         minheight=5cm
     }
-
-%\paragraph{An open conjecture: concavity of the response.}
-
-	Finally, let us note the concavity of the response function is an open problem.
-	
+	Finally, let us note that the concavity of the response function is an open problem.
 	\begin{conjecture*}
-	For $J>0$ and $\mu\in\mbR$, we conjecture that the response $m_0(\alpha)$ from \eqref{eq:chi0} is concave, i.e., 
-	\begin{align*}
-	 m_0''(\alpha)\leq0,\qquad \alpha>0.
-	\end{align*}
+        For $J>0$ and $\mu\in\mbR$, we conjecture that the response $m_0(\alpha)$ from \eqref{eq:chi0} is concave, i.e., 
+        \begin{align*}
+        m_0''(\alpha)\leq0,\qquad \alpha>0.
+        \end{align*}
 	\end{conjecture*} 
-    This is the zero-temperature counterpart of the concavity property considered by Bru and Dorlas \cite[Section~2, p.~180]{BD03} and subsequently by Dorlas, Pastur and Zagrebnov \cite[Remark~2.2]{DorlasPasturZagrebnov2006} in the context of the disordered infinite-range-hopping Bose--Hubbard model. They assume concavity of the finite-temperature source response to infer uniqueness of its positive self-consistent solution.
+    This is the zero-temperature counterpart of the concavity property considered by Bru and Dorlas \cite[Section~2, p.~180]{BD03} and subsequently by Dorlas, Pastur and Zagrebnov \cite[Remark~2.2]{DorlasPasturZagrebnov2006} in the context of the disordered infinite-range-hopping Bose--Hubbard model. They assume concavity of the finite-temperature source response to infer uniqueness of its positive self-consistent solution. Here, at zero temperature, we establish the weaker property of strict decrease of $m_0(\alpha)/\alpha$ and show that it suffices for uniqueness.
 
     For $\mu-J\notin\mbN$, the cubic expansion in Lemma~\ref{lem:ground-fourth-order} and analyticity of the response give strict concavity near $\alpha=0$, but for general $\alpha>0$ both the authors and LLMs (as of 14/10/2026) were unsuccessful in solving this question. Lemma~\ref{lem:ground-susceptibility-decay} establishes the strict decrease of $\chi_0(\alpha)=m_0(\alpha)/\alpha$. 
 
@@ -517,7 +498,7 @@ Bru and Dorlas \cite{BD03} gave a conditional argument for uniqueness of the pos
             \centering
             \includegraphics[width=\linewidth,height=0.8\textheight,keepaspectratio]{../NUMERICS/figures/response_energy\figurethemesuffix.pdf}
             \captionsetup{justification=raggedright}
-            \caption{Response $m_0(\alpha)$ (top) and shifted reduced energy $\widetilde{E}_0(\alpha)-\widetilde{E}_0(0)$ (bottom) for points $1$--$6$ of Figure~\ref{fig:phase-samples}. The dashed line is $m_0=\alpha$; dots mark minimizing fixed points and energy minima, linked by vertical guides.}
+            \caption{Response $m_0(\alpha)$ (top) and shifted reduced energy $\widetilde{E}_0(\alpha)-\widetilde{E}_0(0)$ (bottom) for points $1$--$6$ of Figure~\ref{fig:phase-samples}. Fixed points and energy minima are linked by dashed vertical guides.}
             \label{fig:response-energy}
         \end{minipage}
     \end{figure}
