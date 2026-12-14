@@ -1,0 +1,59 @@
+name = "Gutzwiller"
+version = "0.1.0"
+defaultTargets = ["Gutzwiller"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.24.0"
+
+[[lean_lib]]
+name = "Gutzwiller"
+roots = [
+  "AtomicRay",
+  "Attainment",
+  "Beam",
+  "Boundary",
+  "Bridge",
+  "Coercivity",
+  "Coherent",
+  "CoherentLimit",
+  "Compactness",
+  "Conclusion",
+  "Convexity",
+  "Correlation",
+  "Critical",
+  "Crossing",
+  "Cubic",
+  "Decomposition",
+  "Density",
+  "Differentiability",
+  "Envelope",
+  "Euler",
+  "FixedPoint",
+  "Ground",
+  "High",
+  "LinearResponse",
+  "Low",
+  "MainTheorem",
+  "MinimizerTail",
+  "Model",
+  "Occupation",
+  "Paper",
+  "Phase",
+  "Quartic",
+  "Rays",
+  "Regularity",
+  "Representative",
+  "Results",
+  "Rotation",
+  "SignedBranch",
+  "SmoothRoot",
+  "Peano",
+  "SmoothEnergy",
+  "Spectral",
+  "Tail",
+  "Tensor",
+  "Ties",
+  "Zero"
+]
