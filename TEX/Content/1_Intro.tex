@@ -7,7 +7,7 @@
         + \frac{U}{2} \sum_{x} \mathcal{N}_x (\mathcal{N}_x - 1),
     \end{align}
     with hopping amplitude $J\in\mbR$, chemical potential $\mu\in\mbR$, and coupling constant $U\in\mbR$, where $\langle x,y\rangle$ denotes nearest neighbors. $H_{\mathrm{BH}}$ acts on the bosonic Fock space over the lattice.
-    It is widely expected that this Hamiltonian exhibits a quantum phase transition in its ground state: for large $J/U$, one expects a superfluid phase, while for small $J/U$ and non-integer $\mu/U$, one expects a Mott insulator phase characterized by vanishing compressibility (i.e., $\braket{\mcN_x}$ is locally constant as a function of $\mu$). At $J=0$ the sites decouple, while at $U=0$ and $\mu \le 0$ the Hamiltonian is diagonal in the occupation basis of the one-particle hopping modes, the corresponding ground states corroborate the phase transition expectations. Away from these axes, the model is strongly interacting and little is known rigorously about its phase transitions. Rigorous results have been obtained for related hard-core models \cite{AizenmanEtAl2004,FernandezFrohlichUeltschi2006}.
+    It is widely expected that this Hamiltonian exhibits a quantum phase transition in its ground state: for large $J/U$, one expects a superfluid phase, while for small $J/U$ and non-integer $\mu/U$, one expects a Mott insulator phase characterized by vanishing compressibility (i.e., $\braket{\mcN_x}$ is locally constant as a function of $\mu$). At $J=0$ the sites decouple, while at $U=0$ and $\mu \le 0$ the Hamiltonian is diagonal in the occupation basis of the one-particle hopping modes. The corresponding ground states corroborate the phase transition expectations. Away from these axes, the model is strongly interacting and little is known rigorously about its phase transitions. Rigorous results have been obtained for related hard-core models \cite{AizenmanEtAl2004,FernandezFrohlichUeltschi2006}.
     
     The Bose--Hubbard Hamiltonian has been an early target of quantum simulation via ultracold atoms in optical lattices starting with \cite{Jaksch1998} and reviewed in \cite{bloch2008many}. In particular, Greiner et al.\ \cite{Greiner2002} first observed the superfluid--Mott-insulator transition experimentally over 20 years ago.
     With the advent of quantum information, Bose--Hubbard systems are now extensively used to probe other highly correlated many-body phenomena \cite{Wei2023BraneParity,Karamlou2024ProbingEntanglement,Weckesser2025RydbergDressed}.
@@ -321,7 +321,7 @@
     \begin{proposition}[Ground-state limits]\label{prop:superfluid-ground-limits}
         Let $\varphi_0$ be the unique nonnegative minimizer of the Gutzwiller energy functional \eqref{eq:model-functional} given by Theorem~\ref{item:ground-uniqueness}, and assume $J>0$ and $\mu\in\mbR$. Then we have the following limits, where the convergence of $\varphi_0$ holds in the $\ell^2$ norm, except in Item~\ref{item:model-large-density-limit}, where convergence holds weakly.
     \thmit{
-    \item\label{item:model-coherent-limit} \textbf{Coherent state limit.} Fix $\mu > 0$, then
+    \item\label{item:model-coherent-limit} \textbf{Coherent state limit.} Fix $\mu > 0$. Then
         \begin{align*}
             \prth{\varphi_0,\ \alpha_0,\ \rho_0,\ \frac{\alpha_0^2}{\rho_0}} \cvgto_{J\to\infty} \left(\varphi_{coh}(\sqrt{\mu}),\ \sqrt{\mu},\ \mu,\ 1\right).
         \end{align*}
@@ -331,7 +331,7 @@
             \prth{\varphi_0,\ \alpha_0,\ \rho_0,\ \frac{\alpha_0^2}{\rho_0}}
             \cvgto_{J\downarrow J_c(\mu)}\big(\ket{\ceil{\mu}},\ 0,\ \ceil{\mu},\ 0\big).
         \end{align*}
-        Let $n\in\mbN$, $s_0 \in~]0, 2]$ and $s_n\in\sbra{-n, n+2}$ if $n\ge1$. Set $p\coloneq \frac{n+s_n}{2(n+1)}$, as $J\downarrow0,\ \mu=n+s_nJ$,
+        Let $n\in\mbN$, $s_0 \in~]0, 2]$ and $s_n\in\sbra{-n, n+2}$ if $n\ge1$. Set $p\coloneq \frac{n+s_n}{2(n+1)}$. As $J\downarrow0,\ \mu=n+s_nJ$,
         \begin{align*}
             &\varphi_0\to\sqrt{1-p}\ket n+\sqrt p\ket{n+1},\qquad
             \alpha_0\to\sqrt{(n+1)p(1-p)},\\[4mm]
@@ -429,7 +429,7 @@
     \end{figure}
     The proofs are given in Section~\ref{ssec:phase-diagram-limits}, see \proofref{proof:superfluid-ground-limits}. The quantity $s_n$ in Proposition~\ref{item:model-boundary-limit} is such that the path $\mu=n+s_nJ$ approaches $(0,\ n)$ through the superfluid phase.
     \begin{remark}
-        Let $\mu>0$, the occupation number in the coherent state $\varphi_{coh}(\sqrt{\mu})$ of Proposition~\ref{item:model-coherent-limit} has a Poisson distribution of mean $\mu$, with tail
+        Let $\mu>0$. The occupation number in the coherent state $\varphi_{coh}(\sqrt{\mu})$ of Proposition~\ref{item:model-coherent-limit} has a Poisson distribution of mean $\mu$, with tail
         \begin{align*}
             \braket{\varphi_{coh}(\sqrt{\mu}),\mathds{1}_{\mcN\geq n}\varphi_{coh}(\sqrt{\mu})}
             =e^{-\mu}\sum_{k=n}^{\infty}\frac{\mu^k}{k!}

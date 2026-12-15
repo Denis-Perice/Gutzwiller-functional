@@ -38,7 +38,7 @@
 \begin{proof}\prooflabel{proof:ground-linear}{Proposition~\ref*{prop:ground-linear}}
 \subproof{proof of Proposition~\ref{item:ground-linear-operator}.}
 
-    Let $\varepsilon>0$ and $u\in\mcD(\mcN^2)$, Cauchy–Schwarz' and Young's inequalities give
+    Let $\varepsilon>0$ and $u\in\mcD(\mcN^2)$. The Cauchy--Schwarz and Young inequalities give
     \begin{align}
         &\norm{\mcN u}_{\ell^2}
         \leq\varepsilon\norm{\mcN^2u}_{\ell^2}
@@ -154,7 +154,7 @@
         \begin{align*}
             \widetilde{E}_0(\alpha) = \inf_{\varphi\in\mcD} \scp{\varphi}{\widetilde{h}(\alpha)\varphi} \ge \inf_{\varphi\in\mcD}E_0(\varphi).
         \end{align*}
-        Minimizing over $\alpha \ge 0$ yields the upper bound in \eqref{eq:scalar-reduction}. Let $\varphi \in \mcD$, similarly to \eqref{eq:abs-varphi}, $E_0(\varphi) \ge E_0(\abs{\varphi})$ since $\abs{\alpha_\varphi} \le \alpha_{\abs{\varphi}}$. Using the variational inequality for $\widetilde{h}(\alpha)$,
+        Minimizing over $\alpha \ge 0$ yields the upper bound in \eqref{eq:scalar-reduction}. Let $\varphi \in \mcD$. Similarly to \eqref{eq:abs-varphi}, $E_0(\varphi) \ge E_0(\abs{\varphi})$ since $\abs{\alpha_\varphi} \le \alpha_{\abs{\varphi}}$. Using the variational inequality for $\widetilde{h}(\alpha)$,
         \begin{align*}
             \widetilde{E}_0(\alpha) 
                 \le \scp{\abs{\varphi}}{\widetilde{h}(\alpha)\abs{\varphi}} 
@@ -238,7 +238,7 @@
         =J\sum_{n\in\mbN \setminus\sett{n_0}}
         \frac{|\braket{n|\Phi|n_0}|^2}{V(n)-V(n_0)}.
     \end{align}
-    For $\mu<J,\ n_0 = 0$, and only $n=1$ contributes and with \eqref{eq:ground-atomic-gaps},
+    For $\mu<J$, $n_0 = 0$ and only $n=1$ contributes. With \eqref{eq:ground-atomic-gaps},
     \begin{align*}
         m_0'(0) = \frac{J}{V(1)-V(0)} = \frac{J}{J-\mu}.
     \end{align*}
@@ -299,13 +299,13 @@
         &=\frac{(2n_0-\mu)(J-J_c(\mu))}
                 {(n_0+J-\mu)(\mu-J-n_0+1)}.
     \end{align}
-    The two gaps at the denominator and $2n_0-\mu$ are positive, so $\chi_0(0)-1$ has the sign of $J-J_c(\mu)$, including equality.
+    The two gaps in the denominator and $2n_0-\mu$ are positive, so $\chi_0(0)-1$ has the sign of $J-J_c(\mu)$, including equality.
 
     \ssubproof{case $\mu>n_0$.} By \eqref{eq:bosons-number}, $\mu-J\leq n_0\leq\floor{\mu}$. From \eqref{eq:lobes},
     \begin{align}
         \mcL_n(x)<x,\qquad 0<x\leq1,\ n\in\mbN\setminus\sett{0}. \label{eq:Jc-bound}
     \end{align}
-    If $\mu\notin\mbN$, then $J_c(\mu)<\mu-\floor{\mu}\leq J$. If $\mu\in\mbN\setminus\sett{0}$, then $J_c(\mu)=0<J$. In either cases $\chi_0(0)>1$:
+    If $\mu\notin\mbN$, then $J_c(\mu)<\mu-\floor{\mu}\leq J$. If $\mu\in\mbN\setminus\sett{0}$, then $J_c(\mu)=0<J$. In either case, $\chi_0(0)>1$:
     \begin{itemize}
         \item if $\mu<J$, then $\mu-J\notin\mbN$ and \eqref{eq:ground-zero-response} gives
         \begin{align*}
@@ -320,7 +320,7 @@
     \end{itemize}
 \end{proof}
 
-For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the orthogonal projection and the Resolvent
+For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the orthogonal projection and the resolvent
 \begin{align}\label{eq:resolvent}
     Q(\alpha)\coloneq1-\ketbra{\widetilde{\varphi}_0(\alpha)},\qquad
     R(\alpha)\coloneq Q(\alpha)
@@ -382,7 +382,7 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
         }
         \newcommand{\quarticChain}[2]{%
             \quarticPanel{.83cm}{#2}{(-.91,0) (-.455,#1) (0,{2*#1}) (.455,#1) (.91,0)}{%
-                \foreach \x/\k in {-.53/1,0/2,.53/1}
+                \foreach \x/\k in {-.85/1,0/2,.85/1}
                     \node[resolvent, yshift={#1*6pt}] at (\x,{#1*\k}) {$R(0)$};
             }%
         }
@@ -528,7 +528,7 @@ For $\alpha > 0$ or $\prth{\alpha = 0\text{ and }\mu-J \notin \mbN}$ set the ort
         \mathbb H
             &= V(\mcN_1)+V(\mcN_2)-J\alpha(a_1+a_1^*+a_2+a_2^*)+2J\alpha^2 \notag\\
             &= \frac12\prth{\mcN_1^2 + \mcN_2^2}+\prth{J-\mu-\frac12}\mcN_{tot}
-                -\sqrt2\,J\alpha(b+b^*)+2J\alpha^2. \notag\\
+                -\sqrt2\,J\alpha(b+b^*)+2J\alpha^2 \notag\\
             &= \frac14\prth{\mcN_b^2 + \mcN_c^2} + \mcN_b\mcN_c +\prth{J-\mu-\frac14}\mcN_{tot}
                 -\frac14\prth{{b^*}^2c^2+{c^*}^2b^2}
                 -\sqrt2\,J\alpha(b+b^*)+2J\alpha^2.\label{eq:ground-rotated-hamiltonian-zero}
@@ -776,7 +776,7 @@ Recalling \eqref{eq:resolvent}, the lemma below links the derivative of the susc
     \begin{align*}
         \varphi_0 = \widetilde{\varphi}_0(\alpha_0),\qquad m_0(\alpha_0) = \alpha_0.
     \end{align*} 
-    Otherwise $p=\alpha_0=0$ and $\mu-J\notin\mbN$, then
+    Otherwise $p=\alpha_0=0$ and $\mu-J\notin\mbN$, so
     \begin{align*}
         \varphi_0 = \ket{n_0} = \widetilde{\varphi}_0(0),\qquad
         m_0(0) = 0.
@@ -789,7 +789,7 @@ Recalling \eqref{eq:resolvent}, the lemma below links the derivative of the susc
     \begin{align*}
         \chi_0(0)=\frac{J}{J-\mu}\leq1.
     \end{align*}
-    So \eqref{eq:ground-minimizer-criterion}, and Step~\ref{step:identification} give $\varphi_0 = \ket{0}$.
+    So \eqref{eq:ground-minimizer-criterion} and Step~\ref{step:identification} give $\varphi_0 = \ket{0}$.
 
 \subproof{proof of \eqref{eq:occupation-decay}.}\prooflabel{proof:ground-occupation}{the occupation bound~(\ref*{eq:occupation-decay})}
     Assume $\mu>0$ and $J>J_c(\mu)$. We shall prove
@@ -858,6 +858,6 @@ Recalling \eqref{eq:resolvent}, the lemma below links the derivative of the susc
 
 \subproof{proof of Theorem~\ref{item:ground-iterations}.}
 
-    The conclusion follows from Lemma~\ref{lem:positive-fixed-point} for $m_0$, for which we verified the hypotheses in Step~\ref{step:minimizer}, and identified $p$ with $\alpha_0$ in Step~\Ref{step:identification}.
+    The conclusion follows from Lemma~\ref{lem:positive-fixed-point} for $m_0$, for which we verified the hypotheses in Step~\ref{step:minimizer}, and identified $p$ with $\alpha_0$ in Step~\ref{step:identification}.
 
 \end{proof}

@@ -49,7 +49,8 @@ FONT = "Times New Roman" if any(
     font.name == "Times New Roman" for font in font_manager.fontManager.ttflist
 ) else "STIXGeneral"
 plt.rcParams.update({
-    "font.family": FONT, "mathtext.fontset": "custom",
+    # STIX supplies scalable accents and radicals for the custom text font.
+    "font.family": FONT, "mathtext.fontset": "custom", "mathtext.fallback": "stix",
     "mathtext.rm": FONT, "mathtext.it": f"{FONT}:italic", "mathtext.bf": f"{FONT}:bold",
     "font.size": 11, "axes.linewidth": 0.65, "pdf.fonttype": 42,
     "lines.scale_dashes": False, "axes.prop_cycle": plt.cycler(color=COLOURS),

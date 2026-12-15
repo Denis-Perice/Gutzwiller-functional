@@ -22,7 +22,7 @@
     \begin{align*}
         (\mcN+1)^k\varphi_j\wlim\displaylimits_{j\to\infty} u \in \ell^2.
     \end{align*}
-    Set $\varphi\coloneq(\mcN+1)^{-k}u\in\mcD(\mcN^k)$. Let $\mcK$ be a compact operator on $\ell^2$, then, strongly in $\ell^2$,
+    Set $\varphi\coloneq(\mcN+1)^{-k}u\in\mcD(\mcN^k)$. Let $\mcK$ be a compact operator on $\ell^2$. Then, strongly in $\ell^2$,
     \begin{align*}
         \mcK (\mcN+1)^k\varphi_j\cvgto_{j\to\infty} \mcK u = \mcK (\mcN+1)^k\varphi.
     \end{align*}
@@ -47,7 +47,7 @@
             \leq(2\mu+1)\rho_0-\mu^2
             \leq(2\mu+1)\norm{\mcN\varphi_0}_{\ell^2}.
     \end{align*}
-    Completing the square in\eqref{eq:coh-comparison} and using $\norm{\mcN\varphi_0}_{\ell^2}^2\geq\rho_0^2$ gives
+    Completing the square in \eqref{eq:coh-comparison} and using $\norm{\mcN\varphi_0}_{\ell^2}^2\geq\rho_0^2$ gives
     \begin{align*}
         J\norm{(a-\alpha_0)\varphi_0}_{\ell^2}^2
             +\frac12\left(\rho_0-\mu-\frac12\right)^2
@@ -60,7 +60,7 @@
     \end{align}
 
 \ssubproof{identifying $\varphi_{coh}(\sqrt{\mu})$ as the limit.}
-    Let $J_j\to\infty$, denote $\varphi_j \coloneq \varphi_0$ taken at $(\mu, J_j)$. The operators $(\mcN+1)^{-1}$ and $a(\mcN+1)^{-1}$ are compact. By \eqref{eq:model-coherent-bounds}, Lemma~\ref{lem:compactness} applies with $k=1$ and gives $\varphi \in \ell^2$ such that, along a subsequence,
+    Let $J_j\to\infty$ and denote $\varphi_j \coloneq \varphi_0$ taken at $(J_j,\ \mu)$. The operators $(\mcN+1)^{-1}$ and $a(\mcN+1)^{-1}$ are compact. By \eqref{eq:model-coherent-bounds}, Lemma~\ref{lem:compactness} applies with $k=1$ and gives $\varphi \in \ell^2$ such that, along a subsequence,
     \begin{align}\label{eq:ground-moment-observables}
         \varphi_j \cvgto_{j\to\infty} \varphi, \qquad
         a\varphi_j \cvgto_{j\to\infty} a\varphi, \qquad
@@ -210,7 +210,7 @@
     \end{align*}
     Taking $k\to\infty$, one has
     \begin{align}\label{eq:mu-sup-lim}
-        \limsup\limits_{\mu\to\infty}\frac{J(\rho_0-\alpha_0^2)}{\mu+\tfrac12},\qquad \limsup\limits_{\mu\to\infty}\dfrac{\norm{\bigl(\mcN-\mu-\tfrac12\bigr)\varphi_0}_{\ell^2}^2}{2\mu+1} = 0
+        \limsup\limits_{\mu\to\infty}\frac{J(\rho_0-\alpha_0^2)}{\mu+\tfrac12} = 0,\qquad \limsup\limits_{\mu\to\infty}\dfrac{\norm{\bigl(\mcN-\mu-\tfrac12\bigr)\varphi_0}_{\ell^2}^2}{2\mu+1} = 0.
     \end{align}
     Let $m\in\mbN$. For $\mu > m$,
     \begin{align*}
@@ -220,7 +220,7 @@
              \frac{\norm{\bigl(\mcN-\mu-\tfrac12\bigr)\varphi_0}_{\ell^2}^2}{2\mu+1}
         \cvgto_{\mu\to\infty}0.
     \end{align*}
-    By density, this proves $\varphi_0\wlim\displaylimits\limits_{\mu\to\infty}0$. Then, Cauchy--Schwarz gives
+    By density, this proves $\varphi_0\wlim_{\mu\to\infty}0$. Then, Cauchy--Schwarz gives
     \begin{align*}
         \abs{\rho_0-\mu-\tfrac12}
             = \abs{\braket{\varphi_0,\prth{\mathcal N-\mu-\tfrac12}\varphi_0}}

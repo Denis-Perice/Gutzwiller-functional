@@ -58,26 +58,43 @@ def generate_figures(accuracy, selected, output, cache_dir=None):
     return phase
 
 
+def _launch_monitor():
+    """Remember the active Windows display before loading or computing the run."""
+    if os.name != "nt":
+        return None
+
+    import ctypes
+    from ctypes import wintypes
+
+    user32 = ctypes.WinDLL("user32")
+    user32.GetForegroundWindow.restype = wintypes.HWND
+    user32.MonitorFromWindow.argtypes = (wintypes.HWND, wintypes.DWORD)
+    user32.MonitorFromWindow.restype = wintypes.HMONITOR
+    return user32.MonitorFromWindow(user32.GetForegroundWindow(), 2)  # nearest display
+
+
 def run_explorer(accuracy, cache_dir, selected=None, output=None):
     """Open a matching saved run, or prepare it through the common PDF pipeline."""
+    monitor = _launch_monitor()
     data = load_phase_run(cache_dir, accuracy)
     if data is None:
         data = generate_figures(accuracy, {1, 2, 3, 4, 5, 6} if selected is None else selected,
                                 ROOT / "figures" if output is None else output, cache_dir=cache_dir)
-    open_explorer(accuracy, data)
+    open_explorer(accuracy, data, monitor)
     return data
 
 
-def open_explorer(accuracy, data):
+def open_explorer(accuracy, data, monitor=None):
     """Open the native window using supplied arrays, without loading or solving."""
     import matplotlib
     matplotlib.use("TkAgg")
     import matplotlib.pyplot as plt
-    from explorer import explorer_figure
+    from explorer import explorer_figure, maximize_window
     from figures import lobe_occupations
 
     boundaries = [boundary(n, accuracy=accuracy) for n in lobe_occupations()]
-    explorer_figure(data, boundaries)
+    figure = explorer_figure(data, boundaries)
+    maximize_window(figure.canvas.manager.window, monitor)
     plt.show(block=True)
 
 

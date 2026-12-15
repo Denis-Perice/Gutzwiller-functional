@@ -69,6 +69,27 @@ class ExplorerTests(unittest.TestCase):
         for name, bar in zip(self.viewer.observable_names, self.viewer.bars):
             self.assertAlmostEqual(bar.get_height(), self.data[name][row, column])
 
+    def test_labels_and_grid_readout_fit_both_orientations(self):
+        view = self.viewer
+        self.assertEqual(view.map_ax.yaxis.label.get_rotation(), 0)
+        self.assertEqual(view.state_ax.yaxis.label.get_rotation(), 0)
+        self.assertIn(r"\varphi_0", view.state_ax.get_ylabel())
+        self.assertIn(r"E_0(\varphi_0)", view.energy_text.get_text())
+        self.assertIn(r"\widetilde{E}_0(\alpha)", view.energy_ax.get_title())
+        self.assertEqual(view.energy_ax.get_ylabel(), "")
+        self.assertEqual(view.response_ax.get_legend().texts[1].get_text(), r"$\alpha$")
+        hint = next(t for t in view.map_ax.texts if t.get_text().startswith("Hover"))
+        self.figure.set_dpi(125)
+        for width, height in ((10.8, 18), (15, 8)):
+            with self.subTest(width=width), self.assertNoLogs("matplotlib._mathtext"):
+                self.figure.set_size_inches(width, height)
+                view._on_resize(None)
+                self.figure.canvas.draw()
+                self.assertLess(hint.get_window_extent().y1, view.map_ax.bbox.y0)
+                self.assertLess(view.header.get_window_extent().y1, hint.get_window_extent().y0)
+                self.assertGreater(view.header.get_window_extent().y0, 0)
+                self.assertLess(view.energy_ax.title.get_window_extent().x1, self.figure.bbox.width)
+
     def test_explorer_uses_the_dark_page_and_theme_colours(self):
         from matplotlib.colors import to_rgba
 

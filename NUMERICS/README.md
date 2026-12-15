@@ -62,7 +62,9 @@ For PyCharm, choose `interactive = True` or `False` in `main()` and run
 `precision` there as the single accuracy control. The explorer uses the
 dark page theme, its `myFont` label/tick colour and pastel curve colours.
 Its separate window uses Matplotlib's TkAgg backend and Python's `tkinter`;
-PDF generation uses Agg.
+PDF generation uses Agg. The explorer opens maximized with the usual
+window controls. On Windows it uses the monitor containing the active
+window when the run starts. Press Esc to restore the window size.
 
 Each selected figure is rendered twice from the same computed data.
 The light version uses the filename listed below and the dark version adds
@@ -186,9 +188,9 @@ Hover over the condensate-fraction map to update:
 - a histogram of the nonnegative amplitudes `<n|phi0>` versus occupation
   `n`, alongside analytic MI and coherent-state references;
 - density, order parameter, and condensate fraction;
-- numeric ground energy `e0`;
-- `m0(alpha)` with the identity line and its fixed point;
-- `e0(alpha)-e0(0)` with its minimum.
+- ground-state energy $E_0(\varphi_0)$, stored as `energy`;
+- $m_0(\alpha)$ with the identity line $\alpha$ and the fixed point;
+- reduced energy $\widetilde{E}_0(\alpha)-\widetilde{E}_0(0)$ with its minimum.
 
 The amplitude histogram shows amplitudes, not occupation probabilities.
 The MI reference is drawn with scatter dots and the SF reference with crosses.

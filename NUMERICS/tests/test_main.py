@@ -51,6 +51,8 @@ class MainFlowTests(unittest.TestCase):
         stack = ExitStack()
         self.addCleanup(stack.close)
         self.render = stack.enter_context(patch("figures.save_themes"))
+        self.monitor = object()
+        stack.enter_context(patch.object(main, "_launch_monitor", return_value=self.monitor))
         self.window_helper = main.open_explorer
         self.popup = stack.enter_context(patch.object(main, "open_explorer"))
         stack.enter_context(patch("builtins.print"))
@@ -87,7 +89,8 @@ class MainFlowTests(unittest.TestCase):
             events.append("prepare")
             return ready
 
-        def popup(observed_accuracy, observed_data):
+        def popup(observed_accuracy, observed_data, monitor):
+            self.assertIs(monitor, self.monitor)
             events.append("popup")
             self.assertIs(observed_accuracy, accuracy)
             self.assertIs(observed_data, ready)
@@ -129,7 +132,7 @@ class MainFlowTests(unittest.TestCase):
             ready = main.run_explorer(self.accuracy, self.cache, selected={5}, output=self.output)
         pipeline.assert_not_called()
         probe.assert_called_once_with(self.cache, self.accuracy)
-        self.popup.assert_called_once_with(self.accuracy, ready)
+        self.popup.assert_called_once_with(self.accuracy, ready, self.monitor)
         self.assertIs(self.popup.call_args.args[1], ready)
         self.assert_data_equal(previous, ready)
         self.assertEqual(self.snapshot(), before)
@@ -154,7 +157,8 @@ class MainFlowTests(unittest.TestCase):
             handed_off.append(value)
             return value
 
-        def popup(accuracy, value):
+        def popup(accuracy, value, monitor):
+            self.assertIs(monitor, self.monitor)
             events.append("popup")
             self.assertIs(value, handed_off[0])
 
@@ -227,7 +231,7 @@ class MainFlowTests(unittest.TestCase):
                         patch.object(gs, "_phase_responses", wraps=gs._phase_responses) as lookup:
                     ready = main.run_explorer(self.accuracy, self.cache, selected={2}, output=self.output)
                 self.assertEqual(lookup.call_count, 1)
-                self.popup.assert_called_once_with(self.accuracy, ready)
+                self.popup.assert_called_once_with(self.accuracy, ready, self.monitor)
                 self.assertEqual((states.read_bytes(), states.stat().st_mtime_ns), original)
 
     def test_window_helper_only_draws_supplied_data(self):
@@ -240,6 +244,12 @@ class MainFlowTests(unittest.TestCase):
             self.window_helper(self.accuracy, ready)
         backend.assert_called_once_with("TkAgg")
         self.assertIs(draw.call_args.args[0], ready)
+        window = draw.return_value.canvas.manager.window
+        window.state.assert_called_once_with("zoomed")
+        window.attributes.assert_not_called()
+        self.assertEqual(window.bind.call_args.args[0], "<Escape>")
+        window.bind.call_args.args[1](None)
+        window.state.assert_called_with("normal")
         show.assert_called_once_with(block=True)
 
     def test_cli_allows_pdf_only_and_preserves_interactive_default(self):
