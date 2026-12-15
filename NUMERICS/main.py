@@ -82,7 +82,7 @@ def open_explorer(accuracy, data):
 
 
 def main():
-    precision = 1  # <1 for quick checks; >1 for finer calculations.
+    precision = 2  # <1 for quick checks; >1 for finer calculations.
     figure = "all"  # "all" or a number from "1" to "6".
     interactive = True  # True opens the viewer after preparing any missing run.
     output = ROOT / "figures"

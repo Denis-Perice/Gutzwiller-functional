@@ -252,11 +252,11 @@ class MainFlowTests(unittest.TestCase):
                 main.main()
             if interactive:
                 pipeline.assert_not_called()
-                self.assertEqual(viewer.call_args.args[0].precision, 1)
+                self.assertEqual(viewer.call_args.args[0].precision, 2)
                 self.assertEqual(viewer.call_args.kwargs["selected"], selected)
             else:
                 viewer.assert_not_called()
-                self.assertEqual(pipeline.call_args.args[0].precision, 1)
+                self.assertEqual(pipeline.call_args.args[0].precision, 2)
                 self.assertEqual(pipeline.call_args.args[1], selected)
 
 

@@ -4,22 +4,22 @@
     "x": "J",
     "vertical": "mu"
   },
-  "precision": 1,
-  "cutoff": 20,
-  "tolerance": 1e-11,
-  "bisection_steps": 41,
+  "precision": 2,
+  "cutoff": 29,
+  "tolerance": 2.5e-12,
+  "bisection_steps": 43,
   "phase_grid": [
-    351,
-    181
+    702,
+    362
   ],
-  "density_points": 101,
-  "source_points": 901,
-  "viewer_source_points": 121,
-  "horizontal_base_points": 1301,
-  "onset_points": 80,
-  "onset_offset": 1e-07,
-  "boundary_points": 1001,
-  "contour_offset": 0.0001,
+  "density_points": 202,
+  "source_points": 1801,
+  "viewer_source_points": 241,
+  "horizontal_base_points": 2601,
+  "onset_points": 160,
+  "onset_offset": 5e-08,
+  "boundary_points": 2001,
+  "contour_offset": 5e-05,
   "phase_x_range": [
     0,
     0.5
@@ -98,5 +98,5 @@
     6
   ],
   "random_seed": null,
-  "cache_directory": "C:\\GoogleDrive-Pro\\Research\\Large d many body QM\\MF GF functional\\Repo\\Numerics\\solved-ground-states"
+  "cache_directory": "C:\\GoogleDrive-Pro\\Research\\Large-degree\\Gutzwiller-functional\\Gutzwiller-functional-GIT\\NUMERICS\\solved-ground-states"
 }

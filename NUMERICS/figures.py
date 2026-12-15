@@ -214,11 +214,10 @@ def phase_figure(field=None, contours=(), condensate=False, samples=False, *, bo
     ax.plot(vacuum_x, [0, 0], color="black", linewidth=0.9)
     if MUMIN < 0:
         ax.fill_between(vacuum_x, MUMIN, 0, facecolor=vacuum_colour, edgecolor="none")
-    vacuum = r"Vacuum ($\rho_0=0$)" if condensate or density else r"Vacuum ($n=0$)"
-    vacuum_label_x = .415*XMAX
     vacuum_top = min(MUMAX, 0)
     if MUMIN < vacuum_top:
-        ax.text(vacuum_label_x, (MUMIN+vacuum_top)/2, vacuum, ha="center", clip_on=True)
+        ax.text(XMAX / 2, (MUMIN + vacuum_top) / 2, "Vacuum",
+                ha="center", va="center", clip_on=True)
 
     sf_x = .74*XMAX
     span = MUMAX-MUMIN
@@ -232,7 +231,8 @@ def phase_figure(field=None, contours=(), condensate=False, samples=False, *, bo
     n = ceil(sf_mu)
     if sf_mu > 0 and sf_x > critical_hopping(sf_mu, n):
         ax.text(sf_x, sf_mu, "SF", fontsize=17 if samples or condensate or density else 11,
-                fontweight="bold", ha="center", clip_on=True)
+                fontweight="bold", ha="center", clip_on=True,
+                color=ink if samples or density else "white")
 
     if samples:
         colours = plt.rcParams["axes.prop_cycle"].by_key()["color"]
@@ -312,9 +312,10 @@ def response_figure(data):
     def energy_y(value):
         return .035 + energy_scale * (np.asarray(value) - low)
 
-    label_x = 0.1934111657303371
-    ax.text(label_x, response_y(0.75), r"$m_0(\alpha)$", ha="center", fontsize=16)
-    energy_label = ax.text(label_x, energy_y(low + .75 * (high - low)), r"$\widetilde{E}_0(\alpha)-\widetilde{E}_0(0)$",
+    label_x = 0.19
+    ax.text(label_x, response_y(0.60), r"$m_0(\alpha)$", ha="center", fontsize=16)
+    energy_label = ax.text(label_x, energy_y(0) + .045,
+                           r"$\widetilde{E}_0(\alpha)-\widetilde{E}_0(0)$",
                            ha="center", fontsize=15)
     fig.canvas.draw()
     label_box = energy_label.get_window_extent().expanded(1.06, 1.35)
@@ -355,7 +356,7 @@ def response_figure(data):
     ax.plot([0, 0], [response_y(0), energy_y(0)], linestyle="none", marker="o",
             color=ink, markersize=6.2, clip_on=False, zorder=4)
     endpoint_labels(ax, response_y(m[:, -1]), energy_y(shifted[:, -1]))
-    ax.text(1.10, response_y(1.20), r"$m_0=\alpha$", fontsize=13, ha="center")
+    ax.text(1.10, response_y(1.16), r"$\alpha$", fontsize=13, ha="center")
     ax.text(1 + 18 / 445, -5 / 445, r"$\alpha$", transform=ax.transAxes, fontsize=16)
     return fig
 
@@ -367,12 +368,13 @@ def horizontal_figure(data):
     ax = fig.add_axes([65 / 625, 215 / 550, 445 / 625, 300 / 550])
     energy_ax = fig.add_axes([65 / 625, 55 / 550, 445 / 625, 125 / 550], sharex=ax)
     colours = plt.rcParams["axes.prop_cycle"].by_key()["color"]
+    label_x = .8 * HORIZONTAL_XMAX
     curves = [
-        ("rho0", colours[0], r"$\rho_0$", 1.10, 14),
-        ("alpha0", colours[1], r"$\alpha_0$", 1.30, 6),
-        ("condensate_fraction", colours[2], r"$\alpha_0^2/\rho_0$", 1.12, -20),
+        ("rho0", colours[0], r"$\rho_0$", 14),
+        ("alpha0", colours[1], r"$\alpha_0$", 6),
+        ("condensate_fraction", colours[2], r"$\alpha_0^2/\rho_0$", -20),
     ]
-    for name, colour, label, label_x, offset in curves:
+    for name, colour, label, offset in curves:
         ax.plot(x, data[name], color=colour, linewidth=1.7)
         ax.annotate(label, (label_x, np.interp(label_x, x, data[name])),
                     (0, offset), textcoords="offset points", color=colour,
@@ -380,7 +382,8 @@ def horizontal_figure(data):
     energy_ax.plot(x, data["energy"], color=colours[3], linewidth=1.7)
     energy_ax.set_yscale("linear")
     energy_ax.set_ylim(1.2 * np.min(data["energy"]), 0)
-    energy_ax.annotate(r"$\widetilde{E}_0(\alpha_0)$", (.8, np.interp(.8, x, data["energy"])),
+    energy_ax.annotate(r"$\widetilde{E}_0(\alpha_0)$",
+                       (label_x, np.interp(label_x, x, data["energy"])),
                        (0, 12), textcoords="offset points", color=colours[3],
                        fontsize=14, ha="center")
     ax.set(xlim=(0, HORIZONTAL_XMAX), ylim=(0, 1.10*max(
@@ -398,6 +401,4 @@ def horizontal_figure(data):
             fontweight="bold", ha="center", va="top")
     energy_ax.set_xticks(np.arange(0, HORIZONTAL_XMAX+.01, .5))
     energy_ax.set_xlabel(r"$J$", fontsize=15)
-    ax.text(.96, .95, r"$\mu=1/2$", transform=ax.transAxes, fontsize=14,
-            ha="right", va="top")
     return fig

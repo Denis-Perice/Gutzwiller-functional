@@ -246,27 +246,7 @@
 
 	To complement our main result Theorem~\ref{thm:ground-uniqueness}, let us provide here a more complete discussion of the phase diagram, adding visualizations, a statement of the ground state, its order parameter, its density, and its condensate fraction in various limiting regimes, and stating an open conjecture about the concavity of the response function.
 
-    Let $\varphi_0$ be the normalized nonnegative minimizer of $E_0$ whose uniqueness is proved in Theorem~\ref{thm:ground-uniqueness}. We define the Mott phase by $\alpha_0=0$ and the superfluid phase by $\alpha_0>0$, following the mean-field description in \cite{PhysRevB.40.546,Dynamics_2025,GS_2026}. Let the density be $\rho_0 \coloneq \braket{\varphi_0, \mcN \varphi_0}$. Figure~\ref{fig:mean-field-phase-diagram} shows the phase diagram and the level curves of $\rho_0$.
-    \begin{figure}[H]
-        \centering
-        \begin{minipage}[t]{0.49\linewidth}
-            \vspace{0pt}
-            \centering
-            \includegraphics[width=\linewidth]{../NUMERICS/figures/phase_diagram\figurethemesuffix.pdf}
-            \captionsetup{justification=raggedright}
-            \caption{Mean-field phase diagram: Mott insulator (MI), superfluid (SF). Grey curves show level curves $\rho_0\in \frac{\mbN}{4}$.}
-            \label{fig:mean-field-phase-diagram}
-        \end{minipage}\hfill
-        \begin{minipage}[t]{0.49\linewidth}
-            \vspace{0pt}
-            \centering
-            \includegraphics[width=\linewidth]{../NUMERICS/figures/condensate_fraction\figurethemesuffix.pdf}
-            \captionsetup{justification=raggedright}
-            \caption{Condensate fraction $\alpha_0^2/\rho_0$; grey denotes vacuum, where it is undefined. The lobe boundaries are given by $\mcL_n$ as in \eqref{eq:lobes}.}
-            \label{fig:condensate-fraction}
-        \end{minipage}
-    \end{figure}
-    The phase transition and in particular the condensate fraction are better understood by considering a finite lattice $\Lambda$. Then considering only the homogeneous Gutzwiller product state
+    Let $\varphi_0$ be the normalized nonnegative minimizer of $E_0$ whose uniqueness is proved in Theorem~\ref{thm:ground-uniqueness}. We define the Mott phase by $\alpha_0=0$ and the superfluid phase by $\alpha_0>0$, following the mean-field description in \cite{PhysRevB.40.546,Dynamics_2025,GS_2026}. Let the density be $\rho_0 \coloneq \braket{\varphi_0, \mcN \varphi_0}$. Figure~\ref{fig:mean-field-phase-diagram} shows the phase diagram and the level curves of $\rho_0$. The phase transition and in particular the condensate fraction are better understood by considering a finite lattice $\Lambda$. Then considering only the homogeneous Gutzwiller product state
     \begin{align*}
         \Psi_\Lambda\coloneq\varphi_0^{\otimes|\Lambda|},
     \end{align*}
@@ -301,7 +281,28 @@
             \cvgto_{\abs{\Lambda}\to\infty}  \frac{\abs{\alpha_0}^2}{\rho_0}.
     \end{align*}
     Thus the constant mode is macroscopically occupied precisely when $\alpha_0>0$. The condensate fraction shown in Figure~\ref{fig:condensate-fraction} converges to $1$ in some limits of Proposition~\ref{prop:superfluid-ground-limits} below.
-
+    \begin{figure}[H]
+        \centering
+        \begin{minipage}[t]{0.49\linewidth}
+            \vspace{0pt}
+            \centering
+            \includegraphics[width=\linewidth]{../NUMERICS/figures/phase_diagram\figurethemesuffix.pdf}
+            \captionsetup{justification=raggedright}
+            \caption{Mean-field phase diagram: Mott insulator (MI), superfluid (SF). Grey curves show level curves $\rho_0\in \frac{\mbN}{4}$.}
+            \label{fig:mean-field-phase-diagram}
+        \end{minipage}\hfill
+        \begin{minipage}[t]{0.49\linewidth}
+            \vspace{0pt}
+            \centering
+            \includegraphics[width=\linewidth]{../NUMERICS/figures/condensate_fraction\figurethemesuffix.pdf}
+            \captionsetup{justification=raggedright}
+            \caption{Condensate fraction $\alpha_0^2/\rho_0$; grey denotes vacuum, where it is undefined. The lobe boundaries are given by $\mcL_n$ as in \eqref{eq:lobes}.}
+            \label{fig:condensate-fraction}
+        \end{minipage}
+    \end{figure}
+    \begin{remark}[Numerical solver]
+        We diagonalize $\widetilde{h}(\alpha)-J\alpha^2$ in the occupation basis $(\ket{n})_{n\in\intint{0, 29}}$ and compute $m_0(\alpha)$ from the normalized ground state. Adding $J\alpha^2$ to the lowest eigenvalue gives $\widetilde{E}_0(\alpha)$. In the superfluid phase, $m_0(\alpha)=\alpha$ is solved by bisections of $[0,\sqrt{29}]$. Figures~\ref{fig:mean-field-phase-diagram} and~\ref{fig:condensate-fraction} use a $362\times702$ grid in $(J,\mu)$.
+    \end{remark}
     For $\alpha\in\mbC$, define the coherent state
     \begin{align}\label{eq:coh-state}
         &\varphi_{coh}(\alpha)\coloneq e^{-\abs{\alpha}^2/2}
@@ -316,7 +317,6 @@
         \varphi_{coh}(\alpha)^{\otimes|\Lambda|}
             = e^{-|\Lambda|\abs{\alpha}^2/2} e^{\alpha\sqrt{|\Lambda|}\,a^*(c)} \ket{0}^{\otimes\abs{\Lambda}}.
     \end{align*}
-    
     One can now consider various limiting regimes in which the ground state can be explicitly determined, and along with it the order parameter, the density, and the condensate fraction. We have illustrated the limiting regimes of the following Proposition~\ref{prop:superfluid-ground-limits} in Figure~\ref{fig:ground-state-limits}.
     \begin{proposition}[Ground-state limits]\label{prop:superfluid-ground-limits}
         Let $\varphi_0$ be the unique nonnegative minimizer of the Gutzwiller energy functional \eqref{eq:model-functional} given by Theorem~\ref{item:ground-uniqueness}, and assume $J>0$ and $\mu\in\mbR$. Then we have the following limits, where the convergence of $\varphi_0$ holds in the $\ell^2$ norm, except in Item~\ref{item:model-large-density-limit}, where convergence holds weakly.
@@ -353,8 +353,6 @@
         \end{align*}
     }
     \end{proposition}
-
-    The proofs are given in Section~\ref{ssec:phase-diagram-limits}, see \proofref{proof:superfluid-ground-limits}. The quantity $s_n$ in Proposition~\ref{item:model-boundary-limit} is such that the path $\mu=n+s_nJ$ approaches $(0,\ n)$ through the superfluid phase.
     \begin{figure}[H]
         \centering
         \usetikzlibrary{calc}
@@ -394,8 +392,7 @@
             \node[font=\Large] at (axis cs:.038,1.5) {$\ket2$};
             \node[font=\Large] at (axis cs:.026,2.5) {$\ket3$};
             
-            \node[font=\LARGE] at (axis cs:.14,-.51) {Vacuum};
-            \node[font=\large,anchor=north] at (axis cs:.37,0) {$\mu=0$};
+            \node[font=\LARGE,anchor=center] at (axis cs:.25,-.325) {Vacuum};
             % Approach (0,n) along the line of slope s in the (J,mu) plane.
             \atomicpath{0}{1}{\frac12}
             \atomicpath{1}{0}{\frac54}
@@ -430,6 +427,7 @@
         \caption{Parameter paths of Proposition~\ref{prop:superfluid-ground-limits}. For \ref{item:model-boundary-limit}, $(n,\ s_n)\in\sett{(0,\ 1), (1,\ 0)}$ are shown.}
         \label{fig:ground-state-limits}
     \end{figure}
+    The proofs are given in Section~\ref{ssec:phase-diagram-limits}, see \proofref{proof:superfluid-ground-limits}. The quantity $s_n$ in Proposition~\ref{item:model-boundary-limit} is such that the path $\mu=n+s_nJ$ approaches $(0,\ n)$ through the superfluid phase.
     \begin{remark}
         Let $\mu>0$, the occupation number in the coherent state $\varphi_{coh}(\sqrt{\mu})$ of Proposition~\ref{item:model-coherent-limit} has a Poisson distribution of mean $\mu$, with tail
         \begin{align*}
@@ -481,8 +479,7 @@
     \end{align*}
     The analogous concavity property for the ground-state response of $\widetilde{h}(\alpha)$ remains open.
 
-    Figures~\ref{fig:phase-samples} and~\ref{fig:response-energy} provide numerical evidence for the conjecture computed in the number basis \unchecked{$\ket{0},\ldots,\ket{20}$ for the six indicated values of $J$, at $\mu=1/2$ and $0\leq\alpha\leq1.5$}.
-
+    Figures~\ref{fig:phase-samples} and~\ref{fig:response-energy} provide numerical evidence for the conjecture.
     \begin{figure}[H]
         \centering
         \begin{minipage}[t]{0.49\linewidth}
