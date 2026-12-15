@@ -3,7 +3,7 @@
 \usepackage{Packages/math}
 \usepackage{Packages/page_style}
 
-\title{On the Gutzwiller mean-field functional for the Bose-Hubbard model I: ground states}
+\title{On the Gutzwiller mean-field functional for the Bose--Hubbard model I: ground states}
 
 \author{
 Shahnaz Farhat\thanks{Department of Mathematics, University of Tübingen, Auf der Morgenstelle 10, 72076 Tübingen, Germany. Email: \nolinkurl{shahnaz.farhat@uni-tuebingen.de}},
@@ -17,9 +17,9 @@ Sören Petrat\thanks{School of Science, Constructor University Bremen, Campus Ri
     \maketitle
     \vspace{0pt plus 1fill minus 1cm}
     \begin{abstract}
-      The Bose–Hubbard model is a paradigm for the transition between a Mott insulating and superfluid phases. Its mean-field description (the nonlinear Gutzwiller functional) is empirically highly accurate for numerical calculations of the phase boundaries and was also recently rigorously shown to arise in the large-degree regime. Here, we provide a comprehensive analysis of the Gutzwiller functional. Our main result is the uniqueness of the minimizer modulo the natural symmetries of the functional. To prove this, we sidestep the non-convexity of the Gutzwiller functional by establishing the strict monotonicity of a suitable susceptibility from a Griffiths-type bosonic correlation inequality.
+      The Bose–Hubbard model is a paradigm for the transition between the Mott insulating and superfluid phases. Its mean-field description (the nonlinear Gutzwiller functional) is empirically highly accurate for numerical calculations of the phase boundaries and was also recently rigorously shown to arise in the large-degree regime. Here, we provide a comprehensive analysis of the Gutzwiller functional. Our main result is the uniqueness of the minimizer modulo the natural symmetries of the functional. To prove this, we sidestep the non-convexity of the Gutzwiller functional by establishing the strict monotonicity of a suitable susceptibility from a Griffiths-type bosonic correlation inequality.
 
-      As an application, we provide the first rigorous proof of a phase transition between the Mott insulating and superfluid phases in the Gutzwiller functional. We also study the minimizers in different asymptotic regimes of the phase diagram. For example, we show that in the large-hopping superfluid regime the minimizers converge to coherent states. We supplement our rigorous results with numerical illustrations. We study the analogous problem at positive temperature in a follow-up Part~II.
+      As an application, we provide the first rigorous proof of a phase transition between the Mott insulating and superfluid phases in the Gutzwiller functional. We also study the minimizers in different asymptotic regimes of the phase diagram. For example, we show that in the large-hopping superfluid regime the minimizers converge to coherent states. We supplement our rigorous results with numerical illustrations. We study the analogous problem at positive temperature in a follow-up paper (Part~II).
     \end{abstract}
     \vspace{0pt plus 1fill minus 1cm}
     \tableofcontents
@@ -28,16 +28,16 @@ Sören Petrat\thanks{School of Science, Constructor University Bremen, Campus Ri
     \addcontentsline{toc}{section}{Declarations}
 
     \paragraph{AI statement.}
-    AI agents Astra (GPT-6) and Sol (GPT-5 \& 6) contributed to the literature search, manuscript drafting and revision, python and lean code. Their main mathematical contribution was the arguments in Lemma~\ref{lem:ground-susceptibility-decay} proving that the susceptibility is strictly decreasing using a Griffiths correlation inequality (while the main idea of using a Griffith-type inequality to prove strict decrease was conceived by the authors). Some sections where drafted by AI and then carefully reviewed and rewritten by the authors. The authors maintain full responsibility for the present text and its mathematical content.
+    AI agents Astra (GPT-6) and Sol (GPT-5 and GPT-6) contributed to the literature search, manuscript drafting and revision, and the development of the Python and Lean code. Their main mathematical contribution was the argument in the proof of Lemma~\ref{lem:ground-susceptibility-decay} establishing the strict decrease of the susceptibility (while the main idea of using a Griffith-type inequality to prove strict decrease was conceived by the authors). Some sections were drafted by AI and then carefully reviewed and rewritten by the authors. The authors maintain full responsibility for the present text and its mathematical content.
 
-    \paragraph{Code availability.} The associated github repository \cite{source-code} contains
+    \paragraph{Code availability.} The associated GitHub repository~\cite{source-code} contains
     \begin{itemize}
-      \item \texttt{/LEAN}: Lean formalization of our main results Theorem~\ref{thm:ground-uniqueness} and Proposition~\ref{prop:superfluid-ground-limits}.\\ See \texttt{LEAN/README.md} in that repository for instructions on running the code.
+      \item \texttt{/Lean}: Lean formalization of our main results, Theorem~\ref{thm:ground-uniqueness} and Proposition~\ref{prop:superfluid-ground-limits}.\\ See \texttt{Lean/README.md} in that repository for instructions on running the code.
       \item \texttt{/NUMERICS}: Python project with the mean-field ground-state solver and plotting code used to generate the numerical figures.\\ See \texttt{NUMERICS/README.md} in that repository for instructions on running the code.
       \item \texttt{/TEX}: \LaTeX~source code for the present paper.
     \end{itemize}
     
-    \paragraph{Funding and acknowledgments.} S. Farhat, D. Périce, and S. Petrat acknowledge funding by the Deutsche Forschungsgemeinschaft (DFG, German Research Foundation) - project numbers 505496137 and 512258249. M.~Lemm acknowledges funding by the Deutsche Forschungsgemeinschaft (DFG, German Research Foundation) through the grants TRR 352 – Project-ID 470903074 and FOR 5413 – Project-ID 465199066, as well as by the European Union through ERC Starting Grant MathQuantProp, Grant Agreement 101163620.\footnote{Views and opinions expressed are however those of the authors only and do not necessarily
+    \paragraph{Funding and acknowledgments.} S. Farhat, D. Périce, and S. Petrat acknowledge funding by the Deutsche Forschungsgemeinschaft (DFG, German Research Foundation) -- project numbers 505496137 and 512258249. M.~Lemm acknowledges funding by the Deutsche Forschungsgemeinschaft (DFG, German Research Foundation) through the grants TRR 352 -- Project-ID 470903074 and FOR 5413 -- Project-ID 465199066, as well as by the European Union through ERC Starting Grant MathQuantProp, Grant Agreement 101163620.\footnote{Views and opinions expressed are, however, those of the authors only and do not necessarily
 		reflect those of the European Union or the European Research Council Executive Agency. Neither
 		the European Union nor the granting authority can be held responsible for them.}
     
