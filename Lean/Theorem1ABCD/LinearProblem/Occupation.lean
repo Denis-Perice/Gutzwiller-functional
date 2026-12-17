@@ -1,6 +1,7 @@
 import Theorem1ABCD.LinearProblem.Phase
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Analysis.Complex.Basic
+import Mathlib.Analysis.Normed.Group.InfiniteSum
 import Mathlib.Topology.Algebra.InfiniteSum.Ring
 import Mathlib.Topology.Algebra.InfiniteSum.Real
 

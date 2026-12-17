@@ -88,10 +88,10 @@ theorem part_d (hJ : 0 < J) :
   apply (hw (fun n => w n) (squares w).summable).congr'
   apply Eventually.of_forall
   intro μ
-  rw [← (lp.hasSum_inner (𝕜 := ℂ) w (vector (φ₀ J μ))).tsum_eq]
-  apply tsum_congr
+  apply HasSum.tsum_eq
+  apply (lp.hasSum_inner (𝕜 := ℂ) w (vector (φ₀ J μ))).congr_fun
   intro n
-  rw [RCLike.inner_apply]
+  simp only [RCLike.inner_apply]
   exact mul_comm _ _
 
 end Gutzwiller.Proposition3
