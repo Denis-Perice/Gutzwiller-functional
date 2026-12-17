@@ -10,7 +10,7 @@ As an application, we provide the first rigorous proof of a phase transition bet
 
 ## Repository
 
-- [Lean](Lean/) contains the formal proofs of Theorem 1 (ground state uniqueness and phase transition) and Proposition 3 (ground-state limits). See the [Lean instructions](Lean/README.md) to check the proofs.
+- [LEAN](LEAN/) contains the formal proofs of Theorem 1 (ground state uniqueness and phase transition) and Proposition 3 (ground-state limits). See the [Lean instructions](LEAN/README.md) to check the proofs.
 - [NUMERICS](NUMERICS/) contains the Python solver for the mean-field ground state and the plotting code used to generate the numerical figures. See the [numerical instructions](NUMERICS/README.md) to run the solver and reproduce the figures.
 - [TEX](TEX/) contains the [LaTeX source of the paper](TEX/Gutzwiller-functional.tex).
 

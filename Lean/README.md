@@ -4,7 +4,7 @@ Start with [Paper.lean](Paper.lean) for Theorem 1(a)–(d), [SmoothEnergy.lean](
 
 ## Check the proofs
 
-With Git and Elan installed, run these commands from `Lean/`. The project pins Lean and Mathlib to version 4.24.0.
+With Git and Elan installed, run these commands from `LEAN/`. The project pins Lean and Mathlib to version 4.24.0.
 
 ```sh
 lake exe cache get

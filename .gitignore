@@ -51,4 +51,4 @@ Desktop.ini
 *~
 
 # Lean build artifacts and downloaded dependencies
-/Lean/.lake/
+/LEAN/.lake/
