@@ -4,12 +4,15 @@ From NUMERICS: python -B -m unittest discover -s tests -v.
 Numerical files and run summaries stay in temporary project working folders.
 """
 
+import base64
 from contextlib import ExitStack, nullcontext
+import hashlib
 import json
 from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
+import zlib
 
 import numpy as np
 
@@ -29,6 +32,25 @@ class TinyAccuracy(Accuracy):
     contour_points = property(lambda self: 2)
     horizontal_points = property(lambda self: 4)
     onset_points = property(lambda self: 2)
+
+
+def web_fixture(rows, cols, amplitudes, samples):
+    """Synthetic vacuum, insulating and superfluid readouts, with distinct m0 and alpha0."""
+    x_edges, mu_edges = np.linspace(0, .5, cols+1), np.linspace(-.2, 4.5, rows+1)
+    x, mu = np.meshgrid((x_edges[1:] + x_edges[:-1])/2, (mu_edges[1:] + mu_edges[:-1])/2)
+    fraction = np.resize([np.nan, 0., .5, 1.], x.shape)
+    alpha = np.nan_to_num(fraction)
+    source = np.linspace(0, 2, samples)
+    psi = x[..., None] + np.arange(amplitudes)
+    psi[0, 0] = -0.
+    data = {"x": x, "mu": mu, "rho0": np.where(np.isnan(fraction), 0., 1.),
+            "alpha0": alpha, "m0": np.nextafter(alpha, 0.), "energy": -mu,
+            "condensate_fraction": fraction, "source_alpha": source, "psi": psi,
+            "source_m": x[..., None] * source, "source_energy": mu[..., None] - source + source**2}
+    metadata = {"grid": {"x_edges": x_edges, "mu_edges": mu_edges},
+                "parameters": {"precision": .1, "boundary_points": 101}}
+    run = state_cache.PhaseRun(metadata, {"states": "a"*64, "responses": "b"*64}, updated=True)
+    return data, run
 
 
 class MainFlowTests(unittest.TestCase):
@@ -251,6 +273,131 @@ class MainFlowTests(unittest.TestCase):
         window.bind.call_args.args[1](None)
         window.state.assert_called_with("normal")
         show.assert_called_once_with(block=True)
+
+    def test_web_encoding_reference(self):
+        import figures
+
+        words = figures._encode_series(np.array([1., .5, .25]))
+        self.assertEqual(words.tolist(), [0x7fe0000000000000, 0xff5fffffffffffff, 0x813fffffffffffff])
+        planes = words.view(np.uint8).reshape(-1, 8).T.tobytes()
+        self.assertEqual(planes.hex(), "00ffff"*6 + "e05f3f7fff81")
+
+    def test_web_tiles_round_trip_and_replace(self):
+        import figures
+
+        folder = self.working / state_cache.WEB_DIRECTORY
+        for rows, cols, amplitudes, samples in [(25, 27, 4, 8), (2, 3, 3, 5)]:
+            data, run = web_fixture(rows, cols, amplitudes, samples)
+            figures.save_web_explorer(self.working, data, run)
+            grid = json.loads((folder / "grid.js").read_text().strip().removeprefix("const phaseGrid = ")[:-1])
+            self.assertEqual((len(grid["mu"]), len(grid["x"])), (rows, cols))
+            self.assertEqual(grid["source"], data["source_alpha"].tolist())
+            self.assertEqual(grid["cutoff"], amplitudes - 1)
+            self.assertEqual(grid["colors"][::255], ["#ffffff", "#000000"])
+            self.assertEqual(len(grid["colors"]), 256)
+            self.assertEqual((grid["xMin"], grid["xMax"], grid["muMin"], grid["muMax"]), (0., .5, -.2, 4.5))
+            self.assertEqual((grid["precision"], grid["boundaryPoints"]), (.1, 101))
+            self.assertEqual((grid["observableMax"], grid["responseMax"]), (1., 2.12))
+            delta = data["source_energy"] - data["source_energy"][..., :1]
+            pad = .06 * (delta.max() - delta.min())
+            self.assertEqual((grid["energyMin"], grid["energyMax"]), (delta.min()-pad, delta.max()+pad))
+            expected = hashlib.sha256(("float64-v1:24:7:" + "a"*64 + ":" + "b"*64).encode())
+            self.assertEqual(grid["version"], expected.hexdigest()[:16])
+            indices = np.frombuffer(zlib.decompress(base64.b64decode(grid["map"])), "<u2")
+            np.testing.assert_array_equal(indices, np.resize([256, 0, 128, 255], rows*cols))
+            origins = [(r, c) for r in range(0, rows, 24) for c in range(0, cols, 24)]
+            self.assertEqual(len(list((folder / "tiles").iterdir())), len(origins))
+            for number, (row, col) in enumerate(origins):
+                script = (folder / "tiles" / f"{number}.js").read_text().strip()
+                args = json.loads("[" + script.removeprefix("registerPhaseTile(")[:-2] + "]")
+                self.assertEqual(args[:2], [number, grid["version"]])
+                raw = zlib.decompress(base64.b64decode(args[2], validate=True))
+                tile = np.s_[row:row+24, col:col+24]
+                cells = data["rho0"][tile].size
+                self.assertEqual(len(raw), 8*cells*(6 + amplitudes + 2*samples))
+                values = [data[k][tile] for k in ("rho0", "alpha0", "condensate_fraction", "energy", "m0")]
+                values.append(data["energy"][tile] - data["source_energy"][tile][..., 0])
+                self.assertEqual(raw[:48*cells], np.stack(values, axis=-1).astype("<f8").tobytes())
+
+                # Invert the browser codec independently, comparing the original IEEE bits.
+                planes = np.frombuffer(raw, np.uint8, offset=48*cells).reshape(8, -1)
+                z = np.frombuffer(planes.T.tobytes(), "<u8").reshape(cells, -1)
+                words = (z >> 1) ^ (0 - (z & 1))
+                blocks = np.split(words, [amplitudes, amplitudes + samples], axis=1)
+                for name, block in zip(("psi", "source_m", "source_energy"), blocks):
+                    for _ in range(7):
+                        block = np.cumsum(block, axis=1, dtype=np.uint64)
+                    self.assertEqual(block.astype("<u8").tobytes(), data[name][tile].astype("<f8").tobytes())
+
+        before = self.snapshot()
+        with patch.object(figures, "_tile_bytes", side_effect=OSError("interrupted")):
+            with self.assertRaisesRegex(OSError, "interrupted"):
+                figures.save_web_explorer(self.working, data, run)
+        self.assertEqual(self.snapshot(), before)
+
+    def test_web_publish_restores_previous_folder_on_rename_error(self):
+        import figures
+
+        folder = self.working / state_cache.WEB_DIRECTORY
+        data, run = web_fixture(2, 3, 4, 5)
+        figures.save_web_explorer(self.working, data, run)
+        before = self.snapshot()
+        rename = Path.rename
+
+        def locked(path, destination):
+            if destination == folder and path.name == "new":
+                raise PermissionError("locked")
+            return rename(path, destination)
+
+        with patch.object(Path, "rename", locked), self.assertRaisesRegex(PermissionError, "locked"):
+            figures.save_web_explorer(self.working, data, run)
+        self.assertEqual(self.snapshot(), before)
+        (folder / "notes.txt").write_text("keep")
+        with self.assertRaisesRegex(ValueError, "Unexpected files"):
+            figures.save_web_explorer(self.working, data, run)
+        self.assertEqual((folder / "notes.txt").read_text(), "keep")
+
+    def test_web_export_runs_only_on_fresh_phase_data(self):
+        import figures
+
+        # Exact atomic fixtures exercise the real cache without solving a Hamiltonian.
+        def states(x, mu, **kwargs):
+            k = np.maximum(0, np.ceil(mu-x)).astype(int)
+            return np.zeros_like(x), k.astype(float), k*((k-1)/2+x-mu), np.eye(9)[k]
+
+        def curves(x, mu, maximum, **kwargs):
+            source = np.linspace(0, maximum, self.accuracy.viewer_source_points)
+            return {"source_alpha": source, "source_m": np.zeros(x.shape + source.shape),
+                    "source_energy": states(x, mu)[2][..., None] + source**2}
+
+        with patch.object(gs, "equilibrium", side_effect=states), \
+                patch.object(gs, "_phase_responses", side_effect=curves), \
+                patch.object(gs, "ground_state", side_effect=AssertionError("solver called")), \
+                patch.object(figures, "save_web_explorer", wraps=figures.save_web_explorer) as export:
+            self.prepare(selected=(2,))
+            export.assert_called_once()
+            folder = self.working / state_cache.WEB_DIRECTORY
+            grid = json.loads((folder / "grid.js").read_text().strip().removeprefix("const phaseGrid = ")[:-1])
+            files = [self.cache / "phase-diagram" / name
+                     for name in ("ground-states.npz", "source-response-curves.npz")]
+            hashes = [hashlib.sha256(path.read_bytes()).hexdigest() for path in files]
+            version = hashlib.sha256(("float64-v1:24:7:" + ":".join(hashes)).encode()).hexdigest()[:16]
+            self.assertEqual(grid["version"], version)
+            export.reset_mock()
+            self.prepare(selected=(2,))
+            main.run_explorer(self.accuracy, self.cache, output=self.output)
+            export.assert_not_called()
+            next(self.cache.glob("*/source-response-curves.npz")).unlink()
+            (folder / "tiles" / "99.js").write_text("stale")
+            with self.assertWarns(RuntimeWarning):
+                self.prepare(selected=(2,))
+            export.assert_called_once()
+            self.assertFalse((folder / "tiles" / "99.js").exists())
+            export.reset_mock()
+            files[0].write_bytes(b"damaged")
+            with self.assertWarns(RuntimeWarning):
+                self.prepare(selected=(2,))
+            export.assert_called_once()
 
     def test_cli_allows_pdf_only_and_preserves_interactive_default(self):
         for args, interactive, selected in (([], True, {1, 2, 3, 4, 5, 6}),

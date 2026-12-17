@@ -12,11 +12,11 @@ os.environ.setdefault("MKL_NUM_THREADS", "1")
 
 from ground_state import boundary, density_contours, horizontal_data, phase_data, response_data
 from settings import Accuracy, run_metadata
-from state_cache import load_phase_run
+from state_cache import WEB_DIRECTORY, load_phase_run, track_phase_run
 
 
 def generate_figures(accuracy, selected, output, cache_dir=None):
-    """Prepare the complete viewer run, save selected PDFs, and return phase data."""
+    """Save selected PDFs, publish freshly computed phase data, and return it."""
     import matplotlib
     matplotlib.use("Agg")
     import figures as plots
@@ -27,8 +27,9 @@ def generate_figures(accuracy, selected, output, cache_dir=None):
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
     print("Loading or computing the saved phase diagram and source lookup...", flush=True)
-    phase = phase_data(accuracy=accuracy, progress=True, cache_dir=cache_dir,
-                       include_responses=True)
+    with track_phase_run() as run:
+        phase = phase_data(accuracy=accuracy, progress=True, cache_dir=cache_dir,
+                           include_responses=True)
     boundaries = ([boundary(n, accuracy=accuracy) for n in plots.lobe_occupations()]
                   if selected & {1, 2, 4, 6} else ())
     if selected & {1, 2, 6}:
@@ -55,6 +56,9 @@ def generate_figures(accuracy, selected, output, cache_dir=None):
     metadata["cache_directory"] = str(Path(cache_dir).resolve()) if cache_dir is not None else None
     (output / "run_settings.json").write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
     print(f"Saved light and dark PDFs and run_settings.json in {output}")
+    if run.updated:
+        plots.save_web_explorer(output.parent, phase, run, progress=True)
+        print(f"Saved web explorer in {output.parent / WEB_DIRECTORY}", flush=True)
     return phase
 
 
@@ -110,7 +114,7 @@ def main():
                         help="1: order parameter; 2: condensate fraction; 3: horizontal observables; "
                              "4: sample points; 5: response and energy; 6: density; all: all six.")
     parser.add_argument("--explore", action=argparse.BooleanOptionalAction, default=interactive,
-                        help="Open the cached hover viewer; --no-explore saves the selected PDFs only.")
+                        help="Open the hover viewer after preparation. Use --no-explore to skip the window.")
     args = parser.parse_args()
     accuracy = Accuracy(precision)
     selected = {1, 2, 3, 4, 5, 6} if args.figure == "all" else {int(args.figure)}

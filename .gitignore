@@ -25,6 +25,7 @@
 
 # Generated outputs and caches
 /NUMERICS/solved-ground-states/
+/NUMERICS/Gutzwiller_functional_phase_diagram_explorer/
 /NUMERICS/.matplotlib/
 /NUMERICS/verification/
 /NUMERICS/**/__pycache__/

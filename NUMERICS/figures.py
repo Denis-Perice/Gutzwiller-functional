@@ -1,17 +1,23 @@
 """Draw and save figures from precomputed numerical data."""
 
+import base64
+import hashlib
+import json
 from math import ceil, floor, isfinite
 from pathlib import Path
+import zlib
 
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib import font_manager
 from matplotlib import patheffects
 from matplotlib.collections import LineCollection
-from matplotlib.colors import ListedColormap, to_rgb
+from matplotlib.colors import ListedColormap, to_hex, to_rgb
 from matplotlib.lines import Line2D
 from matplotlib.ticker import MaxNLocator
+from tqdm.auto import tqdm
 
+from state_cache import staged_web_export
 from settings import (
     ALPHA_MAX, HORIZONTAL_XMAX, critical_hopping,
     MUMIN, MUMAX, SAMPLE_MU, SAMPLE_X, XMAX,
@@ -403,3 +409,89 @@ def horizontal_figure(data):
     energy_ax.set_xticks(np.arange(0, HORIZONTAL_XMAX+.01, .5))
     energy_ax.set_xlabel(r"$J$", fontsize=15)
     return fig
+
+
+_TILE_SIZE = 24
+_DIFFERENCES = 7
+
+
+def _deflate(raw):
+    return base64.b64encode(zlib.compress(raw, 6)).decode("ascii")
+
+
+def _encode_series(values):
+    """Difference the bits, restarting at each cell and each series."""
+    words = np.asarray(values, dtype="<f8").view("<i8").copy()
+    for _ in range(_DIFFERENCES):
+        words[..., 1:] = words[..., 1:] - words[..., :-1]
+    return ((words << 1) ^ (words >> 63)).astype("<u8", copy=False)
+
+
+def _tile_bytes(data, rows, columns):
+    index = rows, columns
+    energy = data["source_energy"][index]
+    values = [data[name][index] for name in ("rho0", "alpha0", "condensate_fraction", "energy", "m0")]
+    values.append(data["energy"][index] - energy[..., 0])
+    readouts = np.stack(values, axis=-1).astype("<f8", copy=False)
+
+    # Concatenate within each cell before shuffling all eight byte planes together.
+    series = (data["psi"][index], data["source_m"][index], energy)
+    words = np.concatenate([_encode_series(s) for s in series], axis=-1, dtype="<u8")
+    planes = words.view(np.uint8).reshape(-1, 8).T
+    return readouts.tobytes() + planes.tobytes()
+
+
+def explorer_limits(data):
+    """Shared desktop and web scales, with only one row of shifted energies in memory."""
+    observable = max(float(np.max(data[name], where=np.isfinite(data[name]), initial=-np.inf))
+                     for name in ("rho0", "alpha0", "condensate_fraction"))
+    response = 1.06 * max(float(data["source_alpha"][-1]), float(data["source_m"].max()))
+    low, high = 0., 0.
+    for row in data["source_energy"]:
+        shifted = row - row[:, :1]
+        low, high = min(low, float(shifted.min())), max(high, float(shifted.max()))
+    pad = .06 * max(high - low, .1)
+    return observable, response, (low - pad, high + pad)
+
+
+def _web_grid(data, run):
+    grid, parameters = run.metadata["grid"], run.metadata["parameters"]
+    identity = (f"float64-v1:{_TILE_SIZE}:{_DIFFERENCES}:"
+                f"{run.checksums['states']}:{run.checksums['responses']}")
+    fraction = data["condensate_fraction"]
+    indices = np.full(fraction.shape, 256, dtype="<u2")
+    finite = np.isfinite(fraction)
+    indices[finite] = np.clip(np.floor(256 * fraction[finite]), 0, 255)
+    observable, response, (low, high) = explorer_limits(data)
+    return {
+        "x": data["x"][0].tolist(), "mu": data["mu"][:, 0].tolist(),
+        "xMin": grid["x_edges"][0], "xMax": grid["x_edges"][-1],
+        "muMin": grid["mu_edges"][0], "muMax": grid["mu_edges"][-1],
+        "source": data["source_alpha"].tolist(), "precision": parameters["precision"],
+        "boundaryPoints": parameters["boundary_points"], "cutoff": data["psi"].shape[-1] - 1,
+        "observableMax": observable, "responseMax": response, "energyMin": low, "energyMax": high,
+        "tileSize": _TILE_SIZE, "differenceOrder": _DIFFERENCES,
+        "version": hashlib.sha256(identity.encode("utf-8")).hexdigest()[:16],
+        "colors": [to_hex(rgb) for rgb in CMAP.colors], "map": _deflate(indices.tobytes()),
+    }
+
+
+def save_web_explorer(parent, data, run, *, progress=False):
+    """Write the browser grid and lossless tiles only after a fresh phase computation."""
+    if not run.updated:
+        return
+    grid = _web_grid(data, run)
+    height, width = data["x"].shape
+    size = _TILE_SIZE
+    origins = ((r, c) for r in range(0, height, size) for c in range(0, width, size))
+    count = ceil(height / size) * ceil(width / size)
+    with staged_web_export(parent) as folder:
+        payload = json.dumps(grid, separators=(",", ":"), allow_nan=False)
+        (folder / "grid.js").write_text(f"const phaseGrid = {payload};\n", encoding="utf-8")
+        tiles = folder / "tiles"
+        tiles.mkdir()
+        for number, (r, c) in enumerate(tqdm(origins, total=count, desc="Web explorer",
+                                             unit="tile", disable=not progress)):
+            raw = _tile_bytes(data, slice(r, r + size), slice(c, c + size))
+            script = f'registerPhaseTile({number}, "{grid["version"]}", "{_deflate(raw)}");\n'
+            (tiles / f"{number}.js").write_text(script, encoding="utf-8")

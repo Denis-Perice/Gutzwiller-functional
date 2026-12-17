@@ -5,11 +5,15 @@ upgrade leaves equilibrium states reusable. An invalid entry emits a warning
 and is recomputed by the caller. No object arrays or pickle are accepted.
 """
 
+from contextlib import contextmanager
+from contextvars import ContextVar
+from dataclasses import dataclass, field
 import hashlib
 import json
 import os
 from pathlib import Path
 import re
+import shutil
 import stat
 import tempfile
 import warnings
@@ -22,6 +26,7 @@ from settings import ALPHA_MAX, atomic_detuning, run_metadata
 
 SCHEMA_VERSION = 2
 DEFAULT_CACHE_DIR = Path(__file__).resolve().parent / "solved-ground-states"
+WEB_DIRECTORY = "Gutzwiller_functional_phase_diagram_explorer"
 _CHUNK = 262144
 
 
@@ -73,6 +78,40 @@ def response_metadata(metadata, alpha0):
         "energy": "unshifted e0(alpha)=J*alpha^2+lambda_min(h(alpha))",
         "zero_source": "right limit m(0+)=sqrt(k+1)/2 at mu=J+k for nonnegative integer k; zero otherwise",
     }}
+
+
+@dataclass
+class PhaseRun:
+    """Provenance of the exact archives read or committed during one preparation."""
+    metadata: dict = field(default_factory=dict)
+    checksums: dict = field(default_factory=dict)
+    updated: bool = False
+
+
+_phase_run = ContextVar("phase_run", default=None)
+
+
+@contextmanager
+def track_phase_run():
+    """Collect validated phase records without reading the arrays a second time."""
+    run = PhaseRun()
+    token = _phase_run.set(run)
+    try:
+        yield run
+    finally:
+        _phase_run.reset(token)
+
+
+def _track(record, *, saved=False):
+    run = _phase_run.get()
+    kind = record["kind"]
+    if run is None or kind not in ("states", "responses"):
+        return
+    metadata = _phase_identity(record["metadata"])
+    _require(not run.metadata or run.metadata == metadata, "Phase archives belong to different runs.")
+    run.metadata = metadata
+    run.checksums[kind] = record["sha256"]
+    run.updated |= saved
 
 
 def load_phase_run(cache_dir, accuracy):
@@ -389,7 +428,9 @@ def load(cache_dir, metadata, kind):
         _require(isinstance(record, dict), "Invalid cache manifest.")
         if isinstance(record.get("metadata"), dict) and record["metadata"] != metadata:
             return None
-        return _read_entry(arrays_path, metadata_path, metadata, kind)
+        data = _read_entry(arrays_path, metadata_path, metadata, kind, record=record)
+        _track(record)
+        return data
     except (OSError, ValueError, KeyError, TypeError, OverflowError, EOFError,
             AssertionError, zipfile.BadZipFile) as error:
         warnings.warn(f"Ignoring invalid {kind} cache {arrays_path}: {error}; recomputing.",
@@ -397,8 +438,9 @@ def load(cache_dir, metadata, kind):
         return None
 
 
-def _read_entry(arrays_path, metadata_path, metadata, kind):
-    record = json.loads(metadata_path.read_text(encoding="utf-8"))
+def _read_entry(arrays_path, metadata_path, metadata, kind, *, record=None):
+    if record is None:
+        record = json.loads(metadata_path.read_text(encoding="utf-8"))
     _require(record["metadata"] == metadata and record["kind"] == kind,
              "Cache identity does not match the requested settings.")
     _require(_file_digest(arrays_path) == record["sha256"], "Cache checksum mismatch.")
@@ -567,6 +609,7 @@ def save(cache_dir, metadata, kind, data):
             _remove_empty_directory(root, stage)
         if made_directory and directory.is_dir() and not any(directory.iterdir()):
             _remove_empty_directory(root, directory)
+    _track(record, saved=True)
     for old_directory in {root / entry["arrays"] for entry in obsolete}:
         old_directory = old_directory.parent
         _check_cache_path(root, old_directory)
@@ -777,3 +820,40 @@ def migrate_legacy_cache(cache_dir, *, dry_run=False):
     if compact_last is not None:
         _atomic_json(last, compact_last)
     return report
+
+
+def _check_web_folder(target):
+    """Refuse to replace anything except the generated grid and numbered tiles."""
+    _inspect_cache_tree(target)
+    grid, tiles = target / "grid.js", target / "tiles"
+    _require(not (set(target.iterdir()) - {grid, tiles}), f"Unexpected files in {target}")
+    _require(not grid.exists() or grid.is_file(), f"Unexpected grid path: {grid}")
+    if tiles.exists():
+        _require(tiles.is_dir() and all(p.is_file() and re.fullmatch(r"[0-9]+\.js", p.name)
+                                        for p in tiles.iterdir()), f"Unexpected files in {tiles}")
+
+
+@contextmanager
+def staged_web_export(parent):
+    """Publish a complete folder, restoring the old one if the final rename fails."""
+    root = _cache_root(parent)
+    target = _check_cache_path(root, root / WEB_DIRECTORY)
+    with tempfile.TemporaryDirectory(prefix=".phase-export-", dir=root) as temp:
+        new = Path(temp) / "new"
+        new.mkdir()
+        yield new
+
+        previous = None
+        if target.exists():
+            _check_web_folder(target)
+            # Outside the temporary folder so even a failed rollback keeps the backup.
+            previous = Path(temp + "-previous")
+            target.rename(previous)
+        try:
+            new.rename(target)
+        except BaseException:
+            if previous is not None:
+                previous.rename(target)
+            raise
+        if previous is not None:
+            shutil.rmtree(previous)

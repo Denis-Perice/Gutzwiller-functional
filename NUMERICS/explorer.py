@@ -7,7 +7,7 @@ import numpy as np
 from matplotlib import patheffects
 from matplotlib.ticker import MaxNLocator
 
-from figures import CMAP, DARK_COLOURS, DARK_FONT, theme_style
+from figures import CMAP, DARK_COLOURS, DARK_FONT, explorer_limits, theme_style
 from settings import MUMIN, MUMAX, XMAX, atomic_detuning
 
 
@@ -83,7 +83,7 @@ class PhaseExplorer:
 
         values = ["rho0", "alpha0", "condensate_fraction"]
         self.observable_names = values
-        self.observable_max = max(float(np.nanmax(data[name])) for name in values)
+        self.observable_max, response_max, energy_limits = explorer_limits(data)
         labels = [r"$\rho_0$", r"$\alpha_0$", r"$\alpha_0^2/\rho_0$"]
         self.bars = self.observables_ax.bar(np.arange(len(values)), np.zeros(len(values)),
                                              color=DARK_COLOURS[:len(values)])
@@ -100,7 +100,7 @@ class PhaseExplorer:
                                                     color=DARK_COLOURS[2], label=r"$m_0(\alpha)$")
         self.response_ax.plot(source, source, "--", color=DARK_FONT, alpha=.6, label=r"$\alpha$")
         self.response_ax.set(xlim=(0, source[-1]),
-                             ylim=(0, 1.06*max(source[-1], float(data["source_m"].max()))),
+                             ylim=(0, response_max),
                              xlabel=r"$\alpha$", title="Source response and fixed point")
         self.response_ax.legend(loc="upper left", frameon=False)
         self.response_point, = self.response_ax.plot([], [], "o", color=DARK_COLOURS[4])
@@ -108,13 +108,7 @@ class PhaseExplorer:
                                                          alpha=.55)
 
         self.energy_line, = self.energy_ax.plot(source, np.zeros_like(source), color=DARK_COLOURS[3])
-        # Compute bounds one row at a time, without duplicating the whole cache.
-        low, high = 0., 0.
-        for row in data["source_energy"]:
-            shifted = row - row[:, :1]
-            low, high = min(low, float(shifted.min())), max(high, float(shifted.max()))
-        padding = .06*max(high-low, .1)
-        self.energy_ax.set(ylim=(low-padding, high+padding), xlabel=r"$\alpha$",
+        self.energy_ax.set(ylim=energy_limits, xlabel=r"$\alpha$",
                            title=r"Reduced energy and minimum: $\widetilde{E}_0(\alpha)-\widetilde{E}_0(0)$")
         self.energy_point, = self.energy_ax.plot([], [], "o", color=DARK_COLOURS[4])
         self.energy_vertical = self.energy_ax.axvline(0, color=DARK_COLOURS[4], linewidth=2, alpha=.55)
