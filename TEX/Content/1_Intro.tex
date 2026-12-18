@@ -214,7 +214,7 @@
             \node[theorem result] (main) at (267,140)
                 {\depTitle{Theorem~\ref{thm:ground-uniqueness}(a)--(d)}{\nameref*{thm:ground-uniqueness}}\\
                 \hyperref[proof:ground-main]{Proof of Theorem~\ref*{thm:ground-uniqueness}(a)--(d)}};
-            \node[box,anchor=west,inner xsep=2.5bp] (compactness) at (-5,185)
+            \node[box,anchor=west,inner xsep=2.5bp] (compactness) at (-5,199)
                 {\depStatement{lem:compactness}{Lemma}{proof:compactness}};
             \node[result,anchor=west,inner xsep=2.5bp] (limits) at ([xshift=8bp]compactness.east)
                 {\depTitle{Proposition~\ref{prop:superfluid-ground-limits}}{\nameref*{prop:superfluid-ground-limits}}\\
@@ -227,11 +227,14 @@
                 {Proposition~\depNum{prop:ground-linear},\\
                 Lemmas~\depNum{lem:ground-reduction}, \depNum{lem:ground-zero-response},
                 \depNum{lem:ground-susceptibility-decay}, \depNum{lem:positive-fixed-point}};
+            \node (limits-inputs) at ([xshift=-34bp,yshift=16bp]limits.north)
+                {\eqref{eq:model-coherent-moments}, \eqref{eq:Jc-bound}};
             \node (exponent-inputs) at (438,140)
-                {Lemmas~\depNum{lem:ground-zero-response}, \depNum{lem:ground-fourth-order}};
+                {Lemmas~\depNum{lem:ground-zero-response}, \depNum{lem:ground-fourth-order}, \depNum{lem:compactness}};
 
             \draw[arrow] (main-inputs.east) -- (main.west);
-            \draw[arrow] (main.south -| limits.north) -- (limits.north);
+            \draw[arrow] (limits-inputs.south) -- (limits.north -| limits-inputs.south);
+            \draw[arrow] ([xshift=34bp]limits.north |- main.south) -- ([xshift=34bp]limits.north);
             \draw[arrow] (compactness.east) -- (limits.west);
             \draw[arrow] ([xshift=-30bp]exponent.north |- main.south) -- ([xshift=-30bp]exponent.north);
             \draw[arrow] (limits.east) -- (exponent.west);
