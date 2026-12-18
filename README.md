@@ -15,3 +15,7 @@ As an application, we provide the first rigorous proof of a phase transition bet
 - [TEX](TEX/) contains the [LaTeX source of the paper](TEX/Gutzwiller-functional.tex).
 
 You can also [explore the phase diagram online](https://denis-perice.github.io/doc_publications/Gutzwiller_functional_phase_diagram_explorer/phase-diagram.html).
+
+## License
+
+This repository is licensed under [CC BY 4.0](LICENSE).
